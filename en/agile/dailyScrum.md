@@ -1,16 +1,16 @@
 ---
 title: Daily Scrum
-description: Step-by-step guide to running an effective Daily Scrum. Learn the core principles and practical tips for a 15-minute meeting that strengthens agile team collaboration, tracks progress, and resolves blockers.
+description: Standard operating procedures and role-based update templates for running an effective 15-minute Daily Scrum, including core principles, agenda timeboxes, and facilitation checklists.
 head:
   - - meta
     - name: keywords
-      content: Daily Scrum, scrum meeting, agile, agile methodology, Scrum Master, team collaboration, daily standup, how to run a scrum, agile coaching, resolving team blockers
+      content: Daily Scrum, scrum meeting, agile, agile methodology, Scrum Master, team collaboration, daily standup, how to run a scrum, resolving team blockers
   - - meta
     - property: og:title
       content: Daily Scrum
   - - meta
     - property: og:description
-      content: Step-by-step guide to running an effective Daily Scrum. Learn the core principles and practical tips for a 15-minute meeting that strengthens agile team collaboration, tracks progress, and resolves blockers.
+      content: Standard operating procedures and role-based update templates for running an effective 15-minute Daily Scrum, including core principles, agenda timeboxes, and facilitation checklists.
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -20,173 +20,78 @@ head:
 sort: 3000
 ---
 
-# How to Run a Daily Scrum
+# Daily Scrum Operations Guide
 
-1. **Fixed Time & Place**
+The Daily Scrum is a 15-minute timeboxed meeting held each day so the development team can synchronize work status and surface blockers early.
 
-- Same time every day (e.g., 9:00 AM)
-- Same place (meeting room or online video call)
+## 1. Core Operating Principles
 
+1. **Fixed Time and Place**
+   - Start at the same time every day (e.g., 10:00 AM).
+   - Meet in the same room or dedicated online video channel.
 2. **Participants**
-
-- Entire development team (developers, QA, etc.)
-- Scrum Master (facilitator); Product Owner (PO) may attend as an observer
-
-3. **Format**
-
-- Timeboxed to **15 minutes or less**
-- Team members **take turns sharing**
-- Answer **3 core questions** briefly:
-
-  1. What did you do yesterday?
-  2. What will you do today?
-  3. Are there any blockers impeding your progress?
-
-4. **Core Principles**
-
-- Focus on **high-level alignment** rather than deep technical explanations
-- Discuss blockers separately after the Scrum ends
-- Aim for **team synchronization**, not status reporting
+   - Required: All development team members (Backend, Frontend, UI/UX, QA) and the Scrum Master (facilitator).
+   - Optional: The Product Owner (PO) may attend as an observer.
+3. **Format (15-Minute Timebox)**
+   - Strictly limit the session to **15 minutes or less**.
+   - Each member delivers a concise update (1–2 sentences) addressing **3 core items**:
+     1. **Completed Yesterday**: Key issues finished or progressed on the previous workday.
+     2. **Planned Today**: Issues targeted for execution or completion today.
+     3. **Blockers**: Impediments causing delays or requiring cross-role alignment.
+4. **Key Rules**
+   - Focus on **status synchronization** rather than deep technical discussions.
+   - Defer root-cause analysis and problem solving to separate follow-up sessions immediately after the Scrum with only the relevant owners.
+   - Treat the session as **peer-to-peer team alignment**, not a managerial status report.
 
 ---
 
-# Daily Scrum Sample Script
+## 2. Standard 15-Minute Timebox Procedure
 
-## Overview
-
-- **Time**: Every morning at 10:00 AM (15 minutes max)
-- **Attendees**: Entire development team, Scrum Master, and Product Owner (PO) if needed
-- **Format**: Standing meeting (video call for remote teams)
-
----
-
-## 1. Opening & Purpose Alignment (2 min)
-
-**Scrum Master**:
-
-> "Good morning, everyone. Let's start our Daily Scrum. Please share what you did yesterday, what you plan to work on today, and any blockers you're running into."
+| Stage | Duration | Owner | Key Activities |
+| :--- | :---: | :--- | :--- |
+| **1. Opening & Board Review** | 2 min | Scrum Master | Share the sprint or Kanban board and review overall progress against the sprint goal. |
+| **2. Role-Based Updates** | 10 min | Development Team | Backend, Frontend, UI/UX, and QA concisely share completed work, daily goals, and blockers. |
+| **3. Blocker Capture & Assignment** | 2 min | Scrum Master | Log reported blockers separately and assign follow-up owners for post-Scrum resolution. |
+| **4. Wrap-Up & Follow-Up Handoff** | 1 min | Scrum Master | Close the meeting on time; only members required for follow-up discussions remain. |
 
 ---
 
-## 2. Team Progress Updates (10 min)
+## 3. Role-Based Update Template and Log Example
 
-### Alex (Developer)
+### 3.1 Individual Update Template
 
-> "Yesterday, I completed the user login API. Today, I'm going to implement the user profile lookup feature. No blockers at the moment."
-
-### Sam (Designer)
-
-> "Yesterday, I finished the payment page UI design and handed it off to the development team. Today, I'll start designing the admin page. However, there are a few points I need to align on with the dev team—could we have a quick sync this afternoon?"
-
-**Scrum Master**:
-
-> "Sure, I'll coordinate a time with the relevant team members right after this meeting."
-
-### Jordan (Backend)
-
-> "Yesterday, I worked on database optimization, and today I'll run performance tests. However, CPU utilization on the test server looks high, so we may need to monitor it."
-
-**Scrum Master**:
-
-> "I'll log that as a blocker and follow up with the infrastructure team after the meeting."
-
-### Casey (QA)
-
-> "Yesterday, I finished testing the login feature, and today I'll start testing the newly added payment feature. There are a few test scenarios I need the dev team to confirm."
-
-**Scrum Master**:
-
-> "I'll connect you with the developers involved as soon as we wrap up."
-
----
-
-## 3. Blocker Summary & Action Plan (2 min)
-
-**Scrum Master**:
-
-> "To recap the blockers shared today:
->
-> 1. Design–dev alignment meeting needed
-> 2. High CPU utilization on the test server
-> 3. QA test scenario confirmation needed
->
-> I'll coordinate with the respective owners on these three items."
-
----
-
-## 4. Closing (1 min)
-
-**Scrum Master**:
-
-> "Everyone is aligned on today's work and we've captured all blockers. Let's wrap up here, and those who need to follow up can stay on for separate discussions. Have a great day!"
-
----
-
-## Tips for Running an Effective Daily Scrum
-
-- **Keep it timeboxed**: Standing during the meeting is recommended to stay within the 15-minute limit
-- **No problem-solving during the standup**: Schedule separate time for deep-dive discussions
-- **Encourage full participation**: Foster an environment where every team member speaks evenly
-- **Use visual aids**: Pair the standup with a Kanban board or task management tool
-- **Focus on blockers**: Always establish concrete action plans to remove impediments
-
----
-
-## Sample Meeting Log
-
-| Owner            | Yesterday                     | Today                         | Blockers                                |
-| ---------------- | ----------------------------- | ----------------------------- | --------------------------------------- |
-| Alex (Developer) | Completed login API           | Implement profile lookup      | None                                    |
-| Sam (Designer)   | Completed payment page UI     | Start admin page design       | Alignment needed with dev team          |
-| Jordan (Backend) | Database optimization         | Run performance tests         | High CPU utilization on test server     |
-| Casey (QA)       | Completed login testing       | Start payment feature testing | Test scenarios need confirmation        |
-
----
-
-# Daily Scrum Facilitation Checklist
-
-## Facilitator (Scrum Master) Checklist
-
-- [ ] Did the meeting start at the same time and place (or online link) every day?
-- [ ] Are you prepared to wrap up within 15 minutes?
-- [ ] Did you guide each team member to share only **Yesterday / Today / Blockers**?
-- [ ] Were all reported **blocking issues** recorded for separate follow-up?
-- [ ] After the Scrum, did you pull in only the people needed for follow-up issue resolution?
-
----
-
-## Team Member Sharing Checklist
-
-- [ ] What did I complete yesterday?
-- [ ] What will I work on today?
-- [ ] Is anything blocking my progress?
-
-Keep updates **brief and clear (1–2 sentences)**.
-Save problem-solving discussions for after the Scrum.
-
----
-
-## Team Member Update Template
-
-```
-[Name]
-- Yesterday:
-- Today:
-- Blockers:
+```text
+[Role / Area]
+- Completed Yesterday: (Issue key and summary)
+- Planned Today: (Issue key and daily objective)
+- Blockers: (None, or specific impediment and required collaborator)
 ```
 
----
+### 3.2 Role-Based Scrum Board Log Example
 
-## Team Scrum Board Example (Whiteboard / Online Tool)
-
-| Name   | Yesterday                                              | Today                                            | Blockers (Blocking Issues)           |
-| ------ | ------------------------------------------------------ | ------------------------------------------------ | ------------------------------------ |
-| Chris  | Completed login API refactoring                        | Start Google social login integration            | No access to Google OAuth docs       |
-| Jamie  | Wrote and partially executed signup test cases         | Complete signup test suite and file bug reports  | Test server disconnecting frequently |
-| Morgan | Worked on dashboard UI                                 | Integrate chart library and connect APIs         | Latest API spec not yet shared       |
-
----
-
-Following this structure lets team members speak **directly from the checklist** every day, while the Scrum Master simply **updates the table** to handle both documentation and team alignment at once.
+| Role | Completed Yesterday | Planned Today | Blockers | Scrum Master Follow-Up |
+| :--- | :--- | :--- | :--- | :--- |
+| **Backend** | Completed user auth API and unit tests | Implement user profile query API and optimize indexes | Elevated CPU utilization observed on staging DB server | Coordinate infrastructure inspection after standup |
+| **Frontend** | Completed dashboard base layout and state store | Integrate chart components and connect REST APIs | Updated OpenAPI specification not yet published | Sync API contract with Backend immediately after standup |
+| **UI/UX** | Finalized checkout UI specs and completed handoff | Draft admin settings wireframes | Responsive breakpoint rules require alignment | Schedule 15-minute alignment with Frontend |
+| **QA** | Executed authentication regression test cases | Start payment workflow integration testing | Expected edge-case behaviors require clarification | Connect QA with Backend and PO after standup |
 
 ---
+
+## 4. Operational Checklists
+
+### 4.1 Facilitator (Scrum Master) Checklist
+
+- [ ] Start on time every day at the fixed schedule and channel.
+- [ ] Keep pacing within the 15-minute timebox.
+- [ ] Guide every participant to focus strictly on **Completed Yesterday / Planned Today / Blockers**.
+- [ ] Record all reported **blocking issues** on the board with assigned owners and follow-up schedules.
+- [ ] Convene only the necessary participants for post-Scrum technical resolution.
+
+### 4.2 Team Member Checklist
+
+- [ ] Update issue statuses on the board prior to the meeting.
+- [ ] Clarify top-priority tasks and target outcomes for the day.
+- [ ] Identify any external dependencies or technical impediments in advance.
+
+> **Sharing Guideline**: Keep individual updates concise (**1–2 sentences**). Hold problem-solving discussions separately after the Daily Scrum with only the relevant owners.

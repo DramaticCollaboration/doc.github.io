@@ -208,7 +208,7 @@ flowchart LR
    * Effect: Allows any subsequent new requests to be classified as "additional development (scope change)" rather than "defects."
 2. **UI Design Specification Sign-off (End of Phase 2)**:
    * Purpose: Confirms mutual agreement on screen layouts and functional flows that business users will operate.
-   * Effect: Prevents overturning screen layouts or business workflows when coding is already well underway.
+   * Effect: Prevents extensive alterations to screen layouts or business workflows after implementation is already underway.
 3. **User Acceptance Test (UAT) Pass Sign-off (End of Phase 4)**:
    * Purpose: Obtains client approval that all features operate properly based on direct client testing.
    * Effect: Blocks post-launch claims alleging "certain features never worked."
@@ -301,7 +301,7 @@ Unlike traditional SI projects, projects introducing AI-based systems (Agent-to-
 1. **Per-User / Per-Agent Token Quota Allocation**:
    - Enforce daily/monthly maximum token caps (e.g., 50,000 tokens/day per user) at the application layer to block runaway charges from infinite loops or malicious prompt injection.
 2. **Semantic Caching Adoption**:
-   - Avoid repeating identical LLM calls for similar queries by returning immediate responses from a Redis vector cache, reducing external API call costs by 40–60%.
+   - Avoid repeating identical LLM calls for similar queries by returning cached responses from a Redis vector cache, reducing external API call costs depending on recurring query share (35–55% range in internal benchmarks).
 3. **Real-Time Token Consumption Monitoring & Alerts**:
    - Dispatch automated Slack/email alerts to the assigned PM and client operator at 80% of daily budget, and automatically fall back to a lightweight model (Flash/Mini) at 100%.
 4. **Regularized Monthly FinOps Settlement Reports**:
@@ -327,7 +327,7 @@ The most frequent issue when contracting software freelancers is a post-engageme
 
 ### 8.2. 1:1 Back-to-Back Alignment of Defect Warranty & Liquidated Damages
 
-If the legal obligations borne by the prime contractor (Empasy Inc.) toward the client are not mirrored equally in subcontract agreements, Empasy Inc. will bear 100% of any damages caused by the subcontractor's fault.
+If the legal obligations borne by the prime contractor (Empasy Inc.) toward the client are not mirrored equally in subcontract agreements, Empasy Inc. will solely bear liability for damages caused by the subcontractor's fault.
 * **Response Principles**:
   1. **Aligned Defect Warranty**: Mandate the exact same obligation as the client contract in the subcontract: **"1-year free defect warranty from the date of Final Acceptance of subcontracted deliverables."**
   2. **Linked Liquidated Damages**: To cover cases where a subcontractor's delay delays the overall project deadline, enforce a clause deducting **"0.075% of the subcontract amount per day of delay"** as liquidated damages.
@@ -350,7 +350,7 @@ Under copyright law, unless explicitly agreed otherwise in writing, initial copy
 
 ## 9. Five Unexpected Crisis Scenarios During Execution & Operations and Standard Operating Procedures (SOP)
 
-In actual project sites, non-engineering factors (client internal issues, delayed infrastructure provisioning, personnel departure, outages, security breaches) can threaten the company's survival. Teams must master and execute the following standard operating procedures for five major crisis scenarios in advance.
+In actual project sites, non-engineering factors (client internal issues, delayed infrastructure provisioning, personnel departure, outages, security breaches) can cause significant financial and legal exposure. Teams must master and execute the following standard operating procedures for five major crisis scenarios in advance.
 
 ### 9.1. Extension of Time (EOT) & Liquidated Damages Exemption Procedure for Client-Caused Delays
 
@@ -380,7 +380,7 @@ In actual project sites, non-engineering factors (client internal issues, delaye
 
 * **Crisis Scenario**: A dev/prod server is infected with ransomware, or indicators of external leakage of customer personal data are detected.
 * **Response Procedure (SOP)**:
-  1. **Sever External Communication Immediately**: Unplug the network cable or immediately isolate inbound/outbound firewall rules on the compromised instance.
+  1. **Sever External Communication Immediately**: Disable the compromised instance's network interface or immediately isolate it via inbound and outbound firewall policies.
   2. **Statutory Reporting Within 72 Hours**: Under Article 34 of the Personal Information Protection Act (PIPA), file an **official report with the Personal Information Protection Commission (PIPC) or KISA within 72 hours** of becoming aware of the leak. (Missing the deadline exposes the CEO to criminal liability and administrative fines up to billions of KRW.)
   3. **Individual Notification to Data Subjects**: Notify affected data subjects via email and SMS with leaked data items, timing, and user protective actions (password changes, etc.).
 

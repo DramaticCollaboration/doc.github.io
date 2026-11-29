@@ -1,27 +1,27 @@
 ---
-title: "4-Tier自律エージェント連携アーキテクチャおよびA2A通信"
+title: "階層型マルチエージェント連携アーキテクチャおよびA2A通信"
 sidebarTitle: "システムアーキテクチャ"
-description: "SyncVerseのL1（ドメインワーカー）、L2（中央コントロールタワー）、L3（全社意思決定）の階層構造と、標準MCPベースのAgent-to-Agent（A2A）通信メカニズムを詳細に解説します。"
+description: "SyncSeries 4-Tierプラットフォームの実行モデルであるSyncVerse 3-Layer（L1ドメインワーカー、L2中央オーケストレーター、L3全社意思決定）の階層構造と、標準MCPベースのAgent-to-Agent（A2A）通信メカニズムを解説します。"
 head:
   - - meta
     - name: keywords
-      content: SyncVerse, マルチエージェントアーキテクチャ, 3-Layer, Swarm, A2A, MCP, JSON-RPC, AgentScope Java, Vue Flow, 分散オーケストレーション
+      content: SyncVerse, マルチエージェントアーキテクチャ, 3-Layer, オーケストレーション, A2A, MCP, JSON-RPC, AgentScope Java, Vue Flow, 分散オーケストレーション
   - - meta
     - property: og:title
-      content: "SyncVerse: 4-Tier自律エージェント連携アーキテクチャおよびA2A通信"
+      content: "SyncVerse: 階層型マルチエージェント連携アーキテクチャおよびA2A通信"
   - - meta
     - property: og:description
       content: "L1-L2-L3階層型エージェント構造と標準MCPプロトコルに基づく自律運用アーキテクチャ仕様"
 sort: 2
 ---
 
-# 4-Tier自律エージェント連携アーキテクチャおよびA2A通信
+# 階層型マルチエージェント連携アーキテクチャおよびA2A通信
 
-SyncVerseは、複雑なエンタープライズシステムを体系的に運用するため、**4-Tier自律エージェント連携アーキテクチャ**と**標準MCP（Model Context Protocol）ベースのAgent-to-Agent（A2A）通信網**を採用しています。
+SyncVerseは、SyncSeriesの**4-Tierプラットフォーム体系**（共通基盤Tier 4を含む）の上で複雑なエンタープライズ業務を体系的に調整するため、**3つの実行階層（Layer 1〜3）によるエージェント協業構造**と**標準MCP（Model Context Protocol）ベースのAgent-to-Agent（A2A）通信網**を採用しています。
 
 ---
 
-## 1. 4-Tier自律エージェント連携の階層構造
+## 1. 3-Layer エージェント協業の階層構造（4-Tierプラットフォーム実行モデル）
 
 エージェント間の責任と権限を各階層で明確に分離することで、単一障害点（SPOF）を防止し、セキュリティと実行の信頼性を確保します。
 
@@ -31,9 +31,9 @@ flowchart TD
         SyncInsight["SyncInsight Agent (ビジネスインテリジェンス＆意思決定)"]
     end
 
-    subgraph L2 ["Layer 2: Central Control Tower (中央制御 - SyncVerse)"]
+    subgraph L2 ["Layer 2: Central Orchestrator (中央オーケストレーター - SyncVerse)"]
         Router["01 Intent Router Agent<br/>(自然言語意図分析)"]
-        Orchestrator["02 Swarm Orchestrator Agent<br/>(A2Aタスク分散)"]
+        Orchestrator["02 Multi-Agent Orchestrator<br/>(A2Aタスク分散)"]
         Dispatcher["03 Coding Dispatcher Agent<br/>(SDKコーディング制御)"]
         SelfHeal["04 Self-Healing Supervisor<br/>(ログ分析＆自己修復)"]
         FinOps["05 FinOps Gateway Agent<br/>(コスト＆モデル最適化)"]
@@ -66,10 +66,10 @@ flowchart TD
 
 1. **Layer 3: 全社ガバナンスおよび戦略的意思決定（Strategic Layer）**
    - **主要エージェント**: `SyncInsight Agent`
-   - **役割**: 全社ビジネスメトリクス、トラフィック変化、マーケティングデータを分析し、上位レベルの運用戦略およびアクションプランをLayer 2コントロールタワーへ伝達します。
+   - **役割**: 全社ビジネスメトリクス、トラフィック変化、マーケティングデータを分析し、上位レベルの運用戦略およびアクションプランをLayer 2中央オーケストレーターへ伝達します。
 
-2. **Layer 2: 中央コントロールタワーおよびオーケストレーション（Control Tower Layer - SyncVerse）**
-   - **主要エージェント**: `Intent Router`, `Swarm Orchestrator`, `Coding Dispatcher`, `Self-Healing Supervisor`, `FinOps Gateway`
+2. **Layer 2: 中央オーケストレーターおよび統合制御（Orchestration Layer - SyncVerse）**
+   - **主要エージェント**: `Intent Router`, `Task Orchestrator`, `Coding Dispatcher`, `Self-Healing Supervisor`, `FinOps Gateway`
    - **役割**: 自然言語の要件を具体的なシステムアクションプランへ変換し、下位ワーカーエージェント間の依存関係や順次・並列作業を調整するとともに、トランザクションとコストを管理します。
 
 3. **Layer 1: ドメイン特化ワーカーエージェント（Domain Worker Layer）**
@@ -164,7 +164,7 @@ SyncVerseは、エンタープライズ環境の大規模トラフィックと�
 
 ---
 
-## 4. AdminサーバーおよびMCPサーバーの役割分離（0ms起動遅延の保証）
+## 4. AdminサーバーおよびMCPサーバーの役割分離（非同期登録による起動ブロッキング排除）
 
 SyncSeries配下のすべてのサブプロジェクトは、管理画面を担当するAdminサーバーと、エージェント協調ツールを提供するMCPサーバーの責務を厳密に分離して運用します。
 
@@ -182,15 +182,15 @@ graph TD
         Timeout["3秒 Connect/Read タイムアウト"]
     end
 
-    subgraph CenterTower ["SyncVerse 中央コントロールタワー"]
+    subgraph CenterTower ["SyncVerse 中央オーケストレーター"]
         RegEndpoint["POST /api/v1/verse/agents/register"]
     end
 
-    AsyncReg -.->|オフライン時でも起動遅延0msを保証| RegEndpoint
+    AsyncReg -.->|オフライン時でも起動ブロッキングなし| RegEndpoint
 ```
 
 1. **AdminサーバーのSyncVerse依存性の事前遮断**:
-   * 各サービスのAdminサーバーは画面レンダリングおよびビジネスREST APIの提供に専念し、`self-registration.enabled: false` 設定によって不要なコントロールタワー登録試行を遮断します。
+   * 各サービスのAdminサーバーは画面レンダリングおよびビジネスREST APIの提供に専念し、`self-registration.enabled: false` 設定によって不要なオーケストレーター登録試行を遮断します。
 2. **MCPサーバーの非同期自己登録およびタイムアウト**:
    * MCPサーバー起動時に `AgentSelfRegistrationClient` が `CompletableFuture.runAsync` バックグラウンドスレッドで登録処理を実行します。
-   * `SimpleClientHttpRequestFactory` ベースの3秒接続/読み取りタイムアウトを強制することで、SyncVerseコントロールタワーが停止中または未起動の場合でもメインプロセスをブロックせず、0ms遅延で即座に起動します。
+   * `SimpleClientHttpRequestFactory` ベースの3秒接続/読み取りタイムアウトを強制することで、SyncVerse中央オーケストレーターが停止中または未起動の場合でもメインプロセスをブロックせず、独立して起動します。

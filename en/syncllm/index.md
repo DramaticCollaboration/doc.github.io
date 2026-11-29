@@ -42,7 +42,7 @@ flowchart TD
     end
 
     Cache -->|"Cache Hit"| QuickRes["Immediate Response Returned
-(Cost $0 / Latency 5ms)"]
+(No External API Call / 5-15ms)"]
     Cache -->|"Cache Miss"| Router["Stage 2: Intelligent Model Router
 (Task Complexity & Availability Check)"]
 
@@ -62,7 +62,7 @@ flowchart TD
 ```
 
 1. **Intelligent Multi-LLM Routing**:
-   - Analyzes prompt complexity and intent in real time to dynamically route requests to the most cost-effective model (lightweight vs. high-performance).
+   - Analyzes prompt complexity and intent in real time to dynamically route requests to the most cost-efficient model (lightweight vs. high-performance).
    - Performs automatic failover to secondary providers immediately if a vendor API experiences downtime or hits a rate limit.
 
 2. **Vector-Based Semantic Caching**:
@@ -84,7 +84,7 @@ flowchart TD
 | Area | Key Features | Expected Benefits |
 | :--- | :--- | :--- |
 | **Gateway & Routing** | OpenAI-compatible endpoints, dynamic model switching, load balancing | Consistent single API specification, elimination of vendor lock-in |
-| **Semantic Caching** | Vector similarity-based cache hits, TTL expiration management, in-memory/Redis integration | Up to 40% reduction in token costs, faster response times |
+| **Semantic Caching** | Vector similarity-based cache hits, TTL expiration management, in-memory/Redis integration | Token cost reduction by recurring query share (35–55% range in internal benchmarks), faster response times |
 | **FinOps Ledger** | Real-time token usage tracking, quota enforcement, budget overrun prevention | Predictable AI operational cost management |
 | **Security Guardrails** | Regex/NER-based automatic PII masking, prompt injection blocking | Enterprise compliance adherence, data leakage prevention |
 

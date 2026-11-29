@@ -4,13 +4,13 @@ description: スクラムバン（Scrumban）における計画・開発・レ�
 head:
   - - meta
     - name: keywords
-      content: スクラムバン, Scrumban, スクラムバン紹介, スクラムバン概念, スクラムバンとは, Scrumban紹介, Scrumban概念, スクラムとカンバンの違い, スクラム vs カンバン, アジャイル手法, アジャイルフレームワーク, カンバン手法, スクラム手法, スクラムバンプロセス, スクラムバン運用ガイド, スクラムバンボード, WIP制限, 作業フロー管理, カンバンボードの使い方, スクラムバンのメリット, スクラムバンの特徴, スクラムバンの効果, スクラムバン活用事例, スクラムバン導入効果, スクラムバンJira設定, スクラムバンボードテンプレート, Scrumbanツール, スクラムバンコラボレーションツール, スクラムバンワークフロー, アジャイルプロジェクト管理, 業務効率化手法, 反復作業管理, ボトルネック解消
+      content: スクラムバン, Scrumban, フェーズ別アクティビティ, Backlog, Ready, Doing, Review, Testing, Done, WIP制限, サイクルタイム
   - - meta
     - property: og:title
-      content: スクラムバン
+      content: スクラムバン（Scrumban）フェーズ別Activity
   - - meta
     - property: og:description
-      content: スクラムバン（Scrumban）は、スクラムの反復的な構造とカンバンのフロー管理・WIP制限を組み合わせ、柔軟かつ効率的に作業を管理するハイブリッドアジャイル手法です。
+      content: スクラムバン（Scrumban）における計画・開発・レビュー・振り返りの各フェーズ別アクティビティと役割ごとの成果物をまとめた実務ガイドです。
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -103,10 +103,3 @@ sort: 400
 | Review          | レビュー待ち時間           | 品質と速度のバランス調整 |
 | Testing         | 欠陥率、手戻り率           | QA効率性の評価           |
 | Done            | サイクルタイム、スループット | 予測可能性の向上         |
-
----
-
-このように整理することで、**スクラムバンを導入したチームが各フェーズで何を実施すべきか**が明確になり、
-**メトリクスに基づく継続的改善活動**もあわせて推進できます。
-
----

@@ -1,7 +1,7 @@
 ---
 title: "SyncOps System Architecture and Database Design"
 sidebarTitle: "System Architecture"
-description: "Explains SyncOps' Spring Boot 4.0 architecture, four-agent AgentScope Java swarm (TalentMatcher, RiskGuard, HandoverBriefing, and DocInspector), and PostgreSQL 18.6 pgvector domain schema."
+description: "Explains SyncOps' Spring Boot 4.0 architecture, four-agent AgentScope Java collaboration pipeline (TalentMatcher, RiskGuard, HandoverBriefing, and DocInspector), and PostgreSQL 18.6 pgvector domain schema."
 head:
   - - meta
     - name: keywords
@@ -27,7 +27,7 @@ sort: 2
 
 ---
 
-## 1. Embedded Autonomous Agent Swarm (Intra-Agent Swarm) Architecture
+## 1. Embedded Multi-Agent Collaboration Pipeline Architecture
 
 Going beyond a simple CRUD back office, SyncOps coordinates four specialized sub-agents within the domain to autonomously optimize staffing assignments, detect project deficits and Subcontracting Act violations, synthesize handover briefings, and verify research note integrity.
 
@@ -38,10 +38,10 @@ flowchart TD
         HITL["Multi-Party HITL Approval Workflow"]
     end
 
-    subgraph SyncOpsSwarm ["Tier 3: SyncOps AgentScope Java Agent Swarm"]
+    subgraph SyncOpsSwarm ["Tier 3: SyncOps AgentScope Java Multi-Agent Pipeline"]
         TM["TalentMatcher<br/>(pgvector Skill Matching & Bench Resolution)"]
         RG["RiskGuard<br/>(Dual-Rate P&L Burndown & Subcontracting Act Monitor)"]
-        HB["HandoverBriefing<br/>(One-Click Work Handover Briefing)"]
+        HB["HandoverBriefing<br/>(Bulk Work Handover Briefing)"]
         DI["DocInspector<br/>(KOSA Grade Assessment & Research Note SHA-256 Verification)"]
     end
 
@@ -72,7 +72,7 @@ flowchart TD
 - Upon weekly timesheet (`ops_timesheet`) approval, calculates the burn rate of actual effort against planned effort (`budgeted_total_mm`) and logs risks of falling below the target operating margin in `ops_ai_risk_log`.
 - Continuously monitors subcontract progress payments (`ops_vendor_milestone` / `ops_subcontract_payment`) for violations or approaching deadlines (D-7) under the **15-day rule after prime contract payment receipt** and the **60-day rule after inspection**, as well as statutory late interest at **15.5% per annum**.
 
-### 1.3 `HandoverBriefing` (One-Click Offboarding & Role-Change Handover Agent)
+### 1.3 `HandoverBriefing` (Bulk Offboarding & Role-Change Handover Agent)
 - Transfers all client and vendor contacts (`ops_contact`) and open tasks (`ops_contact_task`) previously managed by the predecessor (`predecessor_id`) to the successor (`successor_id`) in a single transaction.
 - Synthesizes recent business correspondence history (`ops_contact_interaction`) to automatically generate a core handover briefing summary (`ai_summary_briefing`) for the successor.
 

@@ -44,21 +44,21 @@ SyncVerseを実際の企業環境に導入するにあたり、顧客企業の�
 
 ```mermaid
 flowchart LR
-    Git["Git / GitLab<br/>(PR & Diff)"] <--> Verse["SyncVerse コントロールタワー"]
+    Git["Git / GitLab<br/>(PR & Diff)"] <--> Verse["SyncVerse 中央オーケストレーター"]
     CI["Jenkins / K8s<br/>(ビルド＆デプロイ)"] <--> Verse
     Slack["Slack / Teams<br/>(承認通知)"] <--> Verse
 ```
 
 ### Q4. Java Spring Boot以外の言語で開発されたレガシーシステムにも対応していますか？
 > **A. はい、対応しています。**  
-> SyncVerseは標準の **Model Context Protocol（MCP）** および **REST/JSON-RPC** 通信を使用しているため、Python（FastAPI）、Node.js（NestJS）、Go、C# などどの言語で記述されたマイクロサービスであっても、標準MCP Serverラッパーを接続することでコントロールタワーに組み込むことができます。
+> SyncVerseは標準の **Model Context Protocol（MCP）** および **REST/JSON-RPC** 通信を使用しているため、Python（FastAPI）、Node.js（NestJS）、Go、C# などどの言語で記述されたマイクロサービスであっても、標準MCP Serverラッパーを接続することで統合制御プラットフォームに組み込むことができます。
 
 ---
 
 ## 3. 導入手順およびPoCロードマップ
 
 ### ステップ1: 準備およびPoC（2週間〜4週間）
-- 対象ドメインサービス1件を選定し、SyncVerseコントロールタワーと連携
+- 対象ドメインサービス1件を選定し、SyncVerse中央オーケストレーターと連携
 - 対象サービスのGitリポジトリおよびSyncBoot、SyncCMS、SyncETAエージェントをMCP登録
 - インテントルーティング精度および自然言語指示の実行テスト
 
@@ -67,7 +67,7 @@ flowchart LR
 - アーキテクトHITL承認コンソールを適用し、機能デプロイのリードタイム（TTM）短縮を測定
 
 ### ステップ3: 全社AI DLCエコシステムへの展開（以降）
-- 全社マイクロサービスへコントロールタワーの適用を拡大
+- 全社マイクロサービスへ中央オーケストレーションの適用を拡大
 - SyncInsight連携によるビジネスデータと開発実行の連動
 
 ---

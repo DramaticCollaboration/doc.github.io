@@ -1,6 +1,6 @@
 ---
 title: "SyncETA: AI 테스트 자동화 및 자가 치유(Self-Healing) 웹 QA 플랫폼"
-description: "SyncETA는 Vision-LLM 셀렉터 자가 치유(Self-Healing)와 Playwright 기반 AI 테스트 자동화 플랫폼으로, 브라우저 동작 녹화, 엑셀·한 줄 문장 테스트 변환, 멀티 계정 동시 테스트, 링크·화면 결함 전수 검사 및 버그 칸반 원클릭 재검증을 제공합니다."
+description: "SyncETA는 Vision-LLM 셀렉터 자가 치유(Self-Healing)와 Playwright 기반 AI 테스트 자동화 플랫폼으로, 브라우저 동작 녹화, 엑셀·한 줄 문장 테스트 변환, 멀티 계정 동시 테스트, 링크·화면 결함 전수 검사 및 버그 칸반 즉시 재검증을 제공합니다."
 head:
   - - meta
     - name: keywords
@@ -10,7 +10,7 @@ head:
       content: "SyncETA: AI 테스트 자동화 및 자가 치유(Self-Healing) 웹 QA 플랫폼"
   - - meta
     - property: og:description
-      content: "Vision-LLM 자가 치유와 Playwright 기반 AI 테스트 자동화. 브라우저 동작 녹화, 엑셀·한 줄 문장 변환, 링크·화면 결함 전수 검사 및 버그 칸반 원클릭 재검증을 지원합니다."
+      content: "Vision-LLM 자가 치유와 Playwright 기반 AI 테스트 자동화. 브라우저 동작 녹화, 엑셀·한 줄 문장 변환, 링크·화면 결함 전수 검사 및 버그 칸반 즉시 재검증을 지원합니다."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -24,11 +24,11 @@ sort: 10
 
 > **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncETA 공식 제품 페이지(empasy.io)](https://empasy.io/ko/solutions/sync-eta.html){target="_blank" rel="noopener"} 및 [SyncETA 독립 홈페이지(eta.empasy.io)](https://eta.empasy.io/){target="_blank" rel="noopener"}에서, 데스크톱 설치 및 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-eta/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 도구 비교는 [2026 AI 테스트 자동화 도구 비교 가이드](https://empasy.io/ko/blog/ai-test-automation-tools-comparison-2026.html){target="_blank" rel="noopener"} 및 최신 소개서(15p) PDF는 [제안서 자료실](/proposals/)에서 확인하실 수 있습니다.
 
-**SyncETA**는 **브라우저 동작 녹화, 엑셀·한 줄 문장 테스트 변환, 멀티 계정 동시 테스트, 시나리오 없는 하위 링크·화면 디자인 결함(글자 겹침·빈 영역) 전수 검사, 버그 칸반 보드 및 `[지금 확인]` 원클릭 재검증**까지 웹 화면 품질 점검의 전 과정을 자동화하는 국산 엔터프라이즈 AI 테스트 자동화 플랫폼입니다. 또한 Playwright MCP 분산 실행, 화면 변경 시 대체 요소 자동 탐색(Self-Healing), 금융 보안 가상 키패드·글로벌 쿠키 배너 자동 처리 및 민감 개인정보 마스킹을 지원합니다.
+**SyncETA**는 **브라우저 동작 녹화, 엑셀·한 줄 문장 테스트 변환, 멀티 계정 동시 테스트, 시나리오 없는 하위 링크·화면 디자인 결함(글자 겹침·빈 영역) 전수 검사, 버그 칸반 보드 및 `[지금 확인]` 즉시 재검증**까지 웹 화면 품질 점검의 전 과정을 자동화하는 국산 엔터프라이즈 AI 테스트 자동화 플랫폼입니다. 또한 Playwright MCP 분산 실행, 화면 변경 시 대체 요소 자동 탐색(Self-Healing), 금융 보안 가상 키패드·글로벌 쿠키 배너 자동 처리 및 민감 개인정보 마스킹을 지원합니다.
 
 ::: tip 데스크톱 애플리케이션 즉시 실행 안내
 SyncETA는 별도의 서버 인프라 구축 없이 로컬 및 스테이징 웹사이트를 즉시 테스트할 수 있는 데스크톱 애플리케이션(v0.0.66)을 제공합니다.  
-Windows(x64, arm64) 및 macOS(Apple Silicon, Intel) 설치 파일은 **[엠파시 공식 다운로드 페이지(empasy.io)](https://empasy.io/ko/download_eta.html)**에서 무료로 내려받아 1분 만에 첫 테스트를 실행할 수 있습니다.
+Windows(x64, arm64) 및 macOS(Apple Silicon, Intel) 설치 파일은 **[엠파시 공식 다운로드 페이지(empasy.io)](https://empasy.io/ko/download_eta.html)**에서 무료로 내려받아 별도 서버 구성 없이 바로 첫 테스트를 실행할 수 있습니다.
 :::
 
 ---
@@ -40,7 +40,7 @@ Windows(x64, arm64) 및 macOS(Apple Silicon, Intel) 설치 파일은 **[엠파�
 | **시나리오 작성** | 개발자가 CSS/XPath 셀렉터 코드를 수동 작성 | 프롬프트로 단위·통합 테스트 코드 초안 생성 | **브라우저 동작 노코드 녹화 및 자연어·엑셀(Excel) 시나리오 자동 생성·직접 실행** |
 | **UI 변경 시 자가 치유 (Self-Healing)** | 불가 (클래스·DOM 변경 시 즉시 테스트 실패) | 수동 재프롬프트 및 개발자 코드 재수정 필요 | **Vision-LLM 및 DOM 문맥 추론으로 깨진 셀렉터 실시간 자가 치유 (내부 1,200회 평가 기준 93.0%)** |
 | **시각적 화면 검증 (Visual Regression)** | 단순 픽셀 비교 (배너·폰트 미세 변경에도 오탐) | 코드 레벨 검증 위주 (렌더링 레이아웃 검증 한계) | **배포 전후 화면 레이아웃 붕괴·요소 가림 현상 Vision AI 자동 검출** |
-| **주요 활용 대상 및 비용** | 자동화 전담 개발자 필요 · 유지보수 공수 과다 | 개발자 유닛/통합 테스트 보조 · 호출마다 토큰 과금 | **기획자·QA·개발자 공용 노코드 E2E 회귀 테스트 · 반복 실행 AI 비용 0원** |
+| **주요 활용 대상 및 비용** | 자동화 전담 개발자 필요 · 유지보수 공수 과다 | 개발자 유닛/통합 테스트 보조 · 호출마다 토큰 과금 | **기획자·QA·개발자 공용 노코드 E2E 회귀 테스트 · 반복 회귀 실행 시 추가 LLM 토큰 과금 없음** |
 
 ---
 
@@ -71,9 +71,9 @@ graph LR
    - 단순 픽셀 비교의 한계를 넘어, 비전 모델을 통해 컴포넌트 겹침 현상, 텍스트 잘림, 레이아웃 깨짐을 검출합니다.
    - 동적 렌더링 영역에 대한 마스킹(Ignored Regions) 설정을 지원합니다.
 
-4. **선택자 자가 치유 및 관제탑 연동 (Self-Healing & Governance)**:
+4. **선택자 자가 치유 및 오케스트레이터 연동 (Self-Healing & Governance)**:
    - UI 변경으로 인해 기존 식별자가 깨질 경우, 화면 구조를 분석하여 최적의 대체 선택자를 산출합니다.
-   - 임의로 코드를 변경하지 않고, SyncVerse 관제탑 및 QA 엔지니어의 승인(Human-in-the-Loop)을 거쳐 테스트 자산을 갱신합니다.
+   - 임의로 코드를 변경하지 않고, SyncVerse 중앙 오케스트레이터 및 QA 엔지니어의 승인(Human-in-the-Loop)을 거쳐 테스트 자산을 갱신합니다.
 
 ---
 
@@ -86,7 +86,7 @@ sequenceDiagram
     participant REC as SyncETA Recorder
     participant MCP as Playwright MCP Server
     participant VIS as Vision AI Engine
-    participant CTL as 관제탑 (SyncVerse / CI/CD)
+    participant CTL as 중앙 오케스트레이터 (SyncVerse / CI/CD)
 
     QA->>REC: 웹 조작 녹화 (클릭/입력)
     REC->>CTL: 정규화된 시나리오(JSON/YAML) 등록
@@ -114,7 +114,7 @@ sequenceDiagram
 ## 실제 구동 화면 및 핵심 워크플로우
 
 ### 1. 프로젝트 대시보드 및 실행 현황 분석
-전체 프로젝트의 테스트 횟수, 성공률 추이, 실패 원인 비율, 활성 스케줄 및 운영 사이트 SSL 인증서 만료 현황을 한눈에 관제하고 원클릭 레포트를 생성합니다.
+전체 프로젝트의 테스트 횟수, 성공률 추이, 실패 원인 비율, 활성 스케줄 및 운영 사이트 SSL 인증서 만료 현황을 한눈에 모니터링하고 종합 리포트를 즉시 생성합니다.
 
 ![SyncETA 프로젝트 대시보드 및 실행 현황 분석](/images/screenshots/sync-eta/screen_01.png)
 
@@ -134,14 +134,14 @@ sequenceDiagram
 ![SyncETA 멀티 계정 동시 테스트 실행 히스토리](/images/screenshots/sync-eta/screen_04.png)
 
 ### 5. 사이트 지식그래프 기반 링크 전수 검사 및 디자인 결함 진단
-시나리오 없이도 페이지 내 모든 하위 링크(404·의미 불일치)와 글자 겹침·빈 영역·미디어 재생 오류를 자동 검출하고, 애매한 항목은 사진과 함께 `[확인 필요]`로 정직하게 분류합니다.
+시나리오 없이도 페이지 내 모든 하위 링크(404·의미 불일치)와 글자 겹침·빈 영역·미디어 재생 오류를 자동 검출하고, 판단이 모호한 항목은 결함 스크린샷과 함께 `[확인 필요]` 상태로 명시적 보류 분류합니다.
 
 ![SyncETA 사이트 지식그래프 및 디자인 결함 자동 감지](/images/screenshots/sync-eta/screen_05.png)
 
-### 6. 버그 칸반 보드 및 `[지금 확인]` 원클릭 재검증
-문제 사진이 첨부된 결함 티켓을 백로그→아직 있음→해결됨→종료 단계로 관리하며, 중복 티켓 차단·`[버그가 아닙니다]` 판정 영구 기억·`[지금 확인]` 원클릭 재검증을 제공합니다.
+### 6. 버그 칸반 보드 및 `[지금 확인]` 즉시 재검증
+결함 스크린샷이 첨부된 티켓을 백로그→미해결→해결됨→종료 단계로 관리하며, 중복 티켓 차단·`[버그가 아닙니다]` 판정 이력 유지·`[지금 확인]` 즉시 재검증을 제공합니다.
 
-![SyncETA 버그 칸반 보드 및 원클릭 재검증](/images/screenshots/sync-eta/screen_06.png)
+![SyncETA 버그 칸반 보드 및 즉시 재검증](/images/screenshots/sync-eta/screen_06.png)
 
 ---
 
@@ -149,7 +149,7 @@ sequenceDiagram
 
 ### 1. 개요 및 시스템 아키텍처
 - [시스템 아키텍처 및 파이프라인](./architecture) - 4계층 아키텍처 및 컴포넌트 통신 구조
-- [5분 퀵스타트 가이드](./quickstart) - 로컬 컨테이너 구동 및 첫 테스트 실행
+- [빠른 시작 가이드](./quickstart) - 로컬 환경 구동 및 첫 테스트 실행
 
 ### 2. 실무 사용자 가이드
 - [계정 및 워크스페이스 관리](./account) - 회원가입, 프로필 설정 및 환경 관리

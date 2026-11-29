@@ -19,7 +19,7 @@ sort: 9
 
 SyncVerse は、社内のマイクロサービスと外部ツールを **Model Context Protocol (MCP)** 標準インターフェースで統合して管理します。
 
-コントロールタワーの **MCP ツールレジストリ (MCP Tool Registry)** を通じて全社ツールカタログを参照し、各ツールの入出力スキーマを検証し、実行権限 (RBAC) を統制できます。
+中央オーケストレーターの **MCP ツールレジストリ (MCP Tool Registry)** を通じて全社ツールカタログを参照し、各ツールの入出力スキーマを検証し、実行権限 (RBAC) を統制できます。
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
     subgraph Agents ["AI エージェントグループ"]
         A1["Intent Router"]
         A2["SyncSDK"]
-        A3["Swarm Worker"]
+        A3["ドメインワーカーエージェント"]
     end
 
     Services -->|"SSE / stdio"| T1
@@ -110,6 +110,6 @@ flowchart LR
 
 すでに社内で運用中の Spring Boot REST API を標準 MCP ツールへ変換して登録できます。
 
-1. コントロールタワーのコンソールで社内マイクロサービスの `swagger.json` または `openapi.yaml` URL を入力
+1. 統合制御コンソールで社内マイクロサービスの `swagger.json` または `openapi.yaml` URL を入力
 2. エンドポイントの選択および MCP ツール名のマッピング
 3. `[MCP サーバー登録]` をクリックすると、全社エージェントが呼び出し可能なツールとして有効化

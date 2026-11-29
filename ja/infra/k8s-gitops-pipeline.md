@@ -40,7 +40,7 @@ deploy/helm/
 ├── values.yaml                 # 全社共通デフォルト設定（ドメイン、イメージタグなど）
 ├── values-production.yaml      # 本番クラスタ専用オーバーライド
 └── charts/
-    ├── sync-verse/             # 管制塔サービスチャート
+    ├── sync-verse/             # 中央コントロールプレーンサービスチャート
     ├── sync-boot/              # エンジニアリングバックエンドチャート
     ├── sync-cms/               # コンテンツサービスチャート
     ├── sync-shop/              # Eコマースマイクロサービスチャート

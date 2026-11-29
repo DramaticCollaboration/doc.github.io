@@ -63,7 +63,7 @@ flowchart LR
     subgraph EmpasyAIDLC ["Empasy AI-SDLC Development"]
         direction TB
         A1["Requirements Intake<br/>(Natural Language Intent + Enterprise Knowledge Integration)"] --> A2["Spec-First Design<br/>(UI Wireframe & DDL/API Finalization)"]
-        A2 --> A3["AI Collaborative Coding<br/>(SyncVerse Wizard & Coding Agents)"]
+        A2 --> A3["AI Collaborative Coding<br/>(SyncVerse Spec Studio & Coding Agents)"]
         A3 --> A4["4-Phase Regression Verification<br/>(Unattended Build & Automated Error Repair)"]
         A4 --> A5["Operator Review & Unattended Deployment<br/>(Local Verification & Multi-Stage Approval Before Deployment)"]
     end
@@ -88,7 +88,7 @@ flowchart LR
 
 #### Phased Adoption Scope
 * **Stage 1 (Tool Assistance)**: Developers use AI inside their IDE for code autocompletion and straightforward refactoring.
-* **Stage 2 (Feature-Level Autonomy)**: Use the SyncVerse 4-phase wizard to handle specification extraction, code mutation, and build verification for individual features in one integrated flow.
+* **Stage 2 (Feature-Level Automation)**: Use the SyncVerse staged specification workflow (Spec Studio) to handle specification extraction, code mutation, and build verification for individual features in one integrated flow.
 * **Stage 3 (Enterprise Collaborative Ecosystem)**: Planners, developers, QA, and operators run the full development pipeline under central orchestration with formal approval workflows.
 
 ---
@@ -209,7 +209,7 @@ sequenceDiagram
 ## 3. Practical Engineering Tools & Prompt Usage
 
 Ready-to-use prompts and rule configuration files for day-to-day engineering are provided in dedicated documents:
-* **[Practical Prompt Recipes by Scenario (Cheat Sheet)](./ai-sdlc-prompt-recipes.md)**: Copy-and-paste templates for planning, DDL design, backend services, frontend modals, unit tests, and debugging.
+* **[Standard Prompt Template Reference by Scenario](./ai-sdlc-prompt-recipes.md)**: Copy-and-paste templates for planning, DDL design, backend services, frontend modals, unit tests, and debugging.
 * **Shared Agent Rule Injection**: Consistently configure enterprise standards (AgentScope Java, mandatory Lombok, single canonical URL, modal separation, Zero-Mock 4-Cycle verification) in `.agents/AGENTS.md` at the repository root and in IDE rule files (`.cursorrules`, `copilot-instructions.md`, etc.).
 
 ---

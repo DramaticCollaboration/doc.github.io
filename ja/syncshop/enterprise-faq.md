@@ -25,7 +25,7 @@ flowchart TB
     GW --> SEARCH["4. sync-shop-search<br/>(PostgreSQL 18.6 pgvector + pg_trgm 検索)"]
 
     AdminUI["SyncShop Admin バックオフィス"] --> ADMIN["5. sync-shop-admin<br/>(PMS / OMS / SMS / UMS バックオフィス)"]
-    Verse["SyncVerse 管制塔"] <-->|"MCP JSON-RPC"| MCP["6. sync-shop-mcp-server<br/>(ダイナミックプライシング & 自律エージェント)"]
+    Verse["SyncVerse 中央オーケストレーター"] <-->|"MCP JSON-RPC"| MCP["6. sync-shop-mcp-server<br/>(ダイナミックプライシング & 自律エージェント)"]
     MONITOR["7. sync-shop-monitor<br/>(サービスヘルス・メトリクス管制)"] -.-> ADMIN & PORTAL & SEARCH
 
     ADMIN & PORTAL & SEARCH & MCP --> MBG["8. sync-shop-mbg & 9. sync-shop-common<br/>(ドメインマッパー & 共通セキュリティ/ユーティリティ)"]
@@ -50,10 +50,10 @@ flowchart TB
 ## 2. ダイナミックプライシングのマージン保護およびスナップショットロールバック
 
 ### Q3. AIエージェントがダイナミックプライシング（`shop_batch_price_update`）で価格を一括調整する際、逆ザヤが発生するリスクはありませんか？
-- **回答**: 価格調整時には、内部の**3段階コマースエージェントスウォーム（`Pricing Optimizer` -> `Margin Safeguard` -> `Executor`）**と多重安全装置が作動し、逆ザヤを事前に防止します。
+- **回答**: 価格調整時には、内部の**3段階コマース協業パイプライン（`Pricing Optimizer` -> `Margin Safeguard` -> `Executor`）**と多重安全装置が作動し、逆ザヤを事前に防止します。
   1. **最低保証マージン率ガードレール**: 商品マスタ（`pms_product`）の仕入原価（`cost_price`）とカテゴリ別の最低マージン率基準（例：`15%`）を照合し、1品目でも下限を下回って算出された場合はバッチトランザクション全体を即座に拒否（Fail-Fast）します。
   2. **HITL事前決裁ゲート**: 一定の割引率（例：`10%`超）または大規模なカテゴリ一括価格変更は`SyncVerse`のHITL承認待機キューへ自動的に回付され、コマース責任者の承認を経てはじめて反映されます。
-  3. **変更前価格スナップショットおよび1-Click即時復元**: 価格変更の直前に、対象となる全SKUの既存販売価格スナップショット（`SNP-YYYYMM-NNN`）がDBに自動保存され、必要時には`action: "ROLLBACK_PRICE"`の呼び出し1回で`1秒`以内に直前の価格へ100%原状回復されます。
+  3. **変更前価格スナップショットおよび即時復元**: 価格変更の直前に、対象となる全SKUの既存販売価格スナップショット（`SNP-YYYYMM-NNN`）がDBに自動保存され、必要時には`action: "ROLLBACK_PRICE"`の呼び出し1回で保存済みスナップショットから直前の価格へ即座に原状回復されます。
 
 ```json
 {
@@ -98,6 +98,6 @@ flowchart TB
 | **4** | `sync-shop-portal` | `8085` | フラッグシップストアフロント（`SYNC SELECT`）展示・カート・注文決済の顧客向けAPI |
 | **5** | `sync-shop-search` | `8081` | `PostgreSQL 18.6 pgvector` + `pg_trgm`ベースのハイブリッド商品検索およびセマンティックレコメンド |
 | **6** | `sync-shop-monitor` | `8101` | Spring Boot Adminベースのマイクロサービスヘルスチェック、JVMメトリクスおよびログ管制 |
-| **7** | `sync-shop-mcp-server` | `8086` | `AgentScope Java`ベースの自律プライシングスウォームおよびMCPツール（`/api/v1/shop/mcp/*`）サーバー |
+| **7** | `sync-shop-mcp-server` | `8086` | `AgentScope Java`ベースの多段階プライシングパイプラインおよびMCPツール（`/api/v1/shop/mcp/*`）サーバー |
 | **8** | `sync-shop-mbg` | ライブラリ | ドメインエンティティおよびMyBatisマッパー層（`pms_*`、`oms_*`、`sms_*`、`ums_*`） |
 | **9** | `sync-shop-common` | ライブラリ | 全社共通レスポンスラッパー、RFC 7807例外処理、Redisキャッシュおよびセキュリティユーティリティ |

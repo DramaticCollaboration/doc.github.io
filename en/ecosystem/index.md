@@ -20,7 +20,7 @@ description: Enterprise architecture overview detailing how the 11 SyncSeries do
 
 Core enterprise services and shared modules run on a single standardized technology stack comprising **Java 25**, **Spring Boot 4.0**, **AgentScope Java (`io.agentscope:agentscope-harness:2.0.2`)**, and **PostgreSQL 18.6 (`pgvector`)**, following three foundational design principles:
 
-1. **Centralized Orchestration**: **SyncVerse**, the central control tower module, analyzes business requests, decomposes them into sub-tasks, and delegates execution to the appropriate domain modules.
+1. **Centralized Orchestration**: **SyncVerse**, the central orchestration module, analyzes business requests, decomposes them into sub-tasks, and delegates execution to the appropriate domain modules.
 2. **Standardized Interface Interoperability**: Every module exposes and invokes tools and APIs conforming to the **[Model Context Protocol (MCP)](/en/glossary/#mcp)** and the enterprise-wide single **[Canonical URL](/en/glossary/#canonical-url)** (`/api/v1/{product}/...`) specification.
 3. **Pre-Execution Approval and Recovery Safety**: High-risk operations such as data mutations, schema changes, and code deployments pass through **[Multi-Party HITL (Human-in-the-Loop)](/en/glossary/#hitl)** approval gates and **snapshot-based compensating transactions** to guarantee data consistency and rollback availability.
 
@@ -33,7 +33,7 @@ SyncSeries consists of 11 enterprise modules organized across four tiers by role
 ```mermaid
 flowchart TB
     subgraph Tier1 ["Tier 1: Central Control & Unified Orchestration"]
-        SV["SyncVerse (A2A Control Tower / SyncETA QA & SyncCrawl Integration)"]
+        SV["SyncVerse (A2A Central Orchestrator / SyncETA QA & SyncCrawl Integration)"]
     end
 
     subgraph Tier2 ["Tier 2: Decision Intelligence, Gateway & Security Observability"]
@@ -45,7 +45,7 @@ flowchart TB
 
     subgraph Tier3 ["Tier 3: Specialized Domain Module Suite"]
         SB["SyncBoot (Backend Foundation)"]
-        SCMS["SyncCMS (Content Swarm & AEO/GEO)"]
+        SCMS["SyncCMS (Content Pipeline & AEO/GEO)"]
         SSHOP["SyncShop (8-Service Commerce MSA)"]
         SOPS["SyncOps (SI PMO & Profit/Compliance)"]
     end
@@ -88,7 +88,7 @@ flowchart TB
 sequenceDiagram
     autonumber
     actor Admin as Administrator / Business User
-    participant SV as SyncVerse (Control Tower)
+    participant SV as SyncVerse (Central Orchestrator)
     participant SLLM as SyncLLM (Gateway)
     participant SI as SyncInsight (Decision Intelligence)
     participant SB as SyncBoot / SyncShop (Domain)

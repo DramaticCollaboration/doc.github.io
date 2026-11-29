@@ -109,7 +109,7 @@ SyncBoot는 도메인 관리, 보안, 배치, 프로토콜 연동 역할을 모�
 
 ## 문서 목차
 
-- [5분 퀵스타트 가이드](./quickstart) - Docker Compose를 이용한 로컬 환경 실행
+- [빠른 시작 가이드](./quickstart) - Docker Compose 기반 로컬 환경 실행
 - [시스템 아키텍처 및 모듈 구성](./architecture) - 4계층 아키텍처 및 워커 체계
 - [지능형 스키마 스튜디오](./schema-studio) - 6-File SQL 표준 및 DDL 승인 절차
 - [로우코드 풀스택 생성기](./lowcode-generator) - 백엔드 API 및 Vue 3 UI 코드 생성

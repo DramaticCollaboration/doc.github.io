@@ -1,7 +1,7 @@
 ---
 title: "SyncOps システムアーキテクチャおよびデータベース設計"
 sidebarTitle: "システムアーキテクチャ"
-description: "SyncOps の Spring Boot 4.0、AgentScope Java 4 大エージェントスウォーム（TalentMatcher、RiskGuard、HandoverBriefing、DocInspector）および PostgreSQL 18.6 pgvector ドメインスキーマを解説します。"
+description: "SyncOps の Spring Boot 4.0、AgentScope Java 4 大協業エージェントパイプライン（TalentMatcher、RiskGuard、HandoverBriefing、DocInspector）および PostgreSQL 18.6 pgvector ドメインスキーマを解説します。"
 head:
   - - meta
     - name: keywords
@@ -27,7 +27,7 @@ sort: 2
 
 ---
 
-## 1. 内蔵自律エージェントスウォーム（Intra-Agent Swarm）アーキテクチャ
+## 1. 内蔵マルチエージェント協業パイプラインアーキテクチャ
 
 SyncOps は単なる CRUD バックオフィスを超え、ドメイン内部で 4 つの専門サブエージェントが協調して人員配置の最適化、赤字および下請法違反の検知、業務引継ぎブリーフィングの生成、研究ノートの整合性検証を自律的に遂行します。
 
@@ -38,10 +38,10 @@ flowchart TD
         HITL["Multi-Party HITL 承認決裁ルート"]
     end
 
-    subgraph SyncOpsSwarm ["Tier 3: SyncOps AgentScope Java エージェントスウォーム"]
+    subgraph SyncOpsSwarm ["Tier 3: SyncOps AgentScope Java 協業エージェントパイプライン"]
         TM["TalentMatcher<br/>(pgvector スキルマッチング & ベンチ解消)"]
         RG["RiskGuard<br/>(デュアル単価損益バーンダウン & 下請法監視)"]
-        HB["HandoverBriefing<br/>(ワンクリック業務引継ぎブリーフィング)"]
+        HB["HandoverBriefing<br/>(一括業務引継ぎブリーフィング)"]
         DI["DocInspector<br/>(KOSA 等級判定 & 研究ノート SHA-256 検証)"]
     end
 
@@ -72,7 +72,7 @@ flowchart TD
 - 週間タイムシート（`ops_timesheet`）の承認時に、計画工数（`budgeted_total_mm`）に対する実投入工数の消化率を計算し、目標営業利益率を下回るリスクを `ops_ai_risk_log` に記録します。
 - 外注下請出来高（`ops_vendor_milestone` / `ops_subcontract_payment`）における **元請受領後 15 日ルール** および **検収後 60 日ルール** の違反・期限切迫（D-7）案件と年 15.5% の法定遅延利息をリアルタイムで監視します。
 
-### 1.3 `HandoverBriefing`（退職・異動時ワンクリック業務引継ぎエージェント）
+### 1.3 `HandoverBriefing`（退職・異動時一括業務引継ぎエージェント）
 - 引継元（`predecessor_id`）が担当していたすべての顧客・協力会社の連絡先（`ops_contact`）および未処理タスク（`ops_contact_task`）を、引継先（`successor_id`）へ単一トランザクションで移管します。
 - 直近の業務協議履歴（`ops_contact_interaction`）を統合し、後任者向けの主要引継ぎブリーフィング要約文（`ai_summary_briefing`）を自動生成します。
 

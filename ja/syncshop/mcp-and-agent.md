@@ -1,7 +1,7 @@
 ---
 title: "SyncShop: MCP ツールおよび A2A オーケストレーション"
 sidebarTitle: "MCP ツール & A2A 連携"
-description: "SyncShop の標準 Model Context Protocol ツールレジストリ、パラメータ仕様、A2A ハンドシェイクセキュリティおよび SyncVerse 管制塔連携ガイド"
+description: "SyncShop の標準 Model Context Protocol ツールレジストリ、パラメータ仕様、A2A ハンドシェイクセキュリティおよび SyncVerse 中央オーケストレーター連携ガイド"
 head:
   - - meta
     - name: keywords
@@ -11,7 +11,7 @@ sort: 5
 
 # MCP ツールおよび A2A オーケストレーション
 
-SyncShop は、すべての管理機能と商取引制御インターフェースを標準 **Model Context Protocol (MCP)** ツールとして公開し、SyncVerse 中央管制塔および他ドメインエージェントとの自律的な協調動作を支援します。
+SyncShop は、すべての管理機能と商取引制御インターフェースを標準 **Model Context Protocol (MCP)** ツールとして公開し、SyncVerse 中央オーケストレーターおよび他ドメインエージェントとの自律的な協調動作を支援します。
 
 ---
 
@@ -77,12 +77,12 @@ SyncShop MCP サーバー（`sync-shop-mcp-server`）が標準で提供するプ
 
 ---
 
-## 3. SyncVerse 管制塔との A2A 連携仕様
+## 3. SyncVerse 中央オーケストレーターとの A2A 連携仕様
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Verse as SyncVerse (L2 管制塔)
+    participant Verse as SyncVerse (L2 中央オーケストレーター)
     participant Shop as SyncShop MCP Server
     participant Admin as SyncShop Core DB
 

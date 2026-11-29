@@ -7,10 +7,10 @@ head:
       content: git commit, git commit メッセージ, git コミットルール, git コミット規約, commit message guide, commit convention, git 協業, git ブランチ戦略, feat, fix, refactor
   - - meta
     - property: og:title
-      content: コミットメッセージ
+      content: Git コミットメッセージ作成ガイド
   - - meta
     - property: og:description
-      content: git commit, git commit メッセージ, git コミットルール, git コミット規約, commit message guide, commit convention, git 協業, git ブランチ戦略, feat, fix, refactor
+      content: 効率的な Git コミットメッセージの作成方法を網羅したガイドです。feat、fix、refactor などのタイプ別ルール、タイトル・本文の書き方から実践例まで解説します。
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -20,9 +20,9 @@ head:
 sort: 5000
 ---
 
-## Git コミットメッセージの作成
+# Git コミットメッセージ作成ガイド
 
-## 要約（TL;DR）
+## 要約
 
 - **形式**: `<type>(scope): <subject>`
 - **タイトル（Subject）**: 命令形、**50文字以内**、末尾のピリオド・句点なし
@@ -133,7 +133,7 @@ BREAKING CHANGE: 会員テーブルに unique index(email) を追加。
 
 ## 6) シチュエーション別サンプル
 
-**機能追加**
+### 機能追加
 
 ```text
 feat(search): おすすめキーワード API を追加
@@ -144,7 +144,7 @@ AB テストのグループ B にのみ公開され、2週間のデータ収集�
 Closes #410
 ```
 
-**バグ修正**
+### バグ修正
 
 ```text
 fix(cart): 割引コードが重複適用される不具合を修正
@@ -155,7 +155,7 @@ fix(cart): 割引コードが重複適用される不具合を修正
 Fixes #612
 ```
 
-**リファクタリング**
+### リファクタリング
 
 ```text
 refactor(core): 依存性注入によりモジュール結合度を低減
@@ -164,7 +164,7 @@ refactor(core): 依存性注入によりモジュール結合度を低減
 テスト容易性と拡張性を高めるため、インターフェースを導入しています。
 ```
 
-**ドキュメント**
+### ドキュメント
 
 ```text
 docs(readme): ローカル開発環境の構築手順を補足
@@ -172,7 +172,7 @@ docs(readme): ローカル開発環境の構築手順を補足
 Node バージョンの制約と .env サンプルファイルの説明を追加しました。
 ```
 
-**設定・依存関係**
+### 設定・依存関係
 
 ```text
 chore(deps): lodash を 4.17.21 へセキュリティアップデート
@@ -230,7 +230,7 @@ Refs #702
 }
 ```
 
-セットアップ:
+インストールおよび適用:
 
 ```bash
 npx husky add .husky/commit-msg 'npx --no -- commitlint --edit "$1"'

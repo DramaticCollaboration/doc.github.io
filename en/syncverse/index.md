@@ -25,7 +25,7 @@ sort: 1
 
 > **For Non-Developers & Evaluation Teams**: Explore an accessible product overview on the [SyncVerse Product Website (empasy.io)](https://empasy.io/en/solutions/sync-verse.html){target="_blank" rel="noopener"}, try the no-install UI experience in the [Unified Demo Portal](https://demo.empasy.io/en/products/sync-verse/#demo){target="_blank" rel="noopener"}, or download brochures and proposal PDFs from the [Proposals Library](/en/proposals/).
 
-**SyncVerse** is a **central orchestration platform (Control Tower)** that connects independently operating, distributed domain solutions through standardized interfaces to unify requirements organization, task delegation, quality verification tracking, and multi-stage approval workflows.
+**SyncVerse** is a **central orchestration and unified control platform** that connects independently operating, distributed domain solutions through standardized interfaces to unify requirements organization, task delegation, quality verification tracking, and multi-stage approval workflows.
 
 The SyncVerse central orchestrator communicates with subordinate domain modules (`SyncWatch`, `SyncAPIM`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncLLM`, `SyncInsight`, `SyncETA`, `SyncCrawl`) over standard **[MCP](/en/glossary/#mcp)** and **[A2A](/en/glossary/#a2a)** protocols. In addition, it inspects repository vulnerabilities and generates patch PR drafts based on the `VerseAuditPack` (SCA dependency, SAST code, and DAST inspection rule pack) received from [`SyncWatch`](/en/syncwatch/).
 
@@ -36,16 +36,16 @@ flowchart TB
         H2["Multi-Party HITL Approval / Rejection"]
     end
 
-    subgraph SyncVerse["SyncVerse Control Tower (Central Control Engine)"]
+    subgraph SyncVerse["SyncVerse Central Orchestrator (Control Engine)"]
         IR["Intent Router Agent<br/>(Intent Analysis and Routing)"]
-        SO["Swarm Orchestrator Agent<br/>(A2A Agent Task Orchestration)"]
+        SO["Multi-Agent Orchestrator<br/>(A2A Agent Task Orchestration)"]
         SS["5-Step Spec Studio<br/>(Requirements, Design, Planning, Reverse Sync)"]
         SH["Self-Healing Supervisor<br/>(Log Analysis and Self-Healing)"]
     end
 
     subgraph Workers["Domain Worker Agents / Coding SDK"]
         W1["SyncBoot / SyncOps Agent<br/>(Backend Infrastructure / SI P&L Control)"]
-        W2["SyncCMS / SyncShop Agent<br/>(Content / Commerce Swarm)"]
+        W2["SyncCMS / SyncShop Agent<br/>(Content / Commerce Pipeline)"]
         W3["SyncETA / Audit Agent<br/>(Automated QA / SEO & AEO Audit)"]
         W4["SyncSDK Coding SPI<br/>(Multi-Coding Engine Adapter Routing)"]
     end
@@ -111,16 +111,16 @@ SyncVerse enforces the following governance rules to safeguard core enterprise b
 - **Private AI Security Environment**: Supports on-premises and private cloud (VPC) deployments for sensitive data that must never leave the corporate network.
 - **Multi-Party HITL Safety Gates**: Enforces multi-party approval chains by policy for high-impact operations such as DDL changes, permission updates, and production deployments.
 - **Direct Live Service Integration (Zero-Mock)**: 100% directly integrated with live PostgreSQL 18.6 databases and backend services without hardcoded dummy logic.
-- **Enterprise Audit Trail & KMS**: Records all task issuers, approval histories, and agent tool invocations, and supports one-click AES-256 master key rotation.
+- **Enterprise Audit Trail & KMS**: Records all task issuers, approval histories, and agent tool invocations, and supports instant AES-256 master key rotation.
 
 ---
 
 ## Live Runtime Screens & Core Workflows
 
-### 1. Unified Command Center and Agent Topology Monitoring
+### 1. Unified Operations Console and Agent Topology Monitoring
 Receives natural language business directives, routes intent to subordinate domain agents (`SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncAPIM`, `SyncWatch`, etc.), and monitors real-time A2A collaboration status.
 
-![SyncVerse Unified Command Center and Agent Topology Monitoring](/images/screenshots/sync-verse/screen_01.png)
+![SyncVerse Unified Operations Console and Agent Topology Monitoring](/images/screenshots/sync-verse/screen_01.png)
 
 ### 2. Enterprise Autonomous Agent Tasks and Quality Verification Pipeline Monitoring
 Tracks autonomous tasks delegated to domain agents, AI archetypes (clarification & spec consensus, no-code & snapshots, visual regression & self-healing, etc.), and quality verification pipeline progress and status in a single view.
@@ -133,6 +133,6 @@ Combines headless browser rendering with security inspection rules to continuous
 ![SyncVerse Site Quality and Security Audit](/images/screenshots/sync-verse/screen_03.png)
 
 ### 4. Multi-Party Approval and Snapshot Rollback Center
-Reviews before-and-after diffs and impact analysis for high-risk DDL changes, source code patch PRs, and production deployments, enabling multi-party approval or one-click snapshot rollback.
+Reviews before-and-after diffs and impact analysis for high-risk DDL changes, source code patch PRs, and production deployments, enabling multi-party approval or instant snapshot rollback.
 
 ![SyncVerse Multi-Party HITL Approval and Rollback Center](/images/screenshots/sync-verse/screen_04.png)

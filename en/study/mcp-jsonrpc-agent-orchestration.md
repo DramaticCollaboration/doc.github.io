@@ -127,7 +127,7 @@ MCP specifies two standard transport mechanisms:
 | Comparison Criteria | Stdio (Standard I/O) | HTTP with SSE (Server-Sent Events) |
 |:---|:---|:---|
 | **Runtime Environment** | Local inter-process communication on a single machine | Distributed networks and containerized environments |
-| **Use Cases** | Controlling internal Playwright processes inside SyncETA Desktop | Integrating the SyncVerse central control tower with remote domain agents |
+| **Use Cases** | Controlling internal Playwright processes inside SyncETA Desktop | Integrating the SyncVerse central orchestrator with remote domain agents |
 | **Communication Protocol** | stdin/stdout pipes | HTTP POST (requests) + SSE (unidirectional streaming) |
 | **Security & Authentication** | OS user process privilege isolation | Bearer JWT, mTLS, IP allowlisting |
 | **Scalability** | Constrained to local machine resources | Horizontal scale-out behind load balancers |
@@ -136,7 +136,7 @@ MCP specifies two standard transport mechanisms:
 
 ## 5. Applying Multi-Agent Orchestration in SyncSeries
 
-The SyncVerse control tower orchestrates domain agents (SyncBoot, SyncCMS, SyncETA) over MCP and embeds the following enterprise patterns:
+The SyncVerse central orchestrator coordinates domain agents (SyncBoot, SyncCMS, SyncETA) over MCP and embeds the following enterprise patterns:
 
 1. **Dynamic Tool Registry Discovery**:
    When each domain agent starts up, it registers its MCP endpoint with the SyncVerse gateway, which dynamically collects available tools and injects them into the LLM system prompt.

@@ -10,7 +10,7 @@ description: "Technical whitepaper on a 4-stage specification wizard that preven
 
 > **Patent Application Control No.**: No. 07  
 > **Title of Invention**: System and Method for Autonomous Source Code Mutation and Self-Healing Using a Specification-Driven 4-Stage Wizard and Build Artifact Verification Feedback Loop  
-> **Application Management Status**: Filing Preparation (Eligible for Accelerated Examination, Registrability Grade A)  
+> **Application Management Status**: Filing in Preparation (Expedited Examination Planned)  
 > **Linked Products**: `SyncBoot`, `SyncVerse`
 
 ---

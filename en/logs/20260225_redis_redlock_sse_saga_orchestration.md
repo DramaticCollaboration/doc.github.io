@@ -1,6 +1,6 @@
 ---
 title: "[Postmortem] Recovering Multi-Agent Transaction Synchronization with Redis Redlock and SSE"
-description: "Root cause analysis and resolution of premature distributed lock TTL expiration and duplicate dispatch issues during distributed transaction orchestration across domain agents in the SyncVerse central control tower."
+description: "Root cause analysis and resolution of premature distributed lock TTL expiration and duplicate dispatch issues during distributed transaction orchestration across domain agents in the SyncVerse central control plane."
 head:
   - - meta
     - name: keywords
@@ -36,14 +36,14 @@ sequenceDiagram
     O->>A: Dispatch schema & code generation command
     Note over A: Generate 15 complex DDD entities (45s elapsed)
     Note over R: 30s elapsed -> Lock auto-released due to TTL expiration
-    O->>R: 2nd webhook arrives for same project -> Lock re-acquired!
+    O->>R: 2nd webhook arrives for same project -> Lock re-acquired
     O->>A: Dispatch duplicate generation command (collision occurs)
 ```
 
 ### Key Contributing Factors
 
 1. **Fixed Lease Time (30 Seconds)**:
-   While sufficient for simple CRUD operations, the lock validity window was far too short for large-scale code generation and compilation tasks combined with AI model inference (requiring 40–60 seconds).
+   While sufficient for simple CRUD operations, the fixed lock TTL expired prematurely during large-scale code generation and compilation tasks combined with AI model inference (requiring 40–60 seconds).
 2. **Missing Watchdog (Automatic Lock Renewal) Mechanism**:
    No background renewal thread was implemented to periodically extend the TTL (Heartbeat Extension) while the task was still actively executing.
 

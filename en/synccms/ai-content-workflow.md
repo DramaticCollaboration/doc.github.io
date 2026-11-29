@@ -3,16 +3,16 @@ title: SyncCMS AI Content Lifecycle & Authoring Studio
 shortTitle: AI Content Workflow
 category: Development & Integration
 sort: 5
-description: "End-to-end content lifecycle from Copywriter-SEO-Publisher 3-stage agent swarm drafting to Tiptap shadow editor, real-time AEO/GEO/SEO analysis panel, HITL admin approval, and Nuxt 3 SSR publishing"
+description: "End-to-end content lifecycle from Copywriter-SEO-Publisher 3-stage collaboration pipeline drafting to Tiptap shadow editor, real-time AEO/GEO/SEO analysis panel, HITL admin approval, and Nuxt 3 SSR publishing"
 ---
 
 # SyncCMS AI Content Lifecycle & Authoring Studio
 
-Beyond a static web document repository, `SyncCMS` provides a **3-stage multi-agent swarm (`CmsSwarmWorkflowService`)** and an **enterprise authoring studio** that autonomously generate, review, and publish marketing articles, technical release notes, and multilingual landing pages based on your internal knowledge base (`sync-module-rag`) and business events.
+Beyond a static web document repository, `SyncCMS` provides a **3-stage collaboration pipeline (`CmsSwarmWorkflowService`)** and an **enterprise authoring studio** that autonomously generate, review, and publish marketing articles, technical release notes, and multilingual landing pages based on your internal knowledge base (`sync-module-rag`) and business events.
 
 ---
 
-## 1. Copywriter-SEO-Publisher 3-Stage Agent Swarm & 4-Stage Lifecycle
+## 1. Copywriter-SEO-Publisher 3-Stage Collaboration Pipeline & 4-Stage Lifecycle
 
 The `SyncCMS` content production pipeline seamlessly combines three specialized agents built on **`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`)** (`Copywriter Agent` -> `SEO/AEO Reviewer Agent` -> `Publisher Agent`) with a human editor's **HITL (Human-in-the-Loop) approval gate**.
 
@@ -26,7 +26,7 @@ flowchart LR
 
 ### 1.1 Agent Roles & Output Specifications
 
-| Swarm Stage | Assigned Agent (`CmsSwarmWorkflowService`) | Primary Input Data | Auto-Generated Outputs & Validation Criteria |
+| Pipeline Stage | Assigned Agent (`CmsSwarmWorkflowService`) | Primary Input Data | Auto-Generated Outputs & Validation Criteria |
 | :---: | :--- | :--- | :--- |
 | **Stage 1** | **`Copywriter Agent`**<br>(Draft Authoring Agent) | Topic prompt, target audience, `PostgreSQL 18.6 pgvector` reference knowledge chunks | • Markdown draft structured as `H1` -> Summary (TL;DR) -> `H2/H3` body -> FAQ<br>• Front-loaded paragraphs and structured tables optimized for generative AI (GEO) citation |
 | **Stage 2** | **`SEO & Safety Reviewer Agent`**<br>(Quality & Security Review Agent) | Stage 1 draft, target search keywords, forbidden terms & PII rules | • Automatic synthesis of HTML Head metadata (`title`, `description`, `og:*`, `canonical`)<br>• Generation of `Schema.org` (`Article`, `FAQPage`, `Product`) JSON-LD scripts<br>• Static audit for Personally Identifiable Information (PII) and unverified figures (triggers rewrite if score is below 85) |
@@ -57,9 +57,9 @@ Continuously parses the active draft in the right-hand editor panel to quantitat
 
 ---
 
-## 3. Swarm Workflow Execution REST API & JSON-LD Output Example
+## 3. Collaboration Workflow Execution REST API & JSON-LD Output Example
 
-### 3.1 AI Content Swarm Generation Request (`POST /api/v1/cms/swarm/generate`)
+### 3.1 AI Content Pipeline Generation Request (`POST /api/v1/cms/swarm/generate`)
 
 ```json
 {
@@ -72,7 +72,7 @@ Continuously parses the active draft in the right-hand editor panel to quantitat
 }
 ```
 
-### 3.2 Swarm Execution Result & Auto-Generated JSON-LD Response Example
+### 3.2 Pipeline Execution Result & Auto-Generated JSON-LD Response Example
 
 ```json
 {
@@ -85,7 +85,7 @@ Continuously parses the active draft in the right-hand editor panel to quantitat
     "headMeta": {
       "title": "Enterprise API Security: Lexical Token Fingerprinting & Real-Time Virtual Patching Guide | SyncCMS",
       "description": "An architectural guide to API security covering unregistered shadow API detection, SqlXssLexicalTokenizer parsing, and zero-downtime virtual patching.",
-      "canonicalUrl": "https://empasy.io/en/solutions/sync-cms.htmlinsights/enterprise-api-security-virtual-patching"
+      "canonicalUrl": "https://www.example.com/insights/enterprise-api-security-virtual-patching"
     },
     "generatedJsonLd": {
       "@context": "https://schema.org",

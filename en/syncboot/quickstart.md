@@ -1,10 +1,10 @@
 ---
-title: SyncBoot 5-Minute Quickstart Guide
+title: SyncBoot Quickstart Guide
 description: Launch and verify the SyncBoot backend server, Admin Console, MCP Server, and database locally using Docker Compose.
 sort: 1
 ---
 
-# 5-Minute Quickstart Guide
+# SyncBoot Quickstart Guide (Local Docker Compose)
 
 This guide explains how to start SyncBoot services in a local development environment using Docker Compose and test the Admin Console and MCP API.
 

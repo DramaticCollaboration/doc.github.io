@@ -42,7 +42,7 @@ sort: 1
 | **人材配分および稼働率** | スプレッドシートの手動管理により、人材の重複配分（>1.0 M/M）および待機（Bench）人材の把握が遅延 | **KOSA 技術等級自動算定および月別 M/M 稼働率ヒートマップマトリックス**と、`pgvector` ベースの最適代替人材 AI 推薦 |
 | **保証保険および下請法** | 入札・契約・前払金・瑕疵保証保険の更新日および下請 15 日 / 60 日支給期日の手動管理による法的ペナルティリスク | **4 大保証保険満期 D-Day アラート**および **下請代金法定支給期日・遅延利息（年 15.5%）自動計算機**により法務リスクを事前遮断 |
 | **R&D 研究ノート証跡** | 国策課題および企業付設研究所の税額控除用研究ノートを手書きで作成し、事後監査対応が脆弱 | **SHA-256 ハッシュタイムスタンプ認証電子研究ノート**および Git コミットハッシュ自動マッピングにより、租税特例制限法第 10 条の R&D 税額控除要件を充足 |
-| **担当者の退職・業務引継ぎ** | PM・営業担当者の退職時、顧客キーマン（Key-man）の連絡先や口頭協議履歴が散逸 | **ワンクリック業務引継ぎセンター**および AI 引継ぎ要約ブリーフィング（`HandoverBriefing`）により顧客業務の継続性を安定的に支援 |
+| **担当者の退職・業務引継ぎ** | PM・営業担当者の退職時、顧客キーマン（Key-man）の連絡先や口頭協議履歴が散逸 | **一括業務引継ぎセンター**および AI 引継ぎ要約ブリーフィング（`HandoverBriefing`）により顧客業務の継続性を維持 |
 
 ---
 
@@ -74,7 +74,7 @@ flowchart TB
 ### 2.2 事業・契約管理（`/contract/list`、`/contract/clients`、`/contract/vendors`、`/contract/compliance-alerts`）
 - **元請・下請統合契約および次数別変更契約（Addendum）**: 単独受注および共同受給（共同履行・分担履行）の持分率、契約変更（CR）連携の変更契約履歴を体系的に管理します。
 - **4 大履行保証保険統合追跡**: ソウル保証保険（SGI）・ソフトウェア共済組合の入札（`BID`）、契約履行（`PERFORMANCE`）、前払金（`ADVANCE`）、瑕疵担保（`DEFECT`）保証証券の満期日と保険料直接経費を追跡します。
-- **顧客・協力会社キーマン CRM およびワンクリック引継ぎ**: 発注元・協力会社担当者の連絡先、協議履歴、対外公文書受発信の社印付き PDF を管理し、人事異動時には単一トランザクションで後任者へ一括継承します。
+- **顧客・協力会社キーマン CRM および一括引継ぎ**: 発注元・協力会社担当者の連絡先、協議履歴、対外公文書受発信の社印付き PDF を管理し、人事異動時には単一トランザクションで後任者へ一括継承します。
 
 ### 2.3 プロジェクト遂行および損益シミュレーション（`/project/list`、`/project/profit-simulator`、`/project/timesheet-approval`）
 - **週間タイムシートおよび工数承認**: 週間の実投入工数（M/M）を顧客 SI 原価（`CLIENT_SI`）とコア R&D 資産化（`CORE_RD`）に区分して集計します。
@@ -102,8 +102,8 @@ sequenceDiagram
     autonumber
     actor PMO as PMO / 事業管理者
     participant Ops as SyncOps コアサーバー
-    participant Swarm as SyncOps AI エージェントスウォーム
-    participant Verse as SyncVerse 中央管制塔
+    participant Swarm as SyncOps AI 協業エージェント
+    participant Verse as SyncVerse 中央オーケストレーター
 
     PMO->>Ops: 第 1 段階: 受注プロジェクト登録および 4 大保証保険・元下請契約連携
     PMO->>Ops: 第 2 段階: KOSA 等級別人材 M/M 配分およびデュアル単価損益シミュレーション
@@ -141,5 +141,5 @@ KOSA ソフトウェア技術者等級別のプロジェクト投入スケジュ
 
 ## 4. 公式技術ドキュメント目次
 
-- **[システムアーキテクチャおよび DB スキーマ](./architecture)**: AgentScope Java 4 大内部エージェントスウォーム、デュアル単価損益エンジン、PostgreSQL 18.6 ドメインスキーマ（`ops_*`）詳細仕様
+- **[システムアーキテクチャおよび DB スキーマ](./architecture)**: AgentScope Java 4 大内部協業エージェントパイプライン、デュアル単価損益エンジン、PostgreSQL 18.6 ドメインスキーマ（`ops_*`）詳細仕様
 - **[MCP ツールおよび REST API リファレンス](./mcp-tools)**: `ops_analyze_project_profitability`、`ops_check_allocation_overload`、`ops_audit_subcontract_payment`、`ops_verify_rnd_note_hash` ツール仕様および `/api/v1/ops/...` API ガイド

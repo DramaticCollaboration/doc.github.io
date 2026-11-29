@@ -18,7 +18,7 @@ These are the core questions and technical specifications frequently raised by i
 flowchart TD
     Req["Department / Domain Agent LLM Request<br/>(/api/v1/llm/chat/completions)"] --> PII["1. Inline PII Masking & Security Filter"]
     PII --> Cache{"2. pgvector + Redis<br/>Semantic Cache (Similarity >= 0.95)"}
-    Cache -- "Cache Hit ($0 Cost, <15ms)" --> Unmask["Unmask & Return Immediate Response"]
+    Cache -- "Cache Hit (No External API Call, 5-15ms)" --> Unmask["Unmask & Return Immediate Response"]
     Cache -- "Cache Miss" --> Budget{"3. Departmental FinOps Remaining Budget Check"}
     Budget -- "Normal (<80%)" --> TierRoute["4. Complexity-Based Optimal Model Routing<br/>(Tier 1~3)"]
     Budget -- "Threshold Reached (80~100%)" --> AutoDowngrade["Auto-Downgrade to Lightweight/On-Premises Model"]
@@ -28,7 +28,7 @@ flowchart TD
 ```
 
 ### Q1. How much cost is actually saved by adopting the Semantic Cache?
-- **Answer**: In environments with frequent standardized queries—such as enterprise internal work assistants, technical documentation search (RAG), automated regression testing (`SyncETA`), and repetitive code analysis—an **average LLM API token cost reduction of 35% to 55%** has been measured in practice.
+- **Answer**: In environments with frequent standardized queries—such as enterprise internal assistants, technical documentation search (RAG), automated regression testing (`SyncETA`), and repetitive code analysis—LLM API token costs are reduced depending on the proportion of recurring queries (**35%–55% range** in internal benchmarks).
 - `SyncLLM`'s semantic cache does not rely on simple string matching; instead, it combines **PostgreSQL 18.6 `pgvector` HNSW indexes with Redis in-memory caching** to evaluate embedding vector cosine similarity (default threshold \(\ge 0.95\), configurable per domain). As a result, verified cached responses are returned immediately even when word endings, particles, or sentence order vary slightly.
 
 ### Q2. If a department exceeds its monthly budget limit, are enterprise AI services abruptly shut down?
@@ -38,7 +38,7 @@ flowchart TD
 | :--- | :--- | :--- |
 | **Normal (`0% ~ 79%`)** | Invokes the requested model tier or the optimal model selected by the intelligent router as-is | Recorded in real-time token ledger (`llm_usage_ledger`) |
 | **Caution (`80% ~ 94%`)** | Automatically switches general summarization and classification requests from high-cost commercial models to lightweight models (Tier 1) | Dispatches Slack/email budget warnings to department managers and PMO |
-| **Limit Reached (`95% ~ 100%`)** | Blocks external paid commercial API calls and **100% automatically falls back to internal on-premises vLLM models (zero marginal cost)** | Returns `429 Too Many Requests` (RFC 7807) only when `hardLimitEnabled: true` is configured |
+| **Limit Reached (`95% ~ 100%`)** | Blocks external paid commercial API calls and **automatically falls back to internal on-premises vLLM models (no external commercial API charges; uses internal GPU infrastructure)** | Returns `429 Too Many Requests` (RFC 7807) only when `hardLimitEnabled: true` is configured |
 
 ---
 
@@ -56,8 +56,8 @@ flowchart TD
 
 ### Q4. What is the network latency overhead introduced by routing through the gateway, and how are LLM vendor outages handled?
 - **Answer**:
-  - **On Semantic Cache Hit**: Completely bypasses external LLM inference time (`1,200ms ~ 3,500ms`) and responds directly from memory, reducing **total response time to within `5ms ~ 15ms`**.
-  - **On Semantic Cache Miss**: Gateway overhead for inline PII masking and routing rule evaluation is **under `8ms ~ 12ms`**, and asynchronous SSE streaming (`text/event-stream`) passthrough built on Java 25 Virtual Threads ensures zero delay in Time to First Token (TTFT).
+  - **On Semantic Cache Hit**: Bypasses external LLM inference time (`1,200ms ~ 3,500ms`) and responds directly from memory, reducing **total response time to the `5–15ms` range**.
+  - **On Semantic Cache Miss**: Gateway overhead for inline PII masking and routing rule evaluation is **around `8–12ms`**, and asynchronous SSE streaming (`text/event-stream`) passthrough built on Java 25 Virtual Threads minimizes additional buffering overhead on Time to First Token (TTFT).
   - **Zero-Downtime Circuit Breaker Failover**: If consecutive `5xx` server errors, timeouts, or `429 Rate Limit` responses are detected from a specific cloud LLM provider (e.g., OpenAI), the circuit breaker automatically reroutes traffic to a secondary provider (e.g., Anthropic Claude, Azure OpenAI, or on-premises vLLM) within `50ms`.
 
 ```json
@@ -66,7 +66,7 @@ flowchart TD
   "messages": [
     {
       "role": "user",
-      "content": "Draft an order cancellation and refund notice message for customer John Doe (010-1234-5678)."
+      "content": "Draft an order cancellation and refund notice message for order ORD-2026-00412 (Customer A, 010-0000-0000)."
     }
   ],
   "metadata": {
@@ -84,7 +84,7 @@ flowchart TD
 - **Answer**: Yes. `SyncLLM` 100% supports the **OpenAI-compatible standard REST API specification (`/api/v1/llm/chat/completions`, `/api/v1/llm/embeddings`)** and the `AgentScope Java` standard model client. In existing applications, simply changing the `baseUrl` to the `SyncLLM` gateway address and injecting a departmental virtual API key (`X-SyncLLM-Key`) immediately enables semantic caching, PII masking, and FinOps budget controls with zero code changes.
 
 ### Q6. Can SyncLLM be deployed standalone in completely air-gapped on-premises environments (finance, defense, public sector)?
-- **Answer**: Yes. Even in closed networks with zero external internet connectivity, it can be deployed via `docker-compose-dev.yml` or Kubernetes Helm charts, operating systematically as a load balancer and security/audit control gateway for **vLLM, Ollama, and TGI (Text Generation Inference)** inference engines running on internal GPU clusters.
+- **Answer**: Yes, it operates normally without external network connectivity. It can be deployed via `docker-compose-dev.yml` or Kubernetes Helm charts, functioning as a load balancer and security/audit gateway for **vLLM, Ollama, and TGI (Text Generation Inference)** inference engines running on internal GPU clusters.
 
 ---
 

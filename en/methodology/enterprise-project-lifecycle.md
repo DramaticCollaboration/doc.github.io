@@ -215,72 +215,72 @@ Clearly defines the responsibilities and roles of key organizations across each 
 
 ### 4.1. Practical Responsibilities & Methodology Playbook for the 8 Core Roles
 
-This methodology is not limited to engineering teams alone; it equips all 8 core roles participating in a project with concrete practical tools to mitigate risk and deliver results in their respective domains.
+This methodology is not limited to engineering teams alone; it provides stage-by-stage management tools and control mechanisms so all 8 core roles participating in a project can govern risks and deliver results within their respective domains.
 
 #### 1) Sales Representatives & Business Unit Heads (Sales & Business Leadership)
-* **Key Concerns**: "Are we wasting effort on unwinnable bids?", "Will an aggressive bid lead to a project deficit?", "Will contract payments (advance/balance) be collected safely and on time?"
-* **Tools Provided by the Methodology**:
-  * **Phase 0 Go/No-Go Review Scorecard**: Pre-scores margin rate, timeline, and technical fit to formally filter out filler bids and loss-making deals.
-  * **Engineering Lead Pre-Submission Technical Sign-off**: Eliminates the practice of sales discounting estimates unilaterally without engineering sign-off, preventing post-award conflict with delivery teams.
-  * **End-to-End Advance & Balance Collection Procedures**: Establishes forms for early billing of the 30–50% advance payment immediately upon contract signing and administrative procedures for collecting the balance after final acceptance, protecting corporate cash flow.
+* **Key Risks & Management Challenges**: Avoiding resource expenditure on low-viability bids, preventing project deficits from under-priced estimates, and ensuring timely collection of advance and final contract payments.
+* **Key Management Tools & Controls**:
+  * **Phase 0 Go/No-Go Review Scorecard**: Pre-scores margin rate, timeline, and technical fit to formally filter out low-viability bids and loss-making engagements.
+  * **Engineering Lead Pre-Submission Technical Sign-off**: Prevents unilateral estimate discounting without engineering review, mitigating post-award delivery risks.
+  * **End-to-End Advance & Balance Collection Procedures**: Standardizes early billing forms for the 30–50% advance payment upon contract execution and administrative settlement procedures after final acceptance.
 * **Mandatory Managed Documents**: Non-Disclosure Agreement (NDA), Bid Feasibility Review Sheet, Official Quotation & Cost Breakdown, Standard Service Contract, Advance Payment Request, Final Acceptance Certificate, Official Payment Request Letter.
 
 #### 2) Pre-sales & Technical Proposal Lead
-* **Key Concerns**: "How can we rapidly analyze a multi-hundred-page RFP?", "How do we build architecture diagrams and live demos for the proposal in a short window?", "How do we defend against tough questions from proposal evaluation panelists?"
-* **Tools Provided by the Methodology**:
-  * **Automated RFP Structuring (`A0.1`)**: Provides prompts and workflows to rapidly decompose Functional (SFR), Non-Functional (NFR), and Data (DAR) requirements into structured tables with zero omissions.
-  * **Same-Day Working PoC Demo Creation (`A0.3`)**: Uses internal standard components (`BasicModal`, etc.) to build working prototypes for 1–2 core requested screens and submit a verification report to win customer confidence.
-  * **Defense Playbook for Top 10 Tough Proposal Presentation Questions (`A0.5`)**: Supplies a 3-step defense script—[Principle -> Solution -> Track Record]—for recurring tough questions covering hallucinations, traffic bottlenecks, and data migration failure mitigation.
-* **Mandatory Managed Documents**: RFP Requirement Analysis Matrix, Technical Proposal (`EMP-P0-09`), PoC Technical Verification Report, Proposal PT Defense Slides (`EMP-P0-10`), Engineering Lead Technical Sign-off (`EMP-P0-11`).
+* **Key Risks & Management Challenges**: Structuring large-scale RFPs rapidly without requirement omissions, validating core architecture and prototypes within tight proposal schedules, and addressing critical technical and security questions during proposal evaluations.
+* **Key Management Tools & Controls**:
+  * **Automated RFP Structuring (`A0.1`)**: Provides prompts and workflows to decompose Functional (SFR), Non-Functional (NFR), and Data (DAR) requirements into structured traceability tables.
+  * **Rapid PoC Prototype Delivery (`A0.3`)**: Uses standard components (`BasicModal`, etc.) to assemble working prototypes for 1–2 core screens and submit a technical verification report.
+  * **Proposal Q&A Reference for Top 10 Technical & Security Questions (`A0.5`)**: Supplies a structured 3-part response framework—[Principle -> Solution -> Track Record]—covering hallucination controls, traffic bottlenecks, and data migration risk mitigation.
+* **Mandatory Managed Documents**: RFP Requirement Analysis Matrix, Technical Proposal (`EMP-P0-09`), PoC Technical Verification Report, Proposal PT Response Slides (`EMP-P0-10`), Engineering Lead Technical Sign-off (`EMP-P0-11`).
 
 #### 3) Project Manager (PM) & Service Planner (PO / BA)
-* **Key Concerns**: "How do we control endless customer requirement changes (moving goalposts)?", "How do we prevent schedule slippage?", "How do we stop business users from overturning UI designs mid-project?"
-* **Tools Provided by the Methodology**:
+* **Key Risks & Management Challenges**: Controlling uncontrolled scope changes objectively, preventing schedule slippage, and avoiding extensive UI rework after design approval.
+* **Key Management Tools & Controls**:
   * **Management of 4 Mandatory Sign-offs**: Enforces bilateral written sign-offs at four critical gates—Requirements Lock (`EMP-P1-20`), UI Storyboard Lock (`EMP-P2-10`), UAT Pass (`EMP-P4-11`), and Final Acceptance (`EMP-P5-12`)—to establish legally binding baselines.
-  * **Prior Approval of UI Storyboard (`A2.0`)**: Obtains written sign-off before coding on the UI storyboard—the one artifact business users can clearly understand and judge—eliminating full UI rewrites mid-implementation.
-  * **Change Request (CR Form) Governance (`A1.5`, `A3.6`)**: Prohibits verbal requests and formally links changes **exceeding 3 M/D** (5 M/D under large-contract special terms) to feature swaps, schedule extensions, or contract price increases (formal scope review claims).
+  * **Prior Approval of UI Storyboard (`A2.0`)**: Obtains written stakeholder sign-off on UI storyboards prior to implementation, preventing extensive mid-project design reversals.
+  * **Change Request (CR Form) Governance (`A1.5`, `A3.6`)**: Replaces verbal requests with formal change control, linking changes **exceeding 3 M/D** (5 M/D under large-contract special terms) to feature swaps, schedule extensions, or contract price adjustments.
 * **Mandatory Managed Documents**: Project Management Plan (`EMP-P1-02`), WBS Master (`EMP-P1-10`), SRS/RTM (`EMP-P1-13/14`), UI Storyboard (`EMP-P2-06`), Scope Freeze Agreement (`EMP-P1-20`), Weekly/Monthly/Interim Reports (`EMP-P3-01–03`), CR Form (`EMP-P3-10`).
 
 #### 4) System Architect & Tech Lead
-* **Key Concerns**: "What if data models and API specs keep changing during implementation?", "What if external integration systems open late and block development?", "How do we prevent data cleansing failures right before launch?"
-* **Tools Provided by the Methodology**:
-  * **Spec-First & 6-Stage DDL Lock (`A2.2`, `A2.3`)**: Locks DDL from `00_extensions.sql` through `05_sample_dev.sql` and Canonical REST API contracts upfront.
-  * **Early External Interface Virtualization Mock Server (`A2.5`)**: Enables 100% independent completion of internal development and testing even when external agency or payment gateway networks open late.
-  * **Early Legacy Data Validation (`A1.6`)**: Converts sample legacy DB data in weeks 2–3 of kickoff to notify the client's IT operations team early of missing values and cleansing needs.
+* **Key Risks & Management Challenges**: Governing data model and API schema stability during implementation, preventing schedule stalls caused by late external interface provisioning, and identifying legacy data quality issues before cutover.
+* **Key Management Tools & Controls**:
+  * **Spec-First & 6-Stage DDL Lock (`A2.2`, `A2.3`)**: Locks DDL scripts from `00_extensions.sql` through `05_sample_dev.sql` and Canonical REST API contracts prior to coding.
+  * **Early External Interface Virtualization Server (`A2.5`)**: Enables independent completion of internal implementation and contract testing even when external agency or payment gateway networks open late.
+  * **Early Legacy Data Validation (`A1.6`)**: Converts sample legacy DB records in weeks 2–3 of kickoff to notify client IT operations early of missing values and cleansing requirements.
 * **Mandatory Managed Documents**: System Architecture Design (`EMP-P2-11`), Firewall Rule Request (`EMP-P2-13`), Development Standards & Environment Definition (`EMP-P2-15`), 9-Sheet DB Specification (`EMP-P2-20`), Interface Specification (`EMP-P2-22`).
 
 #### 5) Developers (Backend, Frontend & AI Developers)
-* **Key Concerns**: "Won't AI touch the wrong code and introduce bugs?", "Will we write dummy mock code only to rewrite it later?", "Coding modals and routing repeatedly is tedious."
-* **Tools Provided by the Methodology**:
-  * **Modification File Whitelist (`focusFiles`) (`A3.1`)**: Provides only the target files for each unit task in context, preventing unintended source code corruption.
-  * **Zero-Mock Live DB Integration Principle (`A3.2`)**: Writes complete code communicating directly with local PostgreSQL 18.6 with zero fake responses.
-  * **Enterprise Coding Standard Compliance (AgentScope Java, Lombok, BasicModal Separation, DB Dynamic Routing)**: Reduces boilerplate and separates frontend modals into standalone components for readability and maintainability.
-  * **One-Click Local Onboarding (`A5.5`)**: Allows newly assigned developers to spin up local infrastructure with `docker-compose-local.yml` and begin contributing within 30 minutes.
+* **Key Risks & Management Challenges**: Preventing unintended code modifications during AI-assisted development, eliminating rework from placeholder mock code, and standardizing repetitive modal and routing boilerplate.
+* **Key Management Tools & Controls**:
+  * **Modification File Whitelist (`focusFiles`) (`A3.1`)**: Scopes context strictly to target files per unit ticket to prevent unintended source changes.
+  * **Zero-Mock Live DB Integration Principle (`A3.2`)**: Implements production logic directly against local PostgreSQL 18.6 without placeholder responses.
+  * **Enterprise Coding Standard Compliance (AgentScope Java, Lombok, BasicModal Separation, DB Dynamic Routing)**: Reduces boilerplate and isolates frontend modals into standalone components for maintainability.
+  * **Standardized Local Onboarding (`A5.5`)**: Enables newly assigned developers to provision local infrastructure rapidly via `docker-compose-local.yml` and start contributing without manual setup friction.
 * **Mandatory Managed Documents**: Per-ticket `focusFiles` lists, Development Standards Definition (`EMP-P2-15`), AI Prompt Specification (`EMP-P3-16`), latest `docker-compose-local.yml` and `ONBOARDING.md`.
 
 #### 6) Quality Assurance (QA) & Security Engineers
-* **Key Concerns**: "Will bugs flood in right before launch?", "What if launch is delayed due to failing the customer's security audit?", "Are there any open-source license compliance disputes?"
-* **Tools Provided by the Methodology**:
+* **Key Risks & Management Challenges**: Preventing late-stage defect surges before Go-Live, avoiding schedule delays from security audit findings, and ensuring open-source license compliance.
+* **Key Management Tools & Controls**:
   * **4-Cycle Automated Regression Build Verification (`A4.1`)**: Iteratively executes Static/Compile -> API Contract & Secrets -> Unit/Integration/AI Golden Set -> Clean Packaging & Independent QA Cross-Audit.
-  * **Self-Healing Loop (`autoRepairCode`) (`A4.2`)**: AI analyzes logs to automatically fix simple compilation errors (up to 3 retries).
-  * **Secure Coding & AI Governance Audit (`A4.3`, `EMP-P1-22`)**: Pre-audits against MOIS/KISA 49 security weaknesses, the 2026 AI Basic Act, and OSS licenses (SBOM) to clear formal audits cleanly.
+  * **Self-Healing Loop (`autoRepairCode`) (`A4.2`)**: Analyzes build logs to propose and verify fixes for straightforward compilation errors (up to 3 retries).
+  * **Secure Coding & AI Governance Audit (`A4.3`, `EMP-P1-22`)**: Pre-audits against MOIS/KISA 49 security weaknesses, the 2026 AI Basic Act, and OSS licenses (SBOM) to satisfy formal audit standards.
 * **Mandatory Managed Documents**: Unit/Integration Test Result Reports (`EMP-P4-02/04`), SW Development Security 49-Item Checklist (`EMP-P4-06`), OSS License Verification Report (`EMP-P4-07`), Performance Test Report (`EMP-P4-08`), AI Golden Set Evaluation Report (`EMP-P4-09`).
 
 #### 7) Business Operations, Legal/Contracts & Finance/Accounting Teams
-* **Key Concerns**: "Could we face public-sector sanctions for violating subcontracting laws?", "Will the customer's accounting team delay payment over missing paperwork?", "Is the warranty bond properly executed?"
-* **Tools Provided by the Methodology**:
-  * **Prior NDA Execution (`A0.0`)**: Legally blocks data leaks, IP theft, and external AI training risks.
-  * **Subcontracting Pre-Approval Compliance (`A1.0`)**: Obtains prior subcontracting approval under Article 51 of the Software Promotion Act to prevent legal defects when engaging external vendors.
-  * **Complete Administrative Billing Package (`A5.7`)**: Assembles the full set alongside the tax invoice—national/local tax & 4 major social insurance clearance certificates, bankbook copy, acceptance certificate, and warranty bond policy.
-  * **Clear Boundary Between Warranty & Maintenance (`EMP-P5-14`)**: Explicitly defines the scope of 1-year free warranty (bug fixes) versus paid maintenance (feature additions and prompt tuning) in the contract.
+* **Key Risks & Management Challenges**: Preventing statutory subcontracting compliance violations, avoiding payment delays caused by incomplete administrative filings, and defining warranty versus maintenance boundaries clearly.
+* **Key Management Tools & Controls**:
+  * **Prior NDA Execution (`A0.0`)**: Establishes contractual protection against data leakage, IP infringement, and unauthorized external AI model training.
+  * **Subcontracting Pre-Approval Compliance (`A1.0`)**: Secures prior subcontracting approval under Article 51 of the Software Promotion Act before engaging external vendors.
+  * **Complete Administrative Billing Package (`A5.7`)**: Standardizes the full settlement package—tax invoice, national/local tax and social insurance clearance certificates, bank account verification, acceptance certificate, and warranty bond policy.
+  * **Clear Boundary Between Warranty & Maintenance (`EMP-P5-14`)**: Explicitly defines the scope of 1-year free defect warranty versus paid maintenance (enhancements and prompt tuning) in the contract.
 * **Mandatory Managed Documents**: Standard Service Contract (`EMP-P1-01`), Advance Payment Request (`EMP-P1-06`), Subcontracting Pre-Approval (`EMP-P1-07`), Outsourcing/Freelancer Contracts (`EMP-C0-08/09`), Final Completion Payment Request (`EMP-P5-13`).
 
 #### 8) Client Decision-Makers, Business Users & External Auditors
-* **Key Concerns**: "Was the system built exactly as we requested?", "Will handover to our operations team go smoothly?", "Have all audit findings been resolved?"
-* **Tools Provided by the Methodology**:
-  * **User Acceptance Testing (UAT) Demo & Certificate (`A4.5`)**: Provides a live demonstration environment where customer business users directly execute Given-When-Then business workflows and sign off on acceptance.
-  * **Third-Party Audit Remediation Report (`A4.6`)**: Supplies before/after evidence for findings raised by professional audit firms to achieve a passing audit verdict.
-  * **Structured Handover Package (`A5.3`, `A5.4`)**: Formally transfers end-user manuals, IT administrator manuals, operations runbooks, and training result reports.
+* **Key Risks & Management Challenges**: Verifying implementation conformance against contracted requirements, ensuring complete handover to operations teams, and confirming objective closure of audit findings.
+* **Key Management Tools & Controls**:
+  * **User Acceptance Testing (UAT) Verification & Certificate (`A4.5`)**: Provides a dedicated verification environment where client business users execute Given-When-Then workflows and sign off formally.
+  * **Third-Party Audit Remediation Report (`A4.6`)**: Supplies before/after evidence for findings raised by external audit firms to support formal clearance.
+  * **Structured Handover Package (`A5.3`, `A5.4`)**: Formally transfers end-user manuals, IT administrator manuals, operations runbooks, and training completion reports.
 * **Mandatory Managed Documents**: Scope Freeze Agreement (`EMP-P1-20`), UI Storyboard Approval (`EMP-P2-10`), UAT Certificate (`EMP-P4-11`), Audit Remediation Report (`EMP-P4-10`), Final Acceptance Certificate (`EMP-P5-12`).
 
 ---

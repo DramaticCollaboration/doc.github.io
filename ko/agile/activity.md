@@ -4,13 +4,13 @@ description: 스크럼반(Scrumban) 스프린트에서 계획·개발·리뷰·�
 head:
   - - meta
     - name: keywords
-      content: 스크럼반, Scrumban, 스크럼반 소개, 스크럼반 개념, 스크럼반이란, Scrumban 소개, Scrumban 개념, 스크럼과 칸반 차이, 스크럼 vs 칸반, 애자일 방법론, 애자일 프레임워크, 칸반 방법론, 스크럼 방법론, 스크럼반 프로세스, 스크럼반 운영 가이드, 스크럼반 보드, WIP 제한, 작업 흐름 관리, 칸반 보드 사용법, 스크럼반 장점, 스크럼반 특징, 스크럼반 효과, 스크럼반 활용 사례, 스크럼반 도입 효과, 스크럼반 Jira 설정, 스크럼반 보드 템플릿, Scrumban 툴, 스크럼반 협업툴, 스크럼반 워크플로우, 애자일 프로젝트 관리, 업무 효율화 방법론, 반복적 작업 관리, 병목 현상 해결
+      content: 스크럼반, Scrumban, 단계별 액티비티, Backlog, Ready, Doing, Review, Testing, Done, WIP 제한, 사이클타임
   - - meta
     - property: og:title
-      content: 스크럼반
+      content: 스크럼반 단계별 Activity
   - - meta
     - property: og:description
-      content: 스크럼반(Scrumban)은 스크럼의 반복적 구조와 칸반의 흐름 관리·WIP 제한을 결합해 유연하고 효율적으로 작업을 관리하는 하이브리드 애자일 방법론입니다.
+      content: 스크럼반(Scrumban) 스프린트에서 계획·개발·리뷰·회고 단계별로 팀이 수행해야 하는 핵심 액티비티와 역할별 산출물을 정리한 실무 가이드입니다.
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -103,10 +103,3 @@ sort: 400
 | Review          | 리뷰 대기 시간             | 품질·속도 균형        |
 | Testing         | 결함율, 재작업률           | QA 효율성             |
 | Done            | 사이클타임, 처리량         | 예측 가능성 개선      |
-
----
-
-이렇게 정리하면 **스크럼반을 도입한 팀이 각 단계에서 무엇을 해야 하는지** 명확해지고,
-**메트릭 기반의 개선 활동**도 병행할 수 있습니다.
-
----

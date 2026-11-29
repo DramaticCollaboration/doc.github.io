@@ -4,13 +4,13 @@ description: Step-by-step checklists and meeting procedures for running sprint p
 head:
   - - meta
     - name: keywords
-      content: meeting checklist and procedures, Scrumban, Scrumban introduction, Scrumban concept, what is Scrumban, Scrum vs Kanban, agile methodology, agile framework, Kanban methodology, Scrum methodology, Scrumban process, Scrumban operations guide, Scrumban board, WIP limit, workflow management, how to use Kanban board, Scrumban benefits, Scrumban characteristics, Scrumban impact, Scrumban use cases, Scrumban adoption benefits, Scrumban Jira setup, Scrumban board template, Scrumban tool, Scrumban collaboration tool, Scrumban workflow, agile project management, work efficiency methodology, iterative task management, bottleneck resolution
+      content: meeting checklist, Scrumban procedures, daily stand-up, backlog refinement, release planning, retrospective, WIP limit, agile operations
   - - meta
     - property: og:title
       content: Meeting Checklist and Procedures
   - - meta
     - property: og:description
-      content: Learn the Scrumban meeting checklist and facilitation procedures. Scrumban is a hybrid agile methodology that combines Scrum's iterative structure with Kanban's flow management and WIP limits to manage work flexibly and efficiently.
+      content: Step-by-step checklists and meeting procedures for running sprint planning, daily stand-ups, sprint reviews, and retrospectives consistently.
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -95,7 +95,7 @@ sort: 450
 
 ---
 
-# Additional Notes
+## Additional Notes
 
 - **Leverage the Kanban Board**: Run all meetings around the Kanban board (physical or digital) so work visualization remains central.
 - **Flexible Execution**: Because Scrumban has no rigid sprints, meeting frequency and content can be adjusted as needed.

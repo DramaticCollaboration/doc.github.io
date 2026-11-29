@@ -44,21 +44,21 @@ This page compiles frequently asked questions and technical answers from enterpr
 
 ```mermaid
 flowchart LR
-    Git["Git / GitLab<br/>(PR & Diff)"] <--> Verse["SyncVerse Control Tower"]
+    Git["Git / GitLab<br/>(PR & Diff)"] <--> Verse["SyncVerse Central Orchestrator"]
     CI["Jenkins / K8s<br/>(Build & Deploy)"] <--> Verse
     Slack["Slack / Teams<br/>(Approval Alerts)"] <--> Verse
 ```
 
 ### Q4. Does SyncVerse support legacy systems written in languages other than Java Spring Boot?
 > **A. Yes, it does.**  
-> Because SyncVerse communicates over the standard **Model Context Protocol (MCP)** and **REST/JSON-RPC**, microservices written in any language—such as Python (FastAPI), Node.js (NestJS), Go, or C#—can be integrated into the Control Tower by attaching a standard MCP Server wrapper.
+> Because SyncVerse communicates over the standard **Model Context Protocol (MCP)** and **REST/JSON-RPC**, microservices written in any language—such as Python (FastAPI), Node.js (NestJS), Go, or C#—can be integrated into the unified control platform by attaching a standard MCP Server wrapper.
 
 ---
 
 ## 3. Adoption Process & PoC Roadmap
 
 ### Phase 1: Preparation & PoC (2–4 Weeks)
-- Select one target domain service and connect it to the SyncVerse Control Tower
+- Select one target domain service and connect it to the SyncVerse Central Orchestrator
 - Register the target service's Git repository and MCP servers for `SyncBoot`, `SyncCMS`, and `SyncETA` agents
 - Test intent routing accuracy and natural language command execution
 
@@ -67,7 +67,7 @@ flowchart LR
 - Enable the architect HITL approval console and measure reductions in feature delivery lead time (TTM)
 
 ### Phase 3: Enterprise-Wide AI DLC Expansion (Ongoing)
-- Expand Control Tower coverage across all enterprise microservices
+- Expand central orchestration coverage across all enterprise microservices
 - Connect business data directly to development execution through `SyncInsight` integration
 
 ---

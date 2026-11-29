@@ -63,7 +63,7 @@ graph LR
 4. **自律コマースエージェントおよびMCP連携 (Commerce Agent & MCP)**:
    * `shop_batch_price_update`ベースのリアルタイムDBダイナミックプライシングおよびスナップショット原状回復。
    * `manage_product_catalog`、`manage_orders`を通じた在庫および注文ステータスの自律制御。
-   * AgentScope JavaベースのエージェントスウォームおよびSyncVerse中央管制塔とのA2A協業。
+   * AgentScope Javaベースの3段階協業エージェントパイプラインおよびSyncVerse中央オーケストレーターとのA2A協業。
 
 ---
 
@@ -95,8 +95,8 @@ graph LR
 
 ![SyncShop OMS 注文および物流管制](/images/screenshots/sync-shop/screen_03.png)
 
-### 4. タイムセール・ターゲットクーポンプロモーションおよび価格スナップショット1-Click復元
-時間帯別の数量限定タイムセールや条件付きクーポンキャンペーンを運用し、価格一括調整前後のスナップショットを比較して1-Clickで即座に原状回復します。
+### 4. タイムセール・ターゲットクーポンプロモーションおよび価格スナップショット即時復元
+時間帯別の数量限定タイムセールや条件付きクーポンキャンペーンを運用し、価格一括調整前後のスナップショットを比較して即座に原状回復します。
 
 ![SyncShop SMS タイムセールおよびプロモーション管理](/images/screenshots/sync-shop/screen_04.png)
 
@@ -104,7 +104,7 @@ graph LR
 
 ## 主要ドキュメントへのショートカット
 
-* [システムアーキテクチャおよびエージェントスウォーム](/ja/syncshop/architecture)
+* [システムアーキテクチャおよび協業エージェントパイプライン](/ja/syncshop/architecture)
 * [商品および注文・物流運用](/ja/syncshop/catalog-and-order)
 * [プロモーション、クーポンおよび企画展](/ja/syncshop/promotion-and-marketing)
 * [MCPツールおよびA2Aオーケストレーション](/ja/syncshop/mcp-and-agent)

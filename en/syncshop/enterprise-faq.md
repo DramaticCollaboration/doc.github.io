@@ -25,7 +25,7 @@ flowchart TB
     GW --> SEARCH["4. sync-shop-search<br/>(PostgreSQL 18.6 pgvector + pg_trgm Search)"]
 
     AdminUI["SyncShop Admin Back Office"] --> ADMIN["5. sync-shop-admin<br/>(PMS / OMS / SMS / UMS Back Office)"]
-    Verse["SyncVerse Control Tower"] <-->|"MCP JSON-RPC"| MCP["6. sync-shop-mcp-server<br/>(Dynamic Pricing & Autonomous Agents)"]
+    Verse["SyncVerse Central Orchestrator"] <-->|"MCP JSON-RPC"| MCP["6. sync-shop-mcp-server<br/>(Dynamic Pricing & Autonomous Agents)"]
     MONITOR["7. sync-shop-monitor<br/>(Service Health & Metrics Monitoring)"] -.-> ADMIN & PORTAL & SEARCH
 
     ADMIN & PORTAL & SEARCH & MCP --> MBG["8. sync-shop-mbg & 9. sync-shop-common<br/>(Domain Mappers & Common Security/Utilities)"]
@@ -50,10 +50,10 @@ flowchart TB
 ## 2. Dynamic Pricing Margin Protection and Snapshot Rollback
 
 ### Q3. Is there a risk of negative margins when AI agents batch-adjust prices via dynamic pricing (`shop_batch_price_update`)?
-- **Answer**: During price adjustments, the internal **3-stage commerce agent swarm (`Pricing Optimizer` -> `Margin Safeguard` -> `Executor`)** and multiple safeguards operate to prevent negative margins proactively:
+- **Answer**: During price adjustments, the internal **3-stage commerce collaboration pipeline (`Pricing Optimizer` -> `Margin Safeguard` -> `Executor`)** and multiple safeguards operate to prevent negative margins proactively:
   1. **Minimum Guaranteed Margin Guardrail**: Cross-checks each item's purchase cost (`cost_price`) in the product master (`pms_product`) against category-level minimum margin thresholds (e.g., `15%`). If even a single item falls below the floor, the entire batch transaction is immediately rejected (Fail-Fast).
   2. **HITL Pre-Approval Gate**: Discounts exceeding a threshold (e.g., over `10%`) or large-scale category batch price changes are automatically routed to the `SyncVerse` HITL approval queue and are applied only after approval by the commerce lead.
-  3. **Pre-Change Price Snapshot & 1-Click Instant Restore**: Immediately before prices change, a snapshot of the existing selling prices for all target SKUs (`SNP-YYYYMM-NNN`) is automatically preserved in the database. When needed, a single `action: "ROLLBACK_PRICE"` call restores 100% of prior prices within `1 second`.
+  3. **Pre-Change Price Snapshot & Instant Restore**: Immediately before prices change, a snapshot of the existing selling prices for all target SKUs (`SNP-YYYYMM-NNN`) is automatically preserved in the database. When needed, a single `action: "ROLLBACK_PRICE"` call immediately restores prior prices from the saved snapshot.
 
 ```json
 {
@@ -98,6 +98,6 @@ flowchart TB
 | **4** | `sync-shop-portal` | `8085` | Customer-facing APIs for flagship storefront (`SYNC SELECT`) display, cart, and order checkout |
 | **5** | `sync-shop-search` | `8081` | Hybrid product search and semantic recommendations powered by `PostgreSQL 18.6 pgvector` + `pg_trgm` |
 | **6** | `sync-shop-monitor` | `8101` | Spring Boot Admin-based microservice health checks, JVM metrics, and log monitoring |
-| **7** | `sync-shop-mcp-server` | `8086` | `AgentScope Java`-based autonomous pricing swarm and MCP tool server (`/api/v1/shop/mcp/*`) |
+| **7** | `sync-shop-mcp-server` | `8086` | `AgentScope Java`-based multi-stage pricing pipeline and MCP tool server (`/api/v1/shop/mcp/*`) |
 | **8** | `sync-shop-mbg` | Library | Domain entities and MyBatis mapper layer (`pms_*`, `oms_*`, `sms_*`, `ums_*`) |
 | **9** | `sync-shop-common` | Library | Enterprise standard response wrappers, RFC 7807 exception handling, Redis caching, and security utilities |

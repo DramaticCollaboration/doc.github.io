@@ -1,7 +1,7 @@
 ---
 title: "SyncOps 시스템 아키텍처 및 데이터베이스 설계"
 sidebarTitle: "시스템 아키텍처"
-description: "SyncOps의 Spring Boot 4.0, AgentScope Java 4대 에이전트 스웜(TalentMatcher, RiskGuard, HandoverBriefing, DocInspector) 및 PostgreSQL 18.6 pgvector 도메인 스키마를 설명합니다."
+description: "SyncOps의 Spring Boot 4.0, AgentScope Java 4대 도메인 에이전트 파이프라인(TalentMatcher, RiskGuard, HandoverBriefing, DocInspector) 및 PostgreSQL 18.6 pgvector 도메인 스키마를 설명합니다."
 head:
   - - meta
     - name: keywords
@@ -27,7 +27,7 @@ sort: 2
 
 ---
 
-## 1. 내장 자율 에이전트 스웜 (Intra-Agent Swarm) 아키텍처
+## 1. 내장 멀티 에이전트 협업 파이프라인 아키텍처
 
 SyncOps는 단순 CRUD 백오피스를 넘어, 도메인 내부에서 4개의 전문 서브에이전트가 협업하여 인력 배정 최적화, 적자 및 하도급법 위반 감지, 인수인계 브리핑 합성, 연구노트 무결성 검증을 자율 수행합니다.
 
@@ -38,10 +38,10 @@ flowchart TD
         HITL["Multi-Party HITL 승인 결재선"]
     end
 
-    subgraph SyncOpsSwarm ["Tier 3: SyncOps AgentScope Java 에이전트 스웜"]
+    subgraph SyncOpsSwarm ["Tier 3: SyncOps AgentScope Java 협업 에이전트 파이프라인"]
         TM["TalentMatcher<br/>(pgvector 스킬 매칭 & 벤치 해소)"]
         RG["RiskGuard<br/>(듀얼단가 손익 번다운 & 하도급법 감시)"]
-        HB["HandoverBriefing<br/>(원클릭 업무 인수인계 브리핑)"]
+        HB["HandoverBriefing<br/>(일괄 업무 인수인계 브리핑)"]
         DI["DocInspector<br/>(KOSA 등급 판정 & 연구노트 SHA-256 검증)"]
     end
 
@@ -72,7 +72,7 @@ flowchart TD
 - 주간 타임시트(`ops_timesheet`) 승인 시 계획 공수(`budgeted_total_mm`) 대비 실투입 공수 소진율을 계산하여 목표 영업이익률 미달 위험을 `ops_ai_risk_log`에 기록합니다.
 - 외주 하도급 기성(`ops_vendor_milestone` / `ops_subcontract_payment`)의 **원도급 수령 후 15일 룰** 및 **검수 후 60일 룰** 위반·임박(D-7) 건과 연 15.5% 법정 지연이자를 실시간 감시합니다.
 
-### 1.3 `HandoverBriefing` (퇴사·보직변경 원클릭 인수인계 에이전트)
+### 1.3 `HandoverBriefing` (퇴사·보직변경 일괄 인수인계 에이전트)
 - 인계자(`predecessor_id`)가 담당하던 모든 고객사·협력사 연락처(`ops_contact`)와 미결 과업(`ops_contact_task`)을 인수자(`successor_id`)에게 단일 트랜잭션으로 이관합니다.
 - 최근 업무 협의 히스토리(`ops_contact_interaction`)를 종합하여 후임자를 위한 핵심 인수인계 브리핑 요약문(`ai_summary_briefing`)을 자동 생성합니다.
 

@@ -1,26 +1,26 @@
 ---
-title: SyncInsight ラウンドテーブルエージェント討論
-shortTitle: ラウンドテーブル討論
+title: SyncInsight 多視点クロス検証セッション
+shortTitle: 多視点クロス検証
 category: コアエンジン
 sort: 6
 description: 相反する視点を持つマルチエージェント間の非同期討論によって意思決定バイアスを排除し、最適な代替案を収束させるアルゴリズムおよび API 仕様
 ---
 
-# SyncInsight ラウンドテーブルエージェント討論 (Multi-Agent Roundtable Debate)
+# SyncInsight 多視点クロス検証セッション (Multi-Agent Cross-Verification)
 
 ## 1. 多角的合意メカニズム (Roundtable Consensus)
 
 単一 LLM による単発の分析結果は、ハルシネーション（Hallucination）や特定のプロンプトバイアス（Confirmation Bias）の影響を受けやすく、エンタープライズの重要意思決定（価格の引き上げ・引き下げ、プロモーション予算の執行、リソース再配置など）に単独で使用することは困難です。
 
-`SyncInsight` はこの課題を解決するため、**`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`) の `MsgHub` マルチエージェントブロードキャストバス** 上で、相反する目的関数を持つ複数の専門分析エージェントが交差検証を行い合意案を導出する **ラウンドテーブル討論 (Roundtable Debate) エンジン** を運用しています。
+`SyncInsight` はこの課題を解決するため、**`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`) の `MsgHub` マルチエージェントブロードキャストバス** 上で、相反する目的関数を持つ複数の専門分析エージェントが交差検証を行い合意案を導出する **多視点クロス検証 (Roundtable Debate) エンジン** を運用しています。
 
 ```mermaid
 flowchart TD
     Prompt["ユーザー戦略クエリ & Safe NL2SQL 基礎指標"] --> Moderator["モデレーターエージェント (Moderator & Judge Agent)"]
     
-    subgraph Roundtable ["AgentScope MsgHub ラウンドテーブル討論場 (最大3ラウンド)"]
+    subgraph Roundtable ["AgentScope MsgHub 多視点クロス検証セッション (最大3ラウンド)"]
         AgentA["エージェント A: 成長 & 売上最大化<br/>(Growth & GMV Optimizer)"]
-        AgentB["エージェント B: リスク & マージン防衛<br/>(Risk & Margin Guardian)"]
+        AgentB["エージェント B: リスク & マージン検証<br/>(Risk & Margin Verifier)"]
         AgentC["エージェント C: 顧客体験 & 離脱防止<br/>(CX & Retention Specialist)"]
     end
     
@@ -31,7 +31,7 @@ flowchart TD
     
     Roundtable -->|"Round 3: 修正代替案の提出"| Eval{"加重コンセンサススコア評価<br/>(Consensus Score >= 0.88)"}
     Eval -- "未達 (< 0.88)" --> Moderator
-    Eval -- "収束 (>= 0.88)" --> ActionPlan["最終パレート最適アクションプラン<br/>(HITL 承認センターへ付議)"]
+    Eval -- "収束 (>= 0.88)" --> ActionPlan["最終合意アクションプラン<br/>(HITL 承認センターへ付議)"]
 ```
 
 ---
@@ -43,9 +43,9 @@ flowchart TD
 | エージェント役割 (`personaCode`) | コア目的関数 (Objective) | 主な参照データおよび検証制約条件 | デフォルト合意ウェイト |
 | :--- | :--- | :--- | :---: |
 | **`GROWTH_OPTIMIZER`**<br>(成長 & 売上エージェント) | 総取引額 (GMV)、新規流入トラフィック、コンバージョン率 (CVR) の最大化 | • カテゴリ別クリック率・カート転換率の推移<br>• 競合他社プロモーション価格指数 (`SyncCrawl`) | `0.35` |
-| **`MARGIN_GUARDIAN`**<br>(リスク & マージンガーディアン) | 貢献利益率の防衛、逆ザヤの事前遮断、予算上限の遵守 | • SKU 別仕入原価および最低保証マージン率 (`>= 15%`)<br>• プロモーションクーポン予算上限および在庫回転率 | `0.40` |
+| **`MARGIN_GUARDIAN`**<br>(リスク & マージン検証エージェント) | 貢献利益率の防衛、逆ザヤの事前遮断、予算上限の遵守 | • SKU 別仕入原価および最低保証マージン率 (`>= 15%`)<br>• プロモーションクーポン予算上限および在庫回転率 | `0.40` |
 | **`CX_RETENTION_EXPERT`**<br>(顧客体験 & リテンションエージェント) | 既存 VIP 顧客の価格不公平感防止、返品率の抑制、LTV 向上 | • 直近30日間の購入者コホート再訪問率<br>• 急激な価格変動時におけるクレーム・キャンセル率の相関 | `0.25` |
-| **`MODERATOR_JUDGE`**<br>(モデレーター & 判定エージェント) | ラウンド別論点の要約、事実根拠 (SQL) 検証、最終合意案の導出 | • エージェントの主張に実際の DB クエリ根拠がない場合は棄却<br>• パレート最適 (Pareto Optimal) パラメータの収束判定 | 総括仲介 |
+| **`MODERATOR_JUDGE`**<br>(モデレーター & 判定エージェント) | ラウンド別論点の要約、事実根拠 (SQL) 検証、最終合意案の導出 | • エージェントの主張に実際の DB クエリ根拠がない場合は棄却<br>• 多目的制約条件を満たす最適パラメータの収束判定 | 総括仲介 |
 
 ---
 
@@ -64,9 +64,9 @@ flowchart TD
 
 ---
 
-## 4. ラウンドテーブル討論 REST API およびストリーミングペイロード
+## 4. 多視点クロス検証 REST API およびストリーミングペイロード
 
-ラウンドテーブル討論は `/api/v1/insight/debate/sessions` エンドポイントを通じて実行され、各ラウンドの発言とコンセンサススコアは Server-Sent Events (SSE) によってフロントエンドキャンバスへリアルタイム中継されます。
+多視点クロス検証セッションは `/api/v1/insight/debate/sessions` エンドポイントを通じて実行され、各ラウンドの発言とコンセンサススコアは Server-Sent Events (SSE) によってフロントエンドキャンバスへリアルタイム中継されます。
 
 ### 4.1 討論セッション開始リクエスト (`POST /api/v1/insight/debate/sessions`)
 

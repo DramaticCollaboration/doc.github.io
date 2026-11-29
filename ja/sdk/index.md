@@ -38,7 +38,7 @@ flowchart LR
 
 ---
 
-## 2. 5 分クイックスタート (Java / Spring Boot)
+## 2. クイックスタートガイド (Java / Spring Boot)
 
 Spring Boot 4.0 環境において、最小限の設定で動作可能な最初の AI エージェントを構成する標準手順です。
 

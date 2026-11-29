@@ -58,7 +58,7 @@ sequenceDiagram
     SCMS-->>SV: Success (T2 Committed)
     
     SV->>SETA: Tx 3: Payment Regression Verification
-    SETA-->>SV: Failed! (Error Occurred, T3 Failed)
+    SETA-->>SV: Failed (Error Occurred, T3 Failed)
     
     Note over SV: [Trigger Saga Compensation Pipeline]
     SV->>SCMS: Comp 2: Unpublish Landing Page (C2)
@@ -72,4 +72,4 @@ sequenceDiagram
 
 ### 3.1 Idempotency Guarantee
 - Every compensating action includes an **Idempotency Key** so that system state remains consistent even under network retries or duplicate invocations.
-- Failure causes and compensating transaction execution results are transparently recorded in the control tower logs in the `RFC 7807 Problem Details` standard format.
+- Failure causes and compensating transaction execution results are transparently recorded in the central control logs in the `RFC 7807 Problem Details` standard format.

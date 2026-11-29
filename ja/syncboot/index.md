@@ -109,7 +109,7 @@ SyncBoot はドメイン管理、セキュリティ、バッチ、プロトコ�
 
 ## ドキュメント目次
 
-- [5 分クイックスタートガイド](./quickstart) - Docker Compose を用いたローカル環境の実行
+- [クイックスタートガイド](./quickstart) - Docker Compose を用いたローカル環境の実行
 - [システムアーキテクチャおよびモジュール構成](./architecture) - 4 層アーキテクチャおよびワーカー体系
 - [インテリジェントスキーマスタジオ](./schema-studio) - 6-File SQL 標準および DDL 承認手順
 - [ローコードフルスタック生成器](./lowcode-generator) - バックエンド API および Vue 3 UI コード生成

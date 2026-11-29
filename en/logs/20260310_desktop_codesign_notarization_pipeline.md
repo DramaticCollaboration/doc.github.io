@@ -107,7 +107,7 @@ xcrun stapler staple "dist/SyncETA-0.0.33-arm64.dmg"
 
 ## 4. Results and Impact
 
-- **Windows SmartScreen Warning Eliminated**: The verified publisher name `Empasy Inc.` displays properly and the installation wizard starts with a single click.
+- **Windows SmartScreen Warning Eliminated**: The verified publisher name `Empasy Inc.` displays properly and the installer launches directly without security warnings.
 - **Warning-Free macOS Gatekeeper Launch**: Runs via standard double-click even on the latest macOS Sequoia without requiring right-click workarounds.
 - **Reduced Unattended Release Lead Time**: Reduced total end-to-end duration from tag push to S3 release bucket upload from **45 minutes manual to 9 minutes 30 seconds fully unattended**.
 - **Applied to Official v0.0.33 Release**: All binaries linked on the empasy.io download page now ship with this signing and notarization pipeline applied.

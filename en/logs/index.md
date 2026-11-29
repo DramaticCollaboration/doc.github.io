@@ -59,6 +59,6 @@ Beyond simple task lists, each entry is structured in a standardized post-mortem
 | **`20260218`** | `SyncETA` | Playwright / Virtual Scroll | Intermittent timeouts on lazy-mounted grids | Dynamic timeout stabilization achieved **under 0.2%** flaky failure rate |
 | **`20260225`** | `SyncVerse` | Redis Redlock / SSE Saga | Missed distributed lock renewals during brief network drops | Watchdog auto-extension and compensating rollback consistency **pre-verified** |
 | **`20260302`** | `SyncBoot` | Java 25 Virtual Threads | `ThreadLocal` tenant loss during async tasks | Transition to `ScopedValue` achieved **0** multi-tenant isolation leaks |
-| **`20260310`** | `SyncETA` | Windows EV / macOS Notarization | Manual code signing took 2 hours per release | Unattended GitHub Actions signing & notarization pipeline completes **within 12 minutes** |
+| **`20260310`** | `SyncETA` | Windows EV / macOS Notarization | Manual code signing took ~45 minutes per release | Unattended GitHub Actions signing & notarization pipeline completes in **~9 min 30 sec** |
 | **`20250827-A`** | `SyncETA` | Linux `inotify` Watcher | Process terminated with `ENOSPC` while running dev server | Standardized permanent tuning at `fs.inotify.max_user_watches=524288` |
 | **`20250827-B`** | `SyncETA` | IntelliJ / V8 Inspector | Breakpoints not hitting in Electron main process | Established direct remote debugger socket procedure at `ws://127.0.0.1:5858` |

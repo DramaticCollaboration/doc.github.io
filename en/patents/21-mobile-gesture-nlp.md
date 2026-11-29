@@ -10,7 +10,7 @@ description: "Technical whitepaper on analyzing mobile touch gestures as dimensi
 
 > **Patent Application Control No.**: No. 21  
 > **Title of Invention**: System and Method for AI-Based Natural Language Test Case Generation and Automated Execution on Heterogeneous Mobile Devices via Mobile Device Gesture Recording and Native View Hierarchy Analysis  
-> **Application Management Status**: Filing Preparation (Eligible for Accelerated Examination, Registrability Grade A)  
+> **Application Management Status**: Filing in Preparation (Expedited Examination Planned)  
 > **Linked Products**: `SyncETA`, `SyncVerse`
 
 ---

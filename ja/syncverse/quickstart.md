@@ -1,5 +1,5 @@
 ---
-title: "5分クイックスタートガイド (Quickstart)"
+title: "SyncVerse クイックスタートガイド (Quickstart)"
 sidebarTitle: "クイックスタート"
 description: "ローカル環境で Docker Compose を通じて SyncVerse 中央制御サーバーを起動し、最初の MCP エージェントを接続して自然言語指示を実行するハンズオンガイドです。"
 head:
@@ -8,14 +8,14 @@ head:
       content: SyncVerse Quickstart, クイックスタート, Docker Compose, チュートリアル, MCP エージェント登録, ローカル実行, 意図分析ハンズオン
   - - meta
     - property: og:title
-      content: "SyncVerse 5分クイックスタートガイド (Quickstart)"
+      content: "SyncVerse クイックスタートガイド (Quickstart)"
   - - meta
     - property: og:description
-      content: "Docker Compose を活用して SyncVerse コントロールタワーをローカルに起動し、マルチエージェントオーケストレーションを構成する方法"
+      content: "Docker Compose を活用して SyncVerse 中央オーケストレーターをローカルに起動し、マルチエージェントオーケストレーションを構成する方法"
 sort: 3
 ---
 
-# 5分クイックスタートガイド (Quickstart)
+# SyncVerse クイックスタートガイド（Docker Compose ローカル起動）
 
 このチュートリアルでは、**Docker Compose** を使用してローカル環境に SyncVerse 中央制御サーバーを起動し、サンプルワーカーエージェント (`SyncBoot`, `SyncCMS`) を登録したうえで、自然言語の意図分析および実行パイプラインをテストします。
 
@@ -59,7 +59,7 @@ docker compose -f docker-compose-local.yml ps
 | サービス名 | ポート (Host) | 役割 |
 | :--- | :--- | :--- |
 | `syncverse-server` | `8080` | Spring Boot バックエンドコア & MCP オーケストレーター |
-| `syncverse-admin` | `5173` (または `3000`) | Vue 3 コントロールタワー管理 Web コンソール |
+| `syncverse-admin` | `5173` (または `3000`) | Vue 3 統合制御管理 Web コンソール |
 | `syncverse-postgres`| `5432` | RDBMS メタデータおよび監査ログストア |
 | `syncverse-redis` | `6379` | エージェントリアルタイム状態共有およびセマンティックキャッシュ |
 
@@ -71,13 +71,13 @@ docker compose -f docker-compose-local.yml ps
 
 - **デフォルト管理者アカウント**: `admin` / `admin1234!`
 
-ログインすると、**[AI DLC 統合コントロールタワー (Command Center)]** ダッシュボードが表示され、登録済みの下位ワーカーエージェントのリアルタイムヘルスチェック状態を確認できます。
+ログインすると、**[AI DLC 統合運用コンソール]** ダッシュボードが表示され、登録済みの下位ワーカーエージェントのリアルタイムヘルスチェック状態を確認できます。
 
 ---
 
 ## 4. MCP エージェントの登録および接続
 
-コントロールタワーコンソールの **[MCP ツールレジストリ (MCP Registry)]** メニューへ移動し、ドメインエージェントを登録します。
+統合制御コンソールの **[MCP ツールレジストリ (MCP Registry)]** メニューへ移動し、ドメインエージェントを登録します。
 
 ```json
 {

@@ -1,17 +1,17 @@
 ---
 title: "SyncShop: 시스템 및 AI 에이전트 아키텍처"
 sidebarTitle: "시스템 아키텍처"
-description: "SyncShop의 Headless 분리 구조, MSA 백엔드 설계, AgentScope Java 기반 에이전트 스웜 및 A2A 통신 파이프라인 명세"
+description: "SyncShop의 Headless 분리 구조, MSA 백엔드 설계, AgentScope Java 기반 다단계 협업 에이전트 파이프라인 및 A2A 통신 명세"
 head:
   - - meta
     - name: keywords
-      content: SyncShop, Headless Commerce, AgentScope Java, A2A, MCP, 에이전트 스웜, 다이내믹 프라이싱, Spring Boot 4.0
+      content: SyncShop, Headless Commerce, AgentScope Java, A2A, MCP, 멀티 에이전트 파이프라인, 다이내믹 프라이싱, Spring Boot 4.0
 sort: 2
 ---
 
 # 시스템 및 AI 에이전트 아키텍처
 
-SyncShop은 프론트엔드와 백엔드의 완전한 분리를 보장하는 **Headless 아키텍처**와 자율 상거래 운영을 위한 **AgentScope Java 기반 멀티 에이전트 스웜**을 채택하고 있습니다.
+SyncShop은 프론트엔드와 백엔드의 완전한 분리를 보장하는 **Headless 아키텍처**와 자율 상거래 운영을 위한 **AgentScope Java 기반 다단계 협업 에이전트 파이프라인**을 채택하고 있습니다.
 
 ---
 
@@ -35,7 +35,7 @@ flowchart TD
         AdminServer --- SMS
     end
 
-    subgraph AgentLayer ["자율 상거래 에이전트 (Commerce Swarm)"]
+    subgraph AgentLayer ["상거래 협업 에이전트 파이프라인"]
         McpServer["sync-shop-mcp-server<br/>(AgentScope Java)"]
         PricingAgent["Pricing Optimizer Agent<br/>(가격/마진 최적화)"]
         SafeguardAgent["Margin Safeguard Agent<br/>(역마진 원천 방어)"]
@@ -46,7 +46,7 @@ flowchart TD
     end
 
     subgraph ControlTower ["전사 중앙 관제 (SyncSeries Orchestrator)"]
-        SyncVerse["SyncVerse Control Tower<br/>(A2A 메시지 버스 & HITL 승인)"]
+        SyncVerse["SyncVerse 중앙 오케스트레이터<br/>(A2A 메시지 버스 & HITL 승인)"]
     end
 
     ClientLayer -->|"RESTful API / JWT"| AdminServer
@@ -56,9 +56,9 @@ flowchart TD
 
 ---
 
-## 2. 상거래 내부 에이전트 스웜 (Intra-Agent Commerce Swarm)
+## 2. 상거래 내부 3단계 협업 에이전트 파이프라인
 
-SyncShop 에이전트 서버는 단일 LLM 호출 대신 세분화된 3단계 에이전트 스웜 구조를 통해 안전한 자율 운영을 수행합니다.
+SyncShop 에이전트 서버는 단일 LLM 호출 대신 세분화된 3단계 협업 에이전트 파이프라인을 통해 안전한 상거래 운영을 수행합니다.
 
 1. **Pricing Optimizer Agent (가격 분석 에이전트)**:
    * 카테고리별 재고 회전율, 매출 추이, 경쟁사 가격 데이터를 분석하여 최적의 할인율과 조정 목표가를 산출합니다.
@@ -67,7 +67,7 @@ SyncShop 에이전트 서버는 단일 LLM 호출 대신 세분화된 3단계 �
    * 역마진 위험 발견 시 즉시 작업을 차단하고 경고 사유를 기록합니다.
 3. **Snapshot & Execution Agent (스냅샷 및 실행 에이전트)**:
    * DB 반영 직전 원본 가격 상태를 스냅샷(`TB_SHOP_PRICE_SNAPSHOT`)으로 보존합니다.
-   * `pms_product` 테이블에 트랜잭션을 적용하고 변경 결과를 관제탑에 보고합니다.
+   * `pms_product` 테이블에 트랜잭션을 적용하고 변경 결과를 중앙 오케스트레이터에 보고합니다.
 
 ---
 
@@ -76,10 +76,10 @@ SyncShop 에이전트 서버는 단일 LLM 호출 대신 세분화된 3단계 �
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Admin as 운영자 / 관제탑
+    actor Admin as 운영자 / 중앙 오케스트레이터
     participant Verse as SyncVerse (L2)
     participant ShopMcp as SyncShop MCP Server
-    participant Swarm as Swarm (Safeguard)
+    participant Swarm as Margin Safeguard
     participant DB as PostgreSQL 18.6 (pgvector)
 
     Admin->>Verse: "겨울 아우터 카테고리 10% 일괄 할인 적용"

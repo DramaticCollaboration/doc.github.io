@@ -7,7 +7,7 @@ head:
       content: Agile Methodology,XP (eXtreme Programming),Scrum,Kanban,Scrumban,Software Development Process,Agile Integration Guide,Agile Practices,Software Quality Improvement,Project Management
   - - meta
     - property: og:title
-      content: "Developer Roles in the AI Era: XP, Scrum, and Kanban Integration Guide | Agile Methodology Comparison"
+      content: "XP, Scrum, and Kanban: Comparison and Practical Adoption Strategy"
   - - meta
     - property: og:description
       content: A comprehensive guide to understanding the differences and relationships among XP, Scrum, and Kanban at a glance, and integrating all three agile methodologies in practice. Includes step-by-step checklists and diagrams to help you improve project management and software quality.
@@ -20,7 +20,7 @@ head:
 sort: 8000
 ---
 
-## XP, Scrum, and Kanban Integration Guide: Comparing Agile Development Methodologies and Practical Adoption Strategies
+# XP, Scrum, and Kanban Integration Guide: Comparing Agile Development Methodologies and Practical Adoption Strategies
 
 ### Introduction: The Essence and Evolution of Agile
 
@@ -225,89 +225,21 @@ flowchart TD
 
 ---
 
-### Conclusion: Find the Optimal Combination for Your Context
+### 4. Criteria for Combining Methodologies by Organization Context
 
-There is no "silver bullet" methodology. XP, Scrum, and Kanban are each tools with distinct strengths and areas of focus.
+No single methodology addresses every organizational constraint. XP, Scrum, and Kanban are complementary frameworks with distinct operational focuses.
 
-- **Teams building new products at high speed** benefit greatly from an "integrated approach" that uses **Scrum** as the structural backbone, **XP** practices to guarantee quality, and a **Kanban** board to keep in-sprint workflow smooth.
-- **Teams focused primarily on maintenance** can rely on **Kanban** as their primary system, hold regular **Retrospectives (Scrum)** to drive continuous improvement, and apply **TDD (XP)** to critical bug fixes.
+- **New Product Development Teams**: An integrated model using **Scrum** for roles and cadence, **XP** practices (CI, TDD, refactoring) for code quality, and a **Kanban** board with WIP limits to regulate in-sprint workflow is well suited for iterative delivery.
+- **Maintenance and Operations Teams**: Running **Kanban** as the primary continuous-flow system, paired with periodic **Retrospectives (Scrum)** for process tuning and **TDD (XP)** for critical defect fixes, provides flexibility without sacrificing reliability.
 
-What matters most is that a team recognizes its own context and pain points, understands the principles and values behind these methodologies, and **continuously experiments and improves**. We hope this guide serves as a solid starting point for that journey.
-
----
-
-## Software Engineering Velocity and the Limits of Development Paradigms After AI Adoption
-
-- Source: [Should We Revisit Extreme Programming (XP) in the Age of AI?](https://news.hada.io/topic?id=23013)
-
-* Although AI tools and platform innovations have dramatically accelerated code generation, project success rates remain low and failure rates remain high.
-* The bottleneck is not speed—it is the lack of verification and alignment, and XP uses deliberate constraints to drive learning, alignment, and quality improvement.
+Organizations should evaluate current bottlenecks and quality requirements objectively, combine elements incrementally, and calibrate practices using quantitative metrics (Cycle Time, Velocity, defect rate).
 
 ---
 
-## The Role of XP: A Counterweight to Speed
+### 5. Role of XP Practices in AI-Assisted Development
 
-- Unconstrained acceleration creates problems by stripping away opportunities for learning, catching mistakes, and course-correcting.
-- XP is designed to introduce intentional friction and constraints so teams keep moving in the right direction.
-- Representative practice: Pair programming deliberately cuts individual raw output in half.
-- While pair programming may halve raw output volume, it doubles positive outcomes such as shared understanding, trust, quality, and team-wide capability growth.
+While AI coding tools and automated pipelines have significantly accelerated code generation, project outcomes still depend on **verification rigor, requirements alignment, and team collaboration**.
 
----
-
-## XP's Core Concerns Deepen in the Age of AI
-
-- As AI makes code generation effortless, the risk of mass-producing poorly verified software increases.
-- Unconstrained automated systems layer unverified logic on top of itself, worsening complexity and fragility.
-- Recent research demonstrates that LLM accuracy degrades as context windows grow longer.
-- This results in brittle code with high maintenance costs—the very kind of disorderly entropy XP was created to prevent.
-
----
-
-## Software Remains a Human Endeavor
-
-- No matter how much AI advances, software fundamentally remains something built by humans for humans, shaped by organizational communication and culture.
-- The primary obstacles to delivery are not levels of automation, but human-centered factors such as alignment, shared context, clear outcomes, and user validation.
-- Core values of XP: Simplicity, Communication, Feedback, Respect, and Courage.
-
----
-
-## From Feature Factory to Delivering Real Value
-
-- Successful teams prioritize flow and feedback over raw velocity itself.
-- XP practices—small batches, continuous integration, automated testing, and collective ownership—drive adaptability and user centricity.
-- As code production accelerates even further, these practices become indispensable for managing quality, risk, and intent.
-
----
-
-## Lessons from History
-
-- CHAOS Report statistics:
-
-  - 1994: 16% of projects succeeded on time and within budget.
-  - 2012: Improved to 37%.
-  - 2020: Fell back to 31%.
-
-- Even after more than 20 years of innovation and transformation (Agile, DevOps, cloud native, AI, etc.), overall reliability improved by only 14 percentage points.
-- Toolchains alone cannot solve the problem.
-- This reaffirms the importance of choosing and applying the right methodology.
-
----
-
-## What Is Needed Going Forward
-
-1. Output is no longer the constraint: Code generation capacity now outpaces verification and alignment speed.
-2. Strengthen outcome-oriented capabilities: Feedback, clear product direction, strong collaboration, and sound design are essential.
-3. More human-centric processes are needed: Even as AI advances, continuous delivery still depends on collaboration.
-
-- An effective Product Operating Model emerges from human-centered operations built around collaboration, clarity, and flow.
-- When team strategy, operating rhythm, and engineering practices are tightly aligned—rather than relying on technical innovation (platforms) alone—a sustainable software delivery environment for the AI era becomes possible.
-
----
-
-## Conclusion: Is XP Still Necessary in the AI Era?
-
-- Yes.
-- Amid ever-more-powerful tools, teams need a framework that anchors human-centric practices.
-- XP simultaneously provides team focus, empathy, shared understanding, and clear alignment toward the right goals.
-- Rather than chasing raw output speed, it focuses on meaningful direction and alignment within the team.
-- In an era of AI acceleration and unconstrained production, XP is one of the rare methodologies that reminds us software is still human work.
+1. **Balancing Generation Speed with Verification**: High-speed code generation without verification accumulates unverified logic and technical debt, raising long-term maintenance costs. XP practices—**small batch sizes, automated testing (TDD), continuous integration (CI), and disciplined refactoring**—act as essential safeguards for validating AI-assisted changes.
+2. **Preserving Clarity and Shared Context**: Because LLM accuracy degrades as context grows overly broad, XP's **Simple Design** and **Feedback** principles—decomposing work into small, explicit units backed by peer review—remain critical for maintaining architectural coherence.
+3. **Aligning Operating Models Beyond Tooling**: Toolchains alone do not guarantee reliable software delivery. Sustaining software quality in AI-assisted workflows requires aligning product direction, regular feedback loops, and standardized engineering discipline across the team.

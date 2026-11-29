@@ -1,12 +1,12 @@
 ---
-title: "SyncLLM クイックスタートガイド（5分クイックスタート）"
+title: "SyncLLM クイックスタートガイド（Docker Compose ローカル起動）"
 shortTitle: クイックスタート
 category: はじめに
 sort: 2
 description: "Docker Compose ベースの SyncLLM ゲートウェイのローカル起動、仮想モデルプロバイダー連携、および初回プロンプト送信ガイド"
 ---
 
-# SyncLLM クイックスタートガイド（5分クイックスタート）
+# SyncLLM クイックスタートガイド
 
 ## 1. 事前準備
 
@@ -102,7 +102,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "SyncSeriesは、(1) SyncVerseおよびSyncInsightを中心とした中央コントロールタワー、(2) SyncBoot/SyncCMS/SyncCrawl/SyncETAを中心としたドメイン実行エージェント、(3) SyncLLMおよび監査台帳を中心としたインフラガバナンスの3層で構成されています。"
+        "content": "SyncSeriesは、(1) SyncVerseおよびSyncInsightを中心とした中央コントロールプレーン、(2) SyncBoot/SyncCMS/SyncCrawl/SyncETAを中心としたドメイン実行エージェント、(3) SyncLLMおよび監査台帳を中心としたインフラガバナンスの3層で構成されています。"
       },
       "finish_reason": "stop"
     }

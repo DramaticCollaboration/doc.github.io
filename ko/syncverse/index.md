@@ -25,7 +25,7 @@ sort: 1
 
 > **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncVerse 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-verse.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-verse/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
-**SyncVerse**는 개별적으로 동작하는 분산 도메인 솔루션을 표준 인터페이스로 연결해 요구사항 정리, 작업 배분, 품질 검증 조회, 단계별 결재 승인을 통합 관리하는 **중앙 오케스트레이션 플랫폼(Control Tower)**입니다.
+**SyncVerse**는 개별적으로 동작하는 분산 도메인 솔루션을 표준 인터페이스로 연결해 요구사항 정리, 작업 배분, 품질 검증 조회, 단계별 결재 승인을 통합 관리하는 **중앙 오케스트레이션 및 통합 제어 플랫폼**입니다.
 
 SyncVerse 중앙 오케스트레이터는 하위 도메인 모듈(`SyncWatch`, `SyncAPIM`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncLLM`, `SyncInsight`, `SyncETA`, `SyncCrawl`)과 표준 **[MCP](/glossary/#mcp)** 및 **[A2A](/glossary/#a2a)** 프로토콜로 통신합니다. 또한 [`SyncWatch`](/syncwatch/)로부터 수신한 `VerseAuditPack`(SCA 의존성·SAST 코드·DAST 점검 규칙 팩)을 기반으로 저장소 취약점을 점검하고 패치 PR 초안을 생성합니다.
 
@@ -36,16 +36,16 @@ flowchart TB
         H2["Multi-Party HITL 결재 승인 / 반려"]
     end
 
-    subgraph SyncVerse["SyncVerse Control Tower (중앙 제어 엔진)"]
+    subgraph SyncVerse["SyncVerse 중앙 오케스트레이터 (중앙 제어 엔진)"]
         IR["Intent Router Agent<br/>(의도 분석 및 라우팅)"]
-        SO["Swarm Orchestrator Agent<br/>(A2A 에이전트 작업 조율)"]
+        SO["Multi-Agent Orchestrator<br/>(A2A 에이전트 작업 조율)"]
         SS["5-Step Spec Studio<br/>(요구사항·설계·계획·역동기화)"]
         SH["Self-Healing Supervisor<br/>(로그 분석 및 자가치유)"]
     end
 
     subgraph Workers["Domain Worker Agents / Coding SDK"]
         W1["SyncBoot / SyncOps Agent<br/>(백엔드 인프라 / SI 손익 관제)"]
-        W2["SyncCMS / SyncShop Agent<br/>(콘텐츠 / 커머스 Swarm)"]
+        W2["SyncCMS / SyncShop Agent<br/>(콘텐츠 / 커머스 파이프라인)"]
         W3["SyncETA / Audit Agent<br/>(자동 QA / SEO·AEO 감사)"]
         W4["SyncSDK Coding SPI<br/>(멀티 코딩 엔진 어댑터 라우팅)"]
     end
@@ -111,16 +111,16 @@ SyncVerse는 기업의 핵심 비즈니스 자산을 보호하기 위해 다음�
 - **프라이빗 AI 보안 환경**: 사내망을 벗어나면 안 되는 민감 데이터를 위해 온프레미스(On-Premise) 및 프라이빗 클라우드(VPC) 환경 지원
 - **Multi-Party HITL 안전 게이트**: DDL 변경, 권한 수정, 상용 배포 등 중요 작업은 다자간 결재선 승인을 거치도록 정책화
 - **실제 서비스 직접 연동 (Zero-Mock)**: 하드코딩된 더미 로직 없이 실제 PostgreSQL 18.6 데이터베이스 및 백엔드 서비스와 100% 직접 연동
-- **전사 감사 증적(Audit Trail) & KMS**: 작업 지시자, 승인 이력, 에이전트 도구 호출 내역을 전수 기록하고 AES-256 마스터 키 1-클릭 회전을 지원
+- **전사 감사 증적(Audit Trail) & KMS**: 작업 지시자, 승인 이력, 에이전트 도구 호출 내역을 전수 기록하고 AES-256 마스터 키 즉시 회전을 지원
 
 ---
 
 ## 실제 구동 화면 및 핵심 워크플로우
 
-### 1. 통합 커맨드 센터 및 에이전트 토폴로지 관제
+### 1. 통합 운영 콘솔 및 에이전트 토폴로지 모니터링
 자연어 비즈니스 명령을 입력받아 하위 도메인 에이전트(`SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncAPIM`, `SyncWatch` 등)로 의도를 라우팅하고 실시간 A2A 협업 상태를 관제합니다.
 
-![SyncVerse 통합 커맨드 센터 및 에이전트 토폴로지 관제](/images/screenshots/sync-verse/screen_01.png)
+![SyncVerse 통합 운영 콘솔 및 에이전트 토폴로지 모니터링](/images/screenshots/sync-verse/screen_01.png)
 
 ### 2. 전사 에이전트 자율 작업 및 품질 검증 파이프라인 관제
 도메인 에이전트에 위임된 자율 작업 목록, AI 아키타입(역질문·Spec합의, 무코드·스냅샷, 시각회귀·자가치유 등), 품질 검증 파이프라인 진행률 및 상태를 단일 화면에서 추적합니다.
@@ -133,6 +133,6 @@ SyncVerse는 기업의 핵심 비즈니스 자산을 보호하기 위해 다음�
 ![SyncVerse 사이트 품질 및 보안 감사](/images/screenshots/sync-verse/screen_03.png)
 
 ### 4. 다자간 승인 결재 및 스냅샷 롤백 센터
-고위험 DDL 변경, 소스코드 패치 PR, 상용 배포 작업에 대해 변경 전후 Diff와 영향도를 검토하고 다자간 결재 승인 또는 1-Click 스냅샷 롤백을 수행합니다.
+고위험 DDL 변경, 소스코드 패치 PR, 상용 배포 작업에 대해 변경 전후 Diff와 영향도를 검토하고 다자간 결재 승인 또는 스냅샷 즉시 롤백을 수행합니다.
 
 ![SyncVerse 다자간 HITL 결재 승인 및 롤백 센터](/images/screenshots/sync-verse/screen_04.png)

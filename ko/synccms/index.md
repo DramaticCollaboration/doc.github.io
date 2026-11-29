@@ -1,6 +1,6 @@
 ---
 title: AI 친화적 차세대 엔터프라이즈 CMS | SyncCMS
-description: SyncCMS는 Nuxt 3 SSR, Copywriter-SEO-Publisher 멀티에이전트 스웜, HTML Head 메타 거버넌스, Schema.org JSON-LD 자동화, AI 검색(AEO/GEO) 최적화가 결합된 차세대 엔터프라이즈 하이브리드 헤드리스 CMS입니다.
+description: SyncCMS는 Nuxt 3 SSR, Copywriter-SEO-Publisher 3단계 협업 파이프라인, HTML Head 메타 거버넌스, Schema.org JSON-LD 자동화, AI 검색(AEO/GEO) 최적화가 결합된 차세대 엔터프라이즈 하이브리드 헤드리스 CMS입니다.
 head:
   - - meta
     - name: keywords
@@ -10,7 +10,7 @@ head:
       content: HTML Head 메타 거버넌스 & AI 검색(AEO/GEO) 최적화 | SyncCMS
   - - meta
     - property: og:description
-      content: Nuxt 3 SSR & 멀티에이전트 스웜 기반 · AI 검색 인용 극대화 · Spring Boot 표준 프레임워크 자산화
+      content: Nuxt 3 SSR & 3단계 협업 파이프라인 기반 · AI 검색(AEO/GEO) 최적화 · Spring Boot 표준 프레임워크 자산화
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -24,9 +24,9 @@ sort: 1
 
 > **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncCMS 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-cms.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-cms/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
-**SyncCMS**(`https://empasy.io/ko/solutions/sync-cms.html`)는 대고객 웹 포털, 모바일 앱 등 기업의 모든 디지털 접점에서 **Nuxt 3 SSR 고속 렌더링, Copywriter-SEO-Publisher 멀티에이전트 스웜(`CmsSwarmWorkflowService`), HTML Head 메타 정보의 동적 중앙 관리 및 차세대 AI 검색(AEO/GEO) 최적화를 제공하는 엔터프라이즈 하이브리드 헤드리스 CMS**입니다.
+**SyncCMS**(`https://empasy.io/ko/solutions/sync-cms.html`)는 대고객 웹 포털, 모바일 앱 등 기업의 모든 디지털 접점에서 **Nuxt 3 SSR 고속 렌더링, Copywriter-SEO-Publisher 3단계 협업 파이프라인(`CmsSwarmWorkflowService`), HTML Head 메타 정보의 동적 중앙 관리 및 차세대 AI 검색(AEO/GEO) 최적화를 제공하는 엔터프라이즈 하이브리드 헤드리스 CMS**입니다.
 
-외산 SaaS의 폐쇄성과 데이터 유출 위험, 국산 레거시 CMS의 노후화된 아키텍처를 극복하고, **Java Spring Boot 4.0 및 AgentScope Java(`io.agentscope:agentscope-harness`) 표준 프레임워크 소스코드를 전면 공개하여 구축된 시스템 전체가 고객사의 독립적인 디지털 소프트웨어 자산으로 내재화**됩니다.
+외부 SaaS 종속성과 레거시 CMS의 확장 제약을 해소하고, **Java Spring Boot 4.0 및 AgentScope Java(`io.agentscope:agentscope-harness`) 표준 프레임워크 소스코드를 전면 공개하여 구축된 시스템 전체가 고객사의 독립적인 디지털 소프트웨어 자산으로 내재화**됩니다.
 
 ---
 
@@ -35,12 +35,12 @@ sort: 1
 ```mermaid
 graph LR
     A[SyncCMS Enterprise Hub] --> B["1. Nuxt 3 SSR & HTML Head 메타 거버넌스"]
-    A --> C["2. Copywriter-SEO-Publisher 스웜 & AEO/GEO"]
+    A --> C["2. Copywriter-SEO-Publisher 파이프라인 & AEO/GEO"]
     A --> D["3. Spring Boot 4.0 & AgentScope Java 기술 주권"]
 
     B --> B1["하드코딩 탈피 / OG 태그 & Canonical 즉시 제어 / Lottie 자산 관리"]
     C --> C1["3단계 멀티에이전트 자율 저작 / Schema.org JSON-LD 자동 생성"]
-    D --> D1["주요 소스 전면 공개 / 추가 라이선스료 0원 / 안정적 M/M 기술지원"]
+    D --> D1["주요 소스 전면 공개 / 종량 과금 없는 내재화 / 안정적 M/M 기술지원"]
 ```
 
 ### 1. Nuxt 3 SSR & HTML Head 메타 동적 거버넌스
@@ -48,14 +48,14 @@ graph LR
 - **다채널 SNS 메타 프리뷰**: 카카오톡, 페이스북, X(트위터) 공유 썸네일 및 카피를 실시간 시뮬레이션합니다.
 - **Lottie & 멀티 포맷 미디어 스트리밍**: Lottie 애니메이션 JSON, WebP, 멀티미디어 자산을 REST API(`/api/v1/cms/...`)로 안정적으로 서빙합니다.
 
-### 2. Copywriter-SEO-Publisher 멀티에이전트 스웜 & AEO·GEO·SEO 검색 최적화
-- **3단계 에이전트 스웜(`CmsSwarmWorkflowService`)**: Copywriter(초안 작성) -> SEO/Reviewer(키워드·가독성·메타태그 검수) -> Publisher(발행 및 캐시 무효화) 스웜이 협업하여 고품질 콘텐츠를 자율 생산합니다.
+### 2. Copywriter-SEO-Publisher 다단계 협업 파이프라인 & AEO·GEO·SEO 검색 최적화
+- **3단계 협업 파이프라인(`CmsSwarmWorkflowService`)**: Copywriter(초안 작성) -> SEO/Reviewer(키워드·가독성·메타태그 검수) -> Publisher(발행 및 캐시 무효화) 단계를 연계하여 일관된 품질의 콘텐츠를 생성합니다.
 - **Schema.org JSON-LD 자동 생성**: 검색엔진(SEO) 및 AI 답변엔진(AEO)이 즉시 이해할 수 있는 구조화 데이터 스크립트를 CMS가 헤더에 자동 렌더링합니다.
 - **생성형 AI(GEO) 인용 표준**: 제목-요약-H1~H3 계층-명확한 출처/작성자/검증일자 포맷을 제공하여 ChatGPT, Perplexity 등 AI 답변 인용을 극대화합니다.
 
-### 3. Java Spring Boot 4.0 프레임워크 & 라이선스 0원
+### 3. Java Spring Boot 4.0 표준 프레임워크 & 소스코드 내재화
 - **자바 표준 프레임워크 전면 공개**: 비즈니스 Controller 소스 및 PostgreSQL 18.6 DDL 전체를 투명하게 제공하여 사내 개발팀의 자유로운 확장을 보장합니다.
-- **추가 솔루션 라이선스 비용 0원**: SI 구축비에 솔루션이 포함되어 트래픽/유저수 증가에 따른 추가 과금이 없습니다.
+- **종량제 추가 라이선스 부담 없음**: SI 구축 범위에 표준 프레임워크가 포함되어 트래픽이나 사용자 수 증가에 따른 별도 종량 과금이 발생하지 않습니다.
 - **안정적인 전문 기술지원 (M/M)**: AI 모델 업데이트 및 검색 알고리즘 변화에 지속 대응하는 체계적인 유지보수 파트너십을 제공합니다.
 
 ---
@@ -91,4 +91,4 @@ Nuxt 3 SSR 웹 서버 연동 현황, 아티클 발행 추이, AI 에이전트 �
 3. [사내 폐쇄망 AI & PII 보안 (AI & Security)](/synccms/onpremise-ai-security) : 온프레미스 LLM 연동 및 개인정보 보호
 4. [기간계 연계 & 롤백 거버넌스 (Governance)](/synccms/integration-governance) : 전자결재/ERP 연계 및 스냅샷 롤백
 5. [헤드리스 REST API 레퍼런스 (API Reference)](/synccms/api-reference) : `/api/v1/cms/...` REST API 규격 및 JSON 스키마
-6. [엔터프라이즈 FAQ & 기술 백서 (FAQ)](/synccms/enterprise-faq) : 자주 묻는 질문 및 1:1 아키텍처 진단 신청
+6. [엔터프라이즈 FAQ & 기술 백서 (FAQ)](/synccms/enterprise-faq) : 자주 묻는 질문 및 엔터프라이즈 도입 기술 검토 항목

@@ -38,7 +38,7 @@ In addition to the hands-on Developer Center guides, enterprise-wide specificati
 
 ---
 
-## 2. 5-Minute Quickstart (Java / Spring Boot)
+## 2. Quickstart Guide (Java / Spring Boot)
 
 Follow this standard procedure to configure and run your first AI agent with minimal setup in a Spring Boot 4.0 environment.
 

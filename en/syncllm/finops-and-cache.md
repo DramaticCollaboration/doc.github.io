@@ -11,7 +11,7 @@ head:
       content: "FinOps Token Budget Management & Semantic Caching"
   - - meta
     - property: og:description
-      content: "A FinOps solution that reduces AI infrastructure costs by over 40% through meaning-based cache hits and departmental token quota controls"
+      content: "A FinOps solution that optimizes AI infrastructure token costs through semantic caching and departmental token quota controls"
   - - meta
     - property: og:url
       content: https://doc.empasy.com/en/syncllm/finops-and-cache
@@ -35,8 +35,8 @@ flowchart LR
     
     Embed --> Comp["Vector Similarity
 Cosine Distance >= 0.95"]
-    Comp --> Hit["Cache Hit!
-$0 Cost, Instant Return within 5ms"]
+    Comp --> Hit["Cache Hit
+No External API Call, 5-15ms Return"]
 ```
 
 - **Threshold-Based Similarity Verification**: Reuses cached entries only when cosine similarity is \(\ge 0.95\), preventing distorted or inaccurate responses.

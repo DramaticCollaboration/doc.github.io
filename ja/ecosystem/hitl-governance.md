@@ -58,7 +58,7 @@ sequenceDiagram
     SCMS-->>SV: 成功 (T2 コミット)
     
     SV->>SETA: Tx 3: 決済回帰検証
-    SETA-->>SV: 失敗! (障害発生、T3 失敗)
+    SETA-->>SV: 失敗 (障害発生、T3 失敗)
     
     Note over SV: [Saga 補償パイプラインをトリガー]
     SV->>SCMS: Comp 2: ランディングページ非公開化 (C2)

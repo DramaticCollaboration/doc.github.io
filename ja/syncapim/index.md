@@ -26,7 +26,7 @@ sort: 1
 > **非開発者・導入検討ガイド**: わかりやすい製品紹介は[SyncAPIM製品ホームページ（apim.empasy.io）](https://empasy.io/ja/solutions/sync-apim.html){target="_blank" rel="noopener"}にて、インストール不要の画面体験は[統合デモポータル](https://demo.empasy.io/ja/products/sync-apim/#demo){target="_blank" rel="noopener"}にてご利用いただけます。また、紹介資料・提案書PDFは[提案書ライブラリ](/ja/proposals/)からダウンロードできます。
 
 > [!IMPORTANT]
-> **SyncSeries 4-Tier APIセキュリティ・監視エージェント（`SYNC_APIM`）**: `SyncAPIM`は、マイクロサービスやレガシーWASの前段で流通するすべてのAPIトラフィックをリアルタイム収集し、**構文トークンフィンガープリント解析器（`SqlXssLexicalTokenizer`）**、**`SyncWatch`連携リアルタイム攻撃パターン検知・ピンポイント仮想パッチ（`ApimDefensePack` & `SandboxedDefenseEvaluator`）**、**カーネルeBPF遮断**、**未登録シャドーAPI自動カタログ化**、**OpenAPI 3.0.1仕様ドリフト診断**、および**8大個人・金融機密情報の動的マスキング**を自律的に実行します。
+> **SyncSeries 4-Tier APIセキュリティ・監視エージェント（`SYNC_APIM`）**: `SyncAPIM`は、マイクロサービスやレガシーWASの前段で流通するすべてのAPIトラフィックをリアルタイム収集し、**構文トークンフィンガープリント解析器（`SqlXssLexicalTokenizer`）**、**`SyncWatch`連携リアルタイム攻撃パターン検知・エンドポイント単位の精密仮想パッチ（`ApimDefensePack` & `SandboxedDefenseEvaluator`）**、**カーネルeBPF遮断**、**未登録シャドーAPI自動カタログ化**、**OpenAPI 3.0.1仕様ドリフト診断**、および**8大個人・金融機密情報の動的マスキング**を自律的に実行します。
 
 ## 1. コアアーキテクチャおよび技術標準
 
@@ -44,7 +44,7 @@ sort: 1
 
 ### 2.1 API監視 (`perm-apim-000`)
 1. **ホスト監視 (`/waf/host`)**: 保護対象のAPIゲートウェイ、WAS、Webサーバーホストインベントリ登録および収集エージェントの接続状態監視
-2. **APIカタログ (`/waf/endpoint`)**: 実トラフィックパケット解析によるAPIエンドポイントの自動検出、リスクスコア算出およびワンクリック即時遮断制御
+2. **APIカタログ (`/waf/endpoint`)**: 実トラフィックパケット解析によるAPIエンドポイントの自動検出、リスクスコア算出および即時遮断制御
 3. **API仕様診断 (`/waf/api_test`)**: OpenAPI 3.0.1仕様書に対する実際のリクエスト・レスポンススキーマの不一致（Contract Drift）および未承認シャドーAPIの自動判定
 4. **トラフィック統計 (`/waf/api_statistics`)**: エンドポイント別の時系列呼び出し数、ホスト別の上位呼び出し分布およびExcelエクスポート/インポートのサポート
 5. **収集エージェント (`/waf/agent`)**: サービスドメイン別のトラフィック収集エージェントSHA-256認証キー発行および対象ホストのマッピング管理
@@ -65,7 +65,7 @@ sort: 1
 ![SyncAPIM APIセキュリティ監視統合ダッシュボード](/images/screenshots/sync-apim/screen_01.png)
 
 ### 2. 実トラフィックベースのAPIエンドポイントカタログおよびシャドーAPI検知
-実際に流通しているパケットからHTTPメソッド、URIパターン、リクエスト・レスポンスペイロードスキーマを自動推論して未登録シャドーAPIを識別し、ワンクリックで遮断ポリシーを適用します。
+実際に流通しているパケットからHTTPメソッド、URIパターン、リクエスト・レスポンスペイロードスキーマを自動推論して未登録シャドーAPIを識別し、即座に遮断ポリシーを適用します。
 
 ![SyncAPIM APIエンドポイントカタログおよびシャドーAPI管理](/images/screenshots/sync-apim/screen_02.png)
 
@@ -87,5 +87,5 @@ sort: 1
 | :--- | :--- | :--- |
 | **4-JVMアーキテクチャ・DB設計** | 4つの独立JVMプロセス分離構造、Redis Streamパイプライン、PostgreSQL 18.6の17ドメインテーブル詳細仕様 | [アーキテクチャを見る →](/ja/syncapim/architecture) |
 | **WAF脅威検知・PIIマスキング** | シャドーAPI検知、OpenAPI 3.0.1 Contract Drift比較監査、6大攻撃検知ルールおよび8大機密情報マスキングポリシー | [セキュリティガバナンスを見る →](/ja/syncapim/waf-and-pii-governance) |
-| **MCPツール・REST API** | `SyncVerse`管制塔連携用6大MCPツール（`apim_discover_shadow_apis`等）および`/api/v1/apim` REST APIリファレンス | [MCP・APIを見る →](/ja/syncapim/mcp-tools) |
+| **MCPツール・REST API** | `SyncVerse`中央オーケストレーター連携用6大MCPツール（`apim_discover_shadow_apis`等）および`/api/v1/apim` REST APIリファレンス | [MCP・APIを見る →](/ja/syncapim/mcp-tools) |
 | **導入FAQ** | オンプレミス閉域網構築、4-JVMパフォーマンス分離、OpenSearch代替アーキテクチャ等に関するよくある質問 | [FAQを見る →](/ja/syncapim/enterprise-faq) |

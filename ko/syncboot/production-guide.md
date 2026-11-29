@@ -16,7 +16,7 @@ SyncBoot의 프로덕션 환경 운영을 위한 컨테이너 배포 구성과 �
 
 | 항목 | 수치 및 내용 | 비고 |
 | :--- | :--- | :--- |
-| **도메인 CRUD API & UI 코드 생성** | 약 3분 내외 (원클릭 생성) | Controller, Service, Mapper, Vue UI 일괄 생성 |
+| **도메인 CRUD API & UI 코드 생성** | 단일 명령 일괄 생성 | Controller, Service, Mapper, Vue UI 일괄 생성 |
 | **단일 인스턴스 조회 Throughput** | 8,000+ TPS (HikariCP + Redis 캐시 적용 시) | 테스트 환경 기준 (8 Core, 16GB RAM) |
 | **평균 응답 지연 시간 (P99 Latency)** | 12ms 이하 | Redis 캐시 히트 기준 |
 | **분산 서버 로그 수집 및 확인** | 1분 이내 | MCP 도구 기반 로그 조회 |

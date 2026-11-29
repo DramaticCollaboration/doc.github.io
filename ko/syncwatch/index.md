@@ -1,6 +1,6 @@
 ---
 title: SyncWatch 개요 — 전사 보안 위협 수집·컴파일·배포 에이전트
-description: 글로벌 보안 위협 피드와 진단 문서를 단일 허브로 수집·정규화하여 SyncVerse(VerseAuditPack)와 SyncAPIM(ApimDefensePack)으로 실시간 컴파일·배포하는 전사 보안 관측소 SyncWatch 기술 문서입니다.
+description: 글로벌 보안 위협 피드와 진단 문서를 단일 허브로 수집·정규화하여 SyncVerse(VerseAuditPack)와 SyncAPIM(ApimDefensePack)으로 실시간 컴파일·배포하는 보안 위협·규칙 관리 허브 SyncWatch 기술 문서입니다.
 sidebarTitle: 개요
 sort: 1
 ---
@@ -9,7 +9,7 @@ sort: 1
 
 > **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncWatch 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-watch.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-watch/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
-**SyncWatch (`SYNC_WATCH`, `com.empasy.sync.watch`)**는 **8대 글로벌 위협 피드(OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA)**와 기업 내부 보안 진단 문서를 단일 허브로 수집·정규화하여, **SyncVerse**에는 코드·의존성·모의해킹 보안 점검 팩(**`VerseAuditPack`**)을, **SyncAPIM**에는 런타임 공격 패턴 방어 팩(**`ApimDefensePack`**)을 실시간 컴파일·배포하는 **전사 보안 관측소(Security Threat Observatory & Dual Rule Compiler)**입니다.
+**SyncWatch (`SYNC_WATCH`, `com.empasy.sync.watch`)**는 **8대 글로벌 위협 피드(OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA)**와 기업 내부 보안 진단 문서를 단일 허브로 수집·정규화하여, **SyncVerse**에는 코드·의존성·모의해킹 보안 점검 팩(**`VerseAuditPack`**)을, **SyncAPIM**에는 런타임 공격 패턴 방어 팩(**`ApimDefensePack`**)을 실시간 컴파일·배포하는 **보안 위협·규칙 관리 허브(Security Threat Hub & Dual Rule Compiler)**입니다.
 
 ---
 
@@ -26,9 +26,9 @@ sort: 1
 
 ---
 
-## 2. 3각 자율 DevSecOps 보안 아키텍처 (Triad Autonomous DevSecOps)
+## 2. 3자 연계 DevSecOps 보안 아키텍처 (Tri-Module DevSecOps Pipeline)
 
-SyncSeries는 신규 제로데이 취약점이나 보안 권고가 발표되었을 때, 보안 담당자의 수동 분석과 정규식 작성으로 인해 발생하는 방어 공백(Window of Exposure)을 제거하기 위해 **SyncWatch → SyncVerse → SyncAPIM**으로 이어지는 3각 자율 DevSecOps 루프를 운영합니다.
+SyncSeries는 신규 제로데이 취약점이나 보안 권고가 발표되었을 때, 보안 담당자의 수동 분석과 정규식 작성으로 인해 발생하는 방어 공백(Window of Exposure)을 제거하기 위해 **SyncWatch → SyncVerse → SyncAPIM**으로 이어지는 3자 연계 DevSecOps 파이프라인을 운영합니다.
 
 ```mermaid
 flowchart LR
@@ -54,7 +54,7 @@ flowchart LR
     subgraph Apim["3. SyncAPIM (Shift-Right 런타임 가상 패치)"]
         A1["ApimDefensePack 수신 (구문 지문 / SpEL)"]
         A2["SqlXssLexicalTokenizer & SandboxedDefenseEvaluator"]
-        A3["무중단 핀셋 가상 패치 & 커널 eBPF 차단"]
+        A3["무중단 정밀 가상 패치 & 커널 eBPF 차단"]
     end
 
     Feeds --> W1 --> W2 --> W3
@@ -69,8 +69,8 @@ flowchart LR
    - 하나의 보안 이슈 원장에서 개발 단계 점검용 `VerseAuditPack`과 운영 게이트웨이 방어용 `ApimDefensePack`을 동시에 컴파일하고, 격리 샌드박스에서 공격 샘플(Positive)과 정상 샘플(Negative)을 대조 검증합니다.
 2. **SyncVerse (Shift-Left Code Security Audit & Auto-Patch PR)**:
    - 수신한 `VerseAuditPack`을 기반으로 전사 마이크로서비스 저장소의 의존성 버전(`SCA_DEPENDENCY`), 소스코드 취약 패턴(`SAST_CODE`), 샌드박스 엔드포인트 모의해킹(`DAST_PENTEST`)을 자동 수행하고 패치 Pull Request를 생성합니다.
-3. **SyncAPIM (Shift-Right Runtime Defense & Pinpoint Virtual Patching)**:
-   - 코드 패치가 운영에 배포되기 전이라도, 수신한 `ApimDefensePack`을 `SqlXssLexicalTokenizer`(구문 토큰 지문 분석기)와 `SandboxedDefenseEvaluator`(핀셋 가상 패치 평가기)에 무중단 핫스왑 적용하고 커널 eBPF로 공격원을 즉시 차단합니다.
+3. **SyncAPIM (Shift-Right Runtime Defense & Targeted Endpoint Virtual Patching)**:
+   - 코드 패치가 운영에 배포되기 전이라도, 수신한 `ApimDefensePack`을 `SqlXssLexicalTokenizer`(구문 토큰 지문 분석기)와 `SandboxedDefenseEvaluator`(정밀 가상 패치 평가기)에 무중단 핫스왑 적용하고 커널 eBPF로 공격원을 즉시 차단합니다.
 
 ---
 
@@ -92,7 +92,7 @@ OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA �
 ![SyncWatch 정규화 보안 권고 원장](/images/screenshots/sync-watch/screen_03.png)
 
 ### 4. 생태계별 취약 패키지 및 코드 보안 점검 기준
-개발 관제탑에 공급되는 의존성 버전 범위(SCA), 정적 코드 패턴(SAST), 동적 런타임 프로브(DAST) 점검 기준과 취약 심볼 명세를 관리합니다.
+중앙 오케스트레이터(SyncVerse)에 공급되는 의존성 버전 범위(SCA), 정적 코드 패턴(SAST), 동적 런타임 프로브(DAST) 점검 기준과 취약 심볼 명세를 관리합니다.
 
 ![SyncWatch 취약 패키지 및 코드 보안 점검 기준](/images/screenshots/sync-watch/screen_04.png)
 

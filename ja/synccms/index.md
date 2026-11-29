@@ -1,6 +1,6 @@
 ---
 title: AI親和性の高い次世代エンタープライズCMS | SyncCMS
-description: SyncCMSは、Nuxt 3 SSR、Copywriter-SEO-Publisherマルチエージェントスウォーム、HTML Headメタガバナンス、Schema.org JSON-LD自動化、AI検索（AEO/GEO）最適化を統合した次世代エンタープライズ・ハイブリッドヘッドレスCMSです。
+description: SyncCMSは、Nuxt 3 SSR、Copywriter-SEO-Publisher 3段階協業パイプライン、HTML Headメタガバナンス、Schema.org JSON-LD自動化、AI検索（AEO/GEO）最適化を統合した次世代エンタープライズ・ハイブリッドヘッドレスCMSです。
 head:
   - - meta
     - name: keywords
@@ -10,7 +10,7 @@ head:
       content: HTML Headメタガバナンス & AI検索（AEO/GEO）最適化 | SyncCMS
   - - meta
     - property: og:description
-      content: Nuxt 3 SSR & マルチエージェントスウォーム基盤 · AI検索引用の最大化 · Spring Boot標準フレームワーク資産化
+      content: Nuxt 3 SSR & 3段階協業パイプライン基盤 · AI検索（AEO/GEO）最適化 · Spring Boot標準フレームワーク資産化
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -24,9 +24,9 @@ sort: 1
 
 > **非開発者・導入検討向けのご案内**: 分かりやすい製品紹介は [SyncCMS 製品ホームページ（cms.empasy.io）](https://empasy.io/ja/solutions/sync-cms.html){target="_blank" rel="noopener"} にて、インストール不要の画面体験は [統合デモポータル](https://demo.empasy.io/ja/products/sync-cms/#demo){target="_blank" rel="noopener"} にてご利用いただけます。また、紹介書・提案書のPDFは [提案書資料室](/ja/proposals/) からダウンロードいただけます。
 
-**SyncCMS**（`https://empasy.io/ja/solutions/sync-cms.html`）は、対顧客向けWebポータル、モバイルアプリなど企業のあらゆるデジタル接点において、**Nuxt 3 SSR高速レンダリング、Copywriter-SEO-Publisherマルチエージェントスウォーム（`CmsSwarmWorkflowService`）、HTML Headメタ情報の動的中央管理、および次世代AI検索（AEO/GEO）最適化を提供するエンタープライズ・ハイブリッドヘッドレスCMS**です。
+**SyncCMS**（`https://empasy.io/ja/solutions/sync-cms.html`）は、対顧客向けWebポータル、モバイルアプリなど企業のあらゆるデジタル接点において、**Nuxt 3 SSR高速レンダリング、Copywriter-SEO-Publisher 3段階協業パイプライン（`CmsSwarmWorkflowService`）、HTML Headメタ情報の動的中央管理、および次世代AI検索（AEO/GEO）最適化を提供するエンタープライズ・ハイブリッドヘッドレスCMS**です。
 
-海外製SaaSの閉鎖性やデータ流出リスク、国産レガシーCMSの老朽化したアーキテクチャを克服し、**Java Spring Boot 4.0およびAgentScope Java（`io.agentscope:agentscope-harness`）標準フレームワークのソースコードを全面公開することで、構築されたシステム全体が顧客企業の独立したデジタルソフトウェア資産として内製化**されます。
+クローズドなSaaSへの依存やレガシーCMSの拡張制約を解消し、**Java Spring Boot 4.0およびAgentScope Java（`io.agentscope:agentscope-harness`）標準フレームワークのソースコードを全面公開することで、構築されたシステム全体が顧客企業の独立したデジタルソフトウェア資産として内製化**されます。
 
 ---
 
@@ -35,12 +35,12 @@ sort: 1
 ```mermaid
 graph LR
     A[SyncCMS Enterprise Hub] --> B["1. Nuxt 3 SSR & HTML Head メタガバナンス"]
-    A --> C["2. Copywriter-SEO-Publisher スウォーム & AEO/GEO"]
+    A --> C["2. Copywriter-SEO-Publisher パイプライン & AEO/GEO"]
     A --> D["3. Spring Boot 4.0 & AgentScope Java 技術主権"]
 
     B --> B1["ハードコーディング排除 / OGタグ & Canonical即時制御 / Lottieアセット管理"]
     C --> C1["3段階マルチエージェント自律執筆 / Schema.org JSON-LD自動生成"]
-    D --> D1["主要ソース全面公開 / 追加ライセンス料0円 / 安定的なM/M技術支援"]
+    D --> D1["主要ソース全面公開 / 従量課金なしの内製化 / 安定的なM/M技術支援"]
 ```
 
 ### 1. Nuxt 3 SSR & HTML Head メタ動的ガバナンス
@@ -48,14 +48,14 @@ graph LR
 - **マルチチャネルSNSメタプレビュー**: KakaoTalk、Facebook、X（旧Twitter）などでの共有サムネイルおよびコピーをリアルタイムにシミュレーションします。
 - **Lottie & マルチフォーマットメディアストリーミング**: LottieアニメーションJSON、WebP、マルチメディアアセットをREST API（`/api/v1/cms/...`）経由で安定的に配信します。
 
-### 2. Copywriter-SEO-Publisher マルチエージェントスウォーム & AEO・GEO・SEO検索最適化
-- **3段階エージェントスウォーム（`CmsSwarmWorkflowService`）**: Copywriter（初稿作成）-> SEO/Reviewer（キーワード・可読性・メタタグ検収）-> Publisher（公開およびキャッシュ無効化）のスウォームが協調し、高品質なコンテンツを自律的に生産します。
+### 2. Copywriter-SEO-Publisher 多段階協業パイプライン & AEO・GEO・SEO検索最適化
+- **3段階協業パイプライン（`CmsSwarmWorkflowService`）**: Copywriter（初稿作成）-> SEO/Reviewer（キーワード・可読性・メタタグ検収）-> Publisher（公開およびキャッシュ無効化）の各工程を連携させ、一貫した品質のコンテンツを生成します。
 - **Schema.org JSON-LD自動生成**: 検索エンジン（SEO）およびAI回答エンジン（AEO）が即座に理解できる構造化データスクリプトをCMSがヘッダーへ自動レンダリングします。
 - **生成AI（GEO）引用標準**: タイトル・要約・H1〜H3階層・明確な出典/作成者/検証日時のフォーマットを提供し、ChatGPT、PerplexityなどのAI回答における引用を最大化します。
 
-### 3. Java Spring Boot 4.0フレームワーク & ライセンス料0円
+### 3. Java Spring Boot 4.0標準フレームワーク & ソースコード内製化
 - **Java標準フレームワークの全面公開**: ビジネスControllerソースおよびPostgreSQL 18.6 DDL全体を透明性高く提供し、社内開発チームによる自由な拡張を保証します。
-- **追加ソリューションライセンス費用0円**: SI構築費にソリューションが含まれており、トラフィックやユーザー数の増加に伴う追加課金はありません。
+- **トラフィック・ユーザー数連動の追加ライセンス課金なし**: SI構築範囲に標準フレームワークが含まれており、アクセス数や利用者数の増加に伴う従量課金は発生しません。
 - **安定的な専門技術支援（M/M）**: AIモデルのアップデートや検索アルゴリズムの変化に継続的に対応する、体系的な保守パートナーシップを提供します。
 
 ---
@@ -91,4 +91,4 @@ Nuxt 3 SSR Webサーバーの連携状況、記事公開の推移、AIエージ�
 3. [社内閉域網AI & PIIセキュリティ（AI & Security）](/ja/synccms/onpremise-ai-security) : オンプレミスLLM連携および個人情報保護
 4. [基幹システム連携 & ロールバックガバナンス（Governance）](/ja/synccms/integration-governance) : 電子決裁/ERP連携およびスナップショット・ロールバック
 5. [ヘッドレスREST APIリファレンス（API Reference）](/ja/synccms/api-reference) : `/api/v1/cms/...` REST API仕様およびJSONスキーマ
-6. [エンタープライズFAQ & 技術ホワイトペーパー（FAQ）](/ja/synccms/enterprise-faq) : よくあるご質問および1対1アーキテクチャ診断のお申し込み
+6. [エンタープライズFAQ & 技術ホワイトペーパー（FAQ）](/ja/synccms/enterprise-faq) : よくあるご質問およびエンタープライズ導入技術検討ガイド

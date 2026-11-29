@@ -1,6 +1,6 @@
 ---
 title: AI-Friendly Next-Generation Enterprise CMS | SyncCMS
-description: SyncCMS is a next-generation enterprise hybrid headless CMS combining Nuxt 3 SSR, a Copywriter-SEO-Publisher multi-agent swarm, HTML Head metadata governance, Schema.org JSON-LD automation, and AI search (AEO/GEO) optimization.
+description: SyncCMS is a next-generation enterprise hybrid headless CMS combining Nuxt 3 SSR, a Copywriter-SEO-Publisher 3-stage collaboration pipeline, HTML Head metadata governance, Schema.org JSON-LD automation, and AI search (AEO/GEO) optimization.
 head:
   - - meta
     - name: keywords
@@ -10,7 +10,7 @@ head:
       content: HTML Head Metadata Governance & AI Search (AEO/GEO) Optimization | SyncCMS
   - - meta
     - property: og:description
-      content: Powered by Nuxt 3 SSR & Multi-Agent Swarm · Maximized AI Search Citations · Spring Boot Standard Framework Assetization
+      content: Powered by Nuxt 3 SSR & 3-Stage Collaboration Pipeline · AI Search (AEO/GEO) Optimization · Spring Boot Standard Framework Assetization
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -24,9 +24,9 @@ sort: 1
 
 > **Guide for Non-Developers & Adoption Evaluators**: For an accessible product overview, visit the [SyncCMS Product Homepage (empasy.io)](https://empasy.io/en/solutions/sync-cms.html){target="_blank" rel="noopener"}. For a zero-install interactive UI walkthrough, visit the [Integrated Demo Portal](https://demo.empasy.io/en/products/sync-cms/#demo){target="_blank" rel="noopener"}. Product brochures and proposal PDFs are available in the [Proposals Library](/en/proposals/).
 
-**SyncCMS** (`https://empasy.io/en/solutions/sync-cms.html`) is an **enterprise hybrid headless CMS that delivers high-speed Nuxt 3 SSR rendering, a Copywriter-SEO-Publisher multi-agent swarm (`CmsSwarmWorkflowService`), centralized dynamic management of HTML Head metadata, and next-generation AI search (AEO/GEO) optimization** across all digital touchpoints such as customer-facing web portals and mobile apps.
+**SyncCMS** (`https://empasy.io/en/solutions/sync-cms.html`) is an **enterprise hybrid headless CMS that delivers high-speed Nuxt 3 SSR rendering, a Copywriter-SEO-Publisher 3-stage collaboration pipeline (`CmsSwarmWorkflowService`), centralized dynamic management of HTML Head metadata, and next-generation AI search (AEO/GEO) optimization** across all digital touchpoints such as customer-facing web portals and mobile apps.
 
-Overcoming the closed nature and data-leakage risks of proprietary SaaS platforms as well as the aging architectures of legacy CMS products, SyncCMS **fully discloses its Java Spring Boot 4.0 and AgentScope Java (`io.agentscope:agentscope-harness`) standard framework source code, enabling the entire built system to be internalized as the client organization's independent digital software asset**.
+Addressing vendor lock-in in closed SaaS platforms and extensibility constraints in legacy CMS deployments, SyncCMS **fully discloses its Java Spring Boot 4.0 and AgentScope Java (`io.agentscope:agentscope-harness`) standard framework source code, enabling the entire built system to be internalized as the client organization's independent digital software asset**.
 
 ---
 
@@ -35,12 +35,12 @@ Overcoming the closed nature and data-leakage risks of proprietary SaaS platform
 ```mermaid
 graph LR
     A[SyncCMS Enterprise Hub] --> B["1. Nuxt 3 SSR & HTML Head Metadata Governance"]
-    A --> C["2. Copywriter-SEO-Publisher Swarm & AEO/GEO"]
+    A --> C["2. Copywriter-SEO-Publisher Pipeline & AEO/GEO"]
     A --> D["3. Spring Boot 4.0 & AgentScope Java Tech Sovereignty"]
 
     B --> B1["Eliminate Hardcoding / Instant OG Tag & Canonical Control / Lottie Asset Management"]
     C --> C1["3-Stage Multi-Agent Autonomous Authoring / Automated Schema.org JSON-LD Generation"]
-    D --> D1["Full Core Source Code Disclosure / Zero Additional License Fees / Reliable M/M Technical Support"]
+    D --> D1["Full Core Source Code Disclosure / No Usage-Based License Fees / Reliable M/M Technical Support"]
 ```
 
 ### 1. Nuxt 3 SSR & Dynamic HTML Head Metadata Governance
@@ -48,14 +48,14 @@ graph LR
 - **Multi-Channel Social Metadata Preview**: Simulates share thumbnails and copy in real time for KakaoTalk, Facebook, and X (Twitter).
 - **Lottie & Multi-Format Media Streaming**: Reliably serves Lottie animation JSON, WebP, and multimedia assets via REST APIs (`/api/v1/cms/...`).
 
-### 2. Copywriter-SEO-Publisher Multi-Agent Swarm & AEO·GEO·SEO Optimization
-- **3-Stage Agent Swarm (`CmsSwarmWorkflowService`)**: A collaborative swarm of Copywriter (drafting) -> SEO/Reviewer (keyword, readability, and meta-tag review) -> Publisher (publishing and cache invalidation) autonomously produces high-quality content.
+### 2. Copywriter-SEO-Publisher Multi-Stage Collaboration Pipeline & AEO·GEO·SEO Optimization
+- **3-Stage Collaboration Pipeline (`CmsSwarmWorkflowService`)**: Chains Copywriter (drafting) -> SEO/Reviewer (keyword, readability, and meta-tag review) -> Publisher (publishing and cache invalidation) to produce consistent, publish-ready content.
 - **Automated Schema.org JSON-LD Generation**: The CMS automatically renders structured data scripts into the page header so search engines (SEO) and AI answer engines (AEO) can immediately parse them.
 - **Generative AI (GEO) Citation Standard**: Provides a Title–Summary–H1~H3 Hierarchy–Clear Source/Author/Verification Date structure to maximize citations in AI answers such as ChatGPT and Perplexity.
 
-### 3. Java Spring Boot 4.0 Framework & Zero License Fees
+### 3. Java Spring Boot 4.0 Standard Framework & Source-Code Internalization
 - **Full Disclosure of Java Standard Framework**: Transparently provides business Controller source code and the entire PostgreSQL 18.6 DDL, guaranteeing unrestricted extensibility for internal development teams.
-- **Zero Additional Solution License Fees**: The solution is included in the SI build cost, with no extra charges as traffic or user volume grows.
+- **No Recurring Per-Traffic or Per-Seat License Fees**: The standard framework is delivered within the build scope with no metered surcharges as traffic or user volume grows.
 - **Reliable Specialized Technical Support (M/M)**: Provides structured maintenance partnerships that continuously adapt to AI model updates and search algorithm changes.
 
 ---
@@ -91,4 +91,4 @@ Performs multilingual translation across English, Japanese, Chinese, German, Spa
 3. [On-Premise Closed-Network AI & PII Security (AI & Security)](/en/synccms/onpremise-ai-security) : On-premise LLM integration and personal data protection
 4. [Legacy System Integration & Rollback Governance (Governance)](/en/synccms/integration-governance) : E-approval / ERP integration and snapshot rollback
 5. [Headless REST API Reference (API Reference)](/en/synccms/api-reference) : `/api/v1/cms/...` REST API specifications and JSON schemas
-6. [Enterprise FAQ & Technical Whitepaper (FAQ)](/en/synccms/enterprise-faq) : Frequently asked questions and 1:1 architecture assessment requests
+6. [Enterprise FAQ & Technical Whitepaper (FAQ)](/en/synccms/enterprise-faq) : Frequently asked questions and enterprise technical evaluation guide

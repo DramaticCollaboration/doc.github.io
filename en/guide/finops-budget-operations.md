@@ -17,7 +17,7 @@ The SyncSeries FinOps module enables organizations to predict AI operating costs
 ```mermaid
 flowchart TD
     Request["User / Agent Task Request"] --> Cache{"Semantic Cache Hit?"}
-    Cache -- "Cache Hit" --> CachedResp["Zero Cost: Immediately Return Cached Response"]
+    Cache -- "Cache Hit" --> CachedResp["No External API Call: Return Cached Response"]
     Cache -- "Cache Miss" --> Quota{"Check Department Monthly Token Budget Remaining"}
     
     Quota -- "Remaining > 30% (Normal)" --> Normal["Invoke Designated Top-Performance Model"]
@@ -27,7 +27,7 @@ flowchart TD
 
 ---
 
-## 2. Three-Stage Budget Threshold Alerts and Control Policies
+## 2. Four-Stage Budget Threshold Alerts and Control Policies
 
 Depending on the consumption rate of the monthly budget configured per department (e.g., KRW 2M/month or 50M tokens/month), the following automated governance rules take effect:
 
@@ -45,8 +45,8 @@ Depending on the consumption rate of the monthly budget configured per departmen
 ### 1) Capability-Based 4-Tier Model Tiering
 Instead of processing every task with expensive commercial models, requests are automatically routed to the most cost-effective model based on task complexity:
 
-- **Tier 1 (Ultra-Lightweight / On-Premises)**: Simple intent classification, regex validation, named entity recognition -> *Zero invocation cost (uses internal GPUs)*.
-- **Tier 2 (Medium / Open Source)**: General Q&A, document summarization, simple SQL queries -> *Llama-3.1-8B, Llama-3.1-8B*.
+- **Tier 1 (Ultra-Lightweight / On-Premises)**: Simple intent classification, regex validation, named entity recognition -> *No external commercial API charges (uses internal GPU infrastructure)*.
+- **Tier 2 (Medium / Open Source)**: General Q&A, document summarization, simple SQL queries -> *Llama-3.1-8B, Qwen-2.5-14B*.
 - **Tier 3 (Large / High Performance)**: Complex business planning, architecture specification generation -> *Llama-3.3-70B, Claude 3.5 Haiku*.
 - **Tier 4 (Frontier Reasoning)**: Complex algorithm design, multi-agent deliberation and consensus -> *Claude 3.5 Sonnet, OpenAI-o3*.
 

@@ -88,7 +88,7 @@ Excluding the project management sections written by the Account Executive, rapi
 
 ### Step 3: Rapid Prototyping of Key Sales Demo Screens (PoC)
 To establish credibility over competitors during the client proposal presentation (PT), quickly build 1 to 2 high-interest core screens using our standard internal components.
-* Example: Implement a working version of *"the client-requested AI-based automated product recommendation and coupon application screen"* within half a day and provide a live demo URL.
+* Example: Implement a working prototype of *"the client-requested AI-based automated product recommendation and coupon application screen"* on a rapid turnaround and provide a live demo URL.
 
 ### Step 4: Objective Effort & Total Cost of Ownership (TCO) Integrated Estimation
 * **Feature-Level Effort (M/M)**: Calculate objective effort based on requirement complexity (High / Medium / Low).

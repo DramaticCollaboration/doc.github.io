@@ -53,13 +53,13 @@ flowchart TD
 
 ---
 
-## 4. Emergency Response & 1-Click Rollback Standard Operating Procedure (SOP)
+## 4. Emergency Response & Instant Compensating Rollback Standard Operating Procedure (SOP)
 
 If unexpected metric anomalies or business complaints arise immediately after an autonomous agent task is applied, administrators can restore the previous state immediately without waiting for engineering code fixes by following this three-step procedure:
 
 1. **Step 1 — Identify Execution History and Snapshot**:
    - In `SyncVerse` or the relevant domain agent (`SyncShop`, `SyncCMS`, `SyncBoot`) under **[Task Approvals > Execution Audit History]**, locate the most recently executed task ID and its auto-issued snapshot identifier (`SNP-YYYYMM-NNN`).
-2. **Step 2 — Trigger 1-Click Compensating Rollback**:
+2. **Step 2 — Trigger Instant Compensating Rollback**:
    - Click **[Restore Immediately to Previous Snapshot (Rollback)]** on the corresponding history card to execute the backend compensating transaction (`revert_data_state` or `ROLLBACK_PRICE`) and restore the pre-change data state within `1 second`.
 3. **Step 3 — Root Cause Analysis (RCA) and Guardrail Calibration**:
    - Review the `SyncInsight` RCA report to identify the root cause, and if necessary, elevate the tool's risk level or recalibrate constraint parameters (e.g., minimum guaranteed margin rate, maximum affected record count).

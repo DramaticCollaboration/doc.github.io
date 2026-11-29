@@ -3,14 +3,14 @@ title: SyncInsight MCP ツールリファレンス
 shortTitle: MCP ツールリファレンス
 category: 開発 & 連携
 sort: 5
-description: SyncInsight の意思決定インテリジェンスエンジンが外部およびコントロールタワー（SyncVerse）に提供する MCP ツールスキーマおよびパラメータ仕様
+description: SyncInsight の意思決定インテリジェンスエンジンが外部および中央オーケストレーター（SyncVerse）に提供する MCP ツールスキーマおよびパラメータ仕様
 ---
 
 # SyncInsight MCP ツールリファレンス
 
 ## 1. 概要
 
-SyncInsight は Model Context Protocol（MCP）を通じて、外部のコントロールタワー（SyncVerse）およびユーザープロンプトに対応する4つの主要分析ツールを標準 JSON-RPC インターフェースとして公開します。
+SyncInsight は Model Context Protocol（MCP）を通じて、外部の中央オーケストレーター（SyncVerse）およびユーザープロンプトに対応する4つの主要分析ツールを標準 JSON-RPC インターフェースとして公開します。
 
 ---
 

@@ -1,27 +1,27 @@
 ---
-title: "4-Tier Autonomous Agent Federation Architecture & A2A Communication"
+title: "Layered Multi-Agent Federation Architecture & A2A Communication"
 sidebarTitle: "System Architecture"
-description: "Detailed specification of SyncVerse's L1 (Domain Worker), L2 (Central Control Tower), and L3 (Enterprise Strategy) three-layer architecture and standard MCP-based Agent-to-Agent (A2A) communication mechanisms."
+description: "Detailed specification of SyncVerse's 3-Layer execution model (L1 Domain Workers, L2 Central Orchestrator, L3 Enterprise Strategy) atop the 4-Tier SyncSeries platform, along with standard MCP-based Agent-to-Agent (A2A) communication."
 head:
   - - meta
     - name: keywords
-      content: SyncVerse, Multi-Agent Architecture, 3-Layer, Swarm, A2A, MCP, JSON-RPC, AgentScope Java, Vue Flow, Distributed Orchestration
+      content: SyncVerse, Multi-Agent Architecture, 3-Layer, Orchestration, A2A, MCP, JSON-RPC, AgentScope Java, Vue Flow, Distributed Orchestration
   - - meta
     - property: og:title
-      content: "SyncVerse: 4-Tier Autonomous Agent Federation Architecture & A2A Communication"
+      content: "SyncVerse: Layered Multi-Agent Federation Architecture & A2A Communication"
   - - meta
     - property: og:description
       content: "Specification of the L1-L2-L3 three-layer agent architecture and standard MCP protocol-based autonomous operations"
 sort: 2
 ---
 
-# 4-Tier Autonomous Agent Federation Architecture & A2A Communication
+# Layered Multi-Agent Federation Architecture & A2A Communication
 
-To systematically operate complex enterprise systems, SyncVerse adopts a **4-Tier Autonomous Agent Federation Architecture** and a **standard MCP (Model Context Protocol)-based Agent-to-Agent (A2A) communication network**.
+Built on the **4-Tier SyncSeries platform** (including the Tier 4 shared foundation), SyncVerse coordinates complex enterprise workloads through a **3-Layer agent collaboration hierarchy (Layers 1–3)** and a **standard MCP (Model Context Protocol)-based Agent-to-Agent (A2A) communication network**.
 
 ---
 
-## 1. 4-Tier Autonomous Agent Federation Hierarchy
+## 1. 3-Layer Agent Collaboration Hierarchy (4-Tier Platform Execution Model)
 
 By cleanly separating responsibilities and permissions across tiers, the architecture prevents single points of failure (SPOF) while ensuring security and execution reliability.
 
@@ -31,9 +31,9 @@ flowchart TD
         SyncInsight["SyncInsight Agent (Business Intelligence & Decision-Making)"]
     end
 
-    subgraph L2 ["Layer 2: Central Control Tower (SyncVerse)"]
+    subgraph L2 ["Layer 2: Central Orchestrator (SyncVerse)"]
         Router["01 Intent Router Agent<br/>(Natural Language Intent Analysis)"]
-        Orchestrator["02 Swarm Orchestrator Agent<br/>(A2A Task Distribution)"]
+        Orchestrator["02 Multi-Agent Orchestrator<br/>(A2A Task Distribution)"]
         Dispatcher["03 Coding Dispatcher Agent<br/>(SDK Coding Control)"]
         SelfHeal["04 Self-Healing Supervisor<br/>(Log Analysis & Remediation)"]
         FinOps["05 FinOps Gateway Agent<br/>(Cost & Model Optimization)"]
@@ -66,10 +66,10 @@ flowchart TD
 
 1. **Layer 3: Enterprise Governance & Strategic Decision-Making (Strategic Layer)**
    - **Primary Agent**: `SyncInsight Agent`
-   - **Role**: Analyzes enterprise-wide business metrics, traffic shifts, and marketing data to deliver high-level operational strategies and action plans to the Layer 2 Control Tower.
+   - **Role**: Analyzes enterprise-wide business metrics, traffic shifts, and marketing data to deliver high-level operational strategies and action plans to the Layer 2 Central Orchestrator.
 
-2. **Layer 2: Central Control Tower & Orchestration (Control Tower Layer - SyncVerse)**
-   - **Primary Agents**: `Intent Router`, `Swarm Orchestrator`, `Coding Dispatcher`, `Self-Healing Supervisor`, `FinOps Gateway`
+2. **Layer 2: Central Orchestrator & Unified Control (Orchestration Layer - SyncVerse)**
+   - **Primary Agents**: `Intent Router`, `Task Orchestrator`, `Coding Dispatcher`, `Self-Healing Supervisor`, `FinOps Gateway`
    - **Role**: Translates natural language requirements into concrete system action plans, coordinates dependencies as well as sequential/parallel execution across domain worker agents, and manages transactions and costs.
 
 3. **Layer 1: Domain-Specific Worker Agents (Domain Worker Layer)**
@@ -157,14 +157,14 @@ SyncVerse adopts the following technology stack to support high-volume enterpris
 | :--- | :--- | :--- |
 | **Backend Core** | Java 25, Spring Boot 4.0 | Enterprise runtime, Virtual Threads, transaction management |
 | **AI Framework** | **AgentScope Java** (`io.agentscope:agentscope-harness`) | Enterprise standard AI framework, multi-agent MsgHub collaboration, ReActAgent autonomous tool execution |
-| **Frontend UI** | Vue 3, TypeScript, Vite, **Vue Flow** | Node-edge topology visualization, control tower dashboard |
+| **Frontend UI** | Vue 3, TypeScript, Vite, **Vue Flow** | Node-edge topology visualization, orchestration dashboard |
 | **State & Cache** | Redis 7.x (Cluster) | Real-time agent state sharing, semantic caching, distributed locking |
 | **Database** | PostgreSQL 18.6 (`pgvector`) | RDBMS data consistency, JSONB audit logs, vector embedding persistence |
 | **Infrastructure** | Docker, Kubernetes, GitHub Actions | Containerized isolated execution, CI/CD deployment pipelines |
 
 ---
 
-## 4. Role Separation Between Admin Server and MCP Server (Guaranteed 0ms Startup Delay)
+## 4. Role Separation Between Admin Server and MCP Server (Non-Blocking Asynchronous Startup)
 
 Every subproject under SyncSeries strictly separates the responsibilities of its Admin server (serving management UIs) and its MCP server (providing agent collaboration tools).
 
@@ -182,15 +182,15 @@ graph TD
         Timeout["3s Connect/Read Timeout"]
     end
 
-    subgraph CenterTower ["SyncVerse Central Control Tower"]
+    subgraph CenterTower ["SyncVerse Central Orchestrator"]
         RegEndpoint["POST /api/v1/verse/agents/register"]
     end
 
-    AsyncReg -.->|0ms startup delay guaranteed even when offline| RegEndpoint
+    AsyncReg -.->|No startup blocking even when offline| RegEndpoint
 ```
 
 1. **Preemptive Isolation of Admin Server from SyncVerse Dependencies**:
-   * Each service's Admin server focuses exclusively on UI rendering and business REST APIs, preventing unnecessary Control Tower registration attempts via `self-registration.enabled: false`.
+   * Each service's Admin server focuses exclusively on UI rendering and business REST APIs, preventing unnecessary orchestrator registration attempts via `self-registration.enabled: false`.
 2. **Asynchronous MCP Server Self-Registration and Timeout**:
    * On MCP server startup, `AgentSelfRegistrationClient` performs registration asynchronously on a background thread via `CompletableFuture.runAsync`.
-   * Enforcing a 3-second connect/read timeout based on `SimpleClientHttpRequestFactory` ensures the main process never blocks and starts immediately with 0ms delay even if the SyncVerse Control Tower is down or not yet running.
+   * Enforcing a 3-second connect/read timeout based on `SimpleClientHttpRequestFactory` ensures the main process starts independently without blocking even if the SyncVerse Central Orchestrator is down or not yet running.

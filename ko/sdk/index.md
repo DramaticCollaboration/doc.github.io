@@ -38,7 +38,7 @@ flowchart LR
 
 ---
 
-## 2. 5분 퀵스타트 (Java / Spring Boot)
+## 2. 빠른 시작 가이드 (Java / Spring Boot)
 
 Spring Boot 4.0 환경에서 최소한의 설정으로 동작 가능한 첫 번째 AI 에이전트를 구성하는 표준 절차입니다.
 

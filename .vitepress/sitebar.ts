@@ -507,7 +507,7 @@ const DEFAULT_SIDEBAR_SHORT_TITLES: Record<string, Record<string, LocalizedLabel
     quickstart: { ko: '빠른 시작', en: 'Quickstart', ja: 'クイックスタート' },
     'deep-research': { ko: '딥 리서치', en: 'Deep Research', ja: 'ディープリサーチ' },
     'nl2sql-and-data': { ko: 'NL2SQL 데이터 분석', en: 'NL2SQL Data Analytics', ja: 'NL2SQLデータ分析' },
-    'roundtable-debate': { ko: '라운드테이블 토론', en: 'Roundtable Debate', ja: 'ラウンドテーブル討論' },
+    'roundtable-debate': { ko: '다관점 교차 검증', en: 'Cross-Verification', ja: '多視点クロス検証' },
     'mcp-tool-reference': { ko: 'MCP 도구 레퍼런스', en: 'MCP Tool Reference', ja: 'MCPツールリファレンス' },
     'action-approval': { ko: '실행 승인 (HITL)', en: 'Action Approval (HITL)', ja: '実行承認 (HITL)' },
     'finops-and-security': { ko: 'FinOps & 보안', en: 'FinOps & Security', ja: 'FinOps・セキュリティ' },

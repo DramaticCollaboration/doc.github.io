@@ -63,7 +63,7 @@ graph LR
 4. **자율 상거래 에이전트 및 MCP 연동 (Commerce Agent & MCP)**:
    * `shop_batch_price_update` 기반 실시간 DB 다이내믹 프라이싱 및 스냅샷 원복.
    * `manage_product_catalog`, `manage_orders`를 통한 재고 및 주문 상태 자율 제어.
-   * AgentScope Java 기반 에이전트 스웜 및 SyncVerse 중앙 관제탑과의 A2A 협업.
+   * AgentScope Java 기반 3단계 협업 에이전트 파이프라인 및 SyncVerse 중앙 오케스트레이터와의 A2A 협업.
 
 ---
 
@@ -95,8 +95,8 @@ graph LR
 
 ![SyncShop OMS 주문 및 물류 관제](/images/screenshots/sync-shop/screen_03.png)
 
-### 4. 타임세일·타깃 쿠폰 프로모션 및 가격 스냅샷 1-Click 복원
-시간대별 한정 수량 타임세일과 조건부 쿠폰 캠페인을 운영하고, 가격 일괄 조정 전후의 스냅샷을 비교하여 1-Click으로 즉시 원복합니다.
+### 4. 타임세일·타깃 쿠폰 프로모션 및 가격 스냅샷 즉시 복원
+시간대별 한정 수량 타임세일과 조건부 쿠폰 캠페인을 운영하고, 가격 일괄 조정 전후의 스냅샷을 비교하여 이전 가격으로 즉시 원복합니다.
 
 ![SyncShop SMS 타임세일 및 프로모션 관리](/images/screenshots/sync-shop/screen_04.png)
 
@@ -104,7 +104,7 @@ graph LR
 
 ## 주요 문서 바로가기
 
-* [시스템 아키텍처 및 에이전트 스웜](/syncshop/architecture)
+* [시스템 아키텍처 및 협업 에이전트 파이프라인](/syncshop/architecture)
 * [상품 및 주문 물류 운영](/syncshop/catalog-and-order)
 * [프로모션, 쿠폰 및 기획전](/syncshop/promotion-and-marketing)
 * [MCP 도구 및 A2A 오케스트레이션](/syncshop/mcp-and-agent)

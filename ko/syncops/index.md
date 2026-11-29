@@ -42,7 +42,7 @@ sort: 1
 | **인력 배정 및 가동률** | 스프레드시트 수기 관리로 인력 중복 배정(>1.0 M/M) 및 유휴(Bench) 인력 파악 지연 | **KOSA 기술등급 자동 산정 및 월별 M/M 가동률 히트맵 매트릭스**와 `pgvector` 기반 최적 대체 인력 AI 추천 |
 | **보증보험 및 하도급법** | 입찰·계약·선급금·하자 보증보험 갱신일 및 하도급 15일/60일 지급기일 수동 관리로 법적 페널티 위험 | **4대 보증보험 만기 D-Day 알림** 및 **하도급 대금 법정 지급기일·지연이자(연 15.5%) 자동 계산기**로 법무 리스크 사전 차단 |
 | **R&D 연구노트 증빙** | 국책 과제 및 기업부설연구소 세액공제용 연구노트를 수기 작성하여 사후 감사 대응 취약 | **SHA-256 해시 시점인증 전자연구노트** 및 Git 커밋 해시 자동 매핑으로 조특법 제10조 R&D 세액공제 요건 충족 |
-| **담당자 퇴사·인수인계** | PM·영업 담당자 퇴사 시 고객사 키맨(Key-man) 연락처 및 구두 협의 이력 유실 | **원클릭 인수인계 센터** 및 AI 인수인계 요약 브리핑(`HandoverBriefing`)으로 고객사 업무 연속성 안정적으로 지원 |
+| **담당자 퇴사·인수인계** | PM·영업 담당자 퇴사 시 고객사 키맨(Key-man) 연락처 및 구두 협의 이력 유실 | **일괄 인수인계 센터** 및 AI 인수인계 요약 브리핑(`HandoverBriefing`)으로 고객사 업무 연속성 유지 |
 
 ---
 
@@ -74,7 +74,7 @@ flowchart TB
 ### 2.2 사업·계약 관리 (`/contract/list`, `/contract/clients`, `/contract/vendors`, `/contract/compliance-alerts`)
 - **원·하도급 통합 계약 및 차수별 변경계약(Addendum)**: 단독수주 및 공동수급(공동이행·분담이행) 지분율, 과업변경(CR) 연계 변경계약 이력을 체계적으로 관리합니다.
 - **4대 이행보증보험 통합 추적**: 서울보증보험(SGI)·소프트웨어공제조합의 입찰(`BID`), 계약이행(`PERFORMANCE`), 선급금(`ADVANCE`), 하자보수(`DEFECT`) 보증증권 만기일과 보험료 직접경비를 추적합니다.
-- **고객사·협력사 키맨 CRM 및 원클릭 인수인계**: 발주처·협력사 담당자 연락처, 협의 이력, 대외 공문 수발신 직인 PDF를 관리하며 인사이동 시 단일 트랜잭션으로 후임자에게 일괄 승계합니다.
+- **고객사·협력사 키맨 CRM 및 일괄 인수인계**: 발주처·협력사 담당자 연락처, 협의 이력, 대외 공문 수발신 직인 PDF를 관리하며 인사이동 시 단일 트랜잭션으로 후임자에게 일괄 승계합니다.
 
 ### 2.3 프로젝트 수행 및 손익 시뮬레이션 (`/project/list`, `/project/profit-simulator`, `/project/timesheet-approval`)
 - **주간 타임시트 및 공수 승인**: 주간 실제 투입 공수(M/M)를 고객사 SI 원가(`CLIENT_SI`)와 코어 R&D 자산화(`CORE_RD`)로 구분 집계합니다.
@@ -102,8 +102,8 @@ sequenceDiagram
     autonumber
     actor PMO as PMO / 사업관리자
     participant Ops as SyncOps 코어 서버
-    participant Swarm as SyncOps AI 에이전트 스웜
-    participant Verse as SyncVerse 중앙 관제탑
+    participant Swarm as SyncOps AI 협업 에이전트
+    participant Verse as SyncVerse 중앙 오케스트레이터
 
     PMO->>Ops: 1단계: 수주 프로젝트 등록 및 4대 보증보험·원하도급 계약 연계
     PMO->>Ops: 2단계: KOSA 등급별 인력 M/M 배정 및 듀얼단가 손익 시뮬레이션
@@ -141,5 +141,5 @@ KOSA 소프트웨어 기술자 등급별 프로젝트 투입 일정(간트차트
 
 ## 4. 공식 기술 문서 목차
 
-- **[시스템 아키텍처 및 DB 스키마](./architecture)**: AgentScope Java 4대 내부 에이전트 스웜, 듀얼단가 손익 엔진, PostgreSQL 18.6 도메인 스키마(`ops_*`) 상세 명세
+- **[시스템 아키텍처 및 DB 스키마](./architecture)**: AgentScope Java 4대 내부 협업 에이전트 파이프라인, 듀얼단가 손익 엔진, PostgreSQL 18.6 도메인 스키마(`ops_*`) 상세 명세
 - **[MCP 도구 및 REST API 레퍼런스](./mcp-tools)**: `ops_analyze_project_profitability`, `ops_check_allocation_overload`, `ops_audit_subcontract_payment`, `ops_verify_rnd_note_hash` 도구 규격 및 `/api/v1/ops/...` API 가이드

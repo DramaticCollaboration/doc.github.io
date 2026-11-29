@@ -136,7 +136,7 @@ public class PiiMaskingInterceptor {
 
 ## 3. Fair Labeling and Advertising Act & Corporate Glossary Validation
 
-- **Legal Risk Term Detection**: Generates verification flags whenever terms requiring substantiation—such as `first`, `best`, `reliably supported`, `unconditional`, or `100% free`—are entered.
+- **Legal Risk Term Detection**: Generates verification flags whenever terms requiring substantiation—such as `first`, `best`, `100% guaranteed`, `unconditional`, or `100% free`—are entered.
 - **Enterprise Standard Glossary Injection**: Automatically injects official brand names, spacing rules, and forbidden-term rulesets into the AI System Prompt to maintain a consistent tone and manner.
 
 ---

@@ -3,14 +3,14 @@ title: SyncInsight MCP Tool Reference
 shortTitle: MCP Tool Reference
 category: "Development & Integration"
 sort: 5
-description: MCP tool schemas and parameter specifications exposed by the SyncInsight decision intelligence engine to external clients and the control tower (SyncVerse)
+description: MCP tool schemas and parameter specifications exposed by the SyncInsight decision intelligence engine to external clients and the central orchestrator (SyncVerse)
 ---
 
 # SyncInsight MCP Tool Reference
 
 ## 1. Overview
 
-SyncInsight exposes four core analytical tools corresponding to the external control tower (SyncVerse) and user prompts through a standard JSON-RPC interface via the Model Context Protocol (MCP).
+SyncInsight exposes four core analytical tools corresponding to the external central orchestrator (SyncVerse) and user prompts through a standard JSON-RPC interface via the Model Context Protocol (MCP).
 
 ---
 

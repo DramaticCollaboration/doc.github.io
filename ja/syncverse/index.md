@@ -25,7 +25,7 @@ sort: 1
 
 > **非開発者・導入検討のご案内**: 分かりやすい製品紹介は [SyncVerse 製品ホームページ (empasy.io)](https://empasy.io/ja/solutions/sync-verse.html){target="_blank" rel="noopener"} で、インストール不要の画面体験は [統合デモポータル](https://demo.empasy.io/ja/products/sync-verse/#demo){target="_blank" rel="noopener"} でご利用いただけます。紹介資料・提案書 PDF は [提案書資料室](/ja/proposals/) からダウンロードできます。
 
-**SyncVerse** は、個別に動作する分散ドメインソリューションを標準インターフェースで接続し、要件整理、タスク配分、品質検証の照会、段階別の決裁承認を統合管理する **中央オーケストレーションプラットフォーム (Control Tower)** です。
+**SyncVerse** は、個別に動作する分散ドメインソリューションを標準インターフェースで接続し、要件整理、タスク配分、品質検証の照会、段階別の決裁承認を統合管理する **中央オーケストレーションおよび統合制御プラットフォーム**です。
 
 SyncVerse 中央オーケストレーターは、下位ドメインモジュール (`SyncWatch`, `SyncAPIM`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncLLM`, `SyncInsight`, `SyncETA`, `SyncCrawl`) と標準 **[MCP](/ja/glossary/#mcp)** および **[A2A](/ja/glossary/#a2a)** プロトコルで通信します。また、[`SyncWatch`](/ja/syncwatch/) から受信した `VerseAuditPack` (SCA 依存関係・SAST コード・DAST 点検ルールパック) をベースにリポジトリの脆弱性を点検し、パッチ PR のドラフトを生成します。
 
@@ -36,16 +36,16 @@ flowchart TB
         H2["Multi-Party HITL 決裁承認 / 却下"]
     end
 
-    subgraph SyncVerse["SyncVerse Control Tower (中央制御エンジン)"]
+    subgraph SyncVerse["SyncVerse 中央オーケストレーター (中央制御エンジン)"]
         IR["Intent Router Agent<br/>(インテント分析およびルーティング)"]
-        SO["Swarm Orchestrator Agent<br/>(A2A エージェントタスク調整)"]
+        SO["Multi-Agent Orchestrator<br/>(A2A エージェントタスク調整)"]
         SS["5-Step Spec Studio<br/>(要件・設計・計画・逆同期)"]
         SH["Self-Healing Supervisor<br/>(ログ分析および自己修復)"]
     end
 
     subgraph Workers["Domain Worker Agents / Coding SDK"]
         W1["SyncBoot / SyncOps Agent<br/>(バックエンドインフラ / SI 損益管制)"]
-        W2["SyncCMS / SyncShop Agent<br/>(コンテンツ / コマース Swarm)"]
+        W2["SyncCMS / SyncShop Agent<br/>(コンテンツ / コマース パイプライン)"]
         W3["SyncETA / Audit Agent<br/>(自動 QA / SEO・AEO 監査)"]
         W4["SyncSDK Coding SPI<br/>(マルチコーディングエンジンアダプタールーティング)"]
     end
@@ -111,16 +111,16 @@ SyncVerse は、企業の重要なビジネス資産を保護するために、�
 - **プライベート AI セキュリティ環境**: 社内ネットワークから外部へ持ち出してはならない機密データ向けに、オンプレミス (On-Premise) およびプライベートクラウド (VPC) 環境に対応
 - **Multi-Party HITL 安全ゲート**: DDL 変更、権限変更、本番デプロイなどの重要作業は多者間承認ルートを経由するようポリシー化
 - **実サービス直接連携 (Zero-Mock)**: ハードコードされたダミーロジックなしで、実際の PostgreSQL 18.6 データベースおよびバックエンドサービスと 100% 直接連携
-- **全社監査証跡 (Audit Trail) & KMS**: 作業指示者、承認履歴、エージェントのツール呼び出し履歴を全数記録し、AES-256 マスターキーのワンクリックローテーションに対応
+- **全社監査証跡 (Audit Trail) & KMS**: 作業指示者、承認履歴、エージェントのツール呼び出し履歴を全数記録し、AES-256 マスターキーの即時ローテーションに対応
 
 ---
 
 ## 実稼働画面および主要ワークフロー
 
-### 1. 統合コマンドセンターおよびエージェントトポロジ管制
+### 1. 統合運用コンソールおよびエージェントトポロジ監視
 自然言語のビジネス命令を受け取り、下位ドメインエージェント (`SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncAPIM`, `SyncWatch` など) へインテントをルーティングし、リアルタイムの A2A 協調状態を管制します。
 
-![SyncVerse 統合コマンドセンターおよびエージェントトポロジ管制](/images/screenshots/sync-verse/screen_01.png)
+![SyncVerse 統合運用コンソールおよびエージェントトポロジ監視](/images/screenshots/sync-verse/screen_01.png)
 
 ### 2. 全社エージェント自律作業および品質検証パイプライン管制
 ドメインエージェントに委任された自律作業一覧、AI アーキタイプ (逆質問・Spec 合意、ノーコード・スナップショット、視覚回帰・自己修復など)、品質検証パイプラインの進捗率およびステータスを単一画面で追跡します。
@@ -133,6 +133,6 @@ SyncVerse は、企業の重要なビジネス資産を保護するために、�
 ![SyncVerse サイト品質およびセキュリティ監査](/images/screenshots/sync-verse/screen_03.png)
 
 ### 4. 多者間承認決裁およびスナップショットロールバックセンター
-高リスクの DDL 変更、ソースコードパッチ PR、本番デプロイ作業について、変更前後の Diff と影響度を確認し、多者間決裁承認またはワンクリックスナップショットロールバックを実行します。
+高リスクの DDL 変更、ソースコードパッチ PR、本番デプロイ作業について、変更前後の Diff と影響度を確認し、多者間決裁承認またはスナップショット即時ロールバックを実行します。
 
 ![SyncVerse 多者間 HITL 決裁承認およびロールバックセンター](/images/screenshots/sync-verse/screen_04.png)

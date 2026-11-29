@@ -26,7 +26,7 @@ sort: 1
 > **Guide for Non-Developers & Evaluation Teams**: Visit the [SyncAPIM Product Homepage (empasy.io)](https://empasy.io/en/solutions/sync-apim.html){target="_blank" rel="noopener"} for an accessible product overview, explore the zero-install interactive UI at the [Unified Demo Portal](https://demo.empasy.io/en/products/sync-apim/#demo){target="_blank" rel="noopener"}, or download brochures and proposal PDFs from the [Proposals Archive](/en/proposals/).
 
 > [!IMPORTANT]
-> **SyncSeries 4-Tier API Security & Control Agent (`SYNC_APIM`)**: `SyncAPIM` collects all API traffic flowing in front of microservices and legacy WAS servers in real time to autonomously execute **lexical token grammar fingerprinting (`SqlXssLexicalTokenizer`)**, **real-time attack pattern detection & pinpoint virtual patching integrated with `SyncWatch` (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **kernel eBPF blocking**, **automatic cataloging of unregistered shadow APIs**, **OpenAPI 3.0.1 specification drift diagnostics**, and **dynamic masking across 8 personal/financial PII categories**.
+> **SyncSeries 4-Tier API Security & Control Agent (`SYNC_APIM`)**: `SyncAPIM` collects all API traffic flowing in front of microservices and legacy WAS servers in real time to autonomously execute **lexical token grammar fingerprinting (`SqlXssLexicalTokenizer`)**, **real-time attack pattern detection & targeted endpoint virtual patching integrated with `SyncWatch` (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **kernel eBPF blocking**, **automatic cataloging of unregistered shadow APIs**, **OpenAPI 3.0.1 specification drift diagnostics**, and **dynamic masking across 8 personal/financial PII categories**.
 
 ## 1. Core Architecture and Technical Standards
 
@@ -44,7 +44,7 @@ sort: 1
 
 ### 2.1 API Monitoring (`perm-apim-000`)
 1. **Host Control (`/waf/host`)**: Registers protected API gateway, WAS, and web server host inventories and monitors collection agent connection status
-2. **API Catalog (`/waf/endpoint`)**: Automatically discovers API endpoints from live packet traffic, calculates risk scores, and enforces one-click instant blocking
+2. **API Catalog (`/waf/endpoint`)**: Automatically discovers API endpoints from live packet traffic, calculates risk scores, and enforces instant blocking
 3. **API Spec Diagnostics (`/waf/api_test`)**: Evaluates live request/response schema mismatches (Contract Drift) against OpenAPI 3.0.1 specs and identifies unauthorized shadow APIs
 4. **Traffic Statistics (`/waf/api_statistics`)**: Provides per-endpoint time-series call volumes, top-called host distributions, and Excel export/import
 5. **Collection Agents (`/waf/agent`)**: Issues SHA-256 authentication keys for per-domain traffic collection agents and manages target host mappings
@@ -65,7 +65,7 @@ Monitor real-time API traffic trends, threat blocking status, and newly discover
 ![SyncAPIM API Security Control Unified Dashboard](/images/screenshots/sync-apim/screen_01.png)
 
 ### 2. Live-Traffic API Endpoint Catalog and Shadow API Detection
-Automatically infer HTTP methods, URI patterns, and request/response payload schemas from live traffic packets to identify unregistered shadow APIs and apply one-click blocking policies.
+Automatically infer HTTP methods, URI patterns, and request/response payload schemas from live traffic packets to identify unregistered shadow APIs and apply instant blocking policies.
 
 ![SyncAPIM API Endpoint Catalog and Shadow API Management](/images/screenshots/sync-apim/screen_02.png)
 
@@ -87,5 +87,5 @@ Control real-time masking rules for 8 personal and financial PII categories—in
 | :--- | :--- | :--- |
 | **4-JVM Architecture & DB Design** | 4 independent JVM process isolation architecture, Redis Stream pipeline, and detailed specification of 17 PostgreSQL 18.6 domain tables | [View Architecture →](/en/syncapim/architecture) |
 | **WAF Threat Detection & PII Masking** | Shadow API detection, OpenAPI 3.0.1 Contract Drift comparison audits, 6 attack detection rules, and 8 PII masking policies | [View Security Governance →](/en/syncapim/waf-and-pii-governance) |
-| **MCP Tools & REST API** | 6 MCP tools integrated with the `SyncVerse` control tower (e.g., `apim_discover_shadow_apis`) and `/api/v1/apim` REST API reference | [View MCP & API →](/en/syncapim/mcp-tools) |
+| **MCP Tools & REST API** | 6 MCP tools integrated with the `SyncVerse` central orchestrator (e.g., `apim_discover_shadow_apis`) and `/api/v1/apim` REST API reference | [View MCP & API →](/en/syncapim/mcp-tools) |
 | **Adoption FAQ** | Frequently asked questions on air-gapped on-premises deployment, 4-JVM performance isolation, and OpenSearch-replacement architecture | [View FAQ →](/en/syncapim/enterprise-faq) |

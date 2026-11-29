@@ -4,13 +4,13 @@ description: Practical guide to Scrumban stage-by-stage activities across sprint
 head:
   - - meta
     - name: keywords
-      content: Scrumban, Scrumban introduction, Scrumban concept, what is Scrumban, Scrum vs Kanban, agile methodology, agile framework, Kanban methodology, Scrum methodology, Scrumban process, Scrumban operations guide, Scrumban board, WIP limit, workflow management, how to use Kanban board, Scrumban benefits, Scrumban characteristics, Scrumban impact, Scrumban use cases, Scrumban adoption benefits, Scrumban Jira setup, Scrumban board template, Scrumban tool, Scrumban collaboration tool, Scrumban workflow, agile project management, work efficiency methodology, iterative task management, bottleneck resolution
+      content: Scrumban, stage-by-stage activities, Backlog, Ready, Doing, Review, Testing, Done, WIP limit, cycle time, agile workflow
   - - meta
     - property: og:title
-      content: Scrumban
+      content: Scrumban Stage-by-Stage Activities
   - - meta
     - property: og:description
-      content: Scrumban is a hybrid agile methodology that combines Scrum's iterative structure with Kanban's flow management and WIP limits to manage work flexibly and efficiently.
+      content: Practical guide to Scrumban stage-by-stage activities across sprint planning, development, review, and retrospective phases with role deliverables.
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -103,10 +103,3 @@ sort: 400
 | Review | Review wait time | Balance quality and delivery speed |
 | Testing | Defect rate, rework rate | Measure QA efficiency |
 | Done | Cycle time, throughput | Improve predictability |
-
----
-
-Organizing workflows this way clarifies **what a team adopting Scrumban needs to do at each stage**,
-while also enabling **metric-driven continuous improvement**.
-
----

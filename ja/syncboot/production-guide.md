@@ -16,7 +16,7 @@ SyncBoot のプロダクション環境運用に向けたコンテナデプロ�
 
 | 項目 | 数値および内容 | 備考 |
 | :--- | :--- | :--- |
-| **ドメイン CRUD API & UI コード生成** | 約 3 分前後（ワンクリック生成） | Controller、Service、Mapper、Vue UI を一括生成 |
+| **ドメイン CRUD API & UI コード生成** | 単一コマンドによる一括生成 | Controller、Service、Mapper、Vue UI を一括生成 |
 | **単一インスタンス参照 Throughput** | 8,000+ TPS（HikariCP + Redis キャッシュ適用時） | テスト環境基準（8 Core、16GB RAM） |
 | **平均レスポンス遅延時間 (P99 Latency)** | 12ms 以下 | Redis キャッシュヒット基準 |
 | **分散サーバーログ収集および確認** | 1 分以内 | MCP ツールベースのログ参照 |

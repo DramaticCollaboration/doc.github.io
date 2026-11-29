@@ -42,7 +42,7 @@ SyncSeries patent specifications are uniformly structured with independent claim
 | **System Independent Claim**<br>(Hardware System) | Coupled architecture of physical processors, memory, interface controllers, and pipeline computing units | Countering infringement in on-premises hardware server deployments and appliance form factors |
 | **Method Independent Claim**<br>(Method Pipeline) | Time-series processing steps from data ingestion, feature vector normalization, state transitions, to fallback execution | Countering infringement at the system operation process and data pipeline level |
 | **Storage Medium Independent Claim**<br>(CRM) | Instruction sequences stored on a computer-readable non-transitory recording medium | Asserting direct infringement against packaged software and firmware distribution |
-| **Computer Program Independent Claim**<br>(Direct Program) | The program itself transmitted or downloaded over a telecommunications network | Directly attacking infringement via cloud API services (SaaS) and online container image distribution |
+| **Computer Program Independent Claim**<br>(Direct Program) | The program itself transmitted or downloaded over a telecommunications network | Establishing direct enforcement grounds against infringement via cloud API services (SaaS) and online container image distribution |
 
 ---
 

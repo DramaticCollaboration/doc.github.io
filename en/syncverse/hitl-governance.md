@@ -27,7 +27,7 @@ graph TD
     Gov --> V4["4. Schema Management (/governance/database)"]
     Gov --> V5["5. Code Quality Audit (/governance/code-quality)"]
 
-    V1 -.-> D1["Multi-Approval Chain, 1-Click Approve/Reject, Feedback Prompt"]
+    V1 -.-> D1["Multi-Approval Chain, Instant Approve/Reject, Feedback Prompt"]
     V2 -.-> D2["Formalize Natural Language Requirements, Finalize Functional/UI Specs"]
     V3 -.-> D3["Git Working Branch Tracking, Side-by-Side Diff Viewer"]
     V4 -.-> D4["DDL Migration Pre-Validation, Block Destructive Changes"]
@@ -71,4 +71,4 @@ graph TD
 
 * **Two-Factor Authentication for Production Deployment**: Passing 2FA/OTP verification is mandatory when triggering a production deployment pipeline.
 * **Preemptive Blocking of Destructive DDL**: Immediately halts execution whenever destructive SQL patterns that could cause data loss are detected.
-* **Enterprise Emergency Kill-Switch**: Safely halts (Safe Halt) all running agents and isolates connections with a single click when anomalous transactions are detected.
+* **Enterprise Emergency Kill-Switch**: Immediately and safely halts (Safe Halt) all running agents and isolates connections when anomalous transactions are detected.

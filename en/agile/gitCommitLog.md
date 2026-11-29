@@ -7,10 +7,10 @@ head:
       content: git commit, git commit message, git commit rules, git commit convention, commit message guide, commit convention, git collaboration, git branching strategy, feat, fix, refactor
   - - meta
     - property: og:title
-      content: Commit Messages
+      content: Git Commit Message Guide
   - - meta
     - property: og:description
-      content: git commit, git commit message, git commit rules, git commit convention, commit message guide, commit convention, git collaboration, git branching strategy, feat, fix, refactor
+      content: "Standard guide to writing effective Git commit messages. Covers Conventional Commits types such as feat, fix, and refactor, subject and body guidelines, and practical examples."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -20,9 +20,9 @@ head:
 sort: 5000
 ---
 
-## Writing Git Commit Messages
+# Git Commit Message Guide
 
-## Summary (TL;DR)
+## Summary
 
 - **Format**: `<type>(scope): <subject>`
 - **Subject**: Imperative mood, **50 characters or fewer**, no trailing period
@@ -133,7 +133,7 @@ Existing duplicate records must be cleaned up using the migration script.
 
 ## 6) Contextual Examples
 
-**Adding a Feature**
+### Adding a Feature
 
 ```
 feat(search): add recommended keywords API
@@ -144,7 +144,7 @@ Enabled only for A/B test group B and scheduled for evaluation after two weeks.
 Closes #410
 ```
 
-**Bug Fix**
+### Bug Fix
 
 ```
 fix(cart): prevent duplicate discount code application
@@ -155,7 +155,7 @@ applied twice in specific checkout scenarios.
 Fixes #612
 ```
 
-**Refactoring**
+### Refactoring
 
 ```
 refactor(core): reduce module coupling via dependency injection
@@ -164,7 +164,7 @@ Replaced global singleton access with a DI container.
 Introduced interfaces to improve testability and extensibility.
 ```
 
-**Documentation**
+### Documentation
 
 ```
 docs(readme): clarify local development setup steps
@@ -172,7 +172,7 @@ docs(readme): clarify local development setup steps
 Added Node version requirements and documentation for the .env sample file.
 ```
 
-**Configuration / Dependencies**
+### Configuration / Dependencies
 
 ```
 chore(deps): upgrade lodash to 4.17.21 for security fix
@@ -230,7 +230,7 @@ Refs #702
 }
 ```
 
-Setup:
+Installation and Setup:
 
 ```bash
 npx husky add .husky/commit-msg 'npx --no -- commitlint --edit "$1"'

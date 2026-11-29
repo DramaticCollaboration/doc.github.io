@@ -1,7 +1,7 @@
 ---
 title: "SyncAPIM MCP Tools and REST API Reference"
 sidebarTitle: "MCP Tools & REST API"
-description: "Specification of the 6 standard MCP tools (including apim_discover_shadow_apis) and /api/v1/apim REST APIs provided by SyncAPIM to the SyncVerse central control tower and external agents."
+description: "Specification of the 6 standard MCP tools (including apim_discover_shadow_apis) and /api/v1/apim REST APIs provided by SyncAPIM to the SyncVerse central orchestrator and external agents."
 head:
   - - meta
     - name: keywords
@@ -38,7 +38,7 @@ In accordance with the enterprise-wide single Canonical URL standard, `SyncAPIM`
 
 ## 1. Standard MCP Tools Specification (`/api/v1/apim/mcp`)
 
-The `SyncVerse` central control tower, `SyncETA` QA agent, and `SyncInsight` analytics agent autonomously invoke `SyncAPIM`'s 6 core security and governance tools via the JSON-RPC 2.0-based MCP endpoints (`POST /api/v1/apim/mcp`, `GET /api/v1/apim/mcp/sse`).
+The `SyncVerse` central orchestrator, `SyncETA` QA agent, and `SyncInsight` analytics agent autonomously invoke `SyncAPIM`'s 6 core security and governance tools via the JSON-RPC 2.0-based MCP endpoints (`POST /api/v1/apim/mcp`, `GET /api/v1/apim/mcp/sse`).
 
 ### 1.1 `apim_discover_shadow_apis`
 Detects unregistered (Shadow) API endpoints, duplicate paths, and high-risk (`risk_score >= minRiskScore`) APIs.
@@ -110,7 +110,7 @@ Extracts the OpenAPI 3.0.1 JSON specification automatically inferred from live t
 Receives runtime attack pattern defense packs (`ApimDefensePack`) compiled and sandbox-verified by [`SyncWatch`](/en/syncwatch/), and applies them with zero-downtime hot-swapping to the `SqlXssLexicalTokenizer` fingerprint matcher and `SandboxedDefenseEvaluator`.
 
 ### 1.7 `agent_execute_task`
-Autonomously executes natural-language security audit and blocking tasks delegated by the `SyncVerse` control tower using the `AgentScope Java` `ReActAgent` loop.
+Autonomously executes natural-language security audit and blocking tasks delegated by the `SyncVerse` central orchestrator using the `AgentScope Java` `ReActAgent` loop.
 
 ---
 

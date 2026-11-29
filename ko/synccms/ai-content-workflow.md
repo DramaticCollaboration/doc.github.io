@@ -3,16 +3,16 @@ title: SyncCMS AI 콘텐츠 라이프사이클 및 저작도구
 shortTitle: AI 콘텐츠 워크플로우
 category: 개발 & 연동
 sort: 5
-description: Copywriter-SEO-Publisher 3단계 에이전트 스웜 초안 생성부터 Tiptap 섀도우 에디터, 실시간 AEO/GEO/SEO 분석 패널, HITL 관리자 승인 및 Nuxt 3 SSR 퍼블리싱까지의 콘텐츠 라이프사이클
+description: Copywriter-SEO-Publisher 3단계 협업 파이프라인 초안 생성부터 Tiptap 섀도우 에디터, 실시간 AEO/GEO/SEO 분석 패널, HITL 관리자 승인 및 Nuxt 3 SSR 퍼블리싱까지의 콘텐츠 라이프사이클
 ---
 
 # SyncCMS AI 콘텐츠 라이프사이클 및 저작도구
 
-`SyncCMS`는 단순한 정적 웹 문서 저장소를 넘어, 사내 지식베이스(`sync-module-rag`)와 비즈니스 이벤트를 바탕으로 마케팅 아티클, 기술 릴리스 노트, 다국어 랜딩 페이지를 자율 생성·검수·발행하는 **3단계 멀티 에이전트 스웜(`CmsSwarmWorkflowService`)** 과 **엔터프라이즈 저작 스튜디오**를 제공합니다.
+`SyncCMS`는 단순한 정적 웹 문서 저장소를 넘어, 사내 지식베이스(`sync-module-rag`)와 비즈니스 이벤트를 바탕으로 마케팅 아티클, 기술 릴리스 노트, 다국어 랜딩 페이지를 자율 생성·검수·발행하는 **3단계 협업 파이프라인(`CmsSwarmWorkflowService`)** 과 **엔터프라이즈 저작 스튜디오**를 제공합니다.
 
 ---
 
-## 1. Copywriter-SEO-Publisher 3단계 에이전트 스웜 & 4단계 라이프사이클
+## 1. Copywriter-SEO-Publisher 3단계 협업 파이프라인 & 4단계 라이프사이클
 
 `SyncCMS`의 콘텐츠 생산 파이프라인은 **`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`)** 기반의 3대 전문 에이전트(`Copywriter Agent` -> `SEO/AEO Reviewer Agent` -> `Publisher Agent`)와 인간 편집자의 **HITL(Human-in-the-Loop) 승인 게이트**가 유기적으로 결합되어 동작합니다.
 
@@ -26,7 +26,7 @@ flowchart LR
 
 ### 1.1 에이전트별 역할 및 산출물 명세
 
-| 스웜 단계 | 담당 에이전트 (`CmsSwarmWorkflowService`) | 주요 입력 데이터 | 자동 생성 산출물 및 검증 기준 |
+| 파이프라인 단계 | 담당 에이전트 (`CmsSwarmWorkflowService`) | 주요 입력 데이터 | 자동 생성 산출물 및 검증 기준 |
 | :---: | :--- | :--- | :--- |
 | **Stage 1** | **`Copywriter Agent`**<br>(초안 저작 에이전트) | 주제 프롬프트, 타깃 독자, `PostgreSQL 18.6 pgvector` 참조 지식 청크 | • `H1` -> 요약문(TL;DR) -> `H2/H3` 본문 -> FAQ 구조의 마크다운 초안<br>• 생성형 AI(GEO) 인용에 최적화된 두괄식 단락 및 표 구조화 |
 | **Stage 2** | **`SEO & Safety Reviewer Agent`**<br>(품질·보안 검수 에이전트) | Stage 1 초안, 타깃 검색 키워드, 금칙어·PII 규칙 | • HTML Head 메타(`title`, `description`, `og:*`, `canonical`) 자동 합성<br>• `Schema.org` (`Article`, `FAQPage`, `Product`) JSON-LD 스크립트 생성<br>• 개인정보(PII) 및 미검증 수치 포함 여부 정적 감사 (85점 미만 시 재작성 지시) |
@@ -57,9 +57,9 @@ flowchart LR
 
 ---
 
-## 3. 스웜 워크플로우 실행 REST API 및 JSON-LD 출력 예시
+## 3. 협업 워크플로우 실행 REST API 및 JSON-LD 출력 예시
 
-### 3.1 AI 콘텐츠 스웜 생성 요청 (`POST /api/v1/cms/swarm/generate`)
+### 3.1 AI 콘텐츠 파이프라인 생성 요청 (`POST /api/v1/cms/swarm/generate`)
 
 ```json
 {
@@ -72,7 +72,7 @@ flowchart LR
 }
 ```
 
-### 3.2 스웜 실행 결과 및 자동 생성된 JSON-LD 응답 예시
+### 3.2 파이프라인 실행 결과 및 자동 생성된 JSON-LD 응답 예시
 
 ```json
 {
@@ -85,7 +85,7 @@ flowchart LR
     "headMeta": {
       "title": "엔터프라이즈 API 보안: 구문 토큰 지문 분석과 실시간 가상 패치 가이드 | SyncCMS",
       "description": "미등록 섀도우 API 탐지부터 SqlXssLexicalTokenizer 구문 분석 및 무중단 가상 패치까지의 API 보안 아키텍처를 해설합니다.",
-      "canonicalUrl": "https://empasy.io/ko/solutions/sync-cms.htmlinsights/enterprise-api-security-virtual-patching"
+      "canonicalUrl": "https://www.example.com/insights/enterprise-api-security-virtual-patching"
     },
     "generatedJsonLd": {
       "@context": "https://schema.org",

@@ -77,5 +77,5 @@ sequenceDiagram
 To prevent false positives that could arise if AI arbitrarily modified test code, SyncETA enforces **administrator approval governance**.
 
 - **Healing Queue**: Lists changed UI elements and proposed alternative XPath/Selectors in the administrator console.
-- **Before/After Comparison View**: Displays side-by-side screenshots of the UI targeted by the previous selector and the newly proposed UI so reviewers can approve or reject with a single click.
+- **Before/After Comparison View**: Displays side-by-side screenshots of the UI targeted by the previous selector and the newly proposed UI so reviewers can approve or reject immediately.
 - **Approval Audit Log**: Permanently records the reason for each selector change and the approver's identity in the system to preserve the integrity of test assets.

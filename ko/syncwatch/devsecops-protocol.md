@@ -50,7 +50,7 @@ sort: 3
 
 ## 2. `ApimDefensePack` 연동 규격 (`SyncWatch` → `SyncAPIM`)
 
-`SyncAPIM`은 수신한 `ApimDefensePack`을 인메모리 핫스왑 레지스트리에 즉시 적재하고, **`SqlXssLexicalTokenizer`**(구문 토큰 지문 분석기) 및 **`SandboxedDefenseEvaluator`**(Restricted SpEL 기반 핀셋 가상 패치 평가기)를 통해 애플리케이션 재시작 없이 제로데이 공격을 실시간 차단합니다.
+`SyncAPIM`은 수신한 `ApimDefensePack`을 인메모리 핫스왑 레지스트리에 즉시 적재하고, **`SqlXssLexicalTokenizer`**(구문 토큰 지문 분석기) 및 **`SandboxedDefenseEvaluator`**(Restricted SpEL 기반 엔드포인트 단위 정밀 가상 패치 평가기)를 통해 애플리케이션 재시작 없이 제로데이 공격을 실시간 차단합니다.
 
 ### 2.1 수신 엔드포인트 및 MCP 도구
 * **SyncAPIM 수신 REST API**: `POST /api/v1/apim/waf/defense-pack/apply`
@@ -86,7 +86,7 @@ sort: 3
 
 ---
 
-## 3. 구문 토큰 지문 분석기(`SqlXssLexicalTokenizer`)와 핀셋 가상 패치 결합 원리
+## 3. 구문 토큰 지문 분석기(`SqlXssLexicalTokenizer`)와 엔드포인트 단위 정밀 가상 패치 결합 원리
 
 `SyncAPIM`은 기존의 부동소수점 해시/의사 벡터 방식 대신, 결정론적 어휘 토큰 분석기인 **`SqlXssLexicalTokenizer`**와 **`SandboxedDefenseEvaluator`**를 결합하여 동작합니다.
 
@@ -94,7 +94,7 @@ sort: 3
    - 공격자가 우회를 위해 적용한 이중·삼중 URL 인코딩(`%2527`), HTML 엔티티(`&#x3c;`), 유니코드 이스케이프(`\u003c`), SQL 인라인 주석(`/*!50000UNION*/`)을 최대 3라운드까지 반복 정규화합니다.
 2. **구문 토큰 지문 추출 (`SqlXssLexicalTokenizer`)**:
    - 입력 문자열을 어휘 토큰(`s` 문자열, `1` 숫자, `&` 논리 연산자, `U` UNION, `E` SELECT, `;` 구문 종료, `k` 위험 키워드, `f(n)` 함수 호출, `x_script` 스크립트 태그, `x_event_handler` 이벤트 핸들러 등)으로 변환하여 `0.05ms` 이내에 구조적 공격 지문(`grammarFingerprint`)을 생성합니다.
-3. **핀셋 가상 패치 (`SandboxedDefenseEvaluator`)**:
+3. **엔드포인트 단위 정밀 가상 패치 (`SandboxedDefenseEvaluator`)**:
    - `SyncWatch`가 배포한 `ApimDefensePack`의 타깃 경로(`target_path`), HTTP 메소드(`target_method`), 검사 위치(`target_locations`)가 일치할 때만 격리된 `SimpleEvaluationContext`(타입 참조·리플렉션·런타임 명령 실행 사전 차단)에서 방어 표현식을 평가합니다.
 4. **커널 eBPF 실시간 차단**:
    - 위협으로 판정된 패킷은 L7 게이트웨이에서 즉시 `403 Forbidden`으로 차단됨과 동시에, 반복 공격원 IP는 커널 eBPF(XDP/TC) 블랙리스트 맵에 등록되어 네트워크 인터페이스 수준에서 초저지연 드롭됩니다.

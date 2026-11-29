@@ -159,9 +159,9 @@ fix(ui): resolve button layout breakage on mobile screens
 
 ## 6. Git Flow Collaboration Checklist
 
-Start every new feature on a `feature/` branch
-Never commit directly to `develop`; always integrate via merge
-Always manage deployments through a `release/` branch
-Handle urgent production fixes immediately via a `hotfix/` branch
-Use the `--no-ff` flag when merging to preserve branch history
-Follow the team's commit message convention
+- [ ] Start every new feature on a `feature/` branch.
+- [ ] Never commit directly to `develop`; always integrate via merge.
+- [ ] Always manage production deployments through a `release/` branch.
+- [ ] Handle urgent production fixes via a `hotfix/` branch and merge into both `main` and `develop`.
+- [ ] Use the `--no-ff` flag when merging to preserve branch history.
+- [ ] Follow the team's commit message convention on all commits.

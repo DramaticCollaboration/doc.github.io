@@ -37,7 +37,7 @@ sort: 1
 - **[2025-08-27: デスクトップデバッグクラッシュ分析](./20250827_debugCrash)**: Linux inotify ファイルウォッチャー上限超過 (`ENOSPC: System limit for number of file watchers reached`) のトラブルシューティング。
 - **[2025-08-27: Electron 開発環境デバッグログ](./20250827_electronDebug)**: IntelliJ Electron メインプロセスのリモートデバッガー (`ws://127.0.0.1:5858`) 接続およびブレークポイント設定ガイド。
 
-### 2. SyncVerse & SyncBoot (コントロールタワー & MSA バックエンド)
+### 2. SyncVerse & SyncBoot (中央コントロールプレーン & MSA バックエンド)
 - **[2026-02-25: Redis Redlock および SSE ベースのマルチエージェントトランザクション同期障害復旧](./20260225_redis_redlock_sse_saga_orchestration)**: ネットワークパーティション発生時における分散ロックタイムアウト更新失敗および Saga ロールバック同期問題の解決。
 - **[2026-03-02: マルチテナンシー環境における MyBatis-Plus 非同期スレッドのテナント ID 欠落バグ修正](./20260302_mybatis_metaobject_tenant_context_fix)**: `ThreadLocal` ベースのテナントコンテキストが仮想スレッドプールへ伝播されない問題に対する `ScopedValue` 代替修正。
 
@@ -59,6 +59,6 @@ sort: 1
 | **`20260218`** | `SyncETA` | Playwright / Virtual Scroll | 遅延マウントグリッドで間欠的な Timeout | 動的タイムアウト安定化により Flaky 失敗率 **0.2% 未満**を達成 |
 | **`20260225`** | `SyncVerse` | Redis Redlock / SSE Saga | ネットワーク瞬断時に分散ロック更新漏れ | Watchdog 自動延長および補償ロールバック整合性を**事前検証完了** |
 | **`20260302`** | `SyncBoot` | Java 25 Virtual Threads | 非同期処理時に `ThreadLocal` テナント欠落 | `ScopedValue` 移行によりマルチテナント分離リーク **0 件** |
-| **`20260310`** | `SyncETA` | Windows EV / macOS Notarization | 手動コード署名によりリリースに 2 時間所要 | GitHub Actions 無人署名・公証パイプライン **12 分以内で完結** |
+| **`20260310`** | `SyncETA` | Windows EV / macOS Notarization | 手動コード署名にリリースあたり約 45 分所要 | GitHub Actions 無人署名・公証パイプライン **約 9 分 30 秒で完結** |
 | **`20250827-A`** | `SyncETA` | Linux `inotify` Watcher | 開発サーバー起動中に `ENOSPC` でプロセス終了 | `fs.inotify.max_user_watches=524288` 恒久チューニングを標準化 |
 | **`20250827-B`** | `SyncETA` | IntelliJ / V8 Inspector | Electron メインプロセスのブレークポイント未作動 | `ws://127.0.0.1:5858` リモートデバッガーソケット直結手順を確立 |

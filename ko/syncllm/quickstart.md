@@ -1,12 +1,12 @@
 ---
-title: SyncLLM 빠른 시작 가이드 (5분 퀵스타트)
+title: SyncLLM 빠른 시작 가이드 (Docker Compose 로컬 기동)
 shortTitle: 빠른 시작
 category: 시작하기
 sort: 2
 description: Docker Compose 기반 SyncLLM 게이트웨이 로컬 실행 및 가상 모델 공급자 연동, 첫 프롬프트 전송 가이드
 ---
 
-# SyncLLM 빠른 시작 가이드 (5분 퀵스타트)
+# SyncLLM 빠른 시작 가이드
 
 ## 1. 사전 준비 사항
 
@@ -102,7 +102,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "SyncSeries는 (1) SyncVerse/SyncInsight 중심의 중앙 관제탑, (2) SyncBoot/SyncCMS/SyncCrawl/SyncETA 중심의 도메인 실행 에이전트, (3) SyncLLM과 감사 원장 중심의 인프라 거버넌스 3계층으로 구성됩니다."
+        "content": "SyncSeries는 (1) SyncVerse/SyncInsight 중심의 중앙 제어 플랫폼, (2) SyncBoot/SyncCMS/SyncCrawl/SyncETA 중심의 도메인 실행 에이전트, (3) SyncLLM과 감사 원장 중심의 인프라 거버넌스 3계층으로 구성됩니다."
       },
       "finish_reason": "stop"
     }

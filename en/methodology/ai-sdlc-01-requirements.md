@@ -31,7 +31,7 @@ sort: 101
 * **Primary Owners**: Service Planners, Product Owners (PO), Business Analysts
 * **Collaborators**: Lead Developers, UI/UX Designers
 * **Estimated Duration**: ~30 minutes to 1 hour per feature
-* **Tools Used**: SyncVerse Requirements Analysis Wizard, Internal Domain Knowledge Hub, AI Chat Tools
+* **Tools Used**: SyncVerse Staged Specification Studio (Spec Studio), Internal Domain Knowledge Hub, AI Chat Tools
 
 ---
 

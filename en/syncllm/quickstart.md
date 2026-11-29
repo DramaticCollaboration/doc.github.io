@@ -1,12 +1,12 @@
 ---
-title: "SyncLLM Quickstart Guide (5-Minute Setup)"
+title: "SyncLLM Quickstart Guide (Local Docker Compose Setup)"
 shortTitle: "Quickstart"
 category: "Getting Started"
 sort: 2
 description: "Guide to running the SyncLLM gateway locally with Docker Compose, connecting upstream model providers, and sending your first prompt"
 ---
 
-# SyncLLM Quickstart Guide (5-Minute Setup)
+# SyncLLM Quickstart Guide
 
 ## 1. Prerequisites
 

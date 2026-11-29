@@ -63,7 +63,7 @@ graph LR
 4. **Commerce Agents & MCP Integration**:
    * Real-time database dynamic pricing and snapshot rollback via `shop_batch_price_update`.
    * Autonomous control over inventory and order states via `manage_product_catalog` and `manage_orders`.
-   * AgentScope Java-based agent swarm and A2A collaboration with the SyncVerse central control tower.
+   * AgentScope Java-based multi-agent collaboration pipeline and A2A integration with the SyncVerse central orchestrator.
 
 ---
 
@@ -95,8 +95,8 @@ Track every order stage from pending payment through warehouse dispatch, deliver
 
 ![SyncShop OMS Order and Logistics Control](/images/screenshots/sync-shop/screen_03.png)
 
-### 4. Flash Sales, Targeted Coupons, and 1-Click Price Snapshot Restore
-Operate time-boxed limited-quantity flash sales and conditional coupon campaigns, and compare pre-/post-adjustment price snapshots for instant 1-click restoration.
+### 4. Flash Sales, Targeted Coupons, and Instant Price Snapshot Restore
+Operate time-boxed limited-quantity flash sales and conditional coupon campaigns, and compare pre-/post-adjustment price snapshots for immediate restoration.
 
 ![SyncShop SMS Flash Sale and Promotion Management](/images/screenshots/sync-shop/screen_04.png)
 
@@ -104,7 +104,7 @@ Operate time-boxed limited-quantity flash sales and conditional coupon campaigns
 
 ## Key Documentation Links
 
-* [System Architecture and Agent Swarm](/en/syncshop/architecture)
+* [System Architecture and Collaboration Pipeline](/en/syncshop/architecture)
 * [Product Catalog and Order Logistics Operations](/en/syncshop/catalog-and-order)
 * [Promotions, Coupons, and Campaigns](/en/syncshop/promotion-and-marketing)
 * [MCP Tools and A2A Orchestration](/en/syncshop/mcp-and-agent)

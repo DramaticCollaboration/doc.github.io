@@ -10,7 +10,7 @@ description: "Technical whitepaper on autonomously repairing collection selector
 
 > **Patent Application Control No.**: No. 04  
 > **Title of Invention**: System and Method for Web Crawling Selector Self-Healing and Data Extraction Using Semantic DOM Tree Inference and Multimodal Vision  
-> **Application Management Status**: Filing Preparation (Eligible for Accelerated Examination, Registrability Grade A)  
+> **Application Management Status**: Filing in Preparation (Expedited Examination Planned)  
 > **Linked Products**: `SyncCrawl`, `SyncVerse`
 
 ---

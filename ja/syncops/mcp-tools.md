@@ -1,7 +1,7 @@
 ---
 title: "SyncOps MCP ツールおよび REST API リファレンス"
 sidebarTitle: "MCP ツール & API"
-description: "SyncOps が SyncVerse 中央管制塔および外部エージェントに提供する 4 大コア MCP ツール（ops_analyze_project_profitability 等）と /api/v1/ops 標準 REST API 仕様です。"
+description: "SyncOps が SyncVerse 中央オーケストレーターおよび外部エージェントに提供する 4 大コア MCP ツール（ops_analyze_project_profitability 等）と /api/v1/ops 標準 REST API 仕様です。"
 head:
   - - meta
     - name: keywords
@@ -25,14 +25,14 @@ sort: 3
 
 `SyncOps` は、全社単一 Canonical URL 標準に従い、すべての REST API および Model Context Protocol（MCP）エンドポイントを **`/api/v1/ops/...`** プレフィックスで提供します。
 
-- **クラウドエンドポイント**: `https://empasy.io/ja/solutions/sync-ops.htmlapi/v1/ops`
+- **クラウドエンドポイント**: `https://api.example.com/api/v1/ops`
 - **ローカル開発ポート**: Admin UI `http://localhost:3104` / API Server `http://localhost:18084`
 
 ---
 
 ## 1. 標準 MCP ツール（MCP Tools）仕様
 
-SyncVerse 中央管制塔または外部 AI エージェントは、JSON-RPC 2.0 ベースの MCP プロトコルを通じて SyncOps の 4 大コア事業運営ツールを自律的に呼び出すことができます。
+SyncVerse 中央オーケストレーターまたは外部 AI エージェントは、JSON-RPC 2.0 ベースの MCP プロトコルを通じて SyncOps の 4 大コア事業運営ツールを自律的に呼び出すことができます。
 
 ### 1.1 `ops_analyze_project_profitability`
 プロジェクト別の契約単価対実投入原価デュアル損益を分析し、目標営業利益率未達のリスクを診断します。
@@ -159,7 +159,7 @@ SyncVerse 中央管制塔または外部 AI エージェントは、JSON-RPC 2.0
 | **タイムシート承認** | `POST /api/v1/ops/timesheets/{id}/approve` | 週間実投入工数の承認（`CLIENT_SI` 売上原価 / `CORE_RD` 研究開発費の自動仕訳） |
 | **KOSA 等級算出** | `POST /api/v1/ops/kosa/calculate-grade` | 学歴・資格・認定経歴日数に基づく KOSA 技術等級の自動算定 |
 | **元請・下請 & 保証** | `GET /api/v1/ops/contracts`<br/>`GET /api/v1/ops/contracts/{id}/compliance-check` | 元請・下請契約、4 大履行保証保険の満期および下請法遵守状況の点検 |
-| **ワンクリック業務引継ぎ** | `POST /api/v1/ops/contacts/handover` | 担当顧客・協力会社の連絡先および未解決タスクの一括継承 + AI 要約ブリーフィングの生成 |
+| **一括業務引継ぎ** | `POST /api/v1/ops/contacts/handover` | 担当顧客・協力会社の連絡先および未解決タスクの一括継承 + AI 要約ブリーフィングの生成 |
 | **電子研究ノート** | `POST /api/v1/ops/research/notes` | 租税特例制限法 R&D 税額控除用電子研究ノートの登録および SHA-256 タイムスタンプ認証署名の生成 |
 
 ---
@@ -168,7 +168,7 @@ SyncVerse 中央管制塔または外部 AI エージェントは、JSON-RPC 2.0
 
 ### 3.1 AI 最適人材マッチングリクエスト
 ```bash
-curl -X POST "https://empasy.io/ja/solutions/sync-ops.htmlapi/v1/ops/ai/match-talents" \
+curl -X POST "https://api.example.com/api/v1/ops/ai/match-talents" \
   -H "Authorization: Bearer ${SYNC_OPS_JWT}" \
   -H "Content-Type: application/json" \
   -d '{
@@ -181,9 +181,9 @@ curl -X POST "https://empasy.io/ja/solutions/sync-ops.htmlapi/v1/ops/ai/match-ta
   }'
 ```
 
-### 3.2 ワンクリック担当者業務引継ぎの実行
+### 3.2 担当者業務の一括引継ぎ実行
 ```bash
-curl -X POST "https://empasy.io/ja/solutions/sync-ops.htmlapi/v1/ops/contacts/handover" \
+curl -X POST "https://api.example.com/api/v1/ops/contacts/handover" \
   -H "Authorization: Bearer ${SYNC_OPS_JWT}" \
   -H "Content-Type: application/json" \
   -d '{

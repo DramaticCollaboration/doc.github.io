@@ -1,5 +1,5 @@
 ---
-title: "SyncVerse 5-Minute Quickstart Guide"
+title: "SyncVerse Quickstart Guide"
 sidebarTitle: "Quickstart"
 description: "A hands-on guide to running the SyncVerse central control server locally via Docker Compose, connecting your first MCP agent, and executing natural language directives."
 head:
@@ -8,14 +8,14 @@ head:
       content: SyncVerse Quickstart, quickstart, Docker Compose, tutorial, MCP agent registration, local execution, intent analysis hands-on
   - - meta
     - property: og:title
-      content: "SyncVerse 5-Minute Quickstart Guide"
+      content: "SyncVerse Quickstart Guide"
   - - meta
     - property: og:description
-      content: "How to run the SyncVerse control tower locally with Docker Compose and configure multi-agent orchestration"
+      content: "How to run the SyncVerse central orchestrator locally with Docker Compose and configure multi-agent orchestration"
 sort: 3
 ---
 
-# 5-Minute Quickstart Guide
+# SyncVerse Quickstart Guide (Local Docker Compose)
 
 In this tutorial, you will use **Docker Compose** to run the SyncVerse central control server locally, register sample worker agents (`SyncBoot`, `SyncCMS`), and test the natural language intent analysis and execution pipeline.
 
@@ -59,7 +59,7 @@ docker compose -f docker-compose-local.yml ps
 | Service Name | Port (Host) | Role |
 | :--- | :--- | :--- |
 | `syncverse-server` | `8080` | Spring Boot backend core & MCP orchestrator |
-| `syncverse-admin` | `5173` (or `3000`) | Vue 3 control tower admin web console |
+| `syncverse-admin` | `5173` (or `3000`) | Vue 3 unified control admin web console |
 | `syncverse-postgres` | `5432` | RDBMS metadata and audit log store |
 | `syncverse-redis` | `6379` | Real-time agent state sharing and semantic cache |
 
@@ -71,13 +71,13 @@ Open `http://localhost:5173` (or your configured port) in your browser.
 
 - **Default Administrator Account**: `admin` / `admin1234!`
 
-Once signed in, the **[AI DLC Unified Command Center]** dashboard opens, where you can monitor the real-time health check status of registered worker agents.
+Once signed in, the **[AI DLC Unified Operations Console]** dashboard opens, where you can monitor the real-time health check status of registered worker agents.
 
 ---
 
 ## 4. Register and Connect an MCP Agent
 
-Navigate to the **[MCP Tool Registry]** menu in the control tower console to register a domain agent.
+Navigate to the **[MCP Tool Registry]** menu in the unified control console to register a domain agent.
 
 ```json
 {

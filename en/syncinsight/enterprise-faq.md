@@ -66,19 +66,19 @@ flowchart LR
 
 ### Q4. If an executed business action produces unexpected results in the production system, how can it be reverted?
 - **Answer**: Every domain-mutating action (`Action Proposal`) recommended by SyncInsight is never automatically executed without **prior Human-in-the-Loop (HITL) administrator approval**.
-- Furthermore, the moment an action is approved and the target agent's (`SyncShop`, `SyncCMS`, `SyncBoot`) MCP tool is invoked, an **atomic data snapshot (`snapshotId`)** of the pre-change state and a compensating transaction (`rollback_command`) are automatically created. Administrators can click the **1-Click Rollback** button in the Action Approval Center to achieve lossless recovery to the prior production state in under 1 second.
+- Furthermore, the moment an action is approved and the target agent's (`SyncShop`, `SyncCMS`, `SyncBoot`) MCP tool is invoked, an **atomic data snapshot (`snapshotId`)** of the pre-change state and a compensating transaction (`rollback_command`) are automatically created. Administrators can trigger the **immediate rollback** action in the Action Approval Center to restore the prior production state without data loss.
 
 ---
 
 ## 3. On-Premises Air-Gapped Deployment & FinOps Cost Control
 
 ### Q5. Do Deep Research and NL2SQL still work in air-gapped environments (such as financial or public institutions) where external internet access is completely blocked?
-- **Answer**: Yes, they operate systematically. SyncInsight deploys as containers on on-premises Kubernetes or bare-metal servers without external cloud SaaS dependencies, integrating with **on-premises LLMs (Llama-3.3-70B, Qwen-2.5-72B, etc. running on `vLLM` / `Ollama`)** deployed on internal GPU servers and the **`SyncLLM` gateway** to perform inference securely within the internal network.
+- **Answer**: Yes, they operate normally without external network connectivity. SyncInsight deploys as containers on on-premises Kubernetes or bare-metal servers without external cloud SaaS dependencies, integrating with **on-premises LLMs (Llama-3.3-70B, Qwen-2.5-72B, etc. running on `vLLM` / `Ollama`)** deployed on internal GPU servers and the **`SyncLLM` gateway** to perform inference securely within the internal network.
 
 ### Q6. If employees across the enterprise heavily use natural language data exploration and Deep Research, won't LLM token costs spike?
 - **Answer**: All LLM calls route through the `SyncLLM` FinOps gateway, which enforces the following three-tier cost optimization policy by default:
-  1. **Semantic Caching**: Recurring metric queries or daily briefing requests with similarity \(\ge 0.95\) reuse cached SQL templates and analytical summary structures without re-invoking the LLM, reducing token costs by up to 45%.
-  2. **Task-Complexity Model Tiering**: Simple NL2SQL translations and Smart Sheet cell assistance (`Cell Copilot`) are handled by lightweight Tier 1–2 models, routing only complex `Roundtable Debate` sessions to high-performance Tier 3–4 models.
+  1. **Semantic Caching**: Recurring metric queries or daily briefing requests with similarity \(\ge 0.95\) reuse cached SQL templates and analytical summary structures without re-invoking the LLM, reducing token costs depending on recurring query volume (35–55% range in internal benchmarks).
+  2. **Task-Complexity Model Tiering**: Simple NL2SQL translations and Smart Sheet cell assistance (`Cell Copilot`) are handled by lightweight Tier 1–2 models, routing only complex multi-perspective cross-verification sessions (`Roundtable Debate`) to high-performance Tier 3–4 models.
   3. **Departmental Monthly Quota Guardrails**: Automatic downgrade to lightweight models and alert policies trigger based on monthly token budget consumption rates per department or project.
 
 ---

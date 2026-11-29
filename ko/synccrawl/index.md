@@ -20,11 +20,11 @@ head:
 sort: 1
 ---
 
-# SyncCrawl™: 웹 크롤링 및 RAG 지식 구축 플랫폼
+# SyncCrawl: 웹 크롤링 및 RAG 지식 구축 플랫폼
 
 > **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncCrawl 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-crawl.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-crawl/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
-SyncCrawl™은 데이터 수집과 자연어 처리(NLP), **Playwright MCP 기반 브라우저 자동화**, 그리고 **RAG(검색 증강 생성) 지식 파이프라인**을 연계한 기업용 웹 수집 플랫폼입니다.
+SyncCrawl은 데이터 수집과 자연어 처리(NLP), **Playwright MCP 기반 브라우저 자동화**, 그리고 **RAG(검색 증강 생성) 지식 파이프라인**을 연계한 기업용 웹 수집 플랫폼입니다.
 
 수집 대상 웹사이트의 UI 및 DOM 구조가 변경되었을 때 맥락을 분석하여 셀렉터를 재구성(Self-Healing)하며, 수집된 비정형 웹 데이터를 정제·임베딩하여 기업 내 벡터 지식 저장소로 변환합니다.
 

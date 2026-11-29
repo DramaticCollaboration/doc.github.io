@@ -44,21 +44,21 @@ SyncVerse를 실제 기업 환경에 도입하기 위해 고객사 아키텍트�
 
 ```mermaid
 flowchart LR
-    Git["Git / GitLab<br/>(PR & Diff)"] <--> Verse["SyncVerse 관제탑"]
+    Git["Git / GitLab<br/>(PR & Diff)"] <--> Verse["SyncVerse 중앙 오케스트레이터"]
     CI["Jenkins / K8s<br/>(빌드 & 배포)"] <--> Verse
     Slack["Slack / Teams<br/>(승인 알림)"] <--> Verse
 ```
 
 ### Q4. Java Spring Boot 외에 다른 언어로 개발된 레거시 시스템도 지원하나요?
 > **A. 네, 지원합니다.**  
-> SyncVerse는 표준 **Model Context Protocol (MCP)**과 **REST/JSON-RPC** 통신을 사용하므로, Python(FastAPI), Node.js(NestJS), Go, C# 등 어떤 언어로 작성된 마이크로서비스라도 표준 MCP Server 래퍼를 연결하면 관제탑에 편입할 수 있습니다.
+> SyncVerse는 표준 **Model Context Protocol (MCP)**과 **REST/JSON-RPC** 통신을 사용하므로, Python(FastAPI), Node.js(NestJS), Go, C# 등 어떤 언어로 작성된 마이크로서비스라도 표준 MCP Server 래퍼를 연결하면 통합 제어 플랫폼에 편입할 수 있습니다.
 
 ---
 
 ## 3. 도입 절차 및 PoC 로드맵
 
 ### 1단계: 준비 및 PoC (2주 ~ 4주)
-- 대상 도메인 서비스 1개를 선정하여 SyncVerse 관제탑 연동
+- 대상 도메인 서비스 1개를 선정하여 SyncVerse 중앙 오케스트레이터 연동
 - 대상 서비스 Git 저장소 및 SyncBoot, SyncCMS, SyncETA 에이전트 MCP 등록
 - 인텐트 라우팅 정확도 및 자연어 지시 수행 테스트
 
@@ -67,7 +67,7 @@ flowchart LR
 - 아키텍트 HITL 승인 콘솔 적용 및 기능 배포 리드타임(TTM) 단축 측정
 
 ### 3단계: 전사 AI DLC 생태계 확산 (이후)
-- 전사 마이크로서비스로 관제탑 확대 적용
+- 전사 마이크로서비스로 중앙 오케스트레이션 확대 적용
 - SyncInsight 연동을 통한 비즈니스 데이터-개발 실행 연동
 
 ---

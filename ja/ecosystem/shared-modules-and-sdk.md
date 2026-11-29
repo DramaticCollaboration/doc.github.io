@@ -49,7 +49,7 @@ graph TD
   * **Java 25** の仮想スレッド（Virtual Threads）環境においてOSスレッドの占有（Carrier Pinning）を防止するため、`ReentrantLock` ベースの高性能な並行性制御を提供します。
 * **`sync-module-ai` (`com.empasy.sync:sync-module-ai`)**:
   * 全社唯一の標準AIフレームワークである **`AgentScope Java`（`io.agentscope:agentscope-harness:2.0.2`）** を統合しています（`ReActAgent`、`MsgHub`、`@Tool` 自動ディスカバリー）。
-  * `AgentSelfRegistrationClient`: バックエンド起動時にSyncVerse中央管制塔（`/api/v1/verse/agent/register-manifest`）へのエージェント自己登録を非同期で処理します。
+  * `AgentSelfRegistrationClient`: バックエンド起動時にSyncVerse中央コントロールプレーン（`/api/v1/verse/agent/register-manifest`）へのエージェント自己登録を非同期で処理します。
 
 ### 1.2 インテリジェント分析およびナレッジ/監査モジュール
 * **`sync-module-rag` (`com.empasy.sync:sync-module-rag`)**:

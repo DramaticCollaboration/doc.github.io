@@ -30,7 +30,7 @@ sort: 91
 * **[Empasy Full-Lifecycle Standard Document System & Delivery/Management Guide](./enterprise-business-documents.md)**: Public sector, finance, and AI Basic Act regulations, AI FinOps, outsourcing, and crisis response standards
 * **[Pre-Sales & Proposal Support Playbook (Pre-sales)](./presales-ai-playbook.md)**: RFP analysis, proposal drafting, PoC demo creation, and effort estimation
 * **[Development Lifecycle Overview (AI-SDLC)](./ai-driven-development.md)**: Detailed 5-stage development process
-* **[Situational Practical Prompt Collection (Cheat Sheet)](./ai-sdlc-prompt-recipes.md)**: Ready-to-copy prompt templates by execution stage
+* **[Standard Prompt Template Reference by Scenario](./ai-sdlc-prompt-recipes.md)**: Ready-to-copy prompt templates by execution stage
 :::
 
 ---
@@ -89,7 +89,7 @@ flowchart TD
         A52["A5.2 Runtime Configuration & Real-Time Monitoring"]
         A53["A5.3 User/Admin Manuals & Pilot Operation"]
         A54["A5.4 Client Training & Account/Privilege Handover"]
-        A55["A5.5 Operations Runbook & One-Click Onboarding"]
+        A55["A5.5 Operations Runbook & Standard Onboarding"]
         A56["A5.6 Completion Report & Final Acceptance (Sign-off #4)"]
         A57["A5.7 Final Completion Balance (30%) Billing & Collection"]
         A58["A5.8 Warranty Bond & Defect Liability Plan"]
@@ -483,7 +483,7 @@ flowchart TD
 * **Standard Deliverables**: [EMP-P5-09 Training Plan & Results Report](./enterprise-document-templates.md#emp-p5-09), [EMP-P5-10 Operations Team Handover Plan](./enterprise-document-templates.md#emp-p5-10)
 * **Acceptance Criteria**: Have training attendance sign-in sheets and signed receipt confirmations for accounts and assets been secured?
 
-#### Action Item A5.5: Operations Runbook Update & One-Click Dev Onboarding Packaging
+#### Action Item A5.5: Operations Runbook Update & Standard Dev Onboarding Packaging
 * **Objective**: Standardize the environment so post-launch maintenance engineers can spin up local environments and troubleshoot issues on day one.
 * **Owner**: Tech Lead
 * **Execution Procedure**:

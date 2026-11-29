@@ -43,7 +43,7 @@ graph LR
 
 ## Snapshot-Based 3-Stage Zero-Downtime Rollback
 
-In the event of erroneous content publication or a system failure, restores the previous healthy version snapshot with zero downtime in a single click.
+In the event of erroneous content publication or a system failure, restores the previous healthy version snapshot immediately with zero downtime.
 
 ```
 [Stage 1: RDBMS Snapshot Restoration]

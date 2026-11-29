@@ -1,10 +1,10 @@
 ---
-title: 5분 퀵스타트 가이드
+title: SyncBoot 빠른 시작 가이드
 description: Docker Compose를 사용하여 SyncBoot 백엔드 서버, 관리자 콘솔, MCP Server 및 데이터베이스를 로컬 환경에 실행하고 검증합니다.
 sort: 1
 ---
 
-# 5분 퀵스타트 가이드
+# SyncBoot 빠른 시작 가이드 (Docker Compose 로컬 기동)
 
 Docker Compose를 사용하여 로컬 개발 환경에 SyncBoot 서비스를 구동하고, 관리자 콘솔과 MCP API를 테스트하는 절차를 설명합니다.
 

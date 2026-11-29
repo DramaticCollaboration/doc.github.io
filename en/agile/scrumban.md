@@ -36,7 +36,7 @@ sort: 201
   Scrumban adopts the strengths of both approaches while focusing on **practical flow improvement**.
 
 
-## When Should You Use Scrumban?
+## Adoption Criteria and Target Scenarios
 
 - Your team currently uses **Scrum**, but frequent changes (urgent requests) make it difficult to bundle work into fixed sprints.
 - Your team manages flow with **Kanban**, but needs Scrum-like discipline such as backlog management, prioritization, and regular retrospectives.
@@ -72,7 +72,7 @@ sort: 201
 - **Team (Developers, Testers, etc.)**: Adheres to defined policies and pulls/completes work within WIP limits
 - **Stakeholders**: Provide requirements and feedback, and participate in reviews when needed
 
-> Adjust roles flexibly to fit your team's context. The key is ensuring **flow management accountability** is clear.
+> Roles can be adjusted flexibly to match team structure. The key requirement is maintaining clear **accountability for workflow management**.
 
 ## Core Artifacts and Tools
 
@@ -132,7 +132,7 @@ Policy: Definition of Done
 - **Retrospective (Every 2–4 weeks)**: Process improvement and review of WIP limit adjustments
 - **Service Delivery Review / Ops Review (Monthly)**: Review SLAs, SLEs, and flow metrics
 
-> Unlike Scrum, you do not need to rigidly schedule every meeting. Introduce ceremonies when you observe **friction points disrupting flow**.
+> Unlike Scrum, every ceremony does not need to be rigidly fixed. Teams should introduce meetings specifically where **friction points disrupt flow**.
 
 
 ## Estimation and Planning Methods
@@ -140,7 +140,7 @@ Policy: Definition of Done
 - **Keep Story Points**: Suitable for teams transitioning from Scrum; useful for forecasting against throughput.
 - **No Estimates**: Forecast using simple card counts combined with cycle time and throughput.
 - **Bucket (Time-Period) Planning**: Replenish work monthly based on achievable throughput.
-- **Recommendation**: Minimize heavy estimation overhead and forecast using **actual historical data (cycle time, throughput)**.
+- **Recommendation**: Minimize heavy upfront estimation and forecast based on **actual historical data (cycle time, throughput)**.
 
 
 ## Core Metrics (Definitions and Usage)
@@ -180,7 +180,7 @@ Policy: Definition of Done
 - [ ] Are process changes reflected in regular retrospectives?
 
 
-## Practical Tips and Best Practices
+## Operational Best Practices
 
 - **Start Small**: Keep the initial board and WIP limits small to gather fast feedback.
 - **Stop Starting — Start Finishing**: Build a culture of finishing active work before starting new items.
@@ -215,7 +215,7 @@ Policy: Definition of Done
 A. If the team prefers, you can retain short iterations (e.g., 2 weeks) while applying Scrumban principles. The focus is improving flow.
 
 **Q. Should we continue using story points?**
-A. Not necessarily. Many teams forecast using throughput and cycle time instead. Decide based on team culture and reporting needs.
+A. Not necessarily. Many teams forecast using throughput and cycle time instead. Selection depends on team culture and reporting requirements.
 
 **Q. How should we determine WIP limits?**
 A. Start conservatively (based on team size or estimated from past throughput), then adjust gradually while respecting the limits.
@@ -229,9 +229,9 @@ A. Start conservatively (based on team size or estimated from past throughput), 
 - Metrics: Track weekly throughput + 4-week rolling cycle time
 
 
-## Conclusion — Getting Started Guide
+## Step-by-Step Adoption Procedure
 
-1. **Build the board**,
-2. **Set WIP limits**,
-3. **Document pull rules and Definitions**, and then
-4. **Collect data (cycle time and throughput) for 2–4 weeks** and **adjust in retrospectives**.
+1. **Build the board** reflecting the actual workflow stages.
+2. **Set initial WIP limits** conservatively across active columns.
+3. **Document pull rules and Definitions (DoR/DoD)** explicitly.
+4. **Collect flow data (cycle time and throughput) for 2–4 weeks** and **calibrate parameters during retrospectives**.

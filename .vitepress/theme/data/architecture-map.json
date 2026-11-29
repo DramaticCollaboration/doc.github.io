@@ -3,8 +3,8 @@
     "ko": {
       "boardTitle": "SYNCSERIES ARCHITECTURE",
       "protocolPill": "REST · MCP",
-      "heroHint": "박스를 누르면 해당 제품 문서로 바로 이동합니다",
-      "mapHint": "박스 클릭: 요약·API 확인 · ↗ 클릭: 문서로 이동",
+      "heroHint": "제품 카드를 선택하면 해당 기술 문서로 바로 이동합니다",
+      "mapHint": "카드 선택: 요약·API 확인 · ↗ 클릭: 문서로 이동",
       "flagshipHeading": "핵심 솔루션 (4종)",
       "busLabel": "표준 REST API (/api/v1/*) · MCP 연동 · 권한 관리 · 감사 이력",
       "extHeading": "업무별 확장 모듈 (7종)",
@@ -26,8 +26,8 @@
     "en": {
       "boardTitle": "SYNCSERIES ARCHITECTURE",
       "protocolPill": "REST · MCP",
-      "heroHint": "Click any box to open its technical guide",
-      "mapHint": "Click box: inspect API & links · Click ↗: open guide",
+      "heroHint": "Select any product card to open its technical guide",
+      "mapHint": "Select card: inspect API & links · Click ↗: open guide",
       "flagshipHeading": "Core Solutions (4)",
       "busLabel": "Standard REST (/api/v1/*) · MCP · RBAC · Audit Log",
       "extHeading": "Domain Modules (7)",
@@ -49,8 +49,8 @@
     "ja": {
       "boardTitle": "SYNCSERIES ARCHITECTURE",
       "protocolPill": "REST · MCP",
-      "heroHint": "各ボックスをクリックすると該当製品のドキュメントへ移動します",
-      "mapHint": "ボックス選択: 概要・API確認 · ↗クリック: ガイドを開く",
+      "heroHint": "各製品カードを選択すると該当製品のドキュメントへ移動します",
+      "mapHint": "カード選択: 概要・API確認 · ↗クリック: ガイドを開く",
       "flagshipHeading": "中核ソリューション（4種）",
       "busLabel": "共通 REST API (/api/v1/*) · MCP 連携 · 権限管理 · 監査ログ",
       "extHeading": "用途別拡張モジュール（7種）",
@@ -191,7 +191,7 @@
       "protocol": "NL2SQL · MCP",
       "connectedTo": ["sync-verse", "sync-crawl", "sync-llm", "sync-ops"],
       "ko": {
-        "role": "말로 묻는 데이터 조회",
+        "role": "자연어 기반 데이터 조회",
         "shortTag": "NL2SQL",
         "tier": "데이터 · AI",
         "desc": "읽기 전용 권한으로 자연어 질문을 SQL·차트로 변환해 조회하고, 데이터 출처 흐름을 확인하는 설정과 구조를 다룹니다."
@@ -221,7 +221,7 @@
         "role": "AI 비용 · 개인정보 관리",
         "shortTag": "AI 게이트웨이",
         "tier": "데이터 · AI",
-        "desc": "여러 상용·사내 AI 모델 연결, 유사 질문 재사용, 부서별 예산 제한, 전송 전 개인정보 가림 처리 가이드를 제공합니다."
+        "desc": "여러 상용·사내 AI 모델 연결, 유사 질문 재사용, 부서별 예산 제한, 전송 전 개인정보 마스킹 처리 가이드를 제공합니다."
       },
       "en": {
         "role": "AI Budget & Privacy",

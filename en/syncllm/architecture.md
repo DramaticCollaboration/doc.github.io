@@ -77,7 +77,7 @@ flowchart LR
 ### 3. Semantic Cache & Routing Layer
 - **Semantic Embedding Search**: Extracts semantic vectors from the input prompt using a high-speed embedding model; if an existing Q&A entry meets or exceeds the similarity threshold (\(\ge 0.95\)), the cached response is returned without an external API call.
 - **Task Complexity Classifier**:
-  - Simple classification, formatting, translation, grammar correction: Routed to cost-effective lightweight models.
+  - Simple classification, formatting, translation, grammar correction: Routed to cost-efficient lightweight models.
   - Complex mathematics, multi-step logical reasoning, intricate architectural code generation: Routed to top-tier flagship models.
 
 ### 4. FinOps & Provider Adapter Layer

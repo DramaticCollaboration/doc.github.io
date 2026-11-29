@@ -1,10 +1,10 @@
 ---
-title: 5分クイックスタートガイド
+title: SyncBoot クイックスタートガイド
 description: Docker Compose を使用して SyncBoot バックエンドサーバー、管理コンソール、MCP Server、およびデータベースをローカル環境に起動して検証します。
 sort: 1
 ---
 
-# 5分クイックスタートガイド
+# SyncBoot クイックスタートガイド（Docker Compose ローカル起動）
 
 Docker Compose を使用してローカル開発環境に SyncBoot サービスを起動し、管理コンソールと MCP API をテストする手順を説明します。
 

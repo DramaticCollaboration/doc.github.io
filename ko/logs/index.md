@@ -37,7 +37,7 @@ sort: 1
 - **[2025-08-27: 데스크톱 디버그 크래시 분석](./20250827_debugCrash)**: Linux inotify 파일 워처 한도 초과(`ENOSPC: System limit for number of file watchers reached`) 트러블슈팅.
 - **[2025-08-27: Electron 개발 환경 디버깅 일지](./20250827_electronDebug)**: IntelliJ Electron 메인 프로세스 원격 디버거(`ws://127.0.0.1:5858`) 연결 및 브레이크포인트 설정 가이드.
 
-### 2. SyncVerse & SyncBoot (관제탑 & MSA 백엔드)
+### 2. SyncVerse & SyncBoot (중앙 제어 플랫폼 & MSA 백엔드)
 - **[2026-02-25: Redis Redlock 및 SSE 기반 멀티 에이전트 트랜잭션 동기화 장애 복구](./20260225_redis_redlock_sse_saga_orchestration)**: 네트워크 파티션 발생 시 분산 락 타임아웃 갱신 실패 및 Saga 롤백 동기화 이슈 해결.
 - **[2026-03-02: 멀티테넌시 환경 MyBatis-Plus 비동기 스레드 테넌트 ID 유실 버그 픽스](./20260302_mybatis_metaobject_tenant_context_fix)**: `ThreadLocal` 기반 테넌트 컨텍스트가 가상 스레드 풀에서 전파되지 않는 문제에 대한 `ScopedValue` 대체 픽스.
 
@@ -59,7 +59,7 @@ sort: 1
 | **`20260218`** | `SyncETA` | Playwright / Virtual Scroll | 지연 마운트 그리드에서 간헐적 Timeout | 동적 타임아웃 안정화로 Flaky 실패율 **0.2% 미만** 달성 |
 | **`20260225`** | `SyncVerse` | Redis Redlock / SSE Saga | 네트워크 순단 시 분산 락 갱신 누락 | Watchdog 자동 연장 및 보상 롤백 정합성 **사전 검증 완료** |
 | **`20260302`** | `SyncBoot` | Java 25 Virtual Threads | 비동기 작업 시 `ThreadLocal` 테넌트 유실 | `ScopedValue` 전환으로 멀티테넌트 격리 누수 **0건** |
-| **`20260310`** | `SyncETA` | Windows EV / macOS Notarization | 수동 코드 서명으로 릴리즈 2시간 소요 | GitHub Actions 무인 서명·공증 파이프라인 **12분 이내 완결** |
+| **`20260310`** | `SyncETA` | Windows EV / macOS Notarization | 수동 코드 서명으로 릴리즈 약 45분 소요 | GitHub Actions 무인 서명·공증 파이프라인 **약 9분 30초 완결** |
 | **`20250827-A`** | `SyncETA` | Linux `inotify` Watcher | 개발 서버 구동 중 `ENOSPC` 프로세스 종료 | `fs.inotify.max_user_watches=524288` 영구 튜닝 표준화 |
 | **`20250827-B`** | `SyncETA` | IntelliJ / V8 Inspector | Electron 메인 프로세스 브레이크포인트 미작동 | `ws://127.0.0.1:5858` 원격 디버거 소켓 직결 절차 수립 |
 

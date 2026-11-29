@@ -49,7 +49,7 @@ graph TD
   * **Java 25** 가상 스레드(Virtual Threads) 환경에서 OS 스레드 점유(Carrier Pinning)를 방지하기 위해 `ReentrantLock` 기반 고성능 동시성 제어 제공.
 * **`sync-module-ai` (`com.empasy.sync:sync-module-ai`)**:
   * 전사 유일의 표준 AI 프레임워크인 **`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`)** 통합 (`ReActAgent`, `MsgHub`, `@Tool` 자동 디스커버리).
-  * `AgentSelfRegistrationClient`: 백엔드 부팅 시 SyncVerse 중앙 관제탑(`/api/v1/verse/agent/register-manifest`)으로의 에이전트 자기 등록을 비동기로 처리.
+  * `AgentSelfRegistrationClient`: 백엔드 기동 시 SyncVerse 중앙 제어 플랫폼(`/api/v1/verse/agent/register-manifest`)으로의 에이전트 자기 등록을 비동기로 처리.
 
 ### 1.2 지능형 분석 및 지식/감사 모듈
 * **`sync-module-rag` (`com.empasy.sync:sync-module-rag`)**:

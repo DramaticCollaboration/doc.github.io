@@ -6,7 +6,7 @@ sort: 60
 
 # エンタープライズ・セキュリティホワイトペーパーおよびコンプライアンスガイド
 
-株式会社エムパシー（Empasy Inc.）は、金融、公共、製造、大規模プラットフォームなど厳格な情報セキュリティと規制遵守が求められるエンタープライズ環境に向けて、**SyncSeries AI自律運用エコシステム**全般にわたり最高水準のデータ保護およびセキュリティガバナンスアーキテクチャを適用しています。
+株式会社エムパシー（Empasy Inc.）は、金融、公共、製造、大規模プラットフォームなど厳格な情報セキュリティと規制遵守が求められるエンタープライズ環境に向けて、**SyncSeries AI運用エコシステム**全般にわたり規制要件に適合したデータ保護およびセキュリティガバナンスアーキテクチャを適用しています。
 
 ---
 
@@ -45,7 +45,7 @@ flowchart TB
 
 ### 1.2 オンプレミス・ネットワーク分離 (Air-Gapped) 対応
 * **完全閉域網デプロイ**: 金融網や公共網のように外部インターネット接続が物理的に遮断された環境において、安全かつ独立して稼働します。
-* **ローカルLLMランタイム互換**: vLLM、Ollama、TensorRT-LLMベースのオープンソースファウンデーションモデル（Llama 3、Llama 3.3、OpenAI o3-miniなど）とオンプレミスサーバー（NVIDIA H100/A100、RTX 6000など）上で100%ローカルのオフライン推論を実行します。
+* **ローカルLLMランタイム互換**: vLLM、Ollama、TensorRT-LLMベースのオープンウェイトモデル（Llama 3.1/3.3、Qwen 2.5など）とオンプレミスサーバー（NVIDIA H100/A100、RTX 6000など）上で外部ネットワーク通信を伴わないローカルのオフライン推論を実行します。
 * **独自埋め込み & ベクターストア**: 社内のMilvus、Qdrant、OpenSearchクラスター上に完全オンプレミスのRAGナレッジベースを構築し、データの外部流出を未然に防止します。
 
 ---
@@ -91,5 +91,5 @@ SyncSeriesインラインプロキシおよびSyncLLMゲートウェイは、リ
 ```
 
 1. **監査証跡 (Audit Trail) の保存**: すべてのA2A（Agent-to-Agent）呼び出し、MCPツール実行履歴、管理者承認履歴をRFC 5424規格の構造化ログ（JSON）として最低2年間永続保存します。
-2. **ソフトウェアサプライチェーンセキュリティ (SBOM) および3極自律 DevSecOps (`SyncWatch` → `SyncVerse` → `SyncAPIM`)**: すべてのデプロイイメージおよびアーティファクトはCycloneDX / SPDX規格のSBOMを提供し、[`SyncWatch`](/ja/syncwatch/)が収集・コンパイルした`VerseAuditPack`（SCA/SAST/DASTコード点検）および`ApimDefensePack`（`SqlXssLexicalTokenizer`構文トークンフィンガープリント + `SandboxedDefenseEvaluator`ピンポイント仮想パッチ + カーネルeBPF遮断）を通じて、コードとランタイムの両端からゼロデイ脅威をリアルタイムで防御します。
+2. **ソフトウェアサプライチェーンセキュリティ (SBOM) および3モジュール連携 DevSecOps パイプライン (`SyncWatch` → `SyncVerse` → `SyncAPIM`)**: すべてのデプロイイメージおよびアーティファクトはCycloneDX / SPDX規格のSBOMを提供し、[`SyncWatch`](/ja/syncwatch/)が収集・コンパイルした`VerseAuditPack`（SCA/SAST/DASTコード点検）および`ApimDefensePack`（`SqlXssLexicalTokenizer`構文トークンフィンガープリント + `SandboxedDefenseEvaluator`エンドポイント単位の精密仮想パッチ + カーネルeBPF遮断）を通じて、コードとランタイムの両端からゼロデイ脅威をリアルタイムで防御します。
 3. **秘密保持契約 (NDA) の事前締結プロセス**: 顧客企業の技術審査およびPoC着手に先立ち、両社間で標準のエンタープライズ相互秘密保持契約を先行締結し、技術資産とビジネス情報を保護します。

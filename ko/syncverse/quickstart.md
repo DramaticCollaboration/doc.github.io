@@ -1,5 +1,5 @@
 ---
-title: "5분 빠른 시작 가이드 (Quickstart)"
+title: "SyncVerse 빠른 시작 가이드 (Quickstart)"
 sidebarTitle: "빠른 시작"
 description: "로컬 환경에서 Docker Compose를 통해 SyncVerse 중앙 제어 서버를 구동하고, 첫 번째 MCP 에이전트를 연결하여 자연어 지시를 실행하는 실습 가이드입니다."
 head:
@@ -8,14 +8,14 @@ head:
       content: SyncVerse Quickstart, 빠른 시작, Docker Compose, 튜토리얼, MCP 에이전트 등록, 로컬 실행, 의도 분석 실습
   - - meta
     - property: og:title
-      content: "SyncVerse 5분 빠른 시작 가이드 (Quickstart)"
+      content: "SyncVerse 빠른 시작 가이드 (Quickstart)"
   - - meta
     - property: og:description
-      content: "Docker Compose를 활용하여 SyncVerse 관제탑을 로컬에 구동하고 멀티 에이전트 오케스트레이션을 구성하는 방법"
+      content: "Docker Compose를 활용하여 SyncVerse 중앙 오케스트레이터를 로컬에 구동하고 멀티 에이전트 오케스트레이션을 구성하는 방법"
 sort: 3
 ---
 
-# 5분 빠른 시작 가이드 (Quickstart)
+# SyncVerse 빠른 시작 가이드 (Docker Compose 로컬 기동)
 
 이 튜토리얼에서는 **Docker Compose**를 사용하여 로컬 환경에 SyncVerse 중앙 제어 서버를 실행하고, 샘플 워커 에이전트(`SyncBoot`, `SyncCMS`)를 등록한 후 자연어 의도 분석 및 실행 파이프라인을 테스트합니다.
 
@@ -59,7 +59,7 @@ docker compose -f docker-compose-local.yml ps
 | 서비스명 | 포트 (Host) | 역할 |
 | :--- | :--- | :--- |
 | `syncverse-server` | `8080` | Spring Boot 백엔드 코어 & MCP 오케스트레이터 |
-| `syncverse-admin` | `5173` (또는 `3000`) | Vue 3 관제탑 관리자 웹 콘솔 |
+| `syncverse-admin` | `5173` (또는 `3000`) | Vue 3 통합 제어 관리자 웹 콘솔 |
 | `syncverse-postgres`| `5432` | RDBMS 메타데이터 및 감사 로그 저장소 |
 | `syncverse-redis` | `6379` | 에이전트 실시간 상태 공유 및 시맨틱 캐시 |
 
@@ -71,13 +71,13 @@ docker compose -f docker-compose-local.yml ps
 
 - **기본 관리자 계정**: `admin` / `admin1234!`
 
-로그인하면 **[AI DLC 통합 관제탑 (Command Center)]** 대시보드가 표시되며, 등록된 하위 워커 에이전트들의 실시간 헬스체크 상태를 확인할 수 있습니다.
+로그인하면 **[AI DLC 통합 운영 콘솔]** 대시보드가 표시되며, 등록된 하위 워커 에이전트들의 실시간 헬스체크 상태를 확인할 수 있습니다.
 
 ---
 
 ## 4. MCP 에이전트 등록 및 연결
 
-관제탑 콘솔의 **[MCP 도구 레지스트리 (MCP Registry)]** 메뉴로 이동하여 도메인 에이전트를 등록합니다.
+통합 제어 콘솔의 **[MCP 도구 레지스트리 (MCP Registry)]** 메뉴로 이동하여 도메인 에이전트를 등록합니다.
 
 ```json
 {

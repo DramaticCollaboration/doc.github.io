@@ -1,7 +1,7 @@
 ---
 title: "SyncShop: MCP Tools and A2A Orchestration"
 sidebarTitle: "MCP Tools & A2A Integration"
-description: "SyncShop standard Model Context Protocol tool registry, parameter specifications, A2A handshake security, and SyncVerse control tower integration guide"
+description: "SyncShop standard Model Context Protocol tool registry, parameter specifications, A2A handshake security, and SyncVerse central orchestrator integration guide"
 head:
   - - meta
     - name: keywords
@@ -11,7 +11,7 @@ sort: 5
 
 # MCP Tools and A2A Orchestration
 
-SyncShop exposes all management functions and commerce control interfaces as standard **Model Context Protocol (MCP)** tools, enabling autonomous collaboration with the SyncVerse central control tower and cross-domain agents.
+SyncShop exposes all management functions and commerce control interfaces as standard **Model Context Protocol (MCP)** tools, enabling autonomous collaboration with the SyncVerse central orchestrator and cross-domain agents.
 
 ---
 
@@ -77,12 +77,12 @@ Binds directly to the live commerce database to update prices in bulk and automa
 
 ---
 
-## 3. A2A Integration Specification with SyncVerse Control Tower
+## 3. A2A Integration Specification with SyncVerse Central Orchestrator
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Verse as SyncVerse (L2 Control Tower)
+    participant Verse as SyncVerse (L2 Central Orchestrator)
     participant Shop as SyncShop MCP Server
     participant Admin as SyncShop Core DB
 

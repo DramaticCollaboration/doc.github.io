@@ -40,7 +40,7 @@ deploy/helm/
 ├── values.yaml                 # 전사 공통 기본 설정 (도메인, 이미지 태그 등)
 ├── values-production.yaml      # 프로덕션 클러스터 전용 오버라이드
 └── charts/
-    ├── sync-verse/             # 관제탑 서비스 차트
+    ├── sync-verse/             # 중앙 제어 플랫폼 서비스 차트
     ├── sync-boot/              # 엔지니어링 백엔드 차트
     ├── sync-cms/               # 콘텐츠 서비스 차트
     ├── sync-shop/              # 이커머스 마이크로서비스 차트

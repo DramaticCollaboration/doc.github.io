@@ -3,16 +3,16 @@ title: SyncCMS AI コンテンツライフサイクルおよびオーサリン�
 shortTitle: AI コンテンツワークフロー
 category: 開発 & 連携
 sort: 5
-description: "Copywriter-SEO-Publisher 3段階エージェントスウォームによる下書き生成から、Tiptap シャドウエディタ、リアルタイム AEO/GEO/SEO 分析パネル、HITL 管理者承認および Nuxt 3 SSR パブリッシングまでのコンテンツライフサイクル"
+description: "Copywriter-SEO-Publisher 3段階協業パイプラインによる下書き生成から、Tiptap シャドウエディタ、リアルタイム AEO/GEO/SEO 分析パネル、HITL 管理者承認および Nuxt 3 SSR パブリッシングまでのコンテンツライフサイクル"
 ---
 
 # SyncCMS AI コンテンツライフサイクルおよびオーサリングツール
 
-`SyncCMS` は単なる静的 Web ドキュメントリポジトリを超え、社内ナレッジベース（`sync-module-rag`）とビジネスイベントに基づいてマーケティング記事、技術リリースノート、多言語ランディングページを自律的に生成・検収・公開する **3段階マルチエージェントスウォーム（`CmsSwarmWorkflowService`）** と **エンタープライズオーサリングスタジオ** を提供します。
+`SyncCMS` は単なる静的 Web ドキュメントリポジトリを超え、社内ナレッジベース（`sync-module-rag`）とビジネスイベントに基づいてマーケティング記事、技術リリースノート、多言語ランディングページを自律的に生成・検収・公開する **3段階協業パイプライン（`CmsSwarmWorkflowService`）** と **エンタープライズオーサリングスタジオ** を提供します。
 
 ---
 
-## 1. Copywriter-SEO-Publisher 3段階エージェントスウォーム & 4段階ライフサイクル
+## 1. Copywriter-SEO-Publisher 3段階協業パイプライン & 4段階ライフサイクル
 
 `SyncCMS` のコンテンツ生産パイプラインは、**`AgentScope Java`（`io.agentscope:agentscope-harness:2.0.2`）** ベースの3大専門エージェント（`Copywriter Agent` -> `SEO/AEO Reviewer Agent` -> `Publisher Agent`）と、人間の編集者による **HITL（Human-in-the-Loop）承認ゲート** が有機的に結合して動作します。
 
@@ -26,7 +26,7 @@ flowchart LR
 
 ### 1.1 エージェント別の役割および成果物仕様
 
-| スウォーム段階 | 担当エージェント (`CmsSwarmWorkflowService`) | 主な入力データ | 自動生成成果物および検証基準 |
+| パイプライン段階 | 担当エージェント (`CmsSwarmWorkflowService`) | 主な入力データ | 自動生成成果物および検証基準 |
 | :---: | :--- | :--- | :--- |
 | **Stage 1** | **`Copywriter Agent`**<br>（下書き作成エージェント） | トピックプロンプト、ターゲット読者、`PostgreSQL 18.6 pgvector` 参照ナレッジチャンク | • `H1` -> 要約文（TL;DR） -> `H2/H3` 本文 -> FAQ 構造の Markdown 下書き<br>• 生成 AI（GEO）による引用に最適化された結論先行型段落および表の構造化 |
 | **Stage 2** | **`SEO & Safety Reviewer Agent`**<br>（品質・セキュリティ検収エージェント） | Stage 1 下書き、ターゲット検索キーワード、禁止ワード・PII ルール | • HTML Head メタ（`title`、`description`、`og:*`、`canonical`）自動合成<br>• `Schema.org`（`Article`、`FAQPage`、`Product`）JSON-LD スクリプト生成<br>• 個人情報（PII）および未検証数値の混入有無に対する静的監査（85点未満時は再作成を指示） |
@@ -57,9 +57,9 @@ flowchart LR
 
 ---
 
-## 3. スウォームワークフロー実行 REST API および JSON-LD 出力例
+## 3. 協業ワークフロー実行 REST API および JSON-LD 出力例
 
-### 3.1 AI コンテンツスウォーム生成リクエスト (`POST /api/v1/cms/swarm/generate`)
+### 3.1 AI コンテンツパイプライン生成リクエスト (`POST /api/v1/cms/swarm/generate`)
 
 ```json
 {
@@ -72,7 +72,7 @@ flowchart LR
 }
 ```
 
-### 3.2 スウォーム実行結果および自動生成された JSON-LD レスポンス例
+### 3.2 パイプライン実行結果および自動生成された JSON-LD レスポンス例
 
 ```json
 {
@@ -85,7 +85,7 @@ flowchart LR
     "headMeta": {
       "title": "エンタープライズ API セキュリティ：構文トークンフィンガープリント分析とリアルタイム仮想パッチガイド | SyncCMS",
       "description": "未登録シャドウ API の検知から SqlXssLexicalTokenizer 構文解析および無停止仮想パッチまでの API セキュリティアーキテクチャを解説します。",
-      "canonicalUrl": "https://empasy.io/ja/solutions/sync-cms.htmlinsights/enterprise-api-security-virtual-patching"
+      "canonicalUrl": "https://www.example.com/insights/enterprise-api-security-virtual-patching"
     },
     "generatedJsonLd": {
       "@context": "https://schema.org",

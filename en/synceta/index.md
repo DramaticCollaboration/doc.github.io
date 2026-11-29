@@ -24,11 +24,11 @@ sort: 10
 
 > **Non-Developers & Adoption Evaluation Guide**: For an accessible product overview, visit the [SyncETA Official Product Page (empasy.io)](https://empasy.io/en/solutions/sync-eta.html){target="_blank" rel="noopener"} or [SyncETA Standalone Site (eta.empasy.io)](https://eta.empasy.io/en/){target="_blank" rel="noopener"}. For desktop installation and live hands-on evaluation, visit the [Unified Demo Portal](https://demo.empasy.io/en/products/sync-eta/#demo){target="_blank" rel="noopener"}. You can also read the [2026 AI Test Automation Tools Comparison Guide](https://empasy.io/en/blog/ai-test-automation-tools-comparison-2026.html){target="_blank" rel="noopener"} and download the 15-page brochure PDF in the [Proposals Library](/en/proposals/).
 
-**SyncETA** automates the entire web quality verification lifecycle without writing brittle scripts: **browser action recording (with security keypad, cookie banner bypass, and PII masking), Excel and one-line prompt test conversion using representative/sample URLs, multi-account simultaneous testing, scenario-free link and layout-overlap audits with honest `[Needs Review]` triage, and Bug Kanban one-click `[Check Now]` re-verification**—powered by Playwright MCP parallel execution and adaptive element recovery.
+**SyncETA** automates the entire web quality verification lifecycle without writing brittle scripts: **browser action recording (with security keypad, cookie banner bypass, and PII masking), Excel and one-line prompt test conversion using representative/sample URLs, multi-account simultaneous testing, scenario-free link and layout-overlap audits with explicit `[Needs Review]` triage, and Bug Kanban immediate `[Check Now]` re-verification**—powered by Playwright MCP parallel execution and adaptive element recovery.
 
 ::: tip Instant Desktop Application Launch Guide
 SyncETA provides a desktop application (v0.0.66) that lets you immediately test local and staging websites without setting up separate server infrastructure.  
-Download the Windows (x64, arm64) and macOS (Apple Silicon, Intel) installers for free from the **[Empasy Official Download Page (empasy.io)](https://empasy.io/en/download_eta.html)** and run your first test in under a minute.
+Download the Windows (x64, arm64) and macOS (Apple Silicon, Intel) installers for free from the **[Empasy Official Download Page (empasy.io)](https://empasy.io/en/download_eta.html)** and run your first test locally without separate server setup.
 :::
 
 ---
@@ -40,7 +40,7 @@ Download the Windows (x64, arm64) and macOS (Apple Silicon, Intel) installers fo
 | **Scenario Authoring** | Developers manually write CSS/XPath selector code | Prompts generate draft unit/integration test code | **No-code browser action recording & automatic generation/direct execution from natural language or Excel** |
 | **Self-Healing on UI Changes** | Not supported (tests fail immediately on class/DOM changes) | Requires manual re-prompting and developer code edits | **Real-time Self-Healing of broken selectors via Vision-LLM and DOM context reasoning (93.0% across 1,200 internal runs)** |
 | **Visual Regression Verification** | Naive pixel comparison (false positives on minor banner/font shifts) | Code-level assertion focus (limited rendered layout verification) | **Vision AI automatically detects layout collapse and element occlusion before/after deployment** |
-| **Target Users & Cost** | Requires dedicated automation engineers; high maintenance effort | Assists developers with unit/integration tests; per-call token billing | **Shared no-code E2E regression testing for PMs, QA, and developers; zero AI cost on repeated runs** |
+| **Target Users & Cost** | Requires dedicated automation engineers; high maintenance effort | Assists developers with unit/integration tests; per-call token billing | **Shared no-code E2E regression testing for PMs, QA, and developers; no recurring LLM token charges on repeated runs** |
 
 ---
 
@@ -114,7 +114,7 @@ sequenceDiagram
 ## Live UI Screens and Core Workflows
 
 ### 1. Project Dashboard & Execution Analytics
-Monitors overall test runs, pass-rate trends, failure cause ratios, active schedules, and live SSL certificate expiration status in one workspace with one-click reporting.
+Monitors overall test runs, pass-rate trends, failure cause ratios, active schedules, and live SSL certificate expiration status in one workspace with instant report generation.
 
 ![SyncETA Project Dashboard & Execution Analytics](/images/screenshots/sync-eta/screen_01.png)
 
@@ -138,10 +138,10 @@ Without pre-written scripts, audits all sub-links (404 errors and destination mi
 
 ![SyncETA Site Knowledge Graph & Visual Defect Detection](/images/screenshots/sync-eta/screen_05.png)
 
-### 6. Bug Kanban Board & One-Click `[Check Now]` Re-Verification
-Manages photo-attached defect tickets across Backlog, Open, Resolved, and Closed columns with duplicate blocking, persistent `[Not a Bug]` memory, and instant one-click re-checks.
+### 6. Bug Kanban Board & Immediate `[Check Now]` Re-Verification
+Manages screenshot-attached defect tickets across Backlog, Open, Resolved, and Closed columns with duplicate blocking, retained `[Not a Bug]` dispositions, and immediate re-verification.
 
-![SyncETA Bug Kanban Board & One-Click Re-Verification](/images/screenshots/sync-eta/screen_06.png)
+![SyncETA Bug Kanban Board & Immediate Re-Verification](/images/screenshots/sync-eta/screen_06.png)
 
 ---
 
@@ -149,7 +149,7 @@ Manages photo-attached defect tickets across Backlog, Open, Resolved, and Closed
 
 ### 1. Overview & System Architecture
 - [System Architecture & Pipeline](./architecture) - 4-tier architecture and component communication structure
-- [5-Minute Quickstart Guide](./quickstart) - Launching local containers and running your first test
+- [Quickstart Guide](./quickstart) - Launching local environments and running your first test
 
 ### 2. Practitioner User Guide
 - [Account & Workspace Management](./account) - Sign-up, profile configuration, and environment management

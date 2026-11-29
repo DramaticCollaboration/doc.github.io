@@ -1,7 +1,7 @@
 ---
 title: "SyncAPIM MCP 도구 및 REST API 레퍼런스"
 sidebarTitle: "MCP 도구 & REST API"
-description: "SyncAPIM이 SyncVerse 중앙 관제탑 및 외부 에이전트에 제공하는 6대 표준 MCP 도구(apim_discover_shadow_apis 등)와 /api/v1/apim REST API 명세입니다."
+description: "SyncAPIM이 SyncVerse 중앙 오케스트레이터 및 외부 에이전트에 제공하는 6대 표준 MCP 도구(apim_discover_shadow_apis 등)와 /api/v1/apim REST API 명세입니다."
 head:
   - - meta
     - name: keywords
@@ -38,7 +38,7 @@ sort: 4
 
 ## 1. 표준 MCP 도구 (MCP Tools) 명세 (`/api/v1/apim/mcp`)
 
-`SyncVerse` 중앙 관제탑, `SyncETA` QA 에이전트, `SyncInsight` 분석 에이전트는 JSON-RPC 2.0 기반 MCP 엔드포인트(`POST /api/v1/apim/mcp`, `GET /api/v1/apim/mcp/sse`)를 통해 `SyncAPIM`의 6대 보안·거버넌스 도구를 자율 호출합니다.
+`SyncVerse` 중앙 오케스트레이터, `SyncETA` QA 에이전트, `SyncInsight` 분석 에이전트는 JSON-RPC 2.0 기반 MCP 엔드포인트(`POST /api/v1/apim/mcp`, `GET /api/v1/apim/mcp/sse`)를 통해 `SyncAPIM`의 6대 보안·거버넌스 도구를 자율 호출합니다.
 
 ### 1.1 `apim_discover_shadow_apis`
 미등록(Shadow) API 엔드포인트, 중복 경로 및 고위험(`risk_score >= minRiskScore`) API 목록을 탐지합니다.
@@ -110,7 +110,7 @@ API 요청·응답 데이터 필드(`wapf_data_field`) 및 패킷에서 주민�
 [`SyncWatch`](/syncwatch/)가 컴파일 및 자체 샌드박스 검증을 마친 런타임 공격 패턴 방어 팩(`ApimDefensePack`)을 수신하여 `SqlXssLexicalTokenizer` 지문 매처 및 `SandboxedDefenseEvaluator`에 무중단 핫스왑 적용합니다.
 
 ### 1.7 `agent_execute_task`
-`SyncVerse` 관제탑이 위임한 자연어 보안 감사·차단 태스크를 `AgentScope Java` `ReActAgent` 루프로 자율 수행합니다.
+`SyncVerse` 중앙 오케스트레이터가 위임한 자연어 보안 감사·차단 태스크를 `AgentScope Java` `ReActAgent` 루프로 자율 수행합니다.
 
 ---
 

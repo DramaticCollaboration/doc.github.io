@@ -6,7 +6,7 @@ sort: 60
 
 # Enterprise Security Whitepaper and Compliance Guide
 
-Empasy Inc. implements enterprise-grade data protection and security governance across the entire **SyncSeries AI Autonomous Operating Ecosystem** for regulated industries—including finance, public sector, manufacturing, and large-scale digital platforms—that demand strict information security and regulatory compliance.
+Empasy Inc. implements compliance-aligned data protection and security governance across the entire **SyncSeries AI Operating Ecosystem** for regulated industries—including finance, public sector, manufacturing, and large-scale digital platforms—that demand strict information security and regulatory compliance.
 
 ---
 
@@ -45,7 +45,7 @@ flowchart TB
 
 ### 1.2 On-Premises Air-Gapped Deployment Support
 * **Fully Isolated Network Execution**: Runs safely and independently in environments physically disconnected from the public internet, such as financial core networks and government networks.
-* **Local LLM Runtime Compatibility**: Executes 100% local offline inference on on-premises servers (NVIDIA H100/A100, RTX 6000, etc.) using open-weight foundation models (Llama 3, Llama 3.3, OpenAI o3-mini, etc.) via vLLM, Ollama, or TensorRT-LLM.
+* **Local LLM Runtime Compatibility**: Executes local offline inference with no external network calls on on-premises servers (NVIDIA H100/A100, RTX 6000, etc.) using open-weight models (Llama 3.1/3.3, Qwen 2.5, etc.) via vLLM, Ollama, or TensorRT-LLM.
 * **Self-Hosted Embeddings & Vector Stores**: Supports building a completely on-premises RAG knowledge base on internal Milvus, Qdrant, or OpenSearch clusters to prevent outbound data leakage.
 
 ---
@@ -92,5 +92,5 @@ SyncSeries inline proxies and the SyncLLM gateway detect sensitive data patterns
 ```
 
 1. **Audit Trail Retention**: All A2A (Agent-to-Agent) invocations, MCP tool executions, and administrator approval histories are permanently retained for a minimum of 2 years as RFC 5424-compliant structured logs (JSON).
-2. **Software Supply Chain Security (SBOM) & Tri-Partite Autonomous DevSecOps (`SyncWatch` → `SyncVerse` → `SyncAPIM`)**: Every deployment image and artifact includes a CycloneDX / SPDX SBOM. Through `VerseAuditPack` (SCA/SAST/DAST code auditing) and `ApimDefensePack` (`SqlXssLexicalTokenizer` lexical syntax fingerprinting + `SandboxedDefenseEvaluator` pinpoint virtual patching + kernel eBPF blocking) collected and compiled by [`SyncWatch`](/en/syncwatch/), zero-day threats are mitigated in real time across both source code and runtime.
+2. **Software Supply Chain Security (SBOM) & Tri-Module DevSecOps Pipeline (`SyncWatch` → `SyncVerse` → `SyncAPIM`)**: Every deployment image and artifact includes a CycloneDX / SPDX SBOM. Through `VerseAuditPack` (SCA/SAST/DAST code auditing) and `ApimDefensePack` (`SqlXssLexicalTokenizer` lexical syntax fingerprinting + `SandboxedDefenseEvaluator` targeted endpoint virtual patching + kernel eBPF blocking) collected and compiled by [`SyncWatch`](/en/syncwatch/), zero-day threats are mitigated in real time across both source code and runtime.
 3. **Pre-Engagement NDA Procedure**: Prior to customer technical review and PoC initiation, a standard enterprise mutual Non-Disclosure Agreement (NDA) is executed upfront to protect technical assets and business information.

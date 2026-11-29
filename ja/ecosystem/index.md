@@ -33,7 +33,7 @@ SyncSeriesは、役割と責任に応じて4つの階層からなる11種類の�
 ```mermaid
 flowchart TB
     subgraph Tier1 ["Tier 1: 中央管制および統合オーケストレーション"]
-        SV["SyncVerse (A2A Control Tower / SyncETA QA・SyncCrawl 連携)"]
+        SV["SyncVerse (A2A 中央オーケストレーター / SyncETA QA・SyncCrawl 連携)"]
     end
 
     subgraph Tier2 ["Tier 2: 意思決定インテリジェンス、ゲートウェイおよびセキュリティ観測"]
@@ -45,7 +45,7 @@ flowchart TB
 
     subgraph Tier3 ["Tier 3: 専門ドメインモジュール製品群"]
         SB["SyncBoot (Backend Foundation)"]
-        SCMS["SyncCMS (Content Swarm & AEO/GEO)"]
+        SCMS["SyncCMS (コンテンツ協業パイプライン & AEO/GEO)"]
         SSHOP["SyncShop (8-Service Commerce MSA)"]
         SOPS["SyncOps (SI PMO & Profit/Compliance)"]
     end
@@ -88,7 +88,7 @@ flowchart TB
 sequenceDiagram
     autonumber
     actor Admin as 管理者 / ビジネスユーザー
-    participant SV as SyncVerse (コントロールタワー)
+    participant SV as SyncVerse (中央オーケストレーター)
     participant SLLM as SyncLLM (ゲートウェイ)
     participant SI as SyncInsight (意思決定)
     participant SB as SyncBoot / SyncShop (ドメイン)

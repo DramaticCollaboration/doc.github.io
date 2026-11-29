@@ -30,7 +30,7 @@ All Office templates are uniformly standardized under the **Empasy 90-8-2 Restra
 
 ## 1. Tailoring Preset Bulk Downloads by Project Scale (Templates + Examples Included)
 
-Select a package tailored to your project scale and profile for one-click download. Preset ZIPs 1 through 5 package the **Blank Master** folder and the **SyncFlow AI Sample** folder separately so practitioners can reference filled examples while immediately editing blank templates.
+Select a package tailored to your project scale and profile for batch download. Preset ZIPs 1 through 5 package the **Blank Master** folder and the **SyncFlow AI Sample** folder separately so practitioners can reference filled examples while immediately editing blank templates.
 
 | Package | Included Count | File Size | Composition & Recommended Use | Download |
 | :--- | :---: | :---: | :--- | :---: |

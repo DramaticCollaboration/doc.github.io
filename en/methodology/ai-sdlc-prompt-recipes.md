@@ -1,5 +1,5 @@
 ---
-title: "Practical Prompt Recipes by Scenario (Cheat Sheet)"
+title: "Standard Prompt Template Reference by Scenario"
 description: "A collection of copy-and-paste prompt templates for every stage of practical software development, from planning and architecture to backend, frontend, QA, troubleshooting, and code review."
 head:
   - - meta
@@ -7,7 +7,7 @@ head:
       content: "SyncVerse, AI prompts, development prompts, Spring Boot, Vue 3, DDL, unit tests, debugging, prompt recipes"
   - - meta
     - property: og:title
-      content: "Practical Prompt Recipes by Scenario (Cheat Sheet)"
+      content: "Standard Prompt Template Reference by Scenario"
   - - meta
     - property: og:description
       content: "Ready-to-use prompt recipes you can copy and paste across every stage of practical development"
@@ -20,7 +20,7 @@ head:
 sort: 106
 ---
 
-# Practical Prompt Recipes by Scenario (Cheat Sheet)
+# Standard Prompt Template Reference by Scenario
 
 > **Usage Guide:** This prompt collection provides practical templates organized across every phase of development—planning, design, implementation, testing, troubleshooting, and deployment. Simply replace the **`{{variable}}`** placeholders to fit your project context and copy and paste them directly.
 

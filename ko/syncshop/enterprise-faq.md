@@ -25,7 +25,7 @@ flowchart TB
     GW --> SEARCH["4. sync-shop-search<br/>(PostgreSQL 18.6 pgvector + pg_trgm 검색)"]
     
     AdminUI["SyncShop Admin 백오피스"] --> ADMIN["5. sync-shop-admin<br/>(PMS / OMS / SMS / UMS 백오피스)"]
-    Verse["SyncVerse 관제탑"] <-->|"MCP JSON-RPC"| MCP["6. sync-shop-mcp-server<br/>(다이내믹 프라이싱 & 자율 에이전트)"]
+    Verse["SyncVerse 중앙 오케스트레이터"] <-->|"MCP JSON-RPC"| MCP["6. sync-shop-mcp-server<br/>(다이내믹 프라이싱 & 자율 에이전트)"]
     MONITOR["7. sync-shop-monitor<br/>(서비스 헬스·메트릭 관제)"] -.-> ADMIN & PORTAL & SEARCH
     
     ADMIN & PORTAL & SEARCH & MCP --> MBG["8. sync-shop-mbg & 9. sync-shop-common<br/>(도메인 매퍼 & 공통 보안/유틸리티)"]
@@ -50,10 +50,10 @@ flowchart TB
 ## 2. 다이내믹 프라이싱 마진 보호 및 스냅샷 롤백
 
 ### Q3. AI 에이전트가 다이내믹 프라이싱(`shop_batch_price_update`)으로 가격을 일괄 조정할 때 역마진이 발생할 위험은 없나요?
-- **답변**: 가격 조정 시 내부 **3단계 상거래 에이전트 스웜(`Pricing Optimizer` -> `Margin Safeguard` -> `Executor`)** 과 다중 안전장치가 작동하여 역마진을 사전에 차단하도록 돕습니다:
+- **답변**: 가격 조정 시 내부 **3단계 상거래 협업 파이프라인(`Pricing Optimizer` -> `Margin Safeguard` -> `Executor`)** 과 다중 안전장치가 작동하여 역마진을 사전에 차단하도록 돕습니다:
   1. **최소 보장 마진율 가드레일**: 상품 마스터(`pms_product`)의 매입 원가(`cost_price`)와 카테고리별 최소 마진율 기준(예: `15%`)을 대조하여, 단 1개 품목이라도 하한선 미만으로 산출되면 배치 트랜잭션 전체를 즉시 거부(Fail-Fast)합니다.
   2. **HITL 사전 결재 게이트**: 일정 할인율(예: `10%` 초과) 또는 대규모 카테고리 일괄 가격 변경은 `SyncVerse` HITL 승인 대기열로 자동 회부되어 커머스 책임자의 승인을 거쳐야만 반영됩니다.
-  3. **변경 전 가격 스냅샷 및 1-Click 즉시 복원**: 가격 변경 직전 모든 대상 SKU의 기존 판매가 스냅샷(`SNP-YYYYMM-NNN`)이 DB에 자동 보존되며, 필요 시 `action: "ROLLBACK_PRICE"` 호출 한 번으로 `1초` 이내에 직전 가격으로 100% 원복됩니다.
+  3. **변경 전 가격 스냅샷 및 즉시 복원**: 가격 변경 직전 모든 대상 SKU의 기존 판매가 스냅샷(`SNP-YYYYMM-NNN`)이 DB에 자동 보존되며, 필요 시 `action: "ROLLBACK_PRICE"` 호출 한 번으로 직전 가격으로 즉시 원복됩니다.
 
 ```json
 {
@@ -98,6 +98,6 @@ flowchart TB
 | **4** | `sync-shop-portal` | `8085` | 플래그십 스토어프론트(`SYNC SELECT`) 전시·장바구니·주문 결제 대고객 API |
 | **5** | `sync-shop-search` | `8081` | `PostgreSQL 18.6 pgvector` + `pg_trgm` 기반 하이브리드 상품 검색 및 시맨틱 추천 |
 | **6** | `sync-shop-monitor` | `8101` | Spring Boot Admin 기반 마이크로서비스 헬스체크, JVM 메트릭 및 로그 관제 |
-| **7** | `sync-shop-mcp-server` | `8086` | `AgentScope Java` 기반 자율 프라이싱 스웜 및 MCP 도구(`/api/v1/shop/mcp/*`) 서버 |
+| **7** | `sync-shop-mcp-server` | `8086` | `AgentScope Java` 기반 다단계 프라이싱 파이프라인 및 MCP 도구(`/api/v1/shop/mcp/*`) 서버 |
 | **8** | `sync-shop-mbg` | 라이브러리 | 도메인 엔티티 및 MyBatis 매퍼 계층 (`pms_*`, `oms_*`, `sms_*`, `ums_*`) |
 | **9** | `sync-shop-common` | 라이브러리 | 전사 공통 응답 래퍼, RFC 7807 예외 처리, Redis 캐시 및 보안 유틸리티 |

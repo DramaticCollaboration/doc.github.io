@@ -50,8 +50,8 @@ flowchart LR
 | **`sync-apim-detector`** | `18092` (`8090`) | シャドーAPIスキーマ推論、Contract Drift監査、WAF構文解析およびPIIマスキング | Redis Streamキュー待機長に基づくオートスケール |
 | **`sync-apim-admin`** | `18089` (`8080`) | 監視ダッシュボードREST API（`/api/v1/apim/*`）、時系列集計バッチおよびMCPサーバー | 管理者同時接続数およびA2A監視トラフィック基準 |
 
-### Q2. 負荷の高いOpenSearch/Elasticsearchクラスターを別途用意しなくても、大容量パケットログのフォレンジック検索が可能ですか？
-- **回答**: はい、可能です。従来のレガシーセキュリティ監視環境では、パケットイベント検索のために別途OpenSearch/Elasticsearchクラスター（最小3ノード、数十GBのJVMヒープメモリ）を重複運用する必要がありましたが、`SyncAPIM`は**PostgreSQL 18.6の`JSONB`カラムと`pg_trgm`トライグラムGINインデックス**を組み合わせた`wapf_detect_event`単一ストレージアーキテクチャを採用しています。
+### Q2. 別途のOpenSearch/Elasticsearchクラスターを用意しなくても、大容量パケットログのフォレンジック検索が可能ですか？
+- **回答**: はい、可能です。従来のセキュリティ監視環境では、パケットイベント検索のために別途OpenSearch/Elasticsearchクラスター（最小3ノード、数十GBのJVMヒープメモリ）を重複運用する必要がありましたが、`SyncAPIM`は**PostgreSQL 18.6の`JSONB`カラムと`pg_trgm`トライグラムGINインデックス**を組み合わせた`wapf_detect_event`単一ストレージアーキテクチャを採用しています。
 - これにより、攻撃ペイロードの部分文字列検索（`ILIKE '%union select%'`）、構文フィンガープリントによるフィルタリング、エンドポイント別の時系列統計集計を単一RDBMS上でミリ秒単位で処理しながら、インフラ構築コストと運用複雑度を大幅に削減します。
 
 ---
@@ -60,14 +60,14 @@ flowchart LR
 
 ### Q3. 稼働中の既存レガシーWASやマイクロサービスを変更せずに適用できますか？
 - **回答**: はい、サービス特性に応じて以下の2つの無停止導入モードから選択するか、組み合わせて適用できます。
-  1. **非侵襲ミラーリングモード（Out-of-Band Mirroring）**: 保護対象サーバーや前段のL4/L7スイッチ・Ingressから`sync-apim-receiver`へトラフィックのコピーをミラーリングします。本番サービスに対する**遅延影響（Latency Impact `0ms`）や単一障害点（SPOF）のリスクを一切与えることなく**、未登録シャドーAPIのカタログ化と脅威検知を即座に開始できます。
-  2. **インライン遮断ゲートウェイモード（In-Line Protection）**: 高リスクな外部公開APIに対してリアルタイムの攻撃遮断（`403 Forbidden`）およびレスポンスボディの機密情報（PII）動的マスキングが必要な場合、`sync-apim-gateway`を前段に配置してワンクリックで遮断ポリシーを即時執行します。
+  1. **非侵襲ミラーリングモード（Out-of-Band Mirroring）**: 保護対象サーバーや前段のL4/L7スイッチ・Ingressから`sync-apim-receiver`へトラフィックのコピーをミラーリングします。本番トラフィック経路に直接介入しないため、**応答遅延への影響や単一障害点（SPOF）リスクを伴わずに**未登録シャドーAPIのカタログ化と脅威検知を開始できます。
+  2. **インライン遮断ゲートウェイモード（In-Line Protection）**: 高リスクな外部公開APIに対してリアルタイムの攻撃遮断（`403 Forbidden`）およびレスポンスボディの機密情報（PII）動的マスキングが必要な場合、`sync-apim-gateway`を前段に配置して遮断ポリシーを即時適用できます。
 
 ### Q4. 新規ゼロデイ脆弱性が公開された場合、アプリケーションの再デプロイなしでどのように防御しますか？
-- **回答**: 全社セキュリティ観測基盤である**[`SyncWatch`](/ja/syncwatch/)**とリアルタイム連携し、**無停止ピンポイント仮想パッチ（Virtual Patching）**を実行します。
-  1. `SyncWatch`が8大グローバル脅威フィード（OSV.dev、GitHub GHSA、NVD CVE、CISA KEV、Nuclei、OWASP CRS、MITRE ATT&CK、KISA）から新規脆弱性を収集し、サンドボックス検証（TP 100%、FP 0%）を完了した**`ApimDefensePack`**を`POST /api/v1/apim/waf/defense-pack/apply`へ配信します。
+- **回答**: セキュリティ脅威・ルール管理ハブである**[`SyncWatch`](/ja/syncwatch/)**とリアルタイム連携し、**無停止エンドポイント単位の精密仮想パッチ（Targeted Virtual Patching）**を実行します。
+  1. `SyncWatch`が8大グローバル脅威フィード（OSV.dev、GitHub GHSA、NVD CVE、CISA KEV、Nuclei、OWASP CRS、MITRE ATT&CK、KISA）から新規脆弱性を収集し、サンドボックスでの検知精度・誤検知検証を完了した**`ApimDefensePack`**を`POST /api/v1/apim/waf/defense-pack/apply`へ配信します。
   2. `SyncAPIM`は受信と同時に、字句トークン解析器（`SqlXssLexicalTokenizer`）および隔離されたSpEL評価器（`SandboxedDefenseEvaluator`）に防御ルールをホットスワップでロードします。
-  3. 開発チームがバックエンドのソースコードを修正して再デプロイする前であっても、脆弱な特定エンドポイント（`targetPath`）へ流入する攻撃ペイロードのみを精密に遮断し、防御の空白期間（Window of Exposure）を`0分`に短縮します。
+  3. 開発チームがバックエンドのソースコードを修正して再デプロイする前であっても、脆弱な特定エンドポイント（`targetPath`）へ流入する攻撃ペイロードのみを精密に遮断し、パッチ適用前までの防御の空白期間（Window of Exposure）を最小化します。
 
 ```json
 {
@@ -90,5 +90,5 @@ flowchart LR
 ## 3. 閉域網（Air-Gapped）運用およびコンプライアンス
 
 ### Q5. 外部インターネットが完全に遮断された閉域網（Air-Gapped）環境でも、AIセキュリティ分析やPIIマスキングは動作しますか？
-- **回答**: はい、体系的に動作します。`SyncAPIM`のパケット収集、OpenAPI 3.0.1スキーマ自動推論、Contract Drift比較監査、構文トークンフィンガープリントに基づくWAF脅威検知（`SqlXssLexicalTokenizer`）、および8大個人・金融機密情報（住民登録番号、カード番号、口座番号、メールアドレス、電話番号、パスワード、氏名、IPアドレス）のマスキングエンジンは、外部LLM接続なしでも**決定的（Deterministic）アルゴリズムにより100%自律動作**します。
+- **回答**: はい、外部ネットワーク接続なしで正常に動作します。`SyncAPIM`のパケット収集、OpenAPI 3.0.1スキーマ自動推論、Contract Drift比較監査、構文トークンフィンガープリントに基づくWAF脅威検知（`SqlXssLexicalTokenizer`）、および8大個人・金融機密情報（住民登録番号、カード番号、口座番号、メールアドレス、電話番号、パスワード、氏名、IPアドレス）のマスキングエンジンは、外部LLM接続なしでも**決定的（Deterministic）アルゴリズムにより独立して動作**します。
 - さらに、セキュリティ監視担当者向けの攻撃パケットフォレンジック解説および対応ガイドの生成は、社内閉域網に構築された`SyncLLM`（オンプレミスvLLM/Ollama連携）を通じて外部へのデータ持ち出しなしに安全に実行されます。

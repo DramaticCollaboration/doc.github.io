@@ -6,7 +6,7 @@ sort: 60
 
 # 엔터프라이즈 보안 백서 및 컴플라이언스 가이드
 
-엠파시(Empasy)는 금융, 공공, 제조, 대형 플랫폼 등 엄격한 정보보안 및 규제 준수를 요구하는 엔터프라이즈 환경을 위해 **SyncSeries AI 자율 운영 생태계** 전반에 걸쳐 최고 수준의 데이터 보호 및 보안 거버넌스 아키텍처를 적용하고 있습니다.
+엠파시(Empasy)는 금융, 공공, 제조, 대형 플랫폼 등 엄격한 정보보안 및 규제 준수를 요구하는 엔터프라이즈 환경을 위해 **SyncSeries AI 운영 생태계** 전반에 걸쳐 규제 요건에 부합하는 데이터 보호 및 보안 거버넌스 아키텍처를 적용하고 있습니다.
 
 ---
 
@@ -45,7 +45,7 @@ flowchart TB
 
 ### 1.2 온프레미스 망분리(Air-Gapped) 지원
 * **완전 폐쇄망 배포**: 금융망 및 공공망과 같이 외부 인터넷 연결이 물리적으로 차단된 환경에서 안전하게 독립 구동됩니다.
-* **로컬 LLM 런타임 호환**: vLLM, Ollama, TensorRT-LLM 기반의 오픈소스 파운데이션 모델(Llama 3, Llama 3.3, OpenAI o3-mini 등)과 온프레미스 서버(NVIDIA H100/A100, RTX 6000 등)에서 100% 로컬 오프라인 추론을 수행합니다.
+* **로컬 LLM 런타임 호환**: vLLM, Ollama, TensorRT-LLM 기반의 오픈 가중치 모델(Llama 3.1/3.3, Qwen 2.5 등)과 온프레미스 서버(NVIDIA H100/A100, RTX 6000 등)에서 외부 네트워크 호출 없는 로컬 오프라인 추론을 수행합니다.
 * **자체 임베딩 & 벡터 스토어**: 사내 Milvus, Qdrant, OpenSearch 클러스터에 완전 온프레미스 RAG 지식베이스를 구성하여 데이터 외부 유출을 사전에 차단하도록 돕습니다.
 
 ---
@@ -91,5 +91,5 @@ SyncSeries 인라인 프록시 및 SyncLLM 게이트웨이는 요청/응답 페�
 ```
 
 1. **감사 추적(Audit Trail) 보존**: 모든 A2A(Agent-to-Agent) 호출, MCP 도구 실행 내역, 관리자 승인 이력을 RFC 5424 규격의 구조화 로그(JSON)로 최소 2년간 영구 보존합니다.
-2. **소프트웨어 공급망 보안 (SBOM) 및 3각 자율 DevSecOps (`SyncWatch` → `SyncVerse` → `SyncAPIM`)**: 모든 배포 이미지 및 아티팩트는 CycloneDX / SPDX 규격의 SBOM을 제공하며, [`SyncWatch`](/syncwatch/)가 수집·컴파일한 `VerseAuditPack`(SCA/SAST/DAST 코드 점검)과 `ApimDefensePack`(`SqlXssLexicalTokenizer` 구문 토큰 지문 + `SandboxedDefenseEvaluator` 핀셋 가상 패치 + 커널 eBPF 차단)을 통해 코드와 런타임 양단에서 제로데이 위협을 실시간 방어합니다.
+2. **소프트웨어 공급망 보안 (SBOM) 및 3자 연계 DevSecOps 파이프라인 (`SyncWatch` → `SyncVerse` → `SyncAPIM`)**: 모든 배포 이미지 및 아티팩트는 CycloneDX / SPDX 규격의 SBOM을 제공하며, [`SyncWatch`](/syncwatch/)가 수집·컴파일한 `VerseAuditPack`(SCA/SAST/DAST 코드 점검)과 `ApimDefensePack`(`SqlXssLexicalTokenizer` 구문 토큰 지문 + `SandboxedDefenseEvaluator` 엔드포인트 단위 정밀 가상 패치 + 커널 eBPF 차단)을 통해 코드와 런타임 양단에서 제로데이 위협을 실시간 방어합니다.
 3. **비밀유지계약(NDA) 선체결 절차**: 고객사의 기술 심의 및 PoC 착수 전, 양사 간 표준 엔터프라이즈 상호 비밀유지계약을 선제적으로 체결하여 기술 자산과 비즈니스 정보를 보호합니다.

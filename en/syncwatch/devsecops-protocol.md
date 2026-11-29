@@ -50,7 +50,7 @@ sort: 3
 
 ## 2. `ApimDefensePack` Integration Specification (`SyncWatch` → `SyncAPIM`)
 
-`SyncAPIM` immediately loads the received `ApimDefensePack` into its in-memory hot-swap registry and blocks zero-day attacks in real time without restarting applications, powered by **`SqlXssLexicalTokenizer`** (a lexical token fingerprint analyzer) and **`SandboxedDefenseEvaluator`** (a Restricted SpEL-based pinpoint virtual-patch evaluator).
+`SyncAPIM` immediately loads the received `ApimDefensePack` into its in-memory hot-swap registry and blocks zero-day attacks in real time without restarting applications, powered by **`SqlXssLexicalTokenizer`** (a lexical token fingerprint analyzer) and **`SandboxedDefenseEvaluator`** (a Restricted SpEL-based targeted endpoint virtual-patch evaluator).
 
 ### 2.1 Receiving Endpoints and MCP Tools
 * **SyncAPIM Receiving REST API**: `POST /api/v1/apim/waf/defense-pack/apply`
@@ -86,7 +86,7 @@ sort: 3
 
 ---
 
-## 3. How the Lexical Token Fingerprint Analyzer (`SqlXssLexicalTokenizer`) Combines with Pinpoint Virtual Patching
+## 3. How the Lexical Token Fingerprint Analyzer (`SqlXssLexicalTokenizer`) Combines with Targeted Endpoint Virtual Patching
 
 Instead of conventional floating-point hash or pseudo-vector approaches, `SyncAPIM` operates by combining the deterministic lexical token analyzer **`SqlXssLexicalTokenizer`** with **`SandboxedDefenseEvaluator`**:
 
@@ -94,7 +94,7 @@ Instead of conventional floating-point hash or pseudo-vector approaches, `SyncAP
    - Iteratively normalizes obfuscation techniques used by attackers to evade inspection—such as double/triple URL encoding (`%2527`), HTML entities (`&#x3c;`), Unicode escapes (`\u003c`), and SQL inline comments (`/*!50000UNION*/`)—for up to 3 rounds.
 2. **Grammar Token Fingerprint Extraction (`SqlXssLexicalTokenizer`)**:
    - Converts the input string into lexical tokens (`s` string, `1` number, `&` logical operator, `U` UNION, `E` SELECT, `;` statement terminator, `k` dangerous keyword, `f(n)` function call, `x_script` script tag, `x_event_handler` event handler, etc.) to generate a structural attack fingerprint (`grammarFingerprint`) within `0.05ms`.
-3. **Pinpoint Virtual Patching (`SandboxedDefenseEvaluator`)**:
+3. **Targeted Endpoint Virtual Patching (`SandboxedDefenseEvaluator`)**:
    - Only when the target path (`target_path`), HTTP method (`target_method`), and inspection location (`target_locations`) of an `ApimDefensePack` rule dispatched by `SyncWatch` match the request, evaluates the defense expression inside an isolated `SimpleEvaluationContext` (with type references, reflection, and runtime command execution pre-blocked).
 4. **Real-Time Kernel eBPF Blocking**:
    - Packets classified as threats are immediately blocked with `403 Forbidden` at the L7 gateway, while repeat attacker IPs are registered in the kernel eBPF (XDP/TC) blacklist map for ultra-low-latency packet drops at the network interface level.

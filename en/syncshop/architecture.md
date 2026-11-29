@@ -1,17 +1,17 @@
 ---
 title: "SyncShop: System and AI Agent Architecture"
 sidebarTitle: "System Architecture"
-description: "Specification for SyncShop's decoupled Headless architecture, MSA backend design, AgentScope Java-based agent swarm, and A2A communication pipeline"
+description: "Specification for SyncShop's decoupled Headless architecture, MSA backend design, AgentScope Java-based multi-agent collaboration pipeline, and A2A communication specification"
 head:
   - - meta
     - name: keywords
-      content: SyncShop, Headless Commerce, AgentScope Java, A2A, MCP, Agent Swarm, Dynamic Pricing, Spring Boot 4.0
+      content: SyncShop, Headless Commerce, AgentScope Java, A2A, MCP, Multi-Agent Pipeline, Dynamic Pricing, Spring Boot 4.0
 sort: 2
 ---
 
 # System and AI Agent Architecture
 
-SyncShop adopts a **Headless architecture** that guarantees complete decoupling between the frontend and backend, along with an **AgentScope Java-based multi-agent swarm** for autonomous commerce operations.
+SyncShop adopts a **Headless architecture** that guarantees complete decoupling between the frontend and backend, along with an **AgentScope Java-based multi-stage collaboration pipeline** for automated commerce operations.
 
 ---
 
@@ -35,7 +35,7 @@ flowchart TD
         AdminServer --- SMS
     end
 
-    subgraph AgentLayer ["Autonomous Commerce Agents (Commerce Swarm)"]
+    subgraph AgentLayer ["Commerce Collaboration Agent Pipeline"]
         McpServer["sync-shop-mcp-server<br/>(AgentScope Java)"]
         PricingAgent["Pricing Optimizer Agent<br/>(Price & Margin Optimization)"]
         SafeguardAgent["Margin Safeguard Agent<br/>(Negative-Margin Prevention)"]
@@ -46,7 +46,7 @@ flowchart TD
     end
 
     subgraph ControlTower ["Enterprise Central Control (SyncSeries Orchestrator)"]
-        SyncVerse["SyncVerse Control Tower<br/>(A2A Message Bus & HITL Approval)"]
+        SyncVerse["SyncVerse Central Orchestrator<br/>(A2A Message Bus & HITL Approval)"]
     end
 
     ClientLayer -->|"RESTful API / JWT"| AdminServer
@@ -56,9 +56,9 @@ flowchart TD
 
 ---
 
-## 2. Intra-Agent Commerce Swarm
+## 2. Internal 3-Stage Commerce Collaboration Pipeline
 
-Instead of relying on a single LLM call, the SyncShop agent server executes safe autonomous operations through a granular, three-stage agent swarm architecture.
+Instead of relying on a single LLM call, the SyncShop agent server executes safe autonomous operations through a structured, three-stage collaboration pipeline.
 
 1. **Pricing Optimizer Agent**:
    * Analyzes inventory turnover by category, sales trends, and competitor pricing data to calculate optimal discount rates and target adjusted prices.
@@ -67,7 +67,7 @@ Instead of relying on a single LLM call, the SyncShop agent server executes safe
    * Immediately blocks execution and logs the rejection reason if a negative-margin risk is detected.
 3. **Snapshot & Execution Agent**:
    * Preserves the original price state as a snapshot (`TB_SHOP_PRICE_SNAPSHOT`) immediately before database updates.
-   * Applies transactions to the `pms_product` table and reports the change results back to the control tower.
+   * Applies transactions to the `pms_product` table and reports the change results back to the central orchestrator.
 
 ---
 
@@ -76,10 +76,10 @@ Instead of relying on a single LLM call, the SyncShop agent server executes safe
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Admin as Operator / Control Tower
+    actor Admin as Operator / Central Orchestrator
     participant Verse as SyncVerse (L2)
     participant ShopMcp as SyncShop MCP Server
-    participant Swarm as Swarm (Safeguard)
+    participant Swarm as Margin Safeguard
     participant DB as PostgreSQL 18.6 (pgvector)
 
     Admin->>Verse: "Apply a 10% batch discount to the Winter Outerwear category"

@@ -11,7 +11,7 @@ head:
       content: "FinOps 토큰 예산 관리 & 시맨틱 캐싱"
   - - meta
     - property: og:description
-      content: "의미 기반 캐시 적중과 부서별 토큰 쿼터 제어로 AI 인프라 비용을 40% 이상 절감하는 FinOps 솔루션"
+      content: "의미 기반 캐시 적중과 부서별 토큰 쿼터 제어로 AI 인프라 토큰 비용을 최적화하는 FinOps 솔루션"
   - - meta
     - property: og:url
       content: https://doc.empasy.com/syncllm/finops-and-cache
@@ -35,8 +35,8 @@ flowchart LR
     
     Embed --> Comp["Vector Similarity
 Cosine Distance >= 0.95"]
-    Comp --> Hit["Cache Hit!
-비용 $0, 5ms 내 즉시 반환"]
+    Comp --> Hit["Cache Hit
+외부 API 미호출, 5~15ms 수준 반환"]
 ```
 
 - **임계치 기반 유사도 검증**: 코사인 유사도 \(\ge 0.95\) 이상일 때만 캐시를 재사용하여 왜곡된 답변 반환을 방지합니다.

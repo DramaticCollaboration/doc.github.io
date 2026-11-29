@@ -23,17 +23,17 @@ sort: 3
 
 # SyncAPIM WAF Threat Detection, Spec Drift Audit, and PII Masking Governance
 
-Going beyond simple signature-based firewalls, `SyncAPIM` provides a unified pipeline combining a **lexical token fingerprint analyzer (`SqlXssLexicalTokenizer`)**, **real-time attack pattern detection and surgical virtual patching integrated with `SyncWatch` (`SandboxedDefenseEvaluator`)**, **kernel eBPF blocking**, **API inventory visibility (Shadow API Discovery)**, **live-traffic consistency verification against design specifications (Contract Drift Audit)**, and **personal and financial sensitive data leak prevention (PII Masking)**.
+Going beyond simple signature-based firewalls, `SyncAPIM` provides a unified pipeline combining a **lexical token fingerprint analyzer (`SqlXssLexicalTokenizer`)**, **real-time attack pattern detection and targeted endpoint virtual patching integrated with `SyncWatch` (`SandboxedDefenseEvaluator`)**, **kernel eBPF blocking**, **API inventory visibility (Shadow API Discovery)**, **live-traffic consistency verification against design specifications (Contract Drift Audit)**, and **personal and financial sensitive data leak prevention (PII Masking)**.
 
 ---
 
-## 0. Lexical Token Fingerprint Analyzer (`SqlXssLexicalTokenizer`) + `SyncWatch` Surgical Virtual Patching + Kernel eBPF Blocking
+## 0. Lexical Token Fingerprint Analyzer (`SqlXssLexicalTokenizer`) + `SyncWatch` Targeted Endpoint Virtual Patching + Kernel eBPF Blocking
 
 1. **Lexical Token Fingerprint Analyzer (`SqlXssLexicalTokenizer`)**:
    - Completely eliminates inaccurate hash-based pseudo-vector approaches and deterministically extracts lexical token sequence fingerprints (`s&1`, `sUE`, `;k`, `f(n)`, `x_script`, `x_event_handler`, etc.) within `0.05ms` after 3-stage multi-decoding (URL, HTML entity, Unicode escape, and SQL inline comment stripping) to detect variant SQLi and XSS evasion attacks.
-2. **Real-Time Attack Pattern Detection and Surgical Virtual Patching Integrated with `SyncWatch` (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**:
-   - Receives in real time the **`ApimDefensePack`** compiled and verified by the enterprise security observatory [`SyncWatch`](/en/syncwatch/) from global threat feeds (NVD CVE, CISA KEV, OSV.dev, GitHub GHSA, Nuclei, OWASP CRS, KISA).
-   - `SandboxedDefenseEvaluator` (an isolated evaluator built on `SimpleEvaluationContext`) evaluates lexical token fingerprints, target-location regexes (`HEADER`, `URI`, `QUERY`, `BODY`), and Restricted SpEL expressions together to apply surgical virtual patches to specific endpoints immediately without restarting servers.
+2. **Real-Time Attack Pattern Detection and Targeted Endpoint Virtual Patching Integrated with `SyncWatch` (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**:
+   - Receives in real time the **`ApimDefensePack`** compiled and verified by the security threat and rule management hub [`SyncWatch`](/en/syncwatch/) from global threat feeds (NVD CVE, CISA KEV, OSV.dev, GitHub GHSA, Nuclei, OWASP CRS, KISA).
+   - `SandboxedDefenseEvaluator` (an isolated evaluator built on `SimpleEvaluationContext`) evaluates lexical token fingerprints, target-location regexes (`HEADER`, `URI`, `QUERY`, `BODY`), and Restricted SpEL expressions together to apply targeted virtual patches to specific endpoints immediately without restarting servers.
 3. **Kernel eBPF Ultra-Low-Latency Blocking**:
    - Source IPs and anomalous packets confirmed as high-risk intrusion attempts are dropped immediately at the kernel eBPF (XDP/TC) layer in parallel with L7 gateway blocking, proactively preventing backend resource exhaustion.
 

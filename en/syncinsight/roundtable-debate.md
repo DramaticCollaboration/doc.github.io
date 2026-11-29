@@ -1,26 +1,26 @@
 ---
-title: SyncInsight Roundtable Agent Debate
-shortTitle: Roundtable Debate
+title: SyncInsight Multi-Perspective Cross-Verification
+shortTitle: Cross-Verification
 category: Core Engine
 sort: 6
 description: Algorithm and API specifications for asynchronous multi-agent debate across opposing perspectives to eliminate decision bias and converge on optimal alternatives
 ---
 
-# SyncInsight Roundtable Agent Debate (Multi-Agent Roundtable Debate)
+# SyncInsight Multi-Perspective Cross-Verification (Roundtable Engine)
 
 ## 1. Multi-Perspective Consensus Mechanism (Roundtable Consensus)
 
 Single-shot analytical outputs from a lone LLM are vulnerable to hallucination or confirmation bias, making them unsuitable for standalone use in critical enterprise decisions (price increases/decreases, promotional budget execution, resource reallocation, etc.).
 
-To address this, `SyncInsight` operates a **Roundtable Debate Engine** built on the **`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`) `MsgHub` multi-agent broadcast bus**, where multiple specialized analytical agents with competing objective functions cross-verify claims and converge on a consensus plan.
+To address this, `SyncInsight` operates a **Multi-Perspective Cross-Verification (Roundtable) Engine** built on the **`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`) `MsgHub` multi-agent broadcast bus**, where multiple specialized analytical agents with competing objective functions cross-verify claims and converge on a consensus plan.
 
 ```mermaid
 flowchart TD
     Prompt["User Strategy Query & Safe NL2SQL Baseline Metrics"] --> Moderator["Moderator Agent (Moderator & Judge Agent)"]
     
-    subgraph Roundtable ["AgentScope MsgHub Roundtable Debate Arena (Max 3 Rounds)"]
+    subgraph Roundtable ["AgentScope MsgHub Cross-Verification Session (Max 3 Rounds)"]
         AgentA["Agent A: Growth & Revenue Optimization<br/>(Growth & GMV Optimizer)"]
-        AgentB["Agent B: Risk & Margin Protection<br/>(Risk & Margin Guardian)"]
+        AgentB["Agent B: Risk & Margin Verification<br/>(Risk & Margin Verifier)"]
         AgentC["Agent C: Customer Experience & Churn Prevention<br/>(CX & Retention Specialist)"]
     end
     
@@ -31,7 +31,7 @@ flowchart TD
     
     Roundtable -->|"Round 3: Submit Revised Proposals"| Eval{"Weighted Consensus Score Evaluation<br/>(Consensus Score >= 0.88)"}
     Eval -- "Below Threshold (< 0.88)" --> Moderator
-    Eval -- "Converged (>= 0.88)" --> ActionPlan["Final Pareto-Optimal Action Plan<br/>(Referred to HITL Approval Center)"]
+    Eval -- "Converged (>= 0.88)" --> ActionPlan["Final Consensus Action Plan<br/>(Referred to HITL Approval Center)"]
 ```
 
 ---
@@ -43,9 +43,9 @@ Each participating debate agent shares the same source data (`SyncInsight` Safe 
 | Agent Role (`personaCode`) | Core Objective Function | Key Reference Data & Verification Constraints | Default Consensus Weight |
 | :--- | :--- | :--- | :---: |
 | **`GROWTH_OPTIMIZER`**<br>(Growth & Revenue Agent) | Maximize Gross Merchandise Value (GMV), inbound traffic, and conversion rate (CVR) | • Click-through rate and cart conversion trends by category<br>• Competitor promotional price index (`SyncCrawl`) | `0.35` |
-| **`MARGIN_GUARDIAN`**<br>(Risk & Margin Guardian) | Protect contribution margin rate, prevent negative margins, enforce budget caps | • Purchase cost per SKU and minimum guaranteed margin rate (`>= 15%`)<br>• Promotional coupon budget ceiling and inventory turnover | `0.40` |
+| **`MARGIN_GUARDIAN`**<br>(Risk & Margin Verification Agent) | Protect contribution margin rate, prevent negative margins, enforce budget caps | • Purchase cost per SKU and minimum guaranteed margin rate (`>= 15%`)<br>• Promotional coupon budget ceiling and inventory turnover | `0.40` |
 | **`CX_RETENTION_EXPERT`**<br>(CX & Retention Agent) | Prevent price-fairness dissatisfaction among existing VIPs, curb return rates, improve LTV | • 30-day buyer cohort revisit rate<br>• Correlation between sharp price swings and claim/cancellation rates | `0.25` |
-| **`MODERATOR_JUDGE`**<br>(Moderator & Judge Agent) | Summarize issues per round, verify factual evidence (SQL), derive final consensus plan | • Reject agent claims lacking backing from actual DB queries<br>• Judge Pareto-optimal parameter convergence | Overall Mediation |
+| **`MODERATOR_JUDGE`**<br>(Moderator & Judge Agent) | Summarize issues per round, verify factual evidence (SQL), derive final consensus plan | • Reject agent claims lacking backing from actual DB queries<br>• Judge multi-objective constrained parameter convergence | Overall Mediation |
 
 ---
 
@@ -64,9 +64,9 @@ Each participating debate agent shares the same source data (`SyncInsight` Safe 
 
 ---
 
-## 4. Roundtable Debate REST API and Streaming Payload
+## 4. Cross-Verification REST API and Streaming Payload
 
-Roundtable debates are executed via the `/api/v1/insight/debate/sessions` endpoint, and statements and consensus scores from each round are streamed in real time to the frontend canvas over Server-Sent Events (SSE).
+Cross-verification sessions are executed via the `/api/v1/insight/debate/sessions` endpoint, and statements and consensus scores from each round are streamed in real time to the frontend canvas over Server-Sent Events (SSE).
 
 ### 4.1 Start Debate Session Request (`POST /api/v1/insight/debate/sessions`)
 

@@ -1,6 +1,6 @@
 ---
 title: SyncWatch Overview — Enterprise Security Threat Ingestion, Compilation, and Distribution Agent
-description: Technical documentation for SyncWatch, the enterprise security observatory that ingests and normalizes global threat feeds and diagnostic reports into a single hub, compiling and distributing VerseAuditPack to SyncVerse and ApimDefensePack to SyncAPIM in real time.
+description: Technical documentation for SyncWatch, the security threat and rule management hub that ingests and normalizes global threat feeds and diagnostic reports into a single hub, compiling and distributing VerseAuditPack to SyncVerse and ApimDefensePack to SyncAPIM in real time.
 sidebarTitle: Overview
 sort: 1
 ---
@@ -9,7 +9,7 @@ sort: 1
 
 > **For Non-Developers & Evaluation Teams**: Visit the [SyncWatch Product Homepage (empasy.io)](https://empasy.io/en/solutions/sync-watch.html){target="_blank" rel="noopener"} for an accessible product overview, try the zero-install UI experience in the [Unified Demo Portal](https://demo.empasy.io/en/products/sync-watch/#demo){target="_blank" rel="noopener"}, or download product brochures and proposals from the [Proposals Repository](/en/proposals/).
 
-**SyncWatch (`SYNC_WATCH`, `com.empasy.sync.watch`)** is an **Enterprise Security Threat Observatory & Dual Rule Compiler** that ingests and normalizes **8 major global threat feeds (OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA)** alongside internal enterprise security diagnostic documents into a single hub, compiling and distributing code, dependency, and penetration-testing audit packs (**`VerseAuditPack`**) to **SyncVerse** and runtime attack-pattern defense packs (**`ApimDefensePack`**) to **SyncAPIM** in real time.
+**SyncWatch (`SYNC_WATCH`, `com.empasy.sync.watch`)** is an **Enterprise Security Threat Hub & Dual Rule Compiler** that ingests and normalizes **8 major global threat feeds (OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA)** alongside internal enterprise security diagnostic documents into a single hub, compiling and distributing code, dependency, and penetration-testing audit packs (**`VerseAuditPack`**) to **SyncVerse** and runtime attack-pattern defense packs (**`ApimDefensePack`**) to **SyncAPIM** in real time.
 
 ---
 
@@ -26,9 +26,9 @@ sort: 1
 
 ---
 
-## 2. Triad Autonomous DevSecOps Security Architecture
+## 2. Tri-Module DevSecOps Security Architecture
 
-When a new zero-day vulnerability or security advisory is published, SyncSeries operates a triad autonomous DevSecOps loop spanning **SyncWatch → SyncVerse → SyncAPIM** to eliminate the window of exposure caused by manual security analyst triage and regex authoring.
+When a new zero-day vulnerability or security advisory is published, SyncSeries operates a tri-module DevSecOps pipeline spanning **SyncWatch → SyncVerse → SyncAPIM** to eliminate the window of exposure caused by manual security analyst triage and regex authoring.
 
 ```mermaid
 flowchart LR
@@ -54,7 +54,7 @@ flowchart LR
     subgraph Apim["3. SyncAPIM (Shift-Right Runtime Virtual Patching)"]
         A1["Receive ApimDefensePack (Lexical Fingerprint / SpEL)"]
         A2["SqlXssLexicalTokenizer & SandboxedDefenseEvaluator"]
-        A3["Zero-Downtime Pinpoint Virtual Patch & Kernel eBPF Blocking"]
+        A3["Zero-Downtime Targeted Virtual Patch & Kernel eBPF Blocking"]
     end
 
     Feeds --> W1 --> W2 --> W3
@@ -69,8 +69,8 @@ flowchart LR
    - Simultaneously compiles both `VerseAuditPack` (for development-stage inspection) and `ApimDefensePack` (for production gateway defense) from a single security issue ledger, then cross-verifies them against positive attack samples and negative benign samples in an isolated sandbox.
 2. **SyncVerse (Shift-Left Code Security Audit & Auto-Patch PR)**:
    - Uses the received `VerseAuditPack` to automatically scan dependency versions (`SCA_DEPENDENCY`), source code vulnerability patterns (`SAST_CODE`), and sandbox endpoint penetration tests (`DAST_PENTEST`) across enterprise microservice repositories, generating patch Pull Requests.
-3. **SyncAPIM (Shift-Right Runtime Defense & Pinpoint Virtual Patching)**:
-   - Even before code patches are deployed to production, hot-swaps the received `ApimDefensePack` with zero downtime into `SqlXssLexicalTokenizer` (lexical token fingerprint analyzer) and `SandboxedDefenseEvaluator` (pinpoint virtual patch evaluator), immediately blocking attack sources via kernel eBPF.
+3. **SyncAPIM (Shift-Right Runtime Defense & Targeted Endpoint Virtual Patching)**:
+   - Even before code patches are deployed to production, hot-swaps the received `ApimDefensePack` with zero downtime into `SqlXssLexicalTokenizer` (lexical token fingerprint analyzer) and `SandboxedDefenseEvaluator` (targeted virtual patch evaluator), immediately blocking attack sources via kernel eBPF.
 
 ---
 

@@ -7,10 +7,10 @@ head:
       content: Scrumban, Scrumban overview, Scrumban concepts, what is Scrumban, Scrum vs Kanban, Agile methodology, Agile framework, Kanban methodology, Scrum methodology, Scrumban process, Scrumban operations guide, Scrumban board, WIP limits, workflow management, Kanban board usage, Scrumban benefits, Scrumban features, Scrumban use cases, Scrumban Jira setup, Scrumban board template, Scrumban tools, Scrumban collaboration tools, Scrumban workflow, Agile project management, work efficiency methodology, iterative task management, bottleneck resolution
   - - meta
     - property: og:title
-      content: Scrumban
+      content: Scrumban Operations Guide
   - - meta
     - property: og:description
-      content: "Scrumban is a hybrid Agile methodology that combines Scrum's iterative structure with Kanban's flow management and WIP limits for flexible, efficient work management."
+      content: "Hands-on operational guide for adopting Scrumban in engineering teams, configuring Kanban boards, setting WIP limits, and establishing release cadences."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png

@@ -16,7 +16,7 @@ Runtime and developer productivity metrics measured in internal test environment
 
 | Metric | Value & Details | Notes |
 | :--- | :--- | :--- |
-| **Domain CRUD API & UI Code Generation** | ~3 minutes (one-click generation) | Batch generation of Controller, Service, Mapper, and Vue UI |
+| **Domain CRUD API & UI Code Generation** | Single-command batch generation | Batch generation of Controller, Service, Mapper, and Vue UI |
 | **Single-Instance Read Throughput** | 8,000+ TPS (with HikariCP + Redis cache) | Measured in test environment (8 Core, 16GB RAM) |
 | **Average Response Latency (P99 Latency)** | Under 12ms | Based on Redis cache hits |
 | **Distributed Server Log Collection & Inspection** | Within 1 minute | MCP tool-based log retrieval |

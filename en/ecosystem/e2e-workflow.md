@@ -69,5 +69,5 @@ flowchart LR
 - **Activities**:
   - Issues a production deployment ticket on the SyncVerse control dashboard.
   - Provides the system administrator with a unified bundle containing Before/After Git Diffs, DDL scripts, and test pass reports.
-  - Executes zero-downtime blue-green production rollout upon one-click administrator approval.
+  - Executes zero-downtime blue-green production rollout upon final administrator approval.
 - **Artifact**: WORM audit ledger signed record `audit-tx-prod-9941`

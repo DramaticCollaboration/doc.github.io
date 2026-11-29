@@ -1,7 +1,7 @@
 ---
 title: "SyncOps MCP Tools and REST API Reference"
 sidebarTitle: "MCP Tools & API"
-description: "Reference specification for the four core MCP tools (including ops_analyze_project_profitability) and the /api/v1/ops standard REST APIs exposed by SyncOps to the SyncVerse control tower and external agents."
+description: "Reference specification for the four core MCP tools (including ops_analyze_project_profitability) and the /api/v1/ops standard REST APIs exposed by SyncOps to the SyncVerse central orchestrator and external agents."
 head:
   - - meta
     - name: keywords
@@ -25,14 +25,14 @@ sort: 3
 
 Following the enterprise single canonical URL standard, `SyncOps` exposes all REST APIs and Model Context Protocol (MCP) endpoints under the **`/api/v1/ops/...`** prefix.
 
-- **Cloud Endpoint**: `https://empasy.io/en/solutions/sync-ops.htmlapi/v1/ops`
+- **Cloud Endpoint**: `https://api.example.com/api/v1/ops`
 - **Local Development Ports**: Admin UI `http://localhost:3104` / API Server `http://localhost:18084`
 
 ---
 
 ## 1. Standard MCP Tools Specification
 
-The SyncVerse central control tower or external AI agents can autonomously invoke the four core business operations tools of SyncOps over the JSON-RPC 2.0-based MCP protocol.
+The SyncVerse central orchestrator or external AI agents can autonomously invoke the four core business operations tools of SyncOps over the JSON-RPC 2.0-based MCP protocol.
 
 ### 1.1 `ops_analyze_project_profitability`
 Analyzes dual-rate P&L (contract billing rate vs. actual incurred cost) by project and diagnoses risks of falling short of the target operating margin rate.
@@ -159,7 +159,7 @@ Verifies the integrity of the body content, author/witness signatures, Git commi
 | **Timesheet Approval** | `POST /api/v1/ops/timesheets/{id}/approve` | Approves weekly actual effort hours (automatic journal entry to `CLIENT_SI` cost of sales / `CORE_RD` R&D expense) |
 | **KOSA Grade Calculation** | `POST /api/v1/ops/kosa/calculate-grade` | Automatically calculates KOSA technical grades based on education, certifications, and recognized career days |
 | **Prime/Subcontracts & Bonds** | `GET /api/v1/ops/contracts`<br/>`GET /api/v1/ops/contracts/{id}/compliance-check` | Checks prime/subcontract records, expiration of the four major performance guarantee bonds, and Subcontracting Act compliance |
-| **One-Click Handover** | `POST /api/v1/ops/contacts/handover` | Transfers assigned client/partner contacts and pending tasks in bulk, and generates an AI summary briefing |
+| **Bulk Handover** | `POST /api/v1/ops/contacts/handover` | Transfers assigned client/partner contacts and pending tasks in bulk, and generates an AI summary briefing |
 | **Electronic R&D Notebook** | `POST /api/v1/ops/research/notes` | Registers an electronic R&D notebook for RSTA R&D tax credits and generates a SHA-256 timestamp signature |
 
 ---
@@ -168,7 +168,7 @@ Verifies the integrity of the body content, author/witness signatures, Git commi
 
 ### 3.1 AI Optimal Talent Matching Request
 ```bash
-curl -X POST "https://empasy.io/en/solutions/sync-ops.htmlapi/v1/ops/ai/match-talents" \
+curl -X POST "https://api.example.com/api/v1/ops/ai/match-talents" \
   -H "Authorization: Bearer ${SYNC_OPS_JWT}" \
   -H "Content-Type: application/json" \
   -d '{
@@ -181,9 +181,9 @@ curl -X POST "https://empasy.io/en/solutions/sync-ops.htmlapi/v1/ops/ai/match-ta
   }'
 ```
 
-### 3.2 Execute One-Click Contact Handover
+### 3.2 Execute Bulk Contact Handover
 ```bash
-curl -X POST "https://empasy.io/en/solutions/sync-ops.htmlapi/v1/ops/contacts/handover" \
+curl -X POST "https://api.example.com/api/v1/ops/contacts/handover" \
   -H "Authorization: Bearer ${SYNC_OPS_JWT}" \
   -H "Content-Type: application/json" \
   -d '{

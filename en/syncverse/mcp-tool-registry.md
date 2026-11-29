@@ -19,7 +19,7 @@ sort: 9
 
 SyncVerse unifies internal microservices and external tools under the **Model Context Protocol (MCP)** standard interface.
 
-Through the control tower's **MCP Tool Registry**, administrators can browse the enterprise tool catalog, validate each tool's input/output schemas, and enforce execution permissions (RBAC).
+Through the central orchestrator's **MCP Tool Registry**, administrators can browse the enterprise tool catalog, validate each tool's input/output schemas, and enforce execution permissions (RBAC).
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
     subgraph Agents ["AI Agent Group"]
         A1["Intent Router"]
         A2["SyncSDK"]
-        A3["Swarm Worker"]
+        A3["Domain Worker Agent"]
     end
 
     Services -->|"SSE / stdio"| T1
@@ -110,6 +110,6 @@ Not every agent can execute every tool. Execution permissions are controlled by 
 
 Existing Spring Boot REST APIs running in production can be converted and registered as standard MCP tools.
 
-1. Enter the internal microservice's `swagger.json` or `openapi.yaml` URL in the control tower console.
+1. Enter the internal microservice's `swagger.json` or `openapi.yaml` URL in the unified control console.
 2. Select target endpoints and map MCP tool names.
 3. Click `[Register MCP Server]` to activate the tools for invocation by enterprise agents.

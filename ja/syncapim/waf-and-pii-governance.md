@@ -23,17 +23,17 @@ sort: 3
 
 # SyncAPIM WAF 脅威検知、仕様ドリフト監査および PII マスキングガバナンス
 
-`SyncAPIM` は、単なるシグネチャファイアウォールを超え、**構文トークンフィンガープリント分析器 (`SqlXssLexicalTokenizer`)**、**`SyncWatch` 連携リアルタイム攻撃パターン検知・ピンポイント仮想パッチ (`SandboxedDefenseEvaluator`)**、**カーネル eBPF 遮断**、**API インベントリ可視性確保 (Shadow API Discovery)**、**設計仕様に対する実トラフィック整合性検証 (Contract Drift Audit)**、**個人・金融機密情報の漏洩防止 (PII Masking)** を単一パイプラインとして提供します。
+`SyncAPIM` は、単なるシグネチャファイアウォールを超え、**構文トークンフィンガープリント分析器 (`SqlXssLexicalTokenizer`)**、**`SyncWatch` 連携リアルタイム攻撃パターン検知・エンドポイント単位の精密仮想パッチ (`SandboxedDefenseEvaluator`)**、**カーネル eBPF 遮断**、**API インベントリ可視性確保 (Shadow API Discovery)**、**設計仕様に対する実トラフィック整合性検証 (Contract Drift Audit)**、**個人・金融機密情報の漏洩防止 (PII Masking)** を単一パイプラインとして提供します。
 
 ---
 
-## 0. 構文トークンフィンガープリント分析器 (`SqlXssLexicalTokenizer`) + `SyncWatch` ピンポイント仮想パッチ + カーネル eBPF 遮断
+## 0. 構文トークンフィンガープリント分析器 (`SqlXssLexicalTokenizer`) + `SyncWatch` エンドポイント単位の精密仮想パッチ + カーネル eBPF 遮断
 
 1. **構文トークンフィンガープリント分析器 (`SqlXssLexicalTokenizer`)**:
    - 従来の不正確なハッシュベースの擬似ベクトル方式を全面的に排除し、3段階の多重デコード（URL、HTML エンティティ、Unicode エスケープ、SQL インラインコメント解除）の後、語彙トークンシーケンスフィンガープリント（`s&1`、`sUE`、`;k`、`f(n)`、`x_script`、`x_event_handler` など）を `0.05ms` 以内に決定論的に抽出し、亜種 SQLi および XSS 回避攻撃を検知します。
-2. **`SyncWatch` 連携リアルタイム攻撃パターン検知およびピンポイント仮想パッチ (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**:
-   - 全社セキュリティ観測所である [`SyncWatch`](/ja/syncwatch/) がグローバル脅威フィード（NVD CVE、CISA KEV、OSV.dev、GitHub GHSA、Nuclei、OWASP CRS、KISA）を収集し、コンパイル・検証した **`ApimDefensePack`** をリアルタイムで受信します。
-   - `SandboxedDefenseEvaluator`（`SimpleEvaluationContext` ベースの隔離評価器）が構文トークンフィンガープリント、ターゲット位置別正規表現（`HEADER`、`URI`、`QUERY`、`BODY`）、Restricted SpEL 式を組み合わせて評価し、サーバー再起動なしで特定エンドポイントにピンポイント仮想パッチを即時適用します。
+2. **`SyncWatch` 連携リアルタイム攻撃パターン検知およびエンドポイント単位の精密仮想パッチ (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**:
+   - セキュリティ脅威・ルール管理ハブである [`SyncWatch`](/ja/syncwatch/) がグローバル脅威フィード（NVD CVE、CISA KEV、OSV.dev、GitHub GHSA、Nuclei、OWASP CRS、KISA）を収集し、コンパイル・検証した **`ApimDefensePack`** をリアルタイムで受信します。
+   - `SandboxedDefenseEvaluator`（`SimpleEvaluationContext` ベースの隔離評価器）が構文トークンフィンガープリント、ターゲット位置別正規表現（`HEADER`、`URI`、`QUERY`、`BODY`）、Restricted SpEL 式を組み合わせて評価し、サーバー再起動なしで特定エンドポイントに精密仮想パッチを即時適用します。
 3. **カーネル eBPF 超低遅延遮断**:
    - 高リスクの侵害試行が確認された攻撃元 IP および異常パケットは、L7 ゲートウェイ遮断と同時にカーネル eBPF (XDP/TC) レイヤーで即時ドロップし、バックエンドリソースの枯渇を未然に防止します。
 

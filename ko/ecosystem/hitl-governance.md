@@ -58,7 +58,7 @@ sequenceDiagram
     SCMS-->>SV: 성공 (T2 커밋)
     
     SV->>SETA: Tx 3: 결제 회귀 검증
-    SETA-->>SV: 실패! (장애 발생, T3 실패)
+    SETA-->>SV: 실패 (장애 발생, T3 실패)
     
     Note over SV: [Saga 보상 파이프라인 트리거]
     SV->>SCMS: Comp 2: 랜딩 페이지 비공개 전환 (C2)

@@ -42,7 +42,7 @@ With legacy manual spreadsheets or general manufacturing-oriented ERPs, it is di
 | **Staffing & Utilization** | Manual spreadsheet tracking causes over-allocation (`>1.0 M/M`) and delays visibility into idle (bench) personnel | **Automated KOSA grade calculation and monthly M/M utilization heatmap matrix** paired with `pgvector`-based AI recommendations for optimal replacement staff |
 | **Surety Bonds & Subcontracting Act** | Manual tracking of bid, performance, advance, and defect surety bond renewals and 15-day/60-day subcontract payment deadlines risks legal penalties | **D-Day expiration alerts for four major surety bonds** and **automated subcontract statutory deadline and late interest (15.5% p.a.) calculator** proactively eliminate legal risks |
 | **R&D Research Note Evidence** | Handwritten research notes for national R&D projects and corporate R&D center tax credits leave audit trails vulnerable | **SHA-256 hash timestamp-authenticated electronic research notes** with automated Git commit hash mapping satisfy Article 10 R&D tax credit requirements |
-| **Staff Offboarding & Handover** | When a PM or sales representative leaves, key-man client contacts and verbal negotiation histories are lost | **One-click handover center** and AI handover summary briefings (`HandoverBriefing`) reliably preserve client operational continuity |
+| **Staff Offboarding & Handover** | When a PM or sales representative leaves, key-man client contacts and verbal negotiation histories are lost | **Bulk handover center** and AI handover summary briefings (`HandoverBriefing`) maintain client operational continuity |
 
 ---
 
@@ -74,7 +74,7 @@ flowchart TB
 ### 2.2 Business & Contract Management (`/contract/list`, `/contract/clients`, `/contract/vendors`, `/contract/compliance-alerts`)
 - **Unified Prime/Subcontract Management & Sequential Addendums**: Systematically tracks solo awards and consortium share ratios (joint execution and split execution), along with change-request (CR)-linked contract addendum histories.
 - **Unified Tracking for Four Major Surety Bonds**: Monitors expiration dates and direct insurance premium costs for bid (`BID`), performance (`PERFORMANCE`), advance payment (`ADVANCE`), and defect warranty (`DEFECT`) surety policies issued by Seoul Guarantee Insurance (SGI) and the Korea Software Financial Cooperative.
-- **Client & Vendor Key-Man CRM and One-Click Handover**: Manages client and vendor contact records, consultation histories, and official correspondence PDFs with corporate seals, transferring ownership in bulk to successors in a single transaction during personnel changes.
+- **Client & Vendor Key-Man CRM and Bulk Handover**: Manages client and vendor contact records, consultation histories, and official correspondence PDFs with corporate seals, transferring ownership in bulk to successors in a single transaction during personnel changes.
 
 ### 2.3 Project Execution & P&L Simulation (`/project/list`, `/project/profit-simulator`, `/project/timesheet-approval`)
 - **Weekly Timesheet & Effort Approval**: Separates and aggregates weekly actual effort (M/M) into client SI cost (`CLIENT_SI`) and core R&D assetization (`CORE_RD`).
@@ -102,8 +102,8 @@ sequenceDiagram
     autonumber
     actor PMO as PMO / Project Manager
     participant Ops as SyncOps Core Server
-    participant Swarm as SyncOps AI Agent Swarm
-    participant Verse as SyncVerse Central Control Tower
+    participant Swarm as SyncOps AI Collaboration Agents
+    participant Verse as SyncVerse Central Orchestrator
 
     PMO->>Ops: Stage 1: Register Awarded Project & Link Surety Bonds / Prime-Subcontracts
     PMO->>Ops: Stage 2: Allocate M/M by KOSA Grade & Run Dual-Rate P&L Simulation
@@ -141,5 +141,5 @@ Visualize project assignment schedules (Gantt chart) and over-allocations by KOS
 
 ## 4. Official Technical Documentation Index
 
-- **[System Architecture & DB Schema](./architecture)**: Detailed specifications of the four AgentScope Java internal agent swarms, dual-rate P&L engine, and PostgreSQL 18.6 domain schema (`ops_*`)
+- **[System Architecture & DB Schema](./architecture)**: Detailed specifications of the four AgentScope Java internal collaboration agents, dual-rate P&L engine, and PostgreSQL 18.6 domain schema (`ops_*`)
 - **[MCP Tools & REST API Reference](./mcp-tools)**: Tool specifications for `ops_analyze_project_profitability`, `ops_check_allocation_overload`, `ops_audit_subcontract_payment`, and `ops_verify_rnd_note_hash`, plus the `/api/v1/ops/...` API guide

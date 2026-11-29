@@ -55,7 +55,7 @@ sequenceDiagram
     participant Playwright as Playwright ランナー
     participant Analyzer as Self-Healing 分析エンジン
     participant Vision as Vision AI
-    participant Hub as コントロールタワー (SyncVerse / QA)
+    participant Hub as 制御コンソール (SyncVerse / QA)
 
     Playwright->>Playwright: 既存 Selector(#btn_submit_2a3f) の検索失敗
     Playwright->>Analyzer: エラーイベントおよび現在の DOM / スクリーンショットを送信
@@ -77,5 +77,5 @@ sequenceDiagram
 SyncETA は、AI がテストコードを任意に改変することで発生し得る偽陽性（False Positive）を防ぐため、**管理者承認ガバナンス**を遵守します。
 
 - **自己修復提案キュー（Healing Queue）**: 変更された UI 要素と提案された代替 XPath/Selector を管理者画面に一覧表示します。
-- **Before/After 比較ビュー**: 以前のセレクターが指していた UI と現在提案されている UI をスクリーンショットで対比し、レビュー担当者がワンクリックで承認または却下できます。
+- **Before/After 比較ビュー**: 以前のセレクターが指していた UI と現在提案されている UI をスクリーンショットで対比し、レビュー担当者が即座に承認または却下できます。
 - **承認履歴監査（Audit Log）**: セレクターの変更理由および承認者情報がシステムに永続記録され、テスト資産の整合性を維持します。

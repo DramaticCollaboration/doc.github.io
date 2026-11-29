@@ -3,14 +3,14 @@ title: "[Patent Whitepaper] Distributed Multi-Agent A2A Telemetry and Dynamic Ci
 shortTitle: "[Patent #22] A2A Circuit Breaker"
 category: Core Technology & Patents
 sort: 5
-description: Technical whitepaper on real-time observability and microsecond-level isolation control for token runaway and cyclic loop failures in distributed multi-agent collaboration environments
+description: Technical whitepaper on real-time observability and millisecond-level isolation control for token runaway and cyclic loop failures in distributed multi-agent collaboration environments
 ---
 
 # Distributed Multi-Agent A2A Telemetry and Dynamic Circuit Breaker
 
 > **Patent Application Management Number**: #22  
 > **Title of Invention**: Integrated Control System and Method Based on A2A Dynamic Circuit Breaker for Distributed Multi-Agent Communication Telemetry Distributed Tracing and Token Runaway Chain Blocking  
-> **Filing Status**: Filing in Preparation (Expedited Examination Target, Registrability Grade A)  
+> **Filing Status**: Filing in Preparation (Expedited Examination Planned)  
 > **Linked Product**: `SyncVerse`
 
 ---
@@ -31,7 +31,7 @@ flowchart TD
     A["Agent A"] <--> |A2A Communication Packets| B["Agent B"]
     
     subgraph CircuitGuard ["A2A Dynamic Circuit Breaker Control Pipeline"]
-        Trap["Asynchronous Zero-Latency Packet Mirroring Interception"]
+        Trap["Low-Latency Asynchronous Packet Mirroring Interception"]
         Trace["Trace ID / TTFT / Model / Token Instrumentation"]
         Accel["Second-Order Difference Rectified Token Consumption Acceleration"]
         Graph["Call Graph Cyclic Loop (CycleDetected) Detection"]
@@ -42,7 +42,7 @@ flowchart TD
     Trap --> Trace --> Accel & Graph --> Judge
     
     Judge -- "Normal Range (CLOSED)" --> Monitor["Real-Time Topology Control Reflection"]
-    Judge -- "Threshold Exceeded (OPEN)" --> Block["Channel Immediate Microsecond-Level Block"]
+    Judge -- "Threshold Exceeded (OPEN)" --> Block["Channel Millisecond-Level Isolation Block"]
     Block --> Isolate["Upper Supervisor Isolated Sandbox Routing"]
     Isolate --> Alert["Administrator Alert and Compensating Transaction Trigger"]
 ```
@@ -51,9 +51,9 @@ flowchart TD
 
 ## 2. Core Operating Mechanism
 
-This invention observes inter-agent traffic without packet instrumentation latency and synthesizes multidimensional metrics to isolate abnormal sessions in real time.
+This invention observes inter-agent traffic with minimal instrumentation overhead and synthesizes multidimensional metrics to isolate abnormal sessions in real time.
 
-### Stage 1: Asynchronous Zero-Latency Packet Mirroring Interception
+### Stage 1: Low-Latency Asynchronous Packet Mirroring Interception
 - Message payloads exchanged between agents are mirrored without network bottlenecks and delivered to a background telemetry bus.
 - From each packet, distributed tracing correlation identifiers (Trace ID, Span ID), Time To First Token (TTFT), model identifier, prompt/completion token counts, and invoked tool specifications are extracted.
 

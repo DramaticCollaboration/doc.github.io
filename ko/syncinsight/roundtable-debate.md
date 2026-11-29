@@ -1,26 +1,26 @@
 ---
-title: SyncInsight 라운드테이블 에이전트 토론
-shortTitle: 라운드테이블 토론
+title: SyncInsight 다관점 교차 검증 세션
+shortTitle: 다관점 교차 검증
 category: 핵심 엔진
 sort: 6
 description: 상반된 관점을 가진 멀티 에이전트 간 비동기 토론을 통해 의사결정 편향을 제거하고 최적의 대안을 수렴하는 알고리즘 및 API 명세
 ---
 
-# SyncInsight 라운드테이블 에이전트 토론 (Multi-Agent Roundtable Debate)
+# SyncInsight 다관점 교차 검증 세션 (Multi-Agent Cross-Verification)
 
 ## 1. 다관점 합의 메커니즘 (Roundtable Consensus)
 
 단일 LLM의 단발성 분석 결과는 환각(Hallucination)이나 특정 프롬프트 편향(Confirmation Bias)에 취약하여 엔터프라이즈 핵심 의사결정(가격 인상/인하, 프로모션 예산 집행, 리소스 재배치 등)에 단독으로 사용하기 어렵습니다.
 
-`SyncInsight`는 이를 해결하기 위해 **`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`)의 `MsgHub` 멀티 에이전트 브로드캐스트 버스** 위에서 상반된 목적 함수를 가진 복수의 전문 분석 에이전트가 교차 검증하고 합의안을 도출하는 **라운드테이블 토론(Roundtable Debate) 엔진**을 운영합니다.
+`SyncInsight`는 이를 해결하기 위해 **`AgentScope Java` (`io.agentscope:agentscope-harness:2.0.2`)의 `MsgHub` 멀티 에이전트 브로드캐스트 버스** 위에서 상반된 목적 함수를 가진 복수의 전문 분석 에이전트가 교차 검증하고 합의안을 도출하는 **다관점 교차 검증(Roundtable Debate) 엔진**을 운영합니다.
 
 ```mermaid
 flowchart TD
     Prompt["사용자 전략 질의 & Safe NL2SQL 기초 지표"] --> Moderator["조정자 에이전트 (Moderator & Judge Agent)"]
     
-    subgraph Roundtable ["AgentScope MsgHub 라운드테이블 토론장 (최대 3 라운드)"]
+    subgraph Roundtable ["AgentScope MsgHub 다관점 교차 검증 세션 (최대 3 라운드)"]
         AgentA["에이전트 A: 성장 & 매출 극대화<br/>(Growth & GMV Optimizer)"]
-        AgentB["에이전트 B: 리스크 & 마진 방어<br/>(Risk & Margin Guardian)"]
+        AgentB["에이전트 B: 리스크 & 마진 검증<br/>(Risk & Margin Verifier)"]
         AgentC["에이전트 C: 고객 경험 & 이탈 방지<br/>(CX & Retention Specialist)"]
     end
     
@@ -31,7 +31,7 @@ flowchart TD
     
     Roundtable -->|"Round 3: 수정 대안 제출"| Eval{"가중치 합의 점수 평가<br/>(Consensus Score >= 0.88)"}
     Eval -- "미달 (< 0.88)" --> Moderator
-    Eval -- "수렴 (>= 0.88)" --> ActionPlan["최종 파레토 최적 액션 플랜<br/>(HITL 승인 센터 회부)"]
+    Eval -- "수렴 (>= 0.88)" --> ActionPlan["최종 합의 액션 플랜<br/>(HITL 승인 센터 회부)"]
 ```
 
 ---
@@ -43,9 +43,9 @@ flowchart TD
 | 에이전트 역할 (`personaCode`) | 핵심 목적 함수 (Objective) | 주요 참조 데이터 및 검증 제약조건 | 기본 합의 가중치 |
 | :--- | :--- | :--- | :---: |
 | **`GROWTH_OPTIMIZER`**<br>(성장 & 매출 에이전트) | 총거래액(GMV), 신규 유입 트래픽, 전환율(CVR) 극대화 | • 카테고리별 클릭률·장바구니 전환율 추이<br>• 경쟁사 프로모션 가격 지수 (`SyncCrawl`) | `0.35` |
-| **`MARGIN_GUARDIAN`**<br>(리스크 & 마진 가디언) | 공헌이익률 방어, 역마진 사전 차단, 예산 한도 준수 | • SKU별 매입원가 및 최소 보장 마진율(`>= 15%`)<br>• 프로모션 쿠폰 예산 상한 및 재고 회전율 | `0.40` |
+| **`MARGIN_GUARDIAN`**<br>(리스크 & 마진 검증 에이전트) | 공헌이익률 방어, 역마진 사전 차단, 예산 한도 준수 | • SKU별 매입원가 및 최소 보장 마진율(`>= 15%`)<br>• 프로모션 쿠폰 예산 상한 및 재고 회전율 | `0.40` |
 | **`CX_RETENTION_EXPERT`**<br>(고객경험 & 리텐션 에이전트) | 기존 VIP 고객 가격 박탈감 방지, 반품률 억제, LTV 향상 | • 최근 30일 구매자 코호트 재방문율<br>• 급격한 가격 변동 시 클레임·취소율 상관관계 | `0.25` |
-| **`MODERATOR_JUDGE`**<br>(조정자 & 판정 에이전트) | 라운드별 쟁점 요약, 사실 근거(SQL) 검증, 최종 합의안 도출 | • 에이전트 주장에 실제 DB 쿼리 근거가 없는 경우 기각<br>• 파레토 최적(Pareto Optimal) 파라미터 수렴 판정 | 총괄 중재 |
+| **`MODERATOR_JUDGE`**<br>(조정자 & 판정 에이전트) | 라운드별 쟁점 요약, 사실 근거(SQL) 검증, 최종 합의안 도출 | • 에이전트 주장에 실제 DB 쿼리 근거가 없는 경우 기각<br>• 다목적 제약 조건을 충족하는 최적 파라미터 수렴 판정 | 총괄 중재 |
 
 ---
 
@@ -64,9 +64,9 @@ flowchart TD
 
 ---
 
-## 4. 라운드테이블 토론 REST API 및 스트리밍 페이로드
+## 4. 다관점 교차 검증 REST API 및 스트리밍 페이로드
 
-라운드테이블 토론은 `/api/v1/insight/debate/sessions` 엔드포인트를 통해 실행되며, 각 라운드의 발언과 합의 점수는 Server-Sent Events(SSE)로 프론트엔드 캔버스에 실시간 중계됩니다.
+다관점 교차 검증 세션은 `/api/v1/insight/debate/sessions` 엔드포인트를 통해 실행되며, 각 라운드의 발언과 합의 점수는 Server-Sent Events(SSE)로 프론트엔드 캔버스에 실시간 중계됩니다.
 
 ### 4.1 토론 세션 시작 요청 (`POST /api/v1/insight/debate/sessions`)
 

@@ -1,6 +1,6 @@
 ---
 title: "SyncETA Quickstart Guide"
-description: "A quickstart guide to installing the SyncETA desktop application (1 minute) or running the Docker on-premises server to record and execute your first scenario."
+description: "A quickstart guide to installing the SyncETA desktop application or running the Docker on-premises server to record and execute your first scenario."
 head:
   - - meta
     - name: keywords
@@ -10,7 +10,7 @@ head:
       content: "SyncETA Quickstart Guide | Empasy"
   - - meta
     - property: og:description
-      content: "Run your first web regression test in 3 minutes by installing the desktop app or deploying with Docker."
+      content: "Run your first web regression test locally via the desktop app or Docker deployment."
 sort: 30
 ---
 
@@ -20,7 +20,7 @@ There are two ways to get started with SyncETA. Choose **[Method 1: Quick Deskto
 
 ---
 
-## Method 1: Quick Desktop App Installation (Recommended - Start in 1 Minute)
+## Method 1: Desktop App Installation (Recommended - No Server Setup Required)
 
 The desktop app runs immediately upon executing the OS-specific installer, without requiring separate server setup or database configuration.
 

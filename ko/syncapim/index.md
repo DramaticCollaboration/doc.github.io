@@ -26,7 +26,7 @@ sort: 1
 > **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncAPIM 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-apim.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-apim/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
 > [!IMPORTANT]
-> **SyncSeries 4-Tier API 보안·관제 에이전트 (`SYNC_APIM`)**: `SyncAPIM`은 마이크로서비스 및 레거시 WAS 앞단에서 유통되는 모든 API 트래픽을 실시간 수집하여 **구문 토큰 지문 분석기(`SqlXssLexicalTokenizer`)**, **`SyncWatch` 연동 실시간 공격 패턴 탐지·핀셋 가상 패치(`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **커널 eBPF 차단**, **미등록 섀도우 API 자동 카탈로그화**, **OpenAPI 3.0.1 명세 드리프트 진단**, **8대 개인·금융 민감정보 동적 마스킹**을 자율 수행합니다.
+> **SyncSeries 4-Tier API 보안·관제 에이전트 (`SYNC_APIM`)**: `SyncAPIM`은 마이크로서비스 및 레거시 WAS 앞단에서 유통되는 모든 API 트래픽을 실시간 수집하여 **구문 토큰 지문 분석기(`SqlXssLexicalTokenizer`)**, **`SyncWatch` 연동 실시간 공격 패턴 탐지·엔드포인트 단위 정밀 가상 패치(`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **커널 eBPF 차단**, **미등록 섀도우 API 자동 카탈로그화**, **OpenAPI 3.0.1 명세 드리프트 진단**, **8대 개인·금융 민감정보 동적 마스킹**을 자율 수행합니다.
 
 ## 1. 핵심 아키텍처 및 기술 표준
 
@@ -44,7 +44,7 @@ sort: 1
 
 ### 2.1 API 모니터링 (`perm-apim-000`)
 1. **호스트 관제 (`/waf/host`)**: 보호 대상 API 게이트웨이, WAS, 웹서버 호스트 인벤토리 등록 및 수집 에이전트 연결 상태 관제
-2. **API 카탈로그 (`/waf/endpoint`)**: 실트래픽 패킷 분석을 통한 API 엔드포인트 자동 발견, 위험도 점수 산출 및 원클릭 즉시 차단 제어
+2. **API 카탈로그 (`/waf/endpoint`)**: 실트래픽 패킷 분석을 통한 API 엔드포인트 자동 발견, 위험도 점수 산출 및 즉시 차단 제어
 3. **API 스펙 진단 (`/waf/api_test`)**: OpenAPI 3.0.1 명세서 대비 실제 요청·응답 스키마 불일치(Contract Drift) 및 미승인 섀도우 API 자동 판별
 4. **트래픽 통계 (`/waf/api_statistics`)**: 엔드포인트별 시계열 호출량, 호스트별 상위 호출 분포 및 엑셀 내보내기/가져오기 지원
 5. **수집 에이전트 (`/waf/agent`)**: 서비스 도메인별 트래픽 수집 에이전트 SHA-256 인증키 발급 및 대상 호스트 매핑 관리
@@ -65,7 +65,7 @@ sort: 1
 ![SyncAPIM API 보안 관제 통합 대시보드](/images/screenshots/sync-apim/screen_01.png)
 
 ### 2. 실트래픽 기반 API 엔드포인트 카탈로그 및 섀도우 API 탐지
-실제 유통되는 패킷에서 HTTP 메서드, URI 패턴, 요청·응답 페이로드 스키마를 자동 추론하여 미등록 섀도우 API를 식별하고 원클릭 차단 정책을 적용합니다.
+실제 유통되는 패킷에서 HTTP 메서드, URI 패턴, 요청·응답 페이로드 스키마를 자동 추론하여 미등록 섀도우 API를 식별하고 즉시 차단 정책을 적용합니다.
 
 ![SyncAPIM API 엔드포인트 카탈로그 및 섀도우 API 관리](/images/screenshots/sync-apim/screen_02.png)
 
@@ -87,5 +87,5 @@ sort: 1
 | :--- | :--- | :--- |
 | **4-JVM 아키텍처 & DB 설계** | 4개 독립 JVM 프로세스 분리 구조, Redis Stream 파이프라인, PostgreSQL 18.6 17개 도메인 테이블 상세 명세 | [아키텍처 보기 →](/syncapim/architecture) |
 | **WAF 위협 탐지 & PII 마스킹** | 섀도우 API 탐지, OpenAPI 3.0.1 Contract Drift 비교 감사, 6대 공격 탐지 룰 및 8대 민감정보 마스킹 정책 | [보안 거버넌스 보기 →](/syncapim/waf-and-pii-governance) |
-| **MCP 도구 & REST API** | `SyncVerse` 관제탑 연동 6대 MCP 도구(`apim_discover_shadow_apis` 등) 및 `/api/v1/apim` REST API 레퍼런스 | [MCP & API 보기 →](/syncapim/mcp-tools) |
+| **MCP 도구 & REST API** | `SyncVerse` 중앙 오케스트레이터 연동 6대 MCP 도구(`apim_discover_shadow_apis` 등) 및 `/api/v1/apim` REST API 레퍼런스 | [MCP & API 보기 →](/syncapim/mcp-tools) |
 | **도입 FAQ** | 온프레미스 폐쇄망 구축, 4-JVM 성능 격리, OpenSearch 대체 아키텍처 등 자주 묻는 질문 | [FAQ 보기 →](/syncapim/enterprise-faq) |

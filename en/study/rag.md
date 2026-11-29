@@ -33,17 +33,17 @@ sort: 300
 
 ---
 
-## 1. What Is RAG? (Concepts and Analogy) {#1-what-is-rag-concepts-and-analogy}
+## 1. What Is RAG? (Core Concepts and Comparison) {#1-what-is-rag-concepts-and-analogy}
 
 **RAG (Retrieval-Augmented Generation)** is an architecture combining **"Information Retrieval + Answer Generation"** that enables Large Language Models (LLMs) to reference verified external knowledge stores in real time and generate fact-based responses.
 
 - **`R` (Retrieval)**: The stage of **finding the most semantically relevant supporting documents** for a user's question from vast internal documents and databases.
 - **`AG` (Augmented Generation)**: The stage of injecting the retrieved supporting documents into the prompt context so that **the LLM generates an accurate answer without hallucination**.
 
-### Understanding Standard LLM vs. RAG-Based Agent Through Analogy
+### Standalone LLM vs. Retrieval-Augmented Generation (RAG) Model
 
-- **Standard LLM (An Advisor Relying Only on Memory)**: Possesses vast pre-trained knowledge, but does **not know up-to-date information after its training cutoff or confidential internal policies**, and may suffer from hallucinations—generating plausible-sounding sentences without factual grounding.
-- **RAG-Based Agent (A Specialist Secretary with a Verified Archive)**: Upon receiving a question, it first searches (Retrieval) the **dedicated internal archive (Vector DB)** for the latest policy manuals and reports, then cites the exact source clauses to deliver an accurate answer (Augmented Generation).
+- **Standalone LLM (Pre-Trained Parameters Only)**: Relies solely on general pre-trained knowledge and cannot access **post-cutoff updates or confidential internal policies**, increasing the risk of ungrounded responses (hallucinations).
+- **Retrieval-Augmented Generation (RAG) Model (Live Vector DB Grounding)**: Queries an **internal vector knowledge store (`pgvector`)** to retrieve up-to-date policy manuals and reports first, then injects those exact source passages into the prompt context to produce grounded, citation-backed responses.
 
 ---
 

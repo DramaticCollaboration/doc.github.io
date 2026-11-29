@@ -1,17 +1,17 @@
 ---
 title: "SyncShop: システムおよびAIエージェントアーキテクチャ"
 sidebarTitle: "システムアーキテクチャ"
-description: "SyncShopのHeadless分離構造、MSAバックエンド設計、AgentScope JavaベースのエージェントスウォームおよびA2A通信パイプライン仕様"
+description: "SyncShopのHeadless分離構造、MSAバックエンド設計、AgentScope Javaベースの多段階協業エージェントパイプラインおよびA2A通信仕様"
 head:
   - - meta
     - name: keywords
-      content: SyncShop, Headless Commerce, AgentScope Java, A2A, MCP, エージェントスウォーム, ダイナミックプライシング, Spring Boot 4.0
+      content: SyncShop, Headless Commerce, AgentScope Java, A2A, MCP, マルチエージェントパイプライン, ダイナミックプライシング, Spring Boot 4.0
 sort: 2
 ---
 
 # システムおよびAIエージェントアーキテクチャ
 
-SyncShopは、フロントエンドとバックエンドの完全な分離を保証する**Headlessアーキテクチャ**と、自律的なコマース運用のための**AgentScope Javaベースのマルチエージェントスウォーム**を採用しています。
+SyncShopは、フロントエンドとバックエンドの完全な分離を保証する**Headlessアーキテクチャ**と、自律的なコマース運用のための**AgentScope Javaベースの多段階協業エージェントパイプライン**を採用しています。
 
 ---
 
@@ -35,7 +35,7 @@ flowchart TD
         AdminServer --- SMS
     end
 
-    subgraph AgentLayer ["自律コマースエージェント (Commerce Swarm)"]
+    subgraph AgentLayer ["コマース協業エージェントパイプライン"]
         McpServer["sync-shop-mcp-server<br/>(AgentScope Java)"]
         PricingAgent["Pricing Optimizer Agent<br/>(価格・マージン最適化)"]
         SafeguardAgent["Margin Safeguard Agent<br/>(逆ザヤの根本防御)"]
@@ -46,7 +46,7 @@ flowchart TD
     end
 
     subgraph ControlTower ["全社中央管制 (SyncSeries Orchestrator)"]
-        SyncVerse["SyncVerse Control Tower<br/>(A2Aメッセージバス & HITL承認)"]
+        SyncVerse["SyncVerse 中央オーケストレーター<br/>(A2Aメッセージバス & HITL承認)"]
     end
 
     ClientLayer -->|"RESTful API / JWT"| AdminServer
@@ -56,9 +56,9 @@ flowchart TD
 
 ---
 
-## 2. コマース内部エージェントスウォーム (Intra-Agent Commerce Swarm)
+## 2. コマース内部3段階協業エージェントパイプライン
 
-SyncShopエージェントサーバーは、単一のLLM呼び出しではなく、細分化された3段階のエージェントスウォーム構造によって安全な自律運用を実行します。
+SyncShopエージェントサーバーは、単一のLLM呼び出しではなく、細分化された3段階の協業エージェントパイプラインによって安全なコマース運用を実行します。
 
 1. **Pricing Optimizer Agent（価格分析エージェント）**:
    * カテゴリ別の在庫回転率、売上推移、競合他社の価格データを分析し、最適な割引率と調整目標価格を算出します。
@@ -67,7 +67,7 @@ SyncShopエージェントサーバーは、単一のLLM呼び出しではなく
    * 逆ザヤのリスクを検知した場合は即座に処理を遮断し、警告事由を記録します。
 3. **Snapshot & Execution Agent（スナップショットおよび実行エージェント）**:
    * DB反映の直前に、元の価格状態をスナップショット（`TB_SHOP_PRICE_SNAPSHOT`）として保存します。
-   * `pms_product`テーブルにトランザクションを適用し、変更結果を管制塔へ報告します。
+   * `pms_product`テーブルにトランザクションを適用し、変更結果を中央オーケストレーターへ報告します。
 
 ---
 
@@ -76,10 +76,10 @@ SyncShopエージェントサーバーは、単一のLLM呼び出しではなく
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Admin as 運用者 / 管制塔
+    actor Admin as 運用者 / 中央オーケストレーター
     participant Verse as SyncVerse (L2)
     participant ShopMcp as SyncShop MCP Server
-    participant Swarm as Swarm (Safeguard)
+    participant Swarm as Margin Safeguard
     participant DB as PostgreSQL 18.6 (pgvector)
 
     Admin->>Verse: "冬物アウターカテゴリに10%一括割引を適用"

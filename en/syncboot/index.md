@@ -109,7 +109,7 @@ Centrally tracks enterprise back-office activity history—including permission 
 
 ## Documentation Index
 
-- [5-Minute Quickstart Guide](./quickstart) - Running the local environment with Docker Compose
+- [Quickstart Guide](./quickstart) - Running the local environment with Docker Compose
 - [System Architecture & Module Structure](./architecture) - 4-layer architecture and worker roles
 - [Intelligent Schema Studio](./schema-studio) - 6-File SQL standard and DDL approval workflow
 - [Low-Code Full-Stack Generator](./lowcode-generator) - Backend API and Vue 3 UI code generation

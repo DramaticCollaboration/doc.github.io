@@ -4,13 +4,13 @@ description: "Story points are a relative unit for estimating the size, complexi
 head:
   - - meta
     - name: keywords
-      content: "Scrumban, Scrumban introduction, Scrumban concept, what is Scrumban, Scrumban overview, Scrumban fundamentals, Scrum vs Kanban differences, Scrum vs Kanban, agile methodology, agile framework, Kanban methodology, Scrum methodology, Scrumban process, Scrumban operations guide, Scrumban board, WIP limits, workflow management, how to use a Kanban board, Scrumban benefits, Scrumban characteristics, Scrumban impact, Scrumban use cases, Scrumban adoption benefits, Scrumban Jira setup, Scrumban board template, Scrumban tools, Scrumban collaboration tools, Scrumban workflow, agile project management, work efficiency methodology, iterative work management, bottleneck resolution"
+      content: "Story Points, agile estimation, Fibonacci sequence, relative estimation, sprint planning, backlog estimation, agile methodology, Scrumban"
   - - meta
     - property: og:title
-      content: Scrumban
+      content: Story Point Guide
   - - meta
     - property: og:description
-      content: "Scrumban is a hybrid agile methodology that combines Scrum's iterative structure with Kanban's flow management and WIP limits to manage work flexibly and efficiently."
+      content: "Story points are a relative unit for estimating the size, complexity, and uncertainty of work. They do not map directly to absolute time and are designed to help gauge reasonable sprint workloads and estimate team schedules."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -81,10 +81,10 @@ Story point estimation commonly uses a Fibonacci-like sequence such as **1, 2, 3
 
 **Avoid mapping directly to hours**
 
-- "A 4-hour task = 1 point" → no different from traditional time-based estimation
-- "5 points = 5 times the hours of 1 point"
+- Incorrect mapping: "A 4-hour task = 1 point" (equivalent to traditional time-based estimation)
+- Incorrect interpretation: "5 points = 5 times the hours of 1 point"
 
-**Correct meaning**: It means the task is 5 times more complex than a 1-point task. Equating points to hours undermines the core purpose of story points.
+**Correct meaning**: It means the task is 5 times more complex than a 1-point task. Equating points directly to hours undermines the core purpose of story points.
 
 ## Refactoring and Quality Considerations
 
@@ -107,49 +107,46 @@ Satisfying only the first element while ignoring the second leaves the story poi
 
 ---
 
-# Story Point Estimation Meeting Guide
+## Story Point Estimation Meeting Guide
 
-## Meeting Agenda
+### Meeting Agenda
 
-### Opening (5 minutes)
+#### Opening (5 minutes)
 
-- Explain the meeting goal: relatively estimate the difficulty and complexity of work for the upcoming sprint
-- Emphasize reaching consensus through relative size comparison rather than absolute time units
+- Explain the meeting goal: relatively estimate the difficulty and complexity of work for the upcoming sprint.
+- Emphasize reaching consensus through relative size comparison rather than absolute time units.
 
-### Basic Concept Reminder (10 minutes)
+#### Basic Concept Reminder (10 minutes)
 
-- Definition of story points: a unit representing the size, complexity, and uncertainty of work
-- Do not map 1:1 to hours ("5 points = 5 times the hours of 1 point")
-- Explain why the Fibonacci sequence is used (1, 2, 3, 5, 8, 13, 21...)
+- Definition of story points: a unit representing the size, complexity, and uncertainty of work.
+- Do not map 1:1 to hours (incorrect interpretation: "5 points = 5 times the hours of 1 point").
+- Explain why the Fibonacci sequence is used (1, 2, 3, 5, 8, 13, 21...).
 
-### Sharing Reference Examples (10 minutes)
+#### Sharing Reference Examples (10 minutes)
 
-- Share story point examples (User Research → 3, Wireframing → 5, etc.)
-- Review concrete reference tasks (5 points: Password Reset, 13 points: Credit Card Payment)
+- Share story point examples (User Research → 3, Wireframing → 5, etc.).
+- Review concrete reference tasks (5 points: Password Reset, 13 points: Credit Card Payment).
 
-### Caution Against Incorrect Usage (5 minutes)
+#### Caution Against Incorrect Usage (5 minutes)
 
-- Emphasize not substituting hours directly
-- "5 points = 5 times the hours of 1 point"
+- Emphasize not substituting hours directly.
+- Incorrect interpretation: "5 points = 5 times the hours of 1 point"
 - Correct interpretation: "5 times more complex than 1 point"
 
-### Refactoring and Quality Considerations (10 minutes)
+#### Refactoring and Quality Considerations (10 minutes)
 
-- Every story must include [1] working functionality + [2] working the right way (quality)
-- Assign points to refactoring and technical debt reduction as appropriate
-- Reiterate that story points are not for comparing individual performance
+- Every story must include [1] working functionality + [2] code and test quality standards.
+- Assign points to refactoring and technical debt reduction as appropriate.
+- Reiterate that story points are a team-level estimation tool, not for comparing individual performance.
 
-### Actual Work Estimation (30–40 minutes)
+#### Actual Work Estimation (30–40 minutes)
 
-- Review backlog items one by one
-- Discuss by comparing against reference examples
-- Team consensus → select a Fibonacci number (e.g., 3, 5, 8, 13)
-- Work toward consensus when issues or differing opinions arise
+- Review backlog items one by one.
+- Discuss complexity and uncertainty by comparing against reference examples.
+- Reach team consensus and assign a Fibonacci number (e.g., 3, 5, 8, 13).
+- Share reasoning to resolve large estimation gaps.
 
-### Wrap-Up (5 minutes)
+#### Wrap-Up (5 minutes)
 
-- Summarize the story point estimates decided during the meeting
-- Announce that they will be incorporated into the next sprint plan
-- Reiterate that "story points are a tool to help the team estimate schedules quickly and easily"
-
-Story points are a valuable tool for team productivity and schedule management, but they deliver their true value only when understood and applied properly.
+- Record the finalized story point estimates in the backlog.
+- Confirm that estimates will be used alongside team velocity in the next sprint planning session.

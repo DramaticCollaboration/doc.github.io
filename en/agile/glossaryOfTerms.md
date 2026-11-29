@@ -4,13 +4,13 @@ description: "Comprehensive glossary of Scrumban and Agile terms including WIP l
 head:
   - - meta
     - name: keywords
-      content: Scrumban, Scrumban overview, Scrumban concepts, what is Scrumban, Scrum vs Kanban, Agile methodology, Agile framework, Kanban methodology, Scrum methodology, Scrumban process, Scrumban operations guide, Scrumban board, WIP limits, workflow management, Kanban board usage, Scrumban benefits, Scrumban features, Scrumban use cases, Scrumban Jira setup, Scrumban board template, Scrumban tools, Scrumban collaboration tools, Scrumban workflow, Agile project management, work efficiency methodology, iterative task management, bottleneck resolution
+      content: Scrumban glossary, Agile terminology, WIP limit, lead time, cycle time, throughput, backlog, burndown chart
   - - meta
     - property: og:title
-      content: Scrumban
+      content: Scrumban Glossary
   - - meta
     - property: og:description
-      content: "Scrumban is a hybrid Agile methodology that combines Scrum's iterative structure with Kanban's flow management and WIP limits for flexible, efficient work management."
+      content: "Comprehensive glossary of Scrumban and Agile terms including WIP limits, lead time, cycle time, backlog refinement, and burndown metrics."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -20,7 +20,7 @@ head:
 sort: 1000
 ---
 
-## Scrumban Glossary
+# Scrumban Glossary
 
 | Category | Term | Abbreviation | Description |
 | --- | --- | --- | --- |

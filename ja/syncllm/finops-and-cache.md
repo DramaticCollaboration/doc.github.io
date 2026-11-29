@@ -11,7 +11,7 @@ head:
       content: "FinOps トークン予算管理 & セマンティックキャッシング"
   - - meta
     - property: og:description
-      content: "意味ベースのキャッシュヒットと部門別トークンクォータ制御により、AI インフラコストを 40% 以上削減する FinOps ソリューション"
+      content: "意味ベースのキャッシュヒットと部門別トークンクォータ制御により、AI インフラのトークンコストを最適化する FinOps ソリューション"
   - - meta
     - property: og:url
       content: https://doc.empasy.com/ja/syncllm/finops-and-cache
@@ -35,8 +35,8 @@ flowchart LR
     
     Embed --> Comp["Vector Similarity
 Cosine Distance >= 0.95"]
-    Comp --> Hit["Cache Hit!
-コスト $0、5ms 以内に即時返却"]
+    Comp --> Hit["Cache Hit
+外部API非呼出、5〜15ms水準で返却"]
 ```
 
 - **しきい値ベースの類似度検証**: コサイン類似度が \(\ge 0.95\) 以上の場合にのみキャッシュを再利用することで、歪曲された回答の返却を防止します。

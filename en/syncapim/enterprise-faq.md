@@ -50,9 +50,9 @@ flowchart LR
 | **`sync-apim-detector`** | `18092` (`8090`) | Shadow API schema inference, Contract Drift audit, WAF lexical analysis, and PII masking | Autoscale based on Redis Stream queue depth |
 | **`sync-apim-admin`** | `18089` (`8080`) | Control dashboard REST APIs (`/api/v1/apim/*`), time-series aggregation batches, and MCP Server | Scale based on concurrent admin users and A2A control traffic |
 
-### Q2. Is high-volume packet log forensic search possible without a heavy OpenSearch/Elasticsearch cluster?
-- **Answer**: Yes. Legacy security control environments required operating a separate OpenSearch/Elasticsearch cluster (minimum 3 nodes, tens of gigabytes of JVM heap) solely for packet event search. `SyncAPIM` eliminates this by adopting a **`wapf_detect_event` single-storage architecture combining PostgreSQL 18.6 `JSONB` columns with `pg_trgm` trigram GIN indexes**.
-- This enables millisecond-level substring searches across attack payloads (`ILIKE '%union select%'`), grammar fingerprint filtering, and per-endpoint time-series aggregations on a single RDBMS while drastically reducing infrastructure costs and operational complexity.
+### Q2. Is high-volume packet log forensic search possible without a separate OpenSearch/Elasticsearch cluster?
+- **Answer**: Yes. Conventional security monitoring environments required operating a separate OpenSearch/Elasticsearch cluster (minimum 3 nodes, tens of gigabytes of JVM heap) solely for packet event search. `SyncAPIM` avoids this overhead by adopting a **`wapf_detect_event` single-storage architecture combining PostgreSQL 18.6 `JSONB` columns with `pg_trgm` trigram GIN indexes**.
+- This enables millisecond-level substring searches across attack payloads (`ILIKE '%union select%'`), grammar fingerprint filtering, and per-endpoint time-series aggregations on a single RDBMS while significantly reducing infrastructure costs and operational complexity.
 
 ---
 
@@ -60,14 +60,14 @@ flowchart LR
 
 ### Q3. Can `SyncAPIM` be applied without modifying running legacy WAS instances or microservices?
 - **Answer**: Yes. Depending on service requirements, you can choose or combine two zero-downtime deployment modes:
-  1. **Out-of-Band Mirroring Mode**: Mirrors a copy of traffic to `sync-apim-receiver` from protected servers or upstream L4/L7 switches/Ingress. You can immediately begin cataloging unregistered shadow APIs and detecting threats with **zero latency impact (`0ms`) and zero Single Point of Failure (SPOF) risk** to production services.
-  2. **In-Line Protection Gateway Mode**: When real-time attack blocking (`403 Forbidden`) and dynamic response-body PII masking are required for high-risk externally exposed APIs, deploy `sync-apim-gateway` in front of the service to enforce blocking policies with one click.
+  1. **Out-of-Band Mirroring Mode**: Mirrors a copy of traffic to `sync-apim-receiver` from protected servers or upstream L4/L7 switches/Ingress. Because it stays off the live request path, you can begin cataloging unregistered shadow APIs and detecting threats **without added response latency or Single Point of Failure (SPOF) risk** to production services.
+  2. **In-Line Protection Gateway Mode**: When real-time attack blocking (`403 Forbidden`) and dynamic response-body PII masking are required for high-risk externally exposed APIs, deploy `sync-apim-gateway` in front of the service to apply blocking policies immediately.
 
 ### Q4. When a new zero-day vulnerability is disclosed, how does `SyncAPIM` defend against it without redeploying the application?
-- **Answer**: `SyncAPIM` integrates in real time with the enterprise security observatory **[`SyncWatch`](/en/syncwatch/)** to execute **zero-downtime pinpoint virtual patching**.
-  1. `SyncWatch` ingests new vulnerabilities from 8 global threat feeds (OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA), completes sandbox verification (TP 100%, FP 0%), and deploys an **`ApimDefensePack`** via `POST /api/v1/apim/waf/defense-pack/apply`.
+- **Answer**: `SyncAPIM` integrates in real time with the security threat and rule management hub **[`SyncWatch`](/en/syncwatch/)** to execute **zero-downtime targeted endpoint virtual patching**.
+  1. `SyncWatch` ingests new vulnerabilities from 8 global threat feeds (OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA), completes sandbox verification for true-positive detection and false-positive prevention, and deploys an **`ApimDefensePack`** via `POST /api/v1/apim/waf/defense-pack/apply`.
   2. Immediately upon receipt, `SyncAPIM` hot-swaps the defense rules into its lexical tokenizer (`SqlXssLexicalTokenizer`) and isolated SpEL evaluator (`SandboxedDefenseEvaluator`).
-  3. Even before engineering teams patch and redeploy backend source code, `SyncAPIM` precisely blocks attack payloads targeting the vulnerable endpoint (`targetPath`), reducing the window of exposure to `0 minutes`.
+  3. Even before engineering teams patch and redeploy backend source code, `SyncAPIM` precisely blocks attack payloads targeting the vulnerable endpoint (`targetPath`), minimizing the window of exposure prior to code deployment.
 
 ```json
 {
@@ -90,5 +90,5 @@ flowchart LR
 ## 3. Air-Gapped Operations and Compliance
 
 ### Q5. Do AI security analysis and PII masking still work in a completely air-gapped environment with no external internet access?
-- **Answer**: Yes, they operate systematically offline. `SyncAPIM`'s packet ingestion, automatic OpenAPI 3.0.1 schema inference, Contract Drift comparison auditing, grammar-fingerprint-based WAF threat detection (`SqlXssLexicalTokenizer`), and 8-category personal/financial PII masking engine (national ID number, credit card number, bank account number, email, phone number, password, name, IP address) **run 100% autonomously using deterministic algorithms** with no external LLM connectivity required.
+- **Answer**: Yes, they operate normally without external network connectivity. `SyncAPIM`'s packet ingestion, automatic OpenAPI 3.0.1 schema inference, Contract Drift comparison auditing, grammar-fingerprint-based WAF threat detection (`SqlXssLexicalTokenizer`), and 8-category personal/financial PII masking engine (national ID number, credit card number, bank account number, email, phone number, password, name, IP address) **run independently using deterministic algorithms** with no external LLM connectivity required.
 - Furthermore, forensic explanations of attack packets and remediation guidance for security operators are generated securely via an on-premises `SyncLLM` instance (integrated with internal vLLM/Ollama) inside the air-gapped network, ensuring zero external data exfiltration.
