@@ -8,12 +8,12 @@
     <meta name="generator" content="VitePress v2.0.0-alpha.12">
     <link rel="preload stylesheet" href="/assets/style.Co21ZvSA.css" as="style">
     <link rel="preload stylesheet" href="/vp-icons.css" as="style">
-    <script type="module" src="/assets/chunks/metadata.c381950b.js"></script>
-    <script type="module" src="/assets/app.t1pnNZqN.js"></script>
+    <script type="module" src="/assets/chunks/metadata.73bb3421.js"></script>
+    <script type="module" src="/assets/app.CJbd9zKr.js"></script>
     <link rel="preload" href="/assets/inter-roman-latin.Di8DUHzh.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="modulepreload" href="/assets/chunks/framework.BmNIwhaK.js">
-    <link rel="modulepreload" href="/assets/chunks/theme.6-gRwGQ6.js">
-    <link rel="modulepreload" href="/assets/infra_k8s-gitops-pipeline.md.Dv998K9J.lean.js">
+    <link rel="modulepreload" href="/assets/chunks/theme.CrLsKWkJ.js">
+    <link rel="modulepreload" href="/assets/infra_k8s-gitops-pipeline.md.Ce_jV_2t.lean.js">
     <link rel="icon" href="/images/favicon.ico">
     <meta name="author" content="Empasy Inc.">
     <meta name="theme-color" content="#0e7490">
@@ -54,7 +54,7 @@
 <span class="line"><span>├── values.yaml                 # 전사 공통 기본 설정 (도메인, 이미지 태그 등)</span></span>
 <span class="line"><span>├── values-production.yaml      # 프로덕션 클러스터 전용 오버라이드</span></span>
 <span class="line"><span>└── charts/</span></span>
-<span class="line"><span>    ├── sync-verse/             # 관제탑 서비스 차트</span></span>
+<span class="line"><span>    ├── sync-verse/             # 중앙 제어 플랫폼 서비스 차트</span></span>
 <span class="line"><span>    ├── sync-boot/              # 엔지니어링 백엔드 차트</span></span>
 <span class="line"><span>    ├── sync-cms/               # 콘텐츠 서비스 차트</span></span>
 <span class="line"><span>    ├── sync-shop/              # 이커머스 마이크로서비스 차트</span></span>
@@ -123,7 +123,7 @@
 <span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">  type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">RollingUpdate</span></span>
 <span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">  rollingUpdate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">:</span></span>
 <span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">    maxSurge</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">25%</span></span>
-<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">    maxUnavailable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">0</span></span></code></pre></div></li><li><strong>즉각 롤백 절차</strong>: 배포 직후 중대 결함이 감지된 경우, Git에서 이전 안정 커밋으로 Revert 커밋을 푸시하면 ArgoCD가 이를 감지하여 1분 이내에 이전 버전으로 클러스터를 원복합니다.</li></ul></div></div></main><footer class="VPDocFooter" data-v-9061974e data-v-bc35b2bd><!--[--><!--]--><div class="edit-info" data-v-bc35b2bd><!----><div class="last-updated" data-v-bc35b2bd><p class="VPLastUpdated" data-v-bc35b2bd data-v-d573bd8b>최종 수정: <time datetime="2026-11-20T05:46:09.000Z" data-v-d573bd8b></time></p></div></div><nav class="prev-next" aria-labelledby="doc-footer-aria-label" data-v-bc35b2bd><span class="visually-hidden" id="doc-footer-aria-label" data-v-bc35b2bd>Pager</span><div class="pager" data-v-bc35b2bd><a class="VPLink link pager-link prev" href="/infra/ai-safety-guardrails" data-v-bc35b2bd><!--[--><span class="desc" data-v-bc35b2bd>이전 페이지</span><span class="title" data-v-bc35b2bd>AI 보안 & 가드레일</span><!--]--></a></div><div class="pager" data-v-bc35b2bd><a class="VPLink link pager-link next" href="/infra/disaster-recovery" data-v-bc35b2bd><!--[--><span class="desc" data-v-bc35b2bd>다음 페이지</span><span class="title" data-v-bc35b2bd>재해 복구 & DR</span><!--]--></a></div></nav></footer><!--[--><!--]--></div></div></div><!--[--><!--]--></div></div><!----><!--[--><!--]--></div></div>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">    maxUnavailable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">0</span></span></code></pre></div></li><li><strong>즉각 롤백 절차</strong>: 배포 직후 중대 결함이 감지된 경우, Git에서 이전 안정 커밋으로 Revert 커밋을 푸시하면 ArgoCD가 이를 감지하여 1분 이내에 이전 버전으로 클러스터를 원복합니다.</li></ul></div></div></main><footer class="VPDocFooter" data-v-9061974e data-v-bc35b2bd><!--[--><!--]--><div class="edit-info" data-v-bc35b2bd><!----><div class="last-updated" data-v-bc35b2bd><p class="VPLastUpdated" data-v-bc35b2bd data-v-d573bd8b>최종 수정: <time datetime="2026-11-29T11:25:04.000Z" data-v-d573bd8b></time></p></div></div><nav class="prev-next" aria-labelledby="doc-footer-aria-label" data-v-bc35b2bd><span class="visually-hidden" id="doc-footer-aria-label" data-v-bc35b2bd>Pager</span><div class="pager" data-v-bc35b2bd><a class="VPLink link pager-link prev" href="/infra/ai-safety-guardrails" data-v-bc35b2bd><!--[--><span class="desc" data-v-bc35b2bd>이전 페이지</span><span class="title" data-v-bc35b2bd>AI 보안 & 가드레일</span><!--]--></a></div><div class="pager" data-v-bc35b2bd><a class="VPLink link pager-link next" href="/infra/disaster-recovery" data-v-bc35b2bd><!--[--><span class="desc" data-v-bc35b2bd>다음 페이지</span><span class="title" data-v-bc35b2bd>재해 복구 & DR</span><!--]--></a></div></nav></footer><!--[--><!--]--></div></div></div><!--[--><!--]--></div></div><!----><!--[--><!--]--></div></div>
     
     
   </body>

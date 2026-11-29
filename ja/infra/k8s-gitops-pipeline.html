@@ -8,12 +8,12 @@
     <meta name="generator" content="VitePress v2.0.0-alpha.12">
     <link rel="preload stylesheet" href="/assets/style.Co21ZvSA.css" as="style">
     <link rel="preload stylesheet" href="/vp-icons.css" as="style">
-    <script type="module" src="/assets/chunks/metadata.c381950b.js"></script>
-    <script type="module" src="/assets/app.t1pnNZqN.js"></script>
+    <script type="module" src="/assets/chunks/metadata.73bb3421.js"></script>
+    <script type="module" src="/assets/app.CJbd9zKr.js"></script>
     <link rel="preload" href="/assets/inter-roman-latin.Di8DUHzh.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="modulepreload" href="/assets/chunks/framework.BmNIwhaK.js">
-    <link rel="modulepreload" href="/assets/chunks/theme.6-gRwGQ6.js">
-    <link rel="modulepreload" href="/assets/ja_infra_k8s-gitops-pipeline.md.BuOY5rH-.lean.js">
+    <link rel="modulepreload" href="/assets/chunks/theme.CrLsKWkJ.js">
+    <link rel="modulepreload" href="/assets/ja_infra_k8s-gitops-pipeline.md.DoyemooN.lean.js">
     <link rel="icon" href="/images/favicon.ico">
     <meta name="author" content="Empasy Inc.">
     <meta name="theme-color" content="#0e7490">
@@ -54,7 +54,7 @@
 <span class="line"><span>├── values.yaml                 # 全社共通デフォルト設定（ドメイン、イメージタグなど）</span></span>
 <span class="line"><span>├── values-production.yaml      # 本番クラスタ専用オーバーライド</span></span>
 <span class="line"><span>└── charts/</span></span>
-<span class="line"><span>    ├── sync-verse/             # 管制塔サービスチャート</span></span>
+<span class="line"><span>    ├── sync-verse/             # 中央コントロールプレーンサービスチャート</span></span>
 <span class="line"><span>    ├── sync-boot/              # エンジニアリングバックエンドチャート</span></span>
 <span class="line"><span>    ├── sync-cms/               # コンテンツサービスチャート</span></span>
 <span class="line"><span>    ├── sync-shop/              # Eコマースマイクロサービスチャート</span></span>
@@ -123,7 +123,7 @@
 <span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">  type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">RollingUpdate</span></span>
 <span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">  rollingUpdate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">:</span></span>
 <span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">    maxSurge</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">25%</span></span>
-<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">    maxUnavailable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">0</span></span></code></pre></div></li><li><strong>即時ロールバック手順</strong>: デプロイ直後に重大な欠陥が検知された場合、Gitで以前の安定コミットへRevertコミットをプッシュすると、ArgoCDがこれを検知して1分以内に前バージョンへクラスタを復旧させます。</li></ul></div></div></main><footer class="VPDocFooter" data-v-9061974e data-v-bc35b2bd><!--[--><!--]--><div class="edit-info" data-v-bc35b2bd><!----><div class="last-updated" data-v-bc35b2bd><p class="VPLastUpdated" data-v-bc35b2bd data-v-d573bd8b>最終更新: <time datetime="2026-11-21T20:38:59.000Z" data-v-d573bd8b></time></p></div></div><nav class="prev-next" aria-labelledby="doc-footer-aria-label" data-v-bc35b2bd><span class="visually-hidden" id="doc-footer-aria-label" data-v-bc35b2bd>Pager</span><div class="pager" data-v-bc35b2bd><a class="VPLink link pager-link prev" href="/ja/infra/ai-safety-guardrails" data-v-bc35b2bd><!--[--><span class="desc" data-v-bc35b2bd>前のページ</span><span class="title" data-v-bc35b2bd>AIセキュリティ & ガードレール</span><!--]--></a></div><div class="pager" data-v-bc35b2bd><a class="VPLink link pager-link next" href="/ja/infra/disaster-recovery" data-v-bc35b2bd><!--[--><span class="desc" data-v-bc35b2bd>次のページ</span><span class="title" data-v-bc35b2bd>災害復旧 & DR</span><!--]--></a></div></nav></footer><!--[--><!--]--></div></div></div><!--[--><!--]--></div></div><!----><!--[--><!--]--></div></div>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;">    maxUnavailable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">0</span></span></code></pre></div></li><li><strong>即時ロールバック手順</strong>: デプロイ直後に重大な欠陥が検知された場合、Gitで以前の安定コミットへRevertコミットをプッシュすると、ArgoCDがこれを検知して1分以内に前バージョンへクラスタを復旧させます。</li></ul></div></div></main><footer class="VPDocFooter" data-v-9061974e data-v-bc35b2bd><!--[--><!--]--><div class="edit-info" data-v-bc35b2bd><!----><div class="last-updated" data-v-bc35b2bd><p class="VPLastUpdated" data-v-bc35b2bd data-v-d573bd8b>最終更新: <time datetime="2026-11-29T11:25:04.000Z" data-v-d573bd8b></time></p></div></div><nav class="prev-next" aria-labelledby="doc-footer-aria-label" data-v-bc35b2bd><span class="visually-hidden" id="doc-footer-aria-label" data-v-bc35b2bd>Pager</span><div class="pager" data-v-bc35b2bd><a class="VPLink link pager-link prev" href="/ja/infra/ai-safety-guardrails" data-v-bc35b2bd><!--[--><span class="desc" data-v-bc35b2bd>前のページ</span><span class="title" data-v-bc35b2bd>AIセキュリティ & ガードレール</span><!--]--></a></div><div class="pager" data-v-bc35b2bd><a class="VPLink link pager-link next" href="/ja/infra/disaster-recovery" data-v-bc35b2bd><!--[--><span class="desc" data-v-bc35b2bd>次のページ</span><span class="title" data-v-bc35b2bd>災害復旧 & DR</span><!--]--></a></div></nav></footer><!--[--><!--]--></div></div></div><!--[--><!--]--></div></div><!----><!--[--><!--]--></div></div>
     
     
   </body>
