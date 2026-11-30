@@ -3,14 +3,14 @@ title: AgentScope Java 표준 개발 가이드
 shortTitle: AgentScope 가이드
 category: 핵심 표준
 sort: 3
-description: SyncSeries Java 백엔드(Spring Boot) 전사 표준 프레임워크인 AgentScope Java(io.agentscope) 구현 가이드
+description: SyncVerse 제품군 Java 백엔드(Spring Boot) 전사 표준 프레임워크인 AgentScope Java(io.agentscope) 구현 가이드
 ---
 
 # AgentScope Java 표준 개발 가이드
 
 ## 1. 전사 프레임워크 표준 선언
 
-SyncSeries의 모든 Java(Spring Boot) 기반 하위 프로젝트(SyncVerse, SyncBoot, SyncCMS, SyncShop, SyncCrawl, SyncInsight)는 AI 에이전트 로직 구현 시 **`AgentScope Java` (`io.agentscope:agentscope-harness`)**를 단일 표준 프레임워크로 채택합니다.
+SyncVerse 제품군의 모든 Java(Spring Boot) 기반 하위 프로젝트(SyncVerse, SyncBoot, SyncCMS, SyncShop, SyncCrawl, SyncInsight)는 AI 에이전트 로직 구현 시 **`AgentScope Java` (`io.agentscope:agentscope-harness`)**를 단일 표준 프레임워크로 채택합니다.
 
 ### 1.1 Maven 의존성 설정
 
@@ -30,7 +30,7 @@ AgentScope Java의 핵심인 `ReActAgent`는 Thought(사고), Action(도구 실�
 
 ### 2.1 에이전트 빈(Bean) 정의 및 의존성 주입
 
-SyncSeries의 **Mandatory Lombok Rule**에 따라 생성자 수동 작성을 금지하고 `@RequiredArgsConstructor`와 `private final`을 적용합니다:
+SyncVerse 제품군의 **Mandatory Lombok Rule**에 따라 생성자 수동 작성을 금지하고 `@RequiredArgsConstructor`와 `private final`을 적용합니다:
 
 ```java
 package com.empasy.sync.boot.agent;

@@ -10,7 +10,7 @@ description: Core interfaces, model classes, and RFC 7807 standard exception han
 
 ## 1. Package Architecture Overview
 
-`com.empasy.sync.sdk` is the standard client library shared across all domain microservices and external integration modules within the SyncSeries ecosystem.
+`com.empasy.sync.sdk` is the standard client library shared across all domain microservices and external integration modules within the SyncVerse Suite ecosystem.
 
 ```
 com.empasy.sync.sdk/

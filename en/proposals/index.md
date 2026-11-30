@@ -1,19 +1,19 @@
 ---
-title: "SyncSeries Product Brochures & Adoption Proposals (PDF Downloads)"
-description: "PDF download center for the SyncSeries executive brochure, enterprise master adoption proposal, and individual technical brochures and proposals for all 12 products (SyncVerse, SyncInsight, SyncLLM, SyncWatch, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncAPIM, SyncETA, SyncCrawl, and SyncSDK)"
+title: "SyncVerse Suite Product Brochures & Adoption Proposals (PDF Downloads)"
+description: "PDF download center for the SyncVerse Suite executive brochure, enterprise master adoption proposal, and individual technical brochures and proposals for all 12 products (SyncVerse, SyncInsight, SyncLLM, SyncWatch, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncAPIM, SyncETA, SyncCrawl, and SyncSDK)"
 ---
 
 # Product Brochures & Adoption Proposals (PDF Downloads)
 
-This collection provides the **official SyncSeries Executive Summary Brochure (8 pages), the Enterprise Master Adoption Proposal (21 pages), and individual Product Technical Brochures & Adoption Proposals (12–15 pages, 16:9 widescreen presentation format)** ready to attach to internal procurement approvals, executive briefings, architecture technical reviews, and SI/AX project proposals.
+This collection provides the **official SyncVerse Suite Executive Summary Brochure (8 pages), the Enterprise Master Adoption Proposal (21 pages), and individual Product Technical Brochures & Adoption Proposals (12–15 pages, 16:9 widescreen presentation format)** ready to attach to internal procurement approvals, executive briefings, architecture technical reviews, and SI/AX project proposals.
 
-Each document combines architectural diagrams and live product screens so evaluation teams and technical decision-makers can clearly assess deployment scope, system integration, and governance controls.
+Each document combines architectural diagrams and operational interface previews so evaluation teams and technical decision-makers can clearly assess deployment scope, system integration, and governance controls.
 
 * **Standard Table of Contents for Product Proposals (12p)**:
   1. **Product Definition & 4 Core Capabilities Summary** (Cover)
   2. **Adoption Context & Target Challenges** (Operational bottlenecks across business, engineering, and security teams and the target architecture)
   3. **Execution Flow & Approval Governance** (4-stage processing flow and division of responsibility between AI automation and Human-in-the-Loop approval)
-  4. **Core Capabilities 1–4 Based on Live Screens** (Operational context, key controls, and high-resolution UI captures)
+  4. **Core Capabilities 1–4 with Operational Previews** (Operational context, key controls, and high-resolution UI captures)
   5. **3-Layer Safeguards & Operational Governance** (Pre-execution guardrails, Before/After diff approval, and snapshot rollback)
   6. **Existing System Integration & Cross-Module Collaboration** (Standalone deployment vs. unified workspace integration)
   7. **Before vs. After Operational Process Comparison & Expected Value**
@@ -25,8 +25,8 @@ Each document combines architectural diagrams and live product screens so evalua
 
 | Document Title | Target Audience & Key Contents | Length | Download |
 | :--- | :--- | :---: | :---: |
-| **SyncSeries Executive Summary Brochure**<br>(`SyncSeries_Brochure_v1.0.pdf`) | **Executives · Business Unit Leaders · High-level architecture review**<br>• Structural limits of legacy business systems and Q&A-only chatbots in operational automation<br>• 4-Tier architecture overview and role map of the 12 specialized modules<br>• Three enterprise safeguards (diff-based approval, policy blocking, snapshot rollback) and adoption framework | 8p | [Download PDF](/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" download="SyncSeries_Brochure_v1.0.pdf"} |
-| **SyncSeries Enterprise Master Adoption Proposal**<br>(`SyncSeries_Master_Proposal.pdf`) | **CIO · CTO · PMO · Digital Transformation (AX/DX) Planning Teams for technical review**<br>• Operational bottleneck analysis across business, development, and security teams plus 2 execution paths (operations vs. software engineering)<br>• Detailed capabilities and live screens for all 12 modules, commercial vertical services, and IP portfolio status<br>• 3 cross-module collaboration scenarios, Before/After comparisons, recommended server specs, and phased roadmap | 21p | [Download PDF](/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" download="SyncSeries_Master_Proposal.pdf"} |
+| **SyncVerse Suite Executive Summary Brochure**<br>(`SyncSeries_Brochure_v1.0.pdf`) | **Executives · Business Unit Leaders · High-level architecture review**<br>• Structural limits of legacy business systems and Q&A-only chatbots in operational automation<br>• 4-Tier architecture overview and role map of the 12 specialized modules<br>• Three enterprise safeguards (diff-based approval, policy blocking, snapshot rollback) and adoption framework | 8p | [Download PDF](/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" download="SyncSeries_Brochure_v1.0.pdf"} |
+| **SyncVerse Suite Enterprise Master Adoption Proposal**<br>(`SyncSeries_Master_Proposal.pdf`) | **CIO · CTO · PMO · Digital Transformation (AX/DX) Planning Teams for technical review**<br>• Operational bottleneck analysis across business, development, and security teams plus 2 execution paths (operations vs. software engineering)<br>• Detailed capabilities and operational previews for all 12 modules, commercial vertical services, and IP portfolio status<br>• 3 cross-module collaboration scenarios, Before/After comparisons, recommended server specs, and phased roadmap | 21p | [Download PDF](/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" download="SyncSeries_Master_Proposal.pdf"} |
 
 ---
 

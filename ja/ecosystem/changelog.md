@@ -1,12 +1,12 @@
 ---
 title: リリースノートおよび変更履歴 (Changelog)
-description: 株式会社エムパシー SyncSeries プラットフォームのバージョン別主要機能改善、セキュリティアップデート、およびアーキテクチャ決定記録 (ADR)
+description: 株式会社エムパシー SyncVerse 製品群 プラットフォームのバージョン別主要機能改善、セキュリティアップデート、およびアーキテクチャ決定記録 (ADR)
 sort: 70
 ---
 
 # エンタープライズ リリースノート & 変更履歴
 
-SyncSeries のバージョン別主要アップデート、セキュリティパッチ、パフォーマンス改善、およびアーキテクチャ決定記録 (Architecture Decision Records) を透明性をもってご案内します。
+SyncVerse 製品群 のバージョン別主要アップデート、セキュリティパッチ、パフォーマンス改善、およびアーキテクチャ決定記録 (Architecture Decision Records) を透明性をもってご案内します。
 
 ---
 
@@ -99,7 +99,7 @@ SyncSeries のバージョン別主要アップデート、セキュリティパ
 ## [v2.0.0] - 2025-09-01
 
 ### フラッグシップ商用リリース
-* **SyncSeries 全社 3-Layer アーキテクチャ商用リリース**:
+* **SyncVerse 製品群 全社 3-Layer アーキテクチャ商用リリース**:
   * Layer 1: ガバナンスおよび自律協調レイヤー (SyncVerse, SyncInsight)
   * Layer 2: ドメイン特化型自律エージェントレイヤー (SyncETA, SyncBoot, SyncCMS, SyncCrawl, SyncLLM)
   * Layer 3: プラットフォーム共通インフラレイヤー (6-File SQL (db/00_extensions.sql ~ 05_sample_dev.sql) 構造、MCP JSON-RPC バス)

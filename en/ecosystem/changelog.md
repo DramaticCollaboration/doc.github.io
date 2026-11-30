@@ -1,12 +1,12 @@
 ---
 title: Release Notes and Changelog
-description: Major feature enhancements, security updates, and Architecture Decision Records (ADR) across versions of the Empasy SyncSeries platform
+description: Major feature enhancements, security updates, and Architecture Decision Records (ADR) across versions of the Empasy SyncVerse Suite platform
 sort: 70
 ---
 
 # Enterprise Release Notes & Changelog
 
-This page transparently documents major updates, security patches, performance improvements, and Architecture Decision Records (ADR) across versions of SyncSeries.
+This page transparently documents major updates, security patches, performance improvements, and Architecture Decision Records (ADR) across versions of SyncVerse Suite.
 
 ---
 
@@ -99,7 +99,7 @@ This page transparently documents major updates, security patches, performance i
 ## [v2.0.0] - 2025-09-01
 
 ### Flagship Commercial Release
-* **Commercial Release of SyncSeries Enterprise 3-Layer Architecture**:
+* **Commercial Release of SyncVerse Suite Enterprise 3-Layer Architecture**:
   * Layer 1: Governance and Autonomous Collaboration Layer (SyncVerse, SyncInsight)
   * Layer 2: Domain-Specific Autonomous Agent Layer (SyncETA, SyncBoot, SyncCMS, SyncCrawl, SyncLLM)
   * Layer 3: Platform Shared Infrastructure Layer (6-File SQL (`db/00_extensions.sql` ~ `05_sample_dev.sql`) structure, MCP JSON-RPC bus)

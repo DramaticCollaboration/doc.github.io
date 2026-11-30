@@ -83,7 +83,7 @@ SyncBoot partitions domain management, security, batch processing, and protocol 
 
 ---
 
-## Live UI Screens & Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Back-Office Management Performance, Budget & Approval Lead-Time Dashboard
 Monitors actual budget execution versus plan, AI back-office automation savings, average e-approval processing lead time, enterprise back-office SLA compliance rates, and departmental execution status in a single view.

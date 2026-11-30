@@ -21,7 +21,7 @@ While traditional web backends complete database queries or cache lookups within
 - **Multi-step tool chaining**: Sequential and parallel message exchanges across multiple agents, such as database schema generation (SyncBoot), crawling (SyncCrawl), and E2E testing (SyncETA).
 - **Limitations of traditional OS platform threads**: Because each thread occupies roughly 1 MB of stack memory, scaling to thousands of concurrently active agents causes thread pool exhaustion (`OutOfMemoryError: unable to create native thread`) and context-switching overhead, rapidly degrading system performance.
 
-To solve this problem, SyncSeries's standard Java backend frameworks—**SyncBoot** and **AgentScope Java** (`io.agentscope:agentscope-harness`)—have adopted **Java 25 Virtual Threads** as their default runtime.
+To solve this problem, SyncVerse Suite's standard Java backend frameworks—**SyncBoot** and **AgentScope Java** (`io.agentscope:agentscope-harness`)—have adopted **Java 25 Virtual Threads** as their default runtime.
 
 ---
 
@@ -128,4 +128,4 @@ We simulated a scenario in identical container environments (8 vCPU, 16 GB RAM) 
 
 By combining Java 25 Virtual Threads with AgentScope Java, teams can achieve **extreme concurrency while preserving the traditional synchronous blocking coding style**, without the complex asynchronous chaining code and debugging difficulties of conventional reactive programming (WebFlux).
 
-All Spring Boot-based backend services in SyncSeries (SyncBoot, SyncVerse Core, SyncCMS Server) are deployed in compliance with this architecture as the enterprise-wide standard.
+All Spring Boot-based backend services in SyncVerse Suite (SyncBoot, SyncVerse Core, SyncCMS Server) are deployed in compliance with this architecture as the enterprise-wide standard.

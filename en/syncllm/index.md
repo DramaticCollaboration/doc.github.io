@@ -90,7 +90,7 @@ flowchart TD
 
 ---
 
-## Live Screenshots & Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Unified AI Gateway Traffic & Token Budget Dashboard
 Monitor enterprise-wide agent and department LLM API call volumes, semantic cache hit rates, token consumption costs, and response latencies in real time.

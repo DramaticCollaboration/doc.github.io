@@ -1,7 +1,7 @@
 ---
 title: "Layered Multi-Agent Federation Architecture & A2A Communication"
 sidebarTitle: "System Architecture"
-description: "Detailed specification of SyncVerse's 3-Layer execution model (L1 Domain Workers, L2 Central Orchestrator, L3 Enterprise Strategy) atop the 4-Tier SyncSeries platform, along with standard MCP-based Agent-to-Agent (A2A) communication."
+description: "Detailed specification of SyncVerse's 3-Layer execution model (L1 Domain Workers, L2 Central Orchestrator, L3 Enterprise Strategy) atop the 4-Tier SyncVerse Suite platform, along with standard MCP-based Agent-to-Agent (A2A) communication."
 head:
   - - meta
     - name: keywords
@@ -17,7 +17,7 @@ sort: 2
 
 # Layered Multi-Agent Federation Architecture & A2A Communication
 
-Built on the **4-Tier SyncSeries platform** (including the Tier 4 shared foundation), SyncVerse coordinates complex enterprise workloads through a **3-Layer agent collaboration hierarchy (Layers 1–3)** and a **standard MCP (Model Context Protocol)-based Agent-to-Agent (A2A) communication network**.
+Built on the **4-Tier SyncVerse Suite platform** (including the Tier 4 shared foundation), SyncVerse coordinates complex enterprise workloads through a **3-Layer agent collaboration hierarchy (Layers 1–3)** and a **standard MCP (Model Context Protocol)-based Agent-to-Agent (A2A) communication network**.
 
 ---
 
@@ -166,7 +166,7 @@ SyncVerse adopts the following technology stack to support high-volume enterpris
 
 ## 4. Role Separation Between Admin Server and MCP Server (Non-Blocking Asynchronous Startup)
 
-Every subproject under SyncSeries strictly separates the responsibilities of its Admin server (serving management UIs) and its MCP server (providing agent collaboration tools).
+Every subproject under SyncVerse Suite strictly separates the responsibilities of its Admin server (serving management UIs) and its MCP server (providing agent collaboration tools).
 
 ```mermaid
 graph TD

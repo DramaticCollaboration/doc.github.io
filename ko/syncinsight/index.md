@@ -24,7 +24,7 @@ dir:
 
 # SyncInsight: 데이터 분석 및 의사결정 지원 플랫폼
 
-> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncInsight 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-insight.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-insight/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
+> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncInsight 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-insight.html){target="_blank" rel="noopener"}에서, 설치 없는 라이브 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-insight/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
 **SyncInsight**는 SyncVerse 에이전트 생태계의 데이터 분석 및 의사결정 지원(Decision Intelligence) 플랫폼입니다.
 
@@ -122,7 +122,7 @@ SyncInsight는 업무 목적에 따라 6개 그룹으로 분류된 화면을 제
 
 ---
 
-## 실제 구동 화면 및 핵심 워크플로우
+## 주요 운영 화면 및 핵심 워크플로우
 
 ### 1. 읽기 전용 안전 자연어 데이터 탐색기
 SQL 문법을 직접 작성하지 않고 자연어 질의만으로 구문 검증이 완료된 읽기 전용(`SELECT`-Only) 안전 쿼리를 생성하여 실시간 운영 지표를 시각화합니다.

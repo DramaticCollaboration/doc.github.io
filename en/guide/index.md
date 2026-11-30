@@ -10,7 +10,7 @@ description: Practical guide to Human-in-the-Loop (HITL) approval workflows and 
 
 ## 1. Overview and Target Audience
 
-SyncSeries provides a web-based management console and governance tooling so that not only software engineers, but also **business department managers, product planners, and security reviewers** can safely control and operate AI agents.
+SyncVerse Suite provides a web-based management console and governance tooling so that not only software engineers, but also **business department managers, product planners, and security reviewers** can safely control and operate AI agents.
 
 This guide is written for practitioners performing the following roles:
 - **Department Heads & Approvers**: Making approve/reject decisions for high-risk tasks requested by agents (such as bulk data modifications and production deployments).

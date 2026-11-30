@@ -23,7 +23,7 @@ sort: 1
 
 # SyncOps: 한국형 SI/솔루션 사업운영 & 손익·컴플라이언스 관제 플랫폼
 
-> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncOps 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-ops.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-ops/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
+> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncOps 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-ops.html){target="_blank" rel="noopener"}에서, 설치 없는 라이브 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-ops/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
 > **Tier 3 Enterprise SI PMO & Profit/Compliance Agent Platform**  
 > 서비스 도메인: `https://empasy.io/ko/solutions/sync-ops.html` · 표준 API Prefix: `/api/v1/ops`
@@ -115,7 +115,7 @@ sequenceDiagram
 
 ---
 
-## 실제 구동 화면 및 핵심 워크플로우
+## 주요 운영 화면 및 핵심 워크플로우
 
 ### 1. 경영진 종합 대시보드 및 수주 프로젝트 손익 관제
 전사 수주 계약 총액, 프로젝트별 실시간 영업이익률, 인력 가동률(M/M) 및 법무 컴플라이언스 경보를 단일 경영 대시보드에서 관제합니다.

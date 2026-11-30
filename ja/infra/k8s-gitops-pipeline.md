@@ -3,14 +3,14 @@ title: KubernetesデプロイおよびGitOps運用パイプライン
 shortTitle: K8s & GitOpsパイプライン
 category: インフラ & セキュリティ
 sort: 4
-description: HelmチャートおよびArgoCDを活用したSyncSeries全社サービスの宣言的構成デプロイとKEDAベースのオートスケーリング運用ガイド
+description: HelmチャートおよびArgoCDを活用したSyncVerse 製品群全社サービスの宣言的構成デプロイとKEDAベースのオートスケーリング運用ガイド
 ---
 
 # KubernetesデプロイおよびGitOps運用パイプライン
 
 ## 1. GitOps運用体制の概要
 
-SyncSeriesの全社本番環境では、インフラ構成の一貫性とトレーサビリティを保証するため、**GitOps**手法を採用しています。
+SyncVerse 製品群の全社本番環境では、インフラ構成の一貫性とトレーサビリティを保証するため、**GitOps**手法を採用しています。
 
 開発チームや運用チームが本番Kubernetesクラスタに対して直接 `kubectl` コマンドを実行して変更を加える行為は制限されており、すべてのサービスデプロイ、環境変数の更新、スケーリング設定はGitリポジトリのコミットとPull Requestを通じて宣言的に実行されます。
 
@@ -112,7 +112,7 @@ spec:
 
 ## 4. KEDAベースのイベント駆動型オートスケーリング
 
-大規模な処理リクエストやバッチクローリングタスクが流入する際、単純なCPU指標だけでは急激な負荷増加にタイムリーに対応することが困難です。SyncSeriesは **KEDA（Kubernetes Event-driven Autoscaling）** を活用し、メッセージキューの待機長（Queue Length）に基づいた先制的なスケールアウトを実行します。
+大規模な処理リクエストやバッチクローリングタスクが流入する際、単純なCPU指標だけでは急激な負荷増加にタイムリーに対応することが困難です。SyncVerse 製品群は **KEDA（Kubernetes Event-driven Autoscaling）** を活用し、メッセージキューの待機長（Queue Length）に基づいた先制的なスケールアウトを実行します。
 
 ```yaml
 apiVersion: keda.sh/v1alpha1

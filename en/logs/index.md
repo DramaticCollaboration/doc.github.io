@@ -1,6 +1,6 @@
 ---
 title: "Engineering Work Logs and Post-Mortems (Logs)"
-description: "Archive of practical engineering records covering technical challenges, root cause analysis (RCA), memory tuning, and performance optimization across the development, deployment, and operation of the SyncSeries product suite."
+description: "Archive of practical engineering records covering technical challenges, root cause analysis (RCA), memory tuning, and performance optimization across the development, deployment, and operation of the SyncVerse Suite product suite."
 head:
   - - meta
     - name: keywords

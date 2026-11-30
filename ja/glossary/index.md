@@ -1,17 +1,17 @@
 ---
-title: 全社技術用語集 (SyncSeries Technical Glossary)
+title: 全社技術用語集 (SyncVerse 製品群 Technical Glossary)
 sidebarTitle: 全社技術用語集
-description: 株式会社エムパシー（Empasy）のSyncSeries全社アーキテクチャおよび11製品群で使用する主要技術用語（MCP、A2A、AgentScope Java、NL2SQL、RAG/GraphRAG、pgvector、HITL、eBPF、WAF、RBAC、Zero-Mock、Canonical URL、MSA、Playwright Self-Healing、CVSS/CVE/STIX、FinOps、Semantic Cache）の公式技術定義単一情報源（SSOT）です。
+description: 株式会社エムパシー（Empasy）のSyncVerse 製品群全社アーキテクチャおよび11製品群で使用する主要技術用語（MCP、A2A、AgentScope Java、NL2SQL、RAG/GraphRAG、pgvector、HITL、eBPF、WAF、RBAC、Zero-Mock、Canonical URL、MSA、Playwright Self-Healing、CVSS/CVE/STIX、FinOps、Semantic Cache）の公式技術定義単一情報源（SSOT）です。
 head:
   - - meta
     - name: keywords
-      content: 技術用語集, SyncSeries Glossary, MCP, A2A, AgentScope Java, NL2SQL, RAG, GraphRAG, pgvector, HITL, eBPF, WAF, RBAC, Zero-Mock, Canonical URL, MSA, Playwright Self-Healing, CVSS, CVE, STIX, FinOps, Semantic Cache, エムパシー, 株式会社エムパシー, Empasy
+      content: 技術用語集, SyncVerse 製品群 Glossary, MCP, A2A, AgentScope Java, NL2SQL, RAG, GraphRAG, pgvector, HITL, eBPF, WAF, RBAC, Zero-Mock, Canonical URL, MSA, Playwright Self-Healing, CVSS, CVE, STIX, FinOps, Semantic Cache, エムパシー, 株式会社エムパシー, Empasy
   - - meta
     - property: og:title
-      content: 全社技術用語集 (SyncSeries Technical Glossary)
+      content: 全社技術用語集 (SyncVerse 製品群 Technical Glossary)
   - - meta
     - property: og:description
-      content: エムパシー SyncSeries アーキテクチャおよび製品群全般の標準技術用語 公式定義（SSOT）
+      content: エムパシー SyncVerse 製品群 アーキテクチャおよび製品群全般の標準技術用語 公式定義（SSOT）
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -21,9 +21,9 @@ head:
 sort: 1
 ---
 
-# 全社技術用語集 (SyncSeries Technical Glossary)
+# 全社技術用語集 (SyncVerse 製品群 Technical Glossary)
 
-> **文書の位置づけについて**: 本ページは、`doc.empasy.com` が管理する**株式会社エムパシー（Empasy）および SyncSeries 公式技術用語の単一情報源（SSOT）**です。非開発者・導入検討担当者向けの製品紹介については、[エムパシー公式ホームページ（empasy.io）](https://empasy.io/ja/pages/index.html)および[統合デモポータル（sync.empasy.io）](https://demo.empasy.io/ja/)をご参照ください。
+> **文書の位置づけについて**: 本ページは、`doc.empasy.com` が管理する**株式会社エムパシー（Empasy）および SyncVerse 製品群 公式技術用語の単一情報源（SSOT）**です。非開発者・導入検討担当者向けの製品紹介については、[エムパシー公式ホームページ（empasy.io）](https://empasy.io/ja/pages/index.html)および[統合デモポータル（sync.empasy.io）](https://demo.empasy.io/ja/)をご参照ください。
 
 ---
 
@@ -42,17 +42,17 @@ sort: 1
 
 ### MCP (Model Context Protocol) {#mcp}
 * **概要**: AIエージェントと業務システム・ツール間の標準通信規格です。
-* **技術定義**: JSON-RPC 2.0をベースとし、LLMおよびエージェントランタイムが外部ツール（Tool）、リソース（Resource）、プロンプト（Prompt）を標準化されたスキーマで探索・呼び出しできるようにするオープンプロトコルです。SyncSeriesのすべてのドメインモジュールは、SSEまたはStreamable HTTPトランスポート層を介して標準MCPツールを公開します。
+* **技術定義**: JSON-RPC 2.0をベースとし、LLMおよびエージェントランタイムが外部ツール（Tool）、リソース（Resource）、プロンプト（Prompt）を標準化されたスキーマで探索・呼び出しできるようにするオープンプロトコルです。SyncVerse 製品群のすべてのドメインモジュールは、SSEまたはStreamable HTTPトランスポート層を介して標準MCPツールを公開します。
 * **関連ドキュメント**: [標準MCPプロトコル仕様](/ja/ecosystem/mcp-protocol) · [カスタムMCPツール開発](/ja/sdk/custom-mcp-tool) · [SyncVerse MCPレジストリ](/ja/syncverse/mcp-tool-registry)
 
 ### A2A (Agent-to-Agent) {#a2a}
 * **概要**: 各業務領域を担当するソフトウェアモジュール（エージェント）同士がタスクをやり取りする協調構造です。
 * **技術定義**: 中央管制オーケストレーター（`SyncVerse`）が上位のビジネスリクエストを下位のタスク単位（DAG）に分解し、各ドメインエージェント（`SyncBoot`、`SyncCMS`、`SyncShop`、`SyncInsight`、`SyncAPIM`、`SyncWatch`、`SyncOps`、`SyncETA`、`SyncCrawl`、`SyncLLM`）間で非同期メッセージおよびステータスイベントを交換しながら完了まで調停する分散エージェント協調アーキテクチャです。
-* **関連ドキュメント**: [SyncSeries エコシステムアーキテクチャ](/ja/ecosystem/) · [モジュール間 E2E 連携シナリオ](/ja/ecosystem/e2e-workflow) · [SyncVerse アーキテクチャ](/ja/syncverse/architecture)
+* **関連ドキュメント**: [SyncVerse 製品群 エコシステムアーキテクチャ](/ja/ecosystem/) · [モジュール間 E2E 連携シナリオ](/ja/ecosystem/e2e-workflow) · [SyncVerse アーキテクチャ](/ja/syncverse/architecture)
 
 ### AgentScope Java {#agentscope-java}
 * **概要**: Java（Spring Boot）環境においてAI推論とツール呼び出しを安定して実行するための標準フレームワークです。
-* **技術定義**: SyncSeries全社のJava 25・Spring Boot 4.0バックエンドで採用している単一のAIエージェントランタイム（`io.agentscope:agentscope-harness`）です。`ReActAgent`ベースの推論・行動ループ、`MsgHub`ベースのマルチエージェントメッセージブロードキャスト、構造化ツールバインディングを提供し、DBトランザクション（`@Transactional`）と長時間のLLM/MCP I/O境界を明確に分離して運用します。
+* **技術定義**: SyncVerse 製品群全社のJava 25・Spring Boot 4.0バックエンドで採用している単一のAIエージェントランタイム（`io.agentscope:agentscope-harness`）です。`ReActAgent`ベースの推論・行動ループ、`MsgHub`ベースのマルチエージェントメッセージブロードキャスト、構造化ツールバインディングを提供し、DBトランザクション（`@Transactional`）と長時間のLLM/MCP I/O境界を明確に分離して運用します。
 * **関連ドキュメント**: [AgentScope Java 標準ガイド](/ja/ecosystem/agentscope-guide) · [SyncBoot AgentScope 連携実務](/ja/syncboot/agentscope-integration) · [仮想スレッド & AgentScope 研究](/ja/study/springboot-virtual-threads-agentscope)
 
 ### HITL (Human-in-the-Loop) {#hitl}
@@ -66,7 +66,7 @@ sort: 1
 
 ### NL2SQL (Natural Language to SQL) {#nl2sql}
 * **概要**: 日常的な自然言語による質問を、安全なデータベース照会コマンドへ自動変換する技術です。
-* **技術定義**: ユーザーが入力した自然言語クエリをデータベースのメタデータ・スキーマコンテキストと結合し、実行可能なSQL文として生成する技術です。SyncSeries（`sync-module-nl2sql`、`SyncInsight`）は、**Apache Calcite ASTパーサー**を通じて`SELECT`読み取り専用クエリのみを許可し、`INSERT`/`UPDATE`/`DELETE`/`DROP`および許可されていないテーブルへのアクセスを構文木段階で根本的に遮断するとともに、強制`LIMIT`ガードレールを適用します。
+* **技術定義**: ユーザーが入力した自然言語クエリをデータベースのメタデータ・スキーマコンテキストと結合し、実行可能なSQL文として生成する技術です。SyncVerse 製品群（`sync-module-nl2sql`、`SyncInsight`）は、**Apache Calcite ASTパーサー**を通じて`SELECT`読み取り専用クエリのみを許可し、`INSERT`/`UPDATE`/`DELETE`/`DROP`および許可されていないテーブルへのアクセスを構文木段階で根本的に遮断するとともに、強制`LIMIT`ガードレールを適用します。
 * **関連ドキュメント**: [SyncInsight NL2SQL データ分析](/ja/syncinsight/nl2sql-and-data) · [共有モジュール & SDK](/ja/ecosystem/shared-modules-and-sdk)
 
 ### RAG / GraphRAG (Retrieval-Augmented Generation) {#rag-graphrag}
@@ -78,7 +78,7 @@ sort: 1
 
 ### pgvector {#pgvector}
 * **概要**: 専用のベクトルDBを別途導入することなく、PostgreSQL単体で構造化データとAI意味検索を同時に処理する拡張モジュールです。
-* **技術定義**: PostgreSQL 18.6データベース内で高次元実数ベクトル（`vector`）カラムの格納とHNSW / IVFFlat近似最近傍（ANN）類似度検索をネイティブにサポートするオープンソース拡張機能です。SyncSeriesは外部ベクトルストアの二重運用を行わず、PostgreSQL 18.6の単一トランザクション境界内でリレーショナルデータ、全文検索（`pg_trgm`）、ベクトル検索（`pgvector`）を統合管理します。
+* **技術定義**: PostgreSQL 18.6データベース内で高次元実数ベクトル（`vector`）カラムの格納とHNSW / IVFFlat近似最近傍（ANN）類似度検索をネイティブにサポートするオープンソース拡張機能です。SyncVerse 製品群は外部ベクトルストアの二重運用を行わず、PostgreSQL 18.6の単一トランザクション境界内でリレーショナルデータ、全文検索（`pg_trgm`）、ベクトル検索（`pgvector`）を統合管理します。
 * **関連ドキュメント**: [SyncBoot PostgreSQL 18.6 ローカル環境](/ja/syncboot/h2) · [SyncCrawl アーキテクチャ](/ja/synccrawl/architecture) · [SyncOps アーキテクチャ](/ja/syncops/architecture)
 
 ### FinOps (AI / Cloud Financial Operations) {#finops}
@@ -97,17 +97,17 @@ sort: 1
 
 ### Canonical URL (全社単一標準APIパス) {#canonical-url}
 * **概要**: すべてのモジュールのAPIアドレスを一貫した単一のルールで統一し、連携時の混乱をなくすパス標準です。
-* **技術定義**: SyncSeries全社のバックエンドコントローラーとフロントエンド呼び出し側が1対1で一致するよう、リソースあたり単一の正規パス（`/api/v1/{product}/{resource}`）のみをマッピングするAPI設計原則です。複数配列マッピングやプロキシパス変換（rewrite）を禁止することで、APIゲートウェイ、ドキュメント、権限認可、セキュリティ検知（`SyncAPIM`）間のパス不一致を根本から排除します。
+* **技術定義**: SyncVerse 製品群全社のバックエンドコントローラーとフロントエンド呼び出し側が1対1で一致するよう、リソースあたり単一の正規パス（`/api/v1/{product}/{resource}`）のみをマッピングするAPI設計原則です。複数配列マッピングやプロキシパス変換（rewrite）を禁止することで、APIゲートウェイ、ドキュメント、権限認可、セキュリティ検知（`SyncAPIM`）間のパス不一致を根本から排除します。
 * **関連ドキュメント**: [SyncBoot システムアーキテクチャ](/ja/syncboot/architecture) · [SyncAPIM アーキテクチャ](/ja/syncapim/architecture)
 
 ### MSA (Microservices Architecture) {#msa}
 * **概要**: 注文・決済・検索・認証などの業務機能を独立したサービスに分割し、障害の波及を防いで個別に拡張できるようにする構造です。
-* **技術定義**: 単一の巨大アプリケーションではなく、ドメイン境界ごとに独立してデプロイ・拡張可能なサービス単位に分離するアーキテクチャです。SyncSeriesでは`SyncShop`（Gateway、Auth、Admin、Portal、Search、Monitor、MBG、MCP Serverなどの独立モジュール構成）および`SyncAPIM`（4-JVM性能分離構造）に適用され、高トラフィック処理性能と障害分離を保証します。
+* **技術定義**: 単一の巨大アプリケーションではなく、ドメイン境界ごとに独立してデプロイ・拡張可能なサービス単位に分離するアーキテクチャです。SyncVerse 製品群では`SyncShop`（Gateway、Auth、Admin、Portal、Search、Monitor、MBG、MCP Serverなどの独立モジュール構成）および`SyncAPIM`（4-JVM性能分離構造）に適用され、高トラフィック処理性能と障害分離を保証します。
 * **関連ドキュメント**: [SyncShop システムアーキテクチャ](/ja/syncshop/architecture) · [SyncAPIM 4-JVM アーキテクチャ](/ja/syncapim/architecture)
 
 ### RBAC (Role-Based Access Control) {#rbac}
 * **概要**: 職務や役割に応じて、閲覧可能なメニューや実行可能な機能を制御する権限体系です。
-* **技術定義**: ユーザーに直接権限を付与せず、ロール（`sys_role`）とメニュー・機能・ボタン権限（`sys_permission`、`sys_role_permission`）をマッピングしてアクセスを制御するセキュリティモデルです。SyncSeries全社のフロントエンドは静的メニューのハードコーディングを行わず、バックエンド認可API（`/api/v1/{product}/sys/permission/getUserPermissionByToken`）から現在ユーザーの認可ツリーのみを動的に受信します。
+* **技術定義**: ユーザーに直接権限を付与せず、ロール（`sys_role`）とメニュー・機能・ボタン権限（`sys_permission`、`sys_role_permission`）をマッピングしてアクセスを制御するセキュリティモデルです。SyncVerse 製品群全社のフロントエンドは静的メニューのハードコーディングを行わず、バックエンド認可API（`/api/v1/{product}/sys/permission/getUserPermissionByToken`）から現在ユーザーの認可ツリーのみを動的に受信します。
 * **関連ドキュメント**: [SyncBoot セキュリティ & マルチテナンシー](/ja/syncboot/enterprise-security) · [セキュリティホワイトペーパー & コンプライアンス](/ja/ecosystem/security-and-compliance)
 
 ### Zero-Mock (実戦連携整合性原則) {#zero-mock}

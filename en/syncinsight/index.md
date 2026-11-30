@@ -122,7 +122,7 @@ SyncInsight organizes its interface into 6 functional groups aligned with operat
 
 ---
 
-## Live UI Screens & Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Read-Only Safe Natural Language Data Explorer
 Generates syntax-validated, read-only (`SELECT`-Only) safe queries from natural language questions without writing SQL manually, visualizing real-time operational metrics.

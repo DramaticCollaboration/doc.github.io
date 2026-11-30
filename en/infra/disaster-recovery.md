@@ -10,7 +10,7 @@ description: High availability (HA) and disaster recovery (DR) guide to ensure d
 
 ## 1. Overview and Recovery Target Objectives
 
-To reliably support financial, manufacturing, and public-sector services where data loss is critical, SyncSeries defines clear recovery target metrics (RPO, RTO) and operates multi-region, redundant infrastructure.
+To reliably support financial, manufacturing, and public-sector services where data loss is critical, SyncVerse Suite defines clear recovery target metrics (RPO, RTO) and operates multi-region, redundant infrastructure.
 
 - **RPO (Recovery Point Objective)**: **0 minutes** (under synchronous replication) / **within 1 minute** (under asynchronous cross-region replication).
 - **RTO (Recovery Time Objective)**: **Within 15 minutes** (based on completing traffic cutover to the secondary center when the primary center fails).

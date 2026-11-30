@@ -28,7 +28,7 @@ sort: 1
 
 ## 2. Tri-Module DevSecOps Security Architecture
 
-When a new zero-day vulnerability or security advisory is published, SyncSeries operates a tri-module DevSecOps pipeline spanning **SyncWatch → SyncVerse → SyncAPIM** to eliminate the window of exposure caused by manual security analyst triage and regex authoring.
+When a new zero-day vulnerability or security advisory is published, SyncVerse Suite operates a tri-module DevSecOps pipeline spanning **SyncWatch → SyncVerse → SyncAPIM** to eliminate the window of exposure caused by manual security analyst triage and regex authoring.
 
 ```mermaid
 flowchart LR
@@ -74,7 +74,7 @@ flowchart LR
 
 ---
 
-## Live Console Screens and Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Global Security Threat Intelligence Ingestion & Observation Dashboard
 Provides unified observability into real-time ingestion status and severity distributions across the 8 global threat feeds: OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, and KISA.

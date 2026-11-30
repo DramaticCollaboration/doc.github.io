@@ -88,6 +88,6 @@ These results were measured by running 500 validation queries against 45,000 rea
 | **Dense Vector Only** | 71.2% | 0.584 | **32ms** |
 | **BM25 Sparse Only** | 68.4% | 0.542 | **18ms** |
 | **RRF Hybrid (BM25 + Dense)** | 86.7% | 0.721 | 48ms |
-| **Hybrid + Cross-Encoder Reranking (SyncSeries)** | **94.8%** | **0.892** | 92ms |
+| **Hybrid + Cross-Encoder Reranking (SyncVerse Suite)** | **94.8%** | **0.892** | 92ms |
 
 After introducing the reranking pipeline, the LLM hallucination rate dropped by **68% compared to the baseline**, producing error-free answers for queries involving internal policy part numbers and API parameters.

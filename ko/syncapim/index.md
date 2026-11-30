@@ -23,10 +23,10 @@ sort: 1
 
 # SyncAPIM: AI 자율 API 보안 관제 및 명세 거버넌스 플랫폼
 
-> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncAPIM 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-apim.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-apim/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
+> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncAPIM 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-apim.html){target="_blank" rel="noopener"}에서, 설치 없는 라이브 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-apim/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
 > [!IMPORTANT]
-> **SyncSeries 4-Tier API 보안·관제 에이전트 (`SYNC_APIM`)**: `SyncAPIM`은 마이크로서비스 및 레거시 WAS 앞단에서 유통되는 모든 API 트래픽을 실시간 수집하여 **구문 토큰 지문 분석기(`SqlXssLexicalTokenizer`)**, **`SyncWatch` 연동 실시간 공격 패턴 탐지·엔드포인트 단위 정밀 가상 패치(`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **커널 eBPF 차단**, **미등록 섀도우 API 자동 카탈로그화**, **OpenAPI 3.0.1 명세 드리프트 진단**, **8대 개인·금융 민감정보 동적 마스킹**을 자율 수행합니다.
+> **SyncVerse 제품군 4-Tier API 보안·관제 에이전트 (`SYNC_APIM`)**: `SyncAPIM`은 마이크로서비스 및 레거시 WAS 앞단에서 유통되는 모든 API 트래픽을 실시간 수집하여 **구문 토큰 지문 분석기(`SqlXssLexicalTokenizer`)**, **`SyncWatch` 연동 실시간 공격 패턴 탐지·엔드포인트 단위 정밀 가상 패치(`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **커널 eBPF 차단**, **미등록 섀도우 API 자동 카탈로그화**, **OpenAPI 3.0.1 명세 드리프트 진단**, **8대 개인·금융 민감정보 동적 마스킹**을 자율 수행합니다.
 
 ## 1. 핵심 아키텍처 및 기술 표준
 
@@ -57,7 +57,7 @@ sort: 1
 5. **민감정보 마스킹 (`/waf/sensitivity`)**: 계좌번호, 이메일, 카드번호, 주민등록번호, 이름, 비밀번호, IP 주소, 전화번호 등 8대 민감정보 실시간 마스킹 규칙 관리
 6. **경보 메일 이력 (`/waf/warning_mails`)**: 고위험 공격 차단 및 섀도우 API 발견 시 보안 담당자 경보 발송 이력 추적
 
-## 실제 구동 화면 및 핵심 워크플로우
+## 주요 운영 화면 및 핵심 워크플로우
 
 ### 1. API 보안 관제 및 실시간 트래픽·위협 종합 대시보드
 수집·탐지·차단 파이프라인이 처리하는 실시간 API 트래픽 추이, 위협 차단 현황, 미등록 섀도우 API 발견 건수를 한눈에 관제합니다.

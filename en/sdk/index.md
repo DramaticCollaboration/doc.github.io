@@ -12,9 +12,9 @@ description: Developer quickstart guide to go from Spring Boot AgentScope harnes
 
 ## 1. Overview
 
-The SyncSeries Developer Center provides standardized SDKs and guides so internal engineers and partner developers can **easily integrate and extend existing business systems (Spring Boot backends, internal ERP/CRM, etc.) into a standardized AI agent ecosystem**.
+The SyncVerse Suite Developer Center provides standardized SDKs and guides so internal engineers and partner developers can **easily integrate and extend existing business systems (Spring Boot backends, internal ERP/CRM, etc.) into a standardized AI agent ecosystem**.
 
-SyncSeries agents are built on Java-based `AgentScope Java` (`io.agentscope:agentscope-harness`), proven across the framework, and Anthropic's **Model Context Protocol (MCP)** standard interface specification.
+SyncVerse Suite agents are built on Java-based `AgentScope Java` (`io.agentscope:agentscope-harness`), proven across the framework, and Anthropic's **Model Context Protocol (MCP)** standard interface specification.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ In addition to the hands-on Developer Center guides, enterprise-wide specificati
 Follow this standard procedure to configure and run your first AI agent with minimal setup in a Spring Boot 4.0 environment.
 
 ### Step 1: Add Maven Dependencies
-Add the SyncSeries SDK core modules to your project's `pom.xml` file:
+Add the SyncVerse Suite SDK core modules to your project's `pom.xml` file:
 
 ```xml
 <dependency>
@@ -132,7 +132,7 @@ public class SupportAgentController {
 
 ---
 
-## Live UI Screens and Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Runtime Hot-Swap & Routing Control for 15 Multi-Coding Agent Engines
 Control the status and dynamic model mapping of 15 coding engines—including `ANTIGRAVITY`, `CLAUDE_CODE`, `GITHUB_COPILOT`, `CODEX_CLI`, `GEMINI_CLI`, `CURSOR_CLI`, `OPENHANDS`, and `OPENSWE`—through a single interface.

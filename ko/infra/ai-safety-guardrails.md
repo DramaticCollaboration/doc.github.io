@@ -31,7 +31,7 @@ flowchart LR
 
 ## 2. PII(개인식별정보) 실시간 마스킹 파이프라인
 
-SyncSeries의 인바운드/아웃바운드 필터는 고성능 정규식(Regex) 엔진과 경량 개체명 인식(NER) 모델을 2단계 파이프라인으로 결합하여 1밀리초 이내에 민감 정보를 마스킹합니다.
+SyncVerse 제품군의 인바운드/아웃바운드 필터는 고성능 정규식(Regex) 엔진과 경량 개체명 인식(NER) 모델을 2단계 파이프라인으로 결합하여 1밀리초 이내에 민감 정보를 마스킹합니다.
 
 ### 1) 마스킹 규칙 및 토큰 치환 규격
 | 개인정보 유형 | 탐지 패턴 기준 | 치환 토큰 형태 |
@@ -75,7 +75,7 @@ ${crawled_or_uploaded_content}
 
 ## 4. OWASP Top 10 for LLM 대응 현황
 
-| OWASP LLM 취약점 | SyncSeries 대응 솔루션 |
+| OWASP LLM 취약점 | SyncVerse 제품군 대응 솔루션 |
 | :--- | :--- |
 | **LLM01: Prompt Injection** | XML 샌드박싱, 인바운드 정규식 가드레일, 시스템 프롬프트 엄격 격리 |
 | **LLM02: Insecure Output Handling** | 아웃바운드 HTML/SQL 이스케이프, 런타임 AST 검증(`SqlSecurityGuardrail`) |

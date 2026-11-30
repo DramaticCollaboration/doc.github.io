@@ -7,7 +7,7 @@ sort: 1
 
 # SyncWatch 개요 (AI Security Threat Intelligence & Rule Compiler Agent)
 
-> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncWatch 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-watch.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-watch/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
+> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncWatch 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-watch.html){target="_blank" rel="noopener"}에서, 설치 없는 라이브 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-watch/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
 **SyncWatch (`SYNC_WATCH`, `com.empasy.sync.watch`)**는 **8대 글로벌 위협 피드(OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA)**와 기업 내부 보안 진단 문서를 단일 허브로 수집·정규화하여, **SyncVerse**에는 코드·의존성·모의해킹 보안 점검 팩(**`VerseAuditPack`**)을, **SyncAPIM**에는 런타임 공격 패턴 방어 팩(**`ApimDefensePack`**)을 실시간 컴파일·배포하는 **보안 위협·규칙 관리 허브(Security Threat Hub & Dual Rule Compiler)**입니다.
 
@@ -28,7 +28,7 @@ sort: 1
 
 ## 2. 3자 연계 DevSecOps 보안 아키텍처 (Tri-Module DevSecOps Pipeline)
 
-SyncSeries는 신규 제로데이 취약점이나 보안 권고가 발표되었을 때, 보안 담당자의 수동 분석과 정규식 작성으로 인해 발생하는 방어 공백(Window of Exposure)을 제거하기 위해 **SyncWatch → SyncVerse → SyncAPIM**으로 이어지는 3자 연계 DevSecOps 파이프라인을 운영합니다.
+SyncVerse 제품군은 신규 제로데이 취약점이나 보안 권고가 발표되었을 때, 보안 담당자의 수동 분석과 정규식 작성으로 인해 발생하는 방어 공백(Window of Exposure)을 제거하기 위해 **SyncWatch → SyncVerse → SyncAPIM**으로 이어지는 3자 연계 DevSecOps 파이프라인을 운영합니다.
 
 ```mermaid
 flowchart LR
@@ -74,7 +74,7 @@ flowchart LR
 
 ---
 
-## 실제 구동 화면 및 핵심 워크플로우
+## 주요 운영 화면 및 핵심 워크플로우
 
 ### 1. 글로벌 보안 위협 인텔리전스 수집 및 관측 대시보드
 OSV.dev, GitHub GHSA, NVD CVE, CISA KEV, Nuclei, OWASP CRS, MITRE ATT&CK, KISA 등 8대 글로벌 위협 피드의 실시간 수집 현황과 심각도 분포를 통합 관제합니다.

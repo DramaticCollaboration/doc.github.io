@@ -104,7 +104,7 @@ flowchart TD
 
 ## 5. AgentScope Java & PostgreSQL 18.6 pgvectorベース実装 {#implementation}
 
-SyncSeries全社標準スタックである**Spring Boot 4.0**、**AgentScope Java（`io.agentscope:agentscope-harness:2.0.2`）**、**Lombok（`@RequiredArgsConstructor`、`@Slf4j`）**、**PostgreSQL 18.6（`pgvector`）** ベースの実践実装例です。
+SyncVerse 製品群全社標準スタックである**Spring Boot 4.0**、**AgentScope Java（`io.agentscope:agentscope-harness:2.0.2`）**、**Lombok（`@RequiredArgsConstructor`、`@Slf4j`）**、**PostgreSQL 18.6（`pgvector`）** ベースの実践実装例です。
 
 ### 5.1 Maven依存関係設定（`pom.xml`）
 

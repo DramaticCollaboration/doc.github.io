@@ -23,10 +23,10 @@ sort: 1
 
 # SyncAPIM: AI自律APIセキュリティ監視および仕様ガバナンスプラットフォーム
 
-> **非開発者・導入検討ガイド**: わかりやすい製品紹介は[SyncAPIM製品ホームページ（apim.empasy.io）](https://empasy.io/ja/solutions/sync-apim.html){target="_blank" rel="noopener"}にて、インストール不要の画面体験は[統合デモポータル](https://demo.empasy.io/ja/products/sync-apim/#demo){target="_blank" rel="noopener"}にてご利用いただけます。また、紹介資料・提案書PDFは[提案書ライブラリ](/ja/proposals/)からダウンロードできます。
+> **非開発者・導入検討ガイド**: わかりやすい製品紹介は[SyncAPIM製品ホームページ（apim.empasy.io）](https://empasy.io/ja/solutions/sync-apim.html){target="_blank" rel="noopener"}にて、インストール不要のライブデモは[統合デモポータル](https://demo.empasy.io/ja/products/sync-apim/#demo){target="_blank" rel="noopener"}にてご利用いただけます。また、紹介資料・提案書PDFは[提案書ライブラリ](/ja/proposals/)からダウンロードできます。
 
 > [!IMPORTANT]
-> **SyncSeries 4-Tier APIセキュリティ・監視エージェント（`SYNC_APIM`）**: `SyncAPIM`は、マイクロサービスやレガシーWASの前段で流通するすべてのAPIトラフィックをリアルタイム収集し、**構文トークンフィンガープリント解析器（`SqlXssLexicalTokenizer`）**、**`SyncWatch`連携リアルタイム攻撃パターン検知・エンドポイント単位の精密仮想パッチ（`ApimDefensePack` & `SandboxedDefenseEvaluator`）**、**カーネルeBPF遮断**、**未登録シャドーAPI自動カタログ化**、**OpenAPI 3.0.1仕様ドリフト診断**、および**8大個人・金融機密情報の動的マスキング**を自律的に実行します。
+> **SyncVerse 製品群 4-Tier APIセキュリティ・監視エージェント（`SYNC_APIM`）**: `SyncAPIM`は、マイクロサービスやレガシーWASの前段で流通するすべてのAPIトラフィックをリアルタイム収集し、**構文トークンフィンガープリント解析器（`SqlXssLexicalTokenizer`）**、**`SyncWatch`連携リアルタイム攻撃パターン検知・エンドポイント単位の精密仮想パッチ（`ApimDefensePack` & `SandboxedDefenseEvaluator`）**、**カーネルeBPF遮断**、**未登録シャドーAPI自動カタログ化**、**OpenAPI 3.0.1仕様ドリフト診断**、および**8大個人・金融機密情報の動的マスキング**を自律的に実行します。
 
 ## 1. コアアーキテクチャおよび技術標準
 
@@ -57,7 +57,7 @@ sort: 1
 5. **機密情報マスキング (`/waf/sensitivity`)**: 口座番号、メールアドレス、カード番号、住民登録番号、氏名、パスワード、IPアドレス、電話番号など8大機密情報のリアルタイムマスキングルール管理
 6. **警告メール履歴 (`/waf/warning_mails`)**: 高リスク攻撃の遮断およびシャドーAPI検出時におけるセキュリティ担当者への警告送信履歴の追跡
 
-## 実稼働画面および主要ワークフロー
+## 主要運用画面および主要ワークフロー
 
 ### 1. APIセキュリティ監視およびリアルタイムトラフィック・脅威統合ダッシュボード
 収集・検知・遮断パイプラインが処理するリアルタイムAPIトラフィックの推移、脅威遮断状況、未登録シャドーAPIの検出件数を一目で把握できます。

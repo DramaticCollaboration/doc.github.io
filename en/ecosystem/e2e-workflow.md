@@ -10,7 +10,7 @@ description: End-to-end operational workflow across the ecosystem, from business
 
 ## 1. Scenario Overview
 
-This document explains the end-to-end operational workflow in which the seven core agents of the SyncSeries ecosystem autonomously collaborate to complete a production deployment when an enterprise business requirement—**"Launching a New VIP Membership Program and Online Payment Integration"**—is submitted.
+This document explains the end-to-end operational workflow in which the seven core agents of the SyncVerse Suite ecosystem autonomously collaborate to complete a production deployment when an enterprise business requirement—**"Launching a New VIP Membership Program and Online Payment Integration"**—is submitted.
 
 ---
 

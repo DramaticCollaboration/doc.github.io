@@ -21,7 +21,7 @@ sort: 50
 - **다단계 도구 체이닝**: 데이터베이스 스키마 생성(SyncBoot), 크롤링(SyncCrawl), E2E 테스트(SyncETA) 등 복수 에이전트 간 순차/병렬 메시지 교환.
 - **전통적 OS 플랫폼 스레드의 한계**: 1개 스레드당 약 1MB의 스택 메모리를 점유하므로, 동시 활성 에이전트가 수천 개로 증가할 경우 스레드 풀 고갈(`OutOfMemoryError: unable to create native thread`) 및 컨텍스트 스위칭 오버헤드로 시스템이 급격히 저하됩니다.
 
-SyncSeries의 Java 백엔드 표준 프레임워크인 **SyncBoot**와 **AgentScope Java**(`io.agentscope:agentscope-harness`)는 이 문제를 해결하기 위해 **Java 25 가상 스레드(Virtual Threads)**를 기본 런타임으로 채택했습니다.
+SyncVerse 제품군의 Java 백엔드 표준 프레임워크인 **SyncBoot**와 **AgentScope Java**(`io.agentscope:agentscope-harness`)는 이 문제를 해결하기 위해 **Java 25 가상 스레드(Virtual Threads)**를 기본 런타임으로 채택했습니다.
 
 ---
 
@@ -128,4 +128,4 @@ public void dispatchAgentMessage(AgentMessage msg) {
 
 Java 25 가상 스레드와 AgentScope Java의 결합을 통해, 기존 리액티브 프로그래밍(WebFlux)이 가진 복잡한 비동기 체이닝 코드와 디버깅의 어려움 없이 **전통적인 동기식 블로킹 코드 스타일을 유지하면서도 극도의 동시 처리 성능**을 달성할 수 있습니다.
 
-SyncSeries의 모든 Spring Boot 기반 백엔드 서비스(SyncBoot, SyncVerse Core, SyncCMS Server)는 본 아키텍처를 전사 표준으로 준수하여 배포됩니다.
+SyncVerse 제품군의 모든 Spring Boot 기반 백엔드 서비스(SyncBoot, SyncVerse Core, SyncCMS Server)는 본 아키텍처를 전사 표준으로 준수하여 배포됩니다.

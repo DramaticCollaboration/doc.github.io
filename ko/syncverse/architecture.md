@@ -1,7 +1,7 @@
 ---
 title: "계층형 멀티 에이전트 연합 아키텍처 및 A2A 통신"
 sidebarTitle: "시스템 아키텍처"
-description: "SyncSeries 4-Tier 플랫폼의 실행 모델인 SyncVerse 3-Layer(L1 도메인 워커, L2 중앙 오케스트레이터, L3 전사 의사결정) 계층 구조와 표준 MCP 기반 Agent-to-Agent(A2A) 통신 메커니즘을 설명합니다."
+description: "SyncVerse 제품군 4-Tier 플랫폼의 실행 모델인 SyncVerse 3-Layer(L1 도메인 워커, L2 중앙 오케스트레이터, L3 전사 의사결정) 계층 구조와 표준 MCP 기반 Agent-to-Agent(A2A) 통신 메커니즘을 설명합니다."
 head:
   - - meta
     - name: keywords
@@ -17,7 +17,7 @@ sort: 2
 
 # 계층형 멀티 에이전트 연합 아키텍처 및 A2A 통신
 
-SyncVerse는 SyncSeries **4-Tier 플랫폼 체계**(공통 기반 Tier 4 포함) 위에서 복잡한 엔터프라이즈 업무를 체계적으로 조율하기 위해 **3개 실행 계층(Layer 1~3)의 에이전트 협업 구조**와 **표준 MCP(Model Context Protocol) 기반 Agent-to-Agent(A2A) 통신망**을 채택하고 있습니다.
+SyncVerse는 SyncVerse 제품군 **4-Tier 플랫폼 체계**(공통 기반 Tier 4 포함) 위에서 복잡한 엔터프라이즈 업무를 체계적으로 조율하기 위해 **3개 실행 계층(Layer 1~3)의 에이전트 협업 구조**와 **표준 MCP(Model Context Protocol) 기반 Agent-to-Agent(A2A) 통신망**을 채택하고 있습니다.
 
 ---
 
@@ -166,7 +166,7 @@ SyncVerse는 엔터프라이즈 환경의 대규모 트래픽과 무중단 운�
 
 ## 4. Admin 서버 및 MCP 서버 역할 분리 (비동기 등록 기반 기동 블로킹 제거)
 
-SyncSeries 산하 모든 서브프로젝트는 관리자 화면을 담당하는 Admin 서버와 에이전트 협업 도구를 제공하는 MCP 서버의 책임을 엄격히 분리하여 운영합니다.
+SyncVerse 제품군 산하 모든 서브프로젝트는 관리자 화면을 담당하는 Admin 서버와 에이전트 협업 도구를 제공하는 MCP 서버의 책임을 엄격히 분리하여 운영합니다.
 
 ```mermaid
 graph TD

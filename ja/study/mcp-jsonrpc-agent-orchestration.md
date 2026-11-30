@@ -4,7 +4,7 @@ description: "Anthropicが提案したModel Context Protocol (MCP) 標準規格�
 head:
   - - meta
     - name: keywords
-      content: Model Context Protocol, MCP, JSON-RPC 2.0, AIエージェントオーケストレーション, ツールレジストリ, SyncVerse, SyncSeries
+      content: Model Context Protocol, MCP, JSON-RPC 2.0, AIエージェントオーケストレーション, ツールレジストリ, SyncVerse, SyncVerse 製品群
   - - meta
     - property: og:title
       content: "Model Context Protocol (MCP) JSON-RPC仕様分析とツールオーケストレーション | 株式会社エムパシー (Empasy)"
@@ -134,7 +134,7 @@ MCPでは、2種類の標準トランスポートを規定しています。
 
 ---
 
-## 5. SyncSeriesマルチエージェントオーケストレーションへの適用
+## 5. SyncVerse 製品群マルチエージェントオーケストレーションへの適用
 
 SyncVerse中央オーケストレーターは、MCPを介してドメインエージェント（SyncBoot、SyncCMS、SyncETA）をオーケストレーションし、次のようなエンタープライズパターンを組み込んでいます。
 

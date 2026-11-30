@@ -31,7 +31,7 @@ com.empasy.sync.<domain>/
 
 ## 2. Mandatory Lombok Coding Rules
 
-In accordance with SyncSeries enterprise quality standards, writing boilerplate code manually is strictly prohibited and standardized around Lombok annotations.
+In accordance with SyncVerse Suite enterprise quality standards, writing boilerplate code manually is strictly prohibited and standardized around Lombok annotations.
 
 ### 2.1 Domain Entity
 ```java

@@ -3,14 +3,14 @@ title: 標準 MCP プロトコル仕様 (Model Context Protocol)
 shortTitle: MCP プロトコル
 category: コア標準
 sort: 2
-description: SyncSeriesの全エージェントが準拠するModel Context Protocol (MCP) JSON-RPC仕様、ツール規格およびエラーコード標準
+description: SyncVerse 製品群の全エージェントが準拠するModel Context Protocol (MCP) JSON-RPC仕様、ツール規格およびエラーコード標準
 ---
 
 # 標準 MCP プロトコル仕様 (Model Context Protocol)
 
 ## 1. 概要
 
-SyncSeriesのすべてのエージェントは、Anthropicのオープン標準である **Model Context Protocol (MCP)** を通信インターフェースとして採用し、相互運用性を確保しています。  
+SyncVerse 製品群のすべてのエージェントは、Anthropicのオープン標準である **Model Context Protocol (MCP)** を通信インターフェースとして採用し、相互運用性を確保しています。  
 これにより、特定の言語やフレームワークに依存することなく、HTTP/SSE（Server-Sent Events）または標準入出力（stdio）チャネルを通じてツール（Tool）を探索し、リモートプロシージャを安全に呼び出すことができます。
 
 ---
@@ -85,7 +85,7 @@ SyncSeriesのすべてのエージェントは、Anthropicのオープン標準�
 
 ## 3. 標準エラー処理 (RFC 7807 互換)
 
-SyncSeriesの全社ポリシーに従い、一切のエラーの握りつぶし（swallowing）および偽の正常レスポンスは禁止されています。すべての障害は明確な標準エラーコードとして返却されます。
+SyncVerse 製品群の全社ポリシーに従い、一切のエラーの握りつぶし（swallowing）および偽の正常レスポンスは禁止されています。すべての障害は明確な標準エラーコードとして返却されます。
 
 ```json
 {

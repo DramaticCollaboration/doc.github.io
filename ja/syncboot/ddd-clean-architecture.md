@@ -31,7 +31,7 @@ com.empasy.sync.<domain>/
 
 ## 2. Mandatory Lombok コーディングルール
 
-SyncSeries の全社品質ルールに従い、ボイラープレートコードの記述を全面的に禁止し、Lombok アノテーションへ一元化します。
+SyncVerse 製品群 の全社品質ルールに従い、ボイラープレートコードの記述を全面的に禁止し、Lombok アノテーションへ一元化します。
 
 ### 2.1 ドメインエンティティ（Entity）
 ```java

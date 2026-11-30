@@ -836,7 +836,7 @@ img {
 }
 
 /* ==========================================================================
-   Interactive SyncSeries Hero Mini-Map & Full Architecture Map (Light/Dark)
+   Interactive SyncVerse Suite Hero Mini-Map & Full Architecture Map (Light/Dark)
    ========================================================================== */
 .vp-hero-arch {
   width: 100%;
@@ -1155,8 +1155,12 @@ img {
 
 .vp-arch-flagship {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+}
+
+.vp-arch-flagship > .vp-arch-node-wrap:nth-child(-n+3) .vp-arch-stem {
+  display: none;
 }
 
 .vp-arch-node-wrap {
@@ -1295,7 +1299,7 @@ img {
 
 .vp-arch-ext-groups {
   display: grid;
-  grid-template-columns: 3fr 2fr 2fr;
+  grid-template-columns: 2fr 1fr 2fr;
   gap: 10px;
 }
 
@@ -1338,6 +1342,10 @@ img {
 
 .vp-arch-ext-grid.cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vp-arch-ext-grid.cols-1 {
+  grid-template-columns: 1fr;
 }
 
 .vp-arch-node-ext {

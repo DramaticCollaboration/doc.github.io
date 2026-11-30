@@ -1,15 +1,15 @@
 {
   "ui": {
     "ko": {
-      "boardTitle": "SYNCSERIES ARCHITECTURE",
+      "boardTitle": "SYNCVERSE SUITE ARCHITECTURE",
       "protocolPill": "REST · MCP",
       "heroHint": "제품 카드를 선택하면 해당 기술 문서로 바로 이동합니다",
       "mapHint": "카드 선택: 요약·API 확인 · ↗ 클릭: 문서로 이동",
-      "flagshipHeading": "핵심 솔루션 (4종)",
+      "flagshipHeading": "핵심 솔루션 (6종)",
       "busLabel": "표준 REST API (/api/v1/*) · MCP 연동 · 권한 관리 · 감사 이력",
-      "extHeading": "업무별 확장 모듈 (7종)",
-      "groupDataAi": "데이터 · AI (3종)",
-      "groupSecurity": "보안 관리 (2종)",
+      "extHeading": "업무별 확장 모듈 (5종)",
+      "groupDataAi": "데이터 · 분석 (2종)",
+      "groupSecurity": "보안 관리 (1종)",
       "groupOperations": "업무 · 서비스 (2종)",
       "foundationTitle": "SyncBoot 공통 기반 및 공유 모듈",
       "foundationSub": "Java 25 · Spring Boot 4.0 · PostgreSQL 18.6 (pgvector) · Redis 7",
@@ -17,22 +17,22 @@
       "hubConnectedNote": "필요에 따라 다른 10개 모듈의 작업과 승인 흐름을 한곳에서 이어 관리합니다",
       "openDocBtn": "기술 문서 보기 →",
       "ecosystemBtn": "연동 구조 보기",
-      "liveDemoBtn": "화면 체험 ↗",
+      "liveDemoBtn": "라이브 데모 ↗",
       "directOpenAria": "기술 문서로 이동",
       "integratedTag": "SyncVerse 통합",
-      "toggleExtExpand": "확장 모듈 7종 펼치기",
+      "toggleExtExpand": "확장 모듈 5종 펼치기",
       "toggleExtCollapse": "확장 모듈 접기"
     },
     "en": {
-      "boardTitle": "SYNCSERIES ARCHITECTURE",
+      "boardTitle": "SYNCVERSE SUITE ARCHITECTURE",
       "protocolPill": "REST · MCP",
       "heroHint": "Select any product card to open its technical guide",
       "mapHint": "Select card: inspect API & links · Click ↗: open guide",
-      "flagshipHeading": "Core Solutions (4)",
+      "flagshipHeading": "Core Solutions (6)",
       "busLabel": "Standard REST (/api/v1/*) · MCP · RBAC · Audit Log",
-      "extHeading": "Domain Modules (7)",
-      "groupDataAi": "Data & AI (3)",
-      "groupSecurity": "Security (2)",
+      "extHeading": "Domain Modules (5)",
+      "groupDataAi": "Data & Analytics (2)",
+      "groupSecurity": "Security (1)",
       "groupOperations": "Business & Ops (2)",
       "foundationTitle": "SyncBoot Common Foundation & Shared Modules",
       "foundationSub": "Java 25 · Spring Boot 4.0 · PostgreSQL 18.6 (pgvector) · Redis 7",
@@ -43,19 +43,19 @@
       "liveDemoBtn": "Live Demo ↗",
       "directOpenAria": "Open technical guide",
       "integratedTag": "In SyncVerse",
-      "toggleExtExpand": "Show 7 domain modules",
+      "toggleExtExpand": "Show 5 domain modules",
       "toggleExtCollapse": "Hide domain modules"
     },
     "ja": {
-      "boardTitle": "SYNCSERIES ARCHITECTURE",
+      "boardTitle": "SYNCVERSE SUITE ARCHITECTURE",
       "protocolPill": "REST · MCP",
       "heroHint": "各製品カードを選択すると該当製品のドキュメントへ移動します",
       "mapHint": "カード選択: 概要・API確認 · ↗クリック: ガイドを開く",
-      "flagshipHeading": "中核ソリューション（4種）",
+      "flagshipHeading": "中核ソリューション（6種）",
       "busLabel": "共通 REST API (/api/v1/*) · MCP 連携 · 権限管理 · 監査ログ",
-      "extHeading": "用途別拡張モジュール（7種）",
-      "groupDataAi": "データ・AI（3種）",
-      "groupSecurity": "セキュリティ管理（2種）",
+      "extHeading": "用途別拡張モジュール（5種）",
+      "groupDataAi": "データ・分析（2種）",
+      "groupSecurity": "セキュリティ管理（1種）",
       "groupOperations": "業務・サービス（2種）",
       "foundationTitle": "SyncBoot 共通基盤および共有モジュール",
       "foundationSub": "Java 25 · Spring Boot 4.0 · PostgreSQL 18.6 (pgvector) · Redis 7",
@@ -63,10 +63,10 @@
       "hubConnectedNote": "必要に応じて他の10製品の作業や承認履歴を一箇所でつなげて管理できます",
       "openDocBtn": "技術ガイドを見る →",
       "ecosystemBtn": "連携仕様を見る",
-      "liveDemoBtn": "画面体験 ↗",
+      "liveDemoBtn": "ライブデモ ↗",
       "directOpenAria": "技術ドキュメントを開く",
       "integratedTag": "SyncVerse統合",
-      "toggleExtExpand": "拡張モジュール 7種を表示",
+      "toggleExtExpand": "拡張モジュール 5種を表示",
       "toggleExtCollapse": "拡張モジュールを閉じる"
     }
   },
@@ -79,7 +79,18 @@
       "docSlug": "syncverse",
       "apiPrefix": "/api/v1/verse",
       "protocol": "REST · MCP Hub",
-      "connectedTo": ["sync-eta", "sync-boot", "sync-cms", "sync-insight", "sync-llm", "sync-crawl", "sync-apim", "sync-watch", "sync-shop", "sync-ops"],
+      "connectedTo": [
+        "sync-eta",
+        "sync-boot",
+        "sync-cms",
+        "sync-insight",
+        "sync-llm",
+        "sync-crawl",
+        "sync-apim",
+        "sync-watch",
+        "sync-shop",
+        "sync-ops"
+      ],
       "ko": {
         "role": "협업 · 승인 관리",
         "shortTag": "협업 허브",
@@ -106,7 +117,11 @@
       "docSlug": "synceta",
       "apiPrefix": "/api/v1/eta",
       "protocol": "REST · Desktop App",
-      "connectedTo": ["sync-verse", "sync-cms", "sync-shop"],
+      "connectedTo": [
+        "sync-verse",
+        "sync-cms",
+        "sync-shop"
+      ],
       "ko": {
         "role": "웹 화면 자동 점검",
         "shortTag": "화면 테스트",
@@ -127,6 +142,69 @@
       }
     },
     {
+      "id": "sync-llm",
+      "name": "SyncLLM",
+      "zone": "flagship",
+      "docSlug": "syncllm",
+      "apiPrefix": "/api/v1/llm",
+      "protocol": "AI Gateway · MCP",
+      "connectedTo": [
+        "sync-verse",
+        "sync-insight",
+        "sync-crawl",
+        "sync-cms"
+      ],
+      "ko": {
+        "role": "AI 비용 · 개인정보 관리",
+        "shortTag": "AI 게이트웨이",
+        "tier": "핵심 솔루션",
+        "desc": "여러 상용·사내 AI 모델 연결, 유사 질문 재사용, 부서별 예산 제한, 전송 전 개인정보 마스킹 처리 가이드를 제공합니다."
+      },
+      "en": {
+        "role": "AI Budget & Privacy",
+        "shortTag": "AI Gateway",
+        "tier": "Core Solution",
+        "desc": "Covers multi-model routing, semantic caching, departmental usage quotas, fallback models, and PII masking."
+      },
+      "ja": {
+        "role": "AI費用・情報保護",
+        "shortTag": "AIゲートウェイ",
+        "tier": "中核ソリューション",
+        "desc": "複数AIモデルの接続、類似質問キャッシュ、部門予算管理、送信前の個人情報マスキング設定をまとめています。"
+      }
+    },
+    {
+      "id": "sync-apim",
+      "name": "SyncAPIM",
+      "zone": "flagship",
+      "docSlug": "syncapim",
+      "apiPrefix": "/api/v1/apim",
+      "protocol": "REST · Security",
+      "connectedTo": [
+        "sync-verse",
+        "sync-watch",
+        "sync-boot"
+      ],
+      "ko": {
+        "role": "외부 연동 점검 · 보안",
+        "shortTag": "API 보안",
+        "tier": "핵심 솔루션",
+        "desc": "실제 트래픽에서 미등록 API를 찾아내고, OpenAPI 규격 불일치·민감정보 노출 점검과 비정상 요청 대응 방식을 안내합니다."
+      },
+      "en": {
+        "role": "API Visibility & Safety",
+        "shortTag": "API Security",
+        "tier": "Core Solution",
+        "desc": "Documents traffic-based shadow API discovery, OpenAPI drift checks, sensitive field detection, and blocking policies."
+      },
+      "ja": {
+        "role": "外部連携点検・保護",
+        "shortTag": "API保護",
+        "tier": "中核ソリューション",
+        "desc": "実通信からの未登録API検出、OpenAPI仕様との差分確認、機密項目露出や不審アクセス対応の手順を解説しています。"
+      }
+    },
+    {
       "id": "sync-boot",
       "name": "SyncBoot",
       "zone": "flagship",
@@ -134,7 +212,13 @@
       "docSlug": "syncboot",
       "apiPrefix": "/api/v1/boot",
       "protocol": "Shared RBAC · REST",
-      "connectedTo": ["sync-verse", "sync-ops", "sync-cms", "sync-shop", "sync-apim"],
+      "connectedTo": [
+        "sync-verse",
+        "sync-ops",
+        "sync-cms",
+        "sync-shop",
+        "sync-apim"
+      ],
       "ko": {
         "role": "사내 관리 시스템 기반",
         "shortTag": "공통 기반",
@@ -161,7 +245,12 @@
       "docSlug": "synccms",
       "apiPrefix": "/api/v1/cms",
       "protocol": "REST · MCP",
-      "connectedTo": ["sync-verse", "sync-eta", "sync-boot", "sync-llm"],
+      "connectedTo": [
+        "sync-verse",
+        "sync-eta",
+        "sync-boot",
+        "sync-llm"
+      ],
       "ko": {
         "role": "웹사이트 · 다국어",
         "shortTag": "콘텐츠 관리",
@@ -189,7 +278,12 @@
       "docSlug": "syncinsight",
       "apiPrefix": "/api/v1/insight",
       "protocol": "NL2SQL · MCP",
-      "connectedTo": ["sync-verse", "sync-crawl", "sync-llm", "sync-ops"],
+      "connectedTo": [
+        "sync-verse",
+        "sync-crawl",
+        "sync-llm",
+        "sync-ops"
+      ],
       "ko": {
         "role": "자연어 기반 데이터 조회",
         "shortTag": "NL2SQL",
@@ -210,40 +304,17 @@
       }
     },
     {
-      "id": "sync-llm",
-      "name": "SyncLLM",
-      "zone": "data-ai",
-      "docSlug": "syncllm",
-      "apiPrefix": "/api/v1/llm",
-      "protocol": "AI Gateway · MCP",
-      "connectedTo": ["sync-verse", "sync-insight", "sync-crawl", "sync-cms"],
-      "ko": {
-        "role": "AI 비용 · 개인정보 관리",
-        "shortTag": "AI 게이트웨이",
-        "tier": "데이터 · AI",
-        "desc": "여러 상용·사내 AI 모델 연결, 유사 질문 재사용, 부서별 예산 제한, 전송 전 개인정보 마스킹 처리 가이드를 제공합니다."
-      },
-      "en": {
-        "role": "AI Budget & Privacy",
-        "shortTag": "AI Gateway",
-        "tier": "Data & AI",
-        "desc": "Covers multi-model routing, semantic caching, departmental usage quotas, fallback models, and PII masking."
-      },
-      "ja": {
-        "role": "AI費用・情報保護",
-        "shortTag": "AIゲートウェイ",
-        "tier": "データ・AI",
-        "desc": "複数AIモデルの接続、類似質問キャッシュ、部門予算管理、送信前の個人情報マスキング設定をまとめています。"
-      }
-    },
-    {
       "id": "sync-crawl",
       "name": "SyncCrawl",
       "zone": "data-ai",
       "docSlug": "synccrawl",
       "apiPrefix": "/api/v1/crawl",
       "protocol": "REST · MCP",
-      "connectedTo": ["sync-verse", "sync-insight", "sync-llm"],
+      "connectedTo": [
+        "sync-verse",
+        "sync-insight",
+        "sync-llm"
+      ],
       "ko": {
         "role": "공개 웹 자료 수집",
         "shortTag": "웹 수집 · RAG",
@@ -264,40 +335,16 @@
       }
     },
     {
-      "id": "sync-apim",
-      "name": "SyncAPIM",
-      "zone": "security",
-      "docSlug": "syncapim",
-      "apiPrefix": "/api/v1/apim",
-      "protocol": "REST · Security",
-      "connectedTo": ["sync-verse", "sync-watch", "sync-boot"],
-      "ko": {
-        "role": "외부 연동 점검 · 보안",
-        "shortTag": "API 보안",
-        "tier": "보안 관리",
-        "desc": "실제 트래픽에서 미등록 API를 찾아내고, OpenAPI 규격 불일치·민감정보 노출 점검과 비정상 요청 대응 방식을 안내합니다."
-      },
-      "en": {
-        "role": "API Visibility & Safety",
-        "shortTag": "API Security",
-        "tier": "Security",
-        "desc": "Documents traffic-based shadow API discovery, OpenAPI drift checks, sensitive field detection, and blocking policies."
-      },
-      "ja": {
-        "role": "外部連携点検・保護",
-        "shortTag": "API保護",
-        "tier": "セキュリティ",
-        "desc": "実通信からの未登録API検出、OpenAPI仕様との差分確認、機密項目露出や不審アクセス対応の手順を解説しています。"
-      }
-    },
-    {
       "id": "sync-watch",
       "name": "SyncWatch",
       "zone": "security",
       "docSlug": "syncwatch",
       "apiPrefix": "/api/v1/watch",
       "protocol": "CVE Feed · MCP",
-      "connectedTo": ["sync-verse", "sync-apim"],
+      "connectedTo": [
+        "sync-verse",
+        "sync-apim"
+      ],
       "ko": {
         "role": "보안 취약점 · 규칙 관리",
         "shortTag": "취약점 관리",
@@ -324,7 +371,11 @@
       "docSlug": "syncshop",
       "apiPrefix": "/api/v1/shop",
       "protocol": "MSA REST · MCP",
-      "connectedTo": ["sync-verse", "sync-eta", "sync-boot"],
+      "connectedTo": [
+        "sync-verse",
+        "sync-eta",
+        "sync-boot"
+      ],
       "ko": {
         "role": "쇼핑몰 · 가격 관리",
         "shortTag": "커머스 MSA",
@@ -351,7 +402,11 @@
       "docSlug": "syncops",
       "apiPrefix": "/api/v1/ops",
       "protocol": "REST · MCP",
-      "connectedTo": ["sync-verse", "sync-boot", "sync-insight"],
+      "connectedTo": [
+        "sync-verse",
+        "sync-boot",
+        "sync-insight"
+      ],
       "ko": {
         "role": "프로젝트 손익 · 인력",
         "shortTag": "프로젝트 손익",

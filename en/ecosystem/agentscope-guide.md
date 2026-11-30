@@ -3,14 +3,14 @@ title: AgentScope Java Standard Development Guide
 shortTitle: AgentScope Guide
 category: Core Standards
 sort: 3
-description: "Implementation guide for AgentScope Java (io.agentscope), the enterprise-wide standard framework for SyncSeries Java backends (Spring Boot)"
+description: "Implementation guide for AgentScope Java (io.agentscope), the enterprise-wide standard framework for SyncVerse Suite Java backends (Spring Boot)"
 ---
 
 # AgentScope Java Standard Development Guide
 
 ## 1. Enterprise Framework Standard Declaration
 
-All Java (Spring Boot)-based subprojects in SyncSeries (SyncVerse, SyncBoot, SyncCMS, SyncShop, SyncCrawl, SyncInsight) adopt **`AgentScope Java` (`io.agentscope:agentscope-harness`)** as the single standard framework when implementing AI agent logic.
+All Java (Spring Boot)-based subprojects in SyncVerse Suite (SyncVerse, SyncBoot, SyncCMS, SyncShop, SyncCrawl, SyncInsight) adopt **`AgentScope Java` (`io.agentscope:agentscope-harness`)** as the single standard framework when implementing AI agent logic.
 
 ### 1.1 Maven Dependency Configuration
 
@@ -30,7 +30,7 @@ All Java (Spring Boot)-based subprojects in SyncSeries (SyncVerse, SyncBoot, Syn
 
 ### 2.1 Agent Bean Definition and Dependency Injection
 
-In accordance with SyncSeries's **Mandatory Lombok Rule**, manual constructor writing is prohibited; apply `@RequiredArgsConstructor` and `private final` fields:
+In accordance with SyncVerse Suite's **Mandatory Lombok Rule**, manual constructor writing is prohibited; apply `@RequiredArgsConstructor` and `private final` fields:
 
 ```java
 package com.empasy.sync.boot.agent;

@@ -60,7 +60,7 @@ flowchart LR
 
 ## 3. ReActAgent를 통한 도메인 엔티티 자율 생성 서비스
 
-SyncSeries 표준에 따라 필드 주입(`@Autowired`)을 엄격히 금지하고 `@RequiredArgsConstructor` 기반 생성자 주입을 적용합니다:
+SyncVerse 제품군 표준에 따라 필드 주입(`@Autowired`)을 엄격히 금지하고 `@RequiredArgsConstructor` 기반 생성자 주입을 적용합니다:
 
 ```java
 package com.empasy.sync.boot.service;

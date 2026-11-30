@@ -31,7 +31,7 @@ flowchart LR
 
 ## 2. PII（個人識別情報）リアルタイムマスキングパイプライン
 
-SyncSeriesのインバウンド／アウトバウンドフィルターは、高性能な正規表現（Regex）エンジンと軽量な固有表現抽出（NER）モデルを2段階パイプラインとして組み合わせ、1ミリ秒以内に機密情報をマスキングします。
+SyncVerse 製品群のインバウンド／アウトバウンドフィルターは、高性能な正規表現（Regex）エンジンと軽量な固有表現抽出（NER）モデルを2段階パイプラインとして組み合わせ、1ミリ秒以内に機密情報をマスキングします。
 
 ### 1) マスキング規則およびトークン置換仕様
 | 個人情報種別 | 検知パターン基準 | 置換トークン形式 |
@@ -75,7 +75,7 @@ ${crawled_or_uploaded_content}
 
 ## 4. OWASP Top 10 for LLM 対応状況
 
-| OWASP LLM 脆弱性 | SyncSeries 対応ソリューション |
+| OWASP LLM 脆弱性 | SyncVerse 製品群 対応ソリューション |
 | :--- | :--- |
 | **LLM01: Prompt Injection** | XMLサンドボックス隔離、インバウンド正規表現ガードレール、システムプロンプトの厳格な隔離 |
 | **LLM02: Insecure Output Handling** | アウトバウンドHTML/SQLエスケープ、ランタイムAST検証（`SqlSecurityGuardrail`） |

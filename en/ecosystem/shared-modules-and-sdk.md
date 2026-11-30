@@ -1,7 +1,7 @@
 ---
 title: "Enterprise Shared Modules and AI Coding SDK Architecture"
 sidebarTitle: "Shared Modules & SDK"
-description: "Architecture design and integration guide for the 6 enterprise core shared modules (sync-core, sync-module-*) and the 15-agent AI coding engineering SDK (sync-sdk) of SyncSeries"
+description: "Architecture design and integration guide for the 6 enterprise core shared modules (sync-core, sync-module-*) and the 15-agent AI coding engineering SDK (sync-sdk) of SyncVerse Suite"
 head:
   - - meta
     - name: keywords
@@ -11,7 +11,7 @@ sort: 25
 
 # Enterprise Shared Modules and AI Coding SDK Architecture
 
-Under the root `pom.xml` multi-module structure, SyncSeries standardizes and operates **6 core foundation modules (`sync-core`, `sync-module-*`)** and the **15-agent AI coding engineering SDK (`sync-sdk`)** to eliminate duplicate code across domain services and agents and enforce consistent enterprise-wide architectural standards (Java 25, Spring Boot 4.0, AgentScope Java 2.0.2, PostgreSQL 18.6).
+Under the root `pom.xml` multi-module structure, SyncVerse Suite standardizes and operates **6 core foundation modules (`sync-core`, `sync-module-*`)** and the **15-agent AI coding engineering SDK (`sync-sdk`)** to eliminate duplicate code across domain services and agents and enforce consistent enterprise-wide architectural standards (Java 25, Spring Boot 4.0, AgentScope Java 2.0.2, PostgreSQL 18.6).
 
 ---
 

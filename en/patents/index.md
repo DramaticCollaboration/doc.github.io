@@ -1,16 +1,16 @@
 ---
-title: SyncSeries Core Technology Patent Portfolio
+title: SyncVerse Suite Core Technology Patent Portfolio
 shortTitle: Patent Portfolio Overview
 category: Core Technology & Patents
 sort: 1
-description: Patent portfolio architecture and filing strategy for SyncSeries distributed multi-agent autonomous operations and self-healing technologies
+description: Patent portfolio architecture and filing strategy for SyncVerse Suite distributed multi-agent autonomous operations and self-healing technologies
 ---
 
-# SyncSeries Core Technology Patent Portfolio
+# SyncVerse Suite Core Technology Patent Portfolio
 
 ## 1. Intellectual Property (IP) Portfolio Overview
 
-SyncSeries is building a systematic Intellectual Property (IP) protection network to engineer solutions for reliability defects occurring in distributed multi-agent environments (such as fake normalcy, hallucination cascades, runtime selector breakage, and token runaway).
+SyncVerse Suite is building a systematic Intellectual Property (IP) protection network to engineer solutions for reliability defects occurring in distributed multi-agent environments (such as fake normalcy, hallucination cascades, runtime selector breakage, and token runaway).
 
 To satisfy the rigorous examination standards of major patent offices (KIPO, USPTO, EPO) regarding AI software technologies (such as the 35 U.S.C. § 101 Alice test in the United States and Article 29 software statutory eligibility in South Korea), abstract concepts at the level of mere algorithms or ideas are excluded. Instead, the claims explicitly codify **concrete hardware implementations coupled with physical processors, memory structures, and distributed network instrumentation pipelines**.
 
@@ -35,7 +35,7 @@ flowchart TB
 
 ## 2. Rights Protection Architecture: 4-Way Quad-Category Framework
 
-SyncSeries patent specifications are uniformly structured with independent claims across four statutory categories to enable effective enforcement against patent infringement occurring in both cloud SaaS deployment environments and distributed microservice operational environments.
+SyncVerse Suite patent specifications are uniformly structured with independent claims across four statutory categories to enable effective enforcement against patent infringement occurring in both cloud SaaS deployment environments and distributed microservice operational environments.
 
 | Claim Category | Constituent Elements & Scope of Protection | Legal Significance |
 | :--- | :--- | :--- |
@@ -62,7 +62,7 @@ To proactively defend against frequent rejection grounds in software-related inv
 
 ## 4. Patent Management Status and Roadmap
 
-Led by a core patent officially registered with the Korean Intellectual Property Office (KIPO), SyncSeries is pursuing expedited examination requests and sequential filings for four core Self-Healing and observability technologies essential to autonomous domain operations.
+Led by a core patent officially registered with the Korean Intellectual Property Office (KIPO), SyncVerse Suite is pursuing expedited examination requests and sequential filings for four core Self-Healing and observability technologies essential to autonomous domain operations.
 
 ### 1) Officially Registered Patent
 | Registration Number | Title of Invention | Primary Linked Solutions | Legal Status |

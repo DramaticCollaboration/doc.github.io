@@ -71,7 +71,7 @@ graph LR
 
 ---
 
-## Live Screens & Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Adaptive Web Harvesting Pipeline & Worker Cluster Operations Dashboard
 Monitors real-time throughput of distributed browser workers, DOM selector self-healing success rates, and RAG vector indexing progress in a unified dashboard.

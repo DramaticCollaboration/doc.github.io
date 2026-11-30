@@ -3,14 +3,14 @@ title: Standard MCP Protocol Specification (Model Context Protocol)
 shortTitle: MCP Protocol
 category: Core Standards
 sort: 2
-description: Model Context Protocol (MCP) JSON-RPC specification, tool contract formats, and standard error codes enforced across all SyncSeries agents
+description: Model Context Protocol (MCP) JSON-RPC specification, tool contract formats, and standard error codes enforced across all SyncVerse Suite agents
 ---
 
 # Standard MCP Protocol Specification (Model Context Protocol)
 
 ## 1. Overview
 
-All agents in SyncSeries adopt Anthropic's open **Model Context Protocol (MCP)** as their communication interface to ensure interoperability.  
+All agents in SyncVerse Suite adopt Anthropic's open **Model Context Protocol (MCP)** as their communication interface to ensure interoperability.  
 This enables agents to discover tools and securely invoke remote procedures over HTTP/SSE (Server-Sent Events) or standard I/O (`stdio`) channels without being tied to a specific programming language or framework.
 
 ---
@@ -85,7 +85,7 @@ All MCP communications strictly conform to the JSON-RPC 2.0 standard.
 
 ## 3. Standard Error Handling (RFC 7807 Compliant)
 
-Under SyncSeries enterprise policy, error swallowing and fake-normal responses are strictly prohibited. Every failure is returned with an explicit standard error code.
+Under SyncVerse Suite enterprise policy, error swallowing and fake-normal responses are strictly prohibited. Every failure is returned with an explicit standard error code.
 
 ```json
 {

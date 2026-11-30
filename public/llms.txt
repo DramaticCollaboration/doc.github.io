@@ -1,6 +1,6 @@
-# Empasy Docs (doc.empasy.com) — SyncSeries Technical Documentation Hub
+# Empasy Docs (doc.empasy.com) — SyncVerse Suite Technical Documentation Hub
 
-> Official multilingual (KO / EN / JA) technical documentation portal for **Empasy SyncSeries** developed by **Empasy Inc. (주식회사 엠파시)** — covering enterprise AI test automation (`SyncETA`), multi-agent orchestration (`SyncVerse`), core back-office (`SyncBoot`), multilingual SSR CMS (`SyncCMS`), and 7 modular enterprise extensions.
+> Official multilingual (KO / EN / JA) technical documentation portal for **Empasy SyncVerse Suite** developed by **Empasy Inc. (주식회사 엠파시)** — covering 6 core solutions—multi-agent orchestration (`SyncVerse`), enterprise AI test automation (`SyncETA`), multi-LLM gateway (`SyncLLM`), API security (`SyncAPIM`), core back-office (`SyncBoot`), multilingual SSR CMS (`SyncCMS`)—and 5 modular enterprise extensions.
 
 ## Official Ecosystem Portals
 - **Technical Documentation Portal**: https://doc.empasy.com/ (EN: https://doc.empasy.com/en/ | JA: https://doc.empasy.com/ja/)
@@ -27,7 +27,7 @@ SyncETA is a Korean enterprise **AI test automation platform** combining no-code
 - **AI Test Automation Tools Comparison Guide (2026)**: https://empasy.io/ko/blog/ai-test-automation-tools-comparison-2026.html
 - **Free Desktop App Download (Windows · macOS)**: https://empasy.io/ko/download_eta.html
 
-## All SyncSeries Documentation Sections
+## All SyncVerse Suite Documentation Sections
 - **SyncVerse** (Multi-Agent Collaboration & HITL Approval Hub): https://doc.empasy.com/syncverse/
 - **SyncETA** (AI Test Automation & Self-Healing Web/Mobile E2E QA): https://doc.empasy.com/synceta/
 - **SyncBoot** (Spring Boot 4.0 / Java 25 Enterprise Back-Office Core): https://doc.empasy.com/syncboot/

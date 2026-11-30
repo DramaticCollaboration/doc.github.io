@@ -4,7 +4,7 @@ description: Vue 3、Vite、TypeScriptをベースに構築されたインテリ
 head:
   - - meta
     - name: keywords
-      content: SyncAdmin, Vue 3, Vite, TypeScript, 管理システムテンプレート, バックオフィス開発, 管理ダッシュボード, フロントエンド開発, AIダッシュボード, エンタープライズシステム, Pinia, 多言語対応, 権限制御, テーマカスタマイズ, UIフレームワーク, ERPシステム, CRMシステム, データ可視化, エムパシー, SyncSeries
+      content: SyncAdmin, Vue 3, Vite, TypeScript, 管理システムテンプレート, バックオフィス開発, 管理ダッシュボード, フロントエンド開発, AIダッシュボード, エンタープライズシステム, Pinia, 多言語対応, 権限制御, テーマカスタマイズ, UIフレームワーク, ERPシステム, CRMシステム, データ可視化, エムパシー, SyncVerse 製品群
   - - meta
     - property: og:title
       content: "SyncAdmin: AI連携に最適化されたVue 3バックオフィスフレームワーク"
@@ -25,9 +25,9 @@ dir:
 # SyncAdmin: インテリジェント・バックオフィスシステム向けフロントエンド標準（アーカイブ）
 
 > [!NOTE]
-> **全社フロントエンド標準の統合に関するご案内**: `SyncAdmin`の設計資産およびコンポーネント体系は、現在SyncSeries 11大エンタープライズ製品群（`SyncVerse`、`SyncInsight`、`SyncLLM`、`SyncAPIM`、`SyncWatch`、`SyncBoot`、`SyncCMS`、`SyncShop`、`SyncOps`、`SyncETA`、`SyncCrawl`）の**`admin/`（Vue 3 + Vben Admin + DB単一ソース動的ルーティング）**標準フロントエンドアーキテクチャとして全面的に組み込まれました。
+> **全社フロントエンド標準の統合に関するご案内**: `SyncAdmin`の設計資産およびコンポーネント体系は、現在SyncVerse 製品群 11大エンタープライズ製品群（`SyncVerse`、`SyncInsight`、`SyncLLM`、`SyncAPIM`、`SyncWatch`、`SyncBoot`、`SyncCMS`、`SyncShop`、`SyncOps`、`SyncETA`、`SyncCrawl`）の**`admin/`（Vue 3 + Vben Admin + DB単一ソース動的ルーティング）**標準フロントエンドアーキテクチャとして全面的に組み込まれました。
 
-SyncAdminは、Vue 3、Vite、TypeScriptをベースに設計されたエンタープライズ管理システム向けフロントエンド標準です。単なるデータCRUDインターフェースにとどまらず、SyncSeriesの11大AIエージェント（`SyncVerse`、`SyncInsight`、`SyncLLM`、`SyncAPIM`、`SyncWatch`、`SyncBoot`、`SyncCMS`、`SyncShop`、`SyncOps`、`SyncETA`、`SyncCrawl`）と有機的に連携し、システムの状態をモニタリングして制御できるインテリジェントなダッシュボード環境を提供します。
+SyncAdminは、Vue 3、Vite、TypeScriptをベースに設計されたエンタープライズ管理システム向けフロントエンド標準です。単なるデータCRUDインターフェースにとどまらず、SyncVerse 製品群の11大AIエージェント（`SyncVerse`、`SyncInsight`、`SyncLLM`、`SyncAPIM`、`SyncWatch`、`SyncBoot`、`SyncCMS`、`SyncShop`、`SyncOps`、`SyncETA`、`SyncCrawl`）と有機的に連携し、システムの状態をモニタリングして制御できるインテリジェントなダッシュボード環境を提供します。
 
 ## 1. AIフレンドリーなフロントエンドアーキテクチャ
 

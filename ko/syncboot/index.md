@@ -21,7 +21,7 @@ head:
 
 # SyncBoot: 디지털 백엔드 프레임워크 개요
 
-> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncBoot 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-boot.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-boot/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
+> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncBoot 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-boot.html){target="_blank" rel="noopener"}에서, 설치 없는 라이브 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-boot/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
 SyncBoot는 비즈니스 도메인 맥락을 인지하여 데이터베이스 운영과 API 개발을 지원하는 Java 기반 엔터프라이즈 백엔드 플랫폼입니다.
 
@@ -83,7 +83,7 @@ SyncBoot는 도메인 관리, 보안, 배치, 프로토콜 연동 역할을 모�
 
 ---
 
-## 실제 구동 화면 및 핵심 워크플로우
+## 주요 운영 화면 및 핵심 워크플로우
 
 ### 1. 백오피스 경영 실적 및 예산·결재 리드타임 통합 대시보드
 편성 대비 실집행 예산, AI 백오피스 자동화 절감액, 평균 전자결재 처리 리드타임, 전사 백오피스 SLA 준수율 및 부서별 집행 현황을 한 화면에서 모니터링합니다.

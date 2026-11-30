@@ -31,7 +31,7 @@ com.empasy.sync.<domain>/
 
 ## 2. Mandatory Lombok 코딩 규칙
 
-SyncSeries의 전사 품질 규칙에 따라 보일러플레이트 코드 작성을 전면 금지하고 Lombok 애너테이션으로 일원화합니다.
+SyncVerse 제품군의 전사 품질 규칙에 따라 보일러플레이트 코드 작성을 전면 금지하고 Lombok 애너테이션으로 일원화합니다.
 
 ### 2.1 도메인 엔티티 (Entity)
 ```java

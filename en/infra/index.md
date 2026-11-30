@@ -3,14 +3,14 @@ title: Enterprise Infrastructure and Security Architecture
 shortTitle: Infrastructure Overview
 category: Infrastructure & Security
 sort: 1
-description: High-availability multi-cluster Kubernetes environment, air-gapped on-premise GPU serving, and AI security governance architecture for SyncSeries
+description: High-availability multi-cluster Kubernetes environment, air-gapped on-premise GPU serving, and AI security governance architecture for SyncVerse Suite
 ---
 
 # Enterprise Infrastructure and Security Architecture
 
 ## 1. Infrastructure Design Principles
 
-SyncSeries is engineered to support enterprise environments that mandate strict network segmentation regulations and security compliance, including finance, public sector, and manufacturing.
+SyncVerse Suite is engineered to support enterprise environments that mandate strict network segmentation regulations and security compliance, including finance, public sector, and manufacturing.
 
 The platform infrastructure is built around three core engineering principles:
 1. **Isolation and Defense-in-Depth**: A containerized architecture capable of operating completely and independently not only in public clouds, but also in physically air-gapped on-premise environments where external internet connectivity is blocked.

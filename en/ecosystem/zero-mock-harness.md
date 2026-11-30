@@ -1,7 +1,7 @@
 ---
 title: "Zero-Mock Enterprise Quality Harness and Verification Protocol"
 sidebarTitle: "Zero-Mock Quality Harness"
-description: "Specification for the strict Zero-Mock mandate, RFC 7807 standardized error handling, 4-Cycle quality verification, and automated audit scripts applied across SyncSeries core agents and shared modules"
+description: "Specification for the strict Zero-Mock mandate, RFC 7807 standardized error handling, 4-Cycle quality verification, and automated audit scripts applied across SyncVerse Suite core agents and shared modules"
 head:
   - - meta
     - name: keywords
@@ -15,7 +15,7 @@ sort: 35
 For guidance on writing real Spring Boot and PostgreSQL tests using Testcontainers, see the [Real-Environment Testing Guide](/en/sdk/zero-mock-testing).
 :::
 
-To ensure commercial-grade reliability, SyncSeries strictly enforces the **Zero-Mock Principle** and the **4-Cycle Quality Verification Protocol**, rejecting hardcoded fake responses in favor of verification against live databases and real network integrations.
+To ensure commercial-grade reliability, SyncVerse Suite strictly enforces the **Zero-Mock Principle** and the **4-Cycle Quality Verification Protocol**, rejecting hardcoded fake responses in favor of verification against live databases and real network integrations.
 
 ---
 
@@ -61,7 +61,7 @@ After any code change, build integrity is confirmed by iterating through the fol
 
 ## 3. Enterprise Automated Audit Script Suite
 
-To verify the integrity of development deliverables, SyncSeries operates three dedicated automated audit scripts across all core agents and shared modules.
+To verify the integrity of development deliverables, SyncVerse Suite operates three dedicated automated audit scripts across all core agents and shared modules.
 
 * **`verify-zero-mock.ps1`**:
   * Performs static pattern analysis across Java, Vue, and TypeScript source files to detect hardcoded mock variables, arbitrary dummy collection returns, and fake branching logic.
@@ -74,7 +74,7 @@ To verify the integrity of development deliverables, SyncSeries operates three d
 
 ## 4. Release Quality Gates: Enterprise Test Cases (TC) and Playwright E2E Criteria
 
-Before each release, SyncSeries enforces a total of **1,045 test cases (`L1`–`L5`)** across the product suite (13 parts, 209 usage scenarios × 5 dimensions: `HAPPY_PATH`, `VALIDATION`, `BOUNDARY`, `STATE`, `PERMISSION`) along with Playwright headless-browser high-resolution (`1920×1080`) rendering checks as release gates.
+Before each release, SyncVerse Suite enforces a total of **1,045 test cases (`L1`–`L5`)** across the product suite (13 parts, 209 usage scenarios × 5 dimensions: `HAPPY_PATH`, `VALIDATION`, `BOUNDARY`, `STATE`, `PERMISSION`) along with Playwright headless-browser high-resolution (`1920×1080`) rendering checks as release gates.
 
 | Verification Item | Target Scope | Release Gate Criteria |
 |:---|:---|:---|

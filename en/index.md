@@ -1,11 +1,11 @@
 ---
 layout: home
-title: "SyncSeries Official Technical Documentation & Developer Guide"
+title: "SyncVerse Suite Official Technical Documentation & Developer Guide"
 
 hero:
     name: "Empasy Technical Docs"
-    text: "SyncSeries Installation · Architecture · Integration Guide"
-    tagline: "Official architecture, API specifications, and operations guides for 4 core products and 7 domain modules built on SyncBoot."
+    text: "SyncVerse Suite Installation · Architecture · Integration Guide"
+    tagline: "Official architecture, API specifications, and operations guides for 6 core products and 5 domain modules built on SyncBoot."
     actions:
       - text: Integration Architecture
         link: /en/ecosystem/
@@ -20,13 +20,13 @@ hero:
 head:
   - - meta
     - name: keywords
-      content: "Empasy Technical Docs, Empasy Docs, SyncSeries Manual, SyncVerse, SyncETA, SyncBoot, SyncCMS, SyncInsight, SyncLLM, SyncCrawl, SyncAPIM, SyncWatch, SyncShop, SyncOps, API Documentation"
+      content: "Empasy Technical Docs, Empasy Docs, SyncVerse Suite Manual, SyncVerse, SyncETA, SyncBoot, SyncCMS, SyncInsight, SyncLLM, SyncCrawl, SyncAPIM, SyncWatch, SyncShop, SyncOps, API Documentation"
   - - meta
     - property: og:title
-      content: "Empasy Technical Docs (Empasy Docs) — Official SyncSeries Development & Operations Guide"
+      content: "Empasy Technical Docs (Empasy Docs) — Official SyncVerse Suite Development & Operations Guide"
   - - meta
     - property: og:description
-      content: "Installation, architecture, API integration, and operations guides for Empasy SyncSeries' four core solutions and domain-specific extension modules."
+      content: "Installation, architecture, API integration, and operations guides for Empasy SyncVerse Suite's six core solutions and five domain-specific extension modules."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -48,27 +48,27 @@ footer: Copyright © 2026 Empasy Inc. All rights reserved.
 
 ## Single Shared Foundation and Module Directory
 
-Rather than building 11 disconnected systems, SyncSeries **organizes enterprise capabilities repeatedly required across real-world projects into modular components built on a unified back-office, authentication, and audit foundation (`SyncBoot` and shared modules)**.
+Rather than building 11 disconnected systems, SyncVerse Suite **organizes enterprise capabilities repeatedly required across real-world projects into modular components built on a unified back-office, authentication, and audit foundation (`SyncBoot` and shared modules)**.
 
 You can start with one module and connect others later while reusing the same permission model and REST / MCP interfaces. Use the interactive architecture map above to inspect API prefixes and related modules, or jump directly to each guide below.
 
-### 4 Core Solutions
+### 6 Core Solutions
 
 | Solution | Role Summary | Documentation |
 | :--- | :--- | :--- |
 | **SyncVerse** | Requirements structuring, task allocation, quality check tracking, multi-stage stakeholder approvals, and history management | [SyncVerse Guide →](/en/syncverse/) |
 | **SyncETA** | Desktop scenario recording (Windows/macOS), UI change compensation, and pre/post-deployment visual regression testing | [SyncETA Guide →](/en/synceta/) |
+| **SyncLLM** | Unified multi-model AI gateway, semantic similarity caching, departmental budget controls, and PII masking | [SyncLLM Guide →](/en/syncllm/) |
+| **SyncAPIM** | Traffic-based shadow API discovery, OpenAPI spec drift detection, threat detection, and sensitive data masking | [SyncAPIM Guide →](/en/syncapim/) |
 | **SyncBoot** | Enterprise management system standard built on Spring Boot 4.0, Java 25, and PostgreSQL 18.6 (RBAC, electronic approvals, audit logs) | [SyncBoot Guide →](/en/syncboot/) |
 | **SyncCMS** | Multi-site content authoring, review and approval, SEO and accessibility pre-checks, and multilingual page management | [SyncCMS Guide →](/en/synccms/) |
 
-### 7 Domain-Specific Extension Modules
+### 5 Domain-Specific Extension Modules
 
 | Domain | Solution | Role Summary | Documentation |
 | :--- | :--- | :--- | :--- |
-| **Data · AI** | **SyncInsight** | Read-only natural language data querying (NL2SQL), summary reports, and data lineage tracking | [SyncInsight Guide →](/en/syncinsight/) |
-| **Data · AI** | **SyncLLM** | Unified multi-model AI gateway, semantic similarity caching, departmental budget controls, and PII masking | [SyncLLM Guide →](/en/syncllm/) |
-| **Data · AI** | **SyncCrawl** | Structure-resilient public web data collection, noise filtering, and structured document/vector storage | [SyncCrawl Guide →](/en/synccrawl/) |
-| **Security** | **SyncAPIM** | Traffic-based shadow API discovery, OpenAPI spec drift detection, threat detection, and sensitive data masking | [SyncAPIM Guide →](/en/syncapim/) |
+| **Data · Analytics** | **SyncInsight** | Read-only natural language data querying (NL2SQL), summary reports, and data lineage tracking | [SyncInsight Guide →](/en/syncinsight/) |
+| **Data · Analytics** | **SyncCrawl** | Structure-resilient public web data collection, noise filtering, and structured document/vector storage | [SyncCrawl Guide →](/en/synccrawl/) |
 | **Security** | **SyncWatch** | Domestic and international security advisory collection and normalization, code inspection, and API defense rule management/deployment | [SyncWatch Guide →](/en/syncwatch/) |
 | **Business · Service** | **SyncShop** | E-commerce platform built on 8 independent microservices, minimum-margin price adjustments, and price rollback | [SyncShop Guide →](/en/syncshop/) |
 | **Business · Service** | **SyncOps** | SI project contract rate vs. actual cost P&L, resource allocation Gantt charts, 4 major surety bond & subcontracting deadlines, and R&D log management | [SyncOps Guide →](/en/syncops/) |
@@ -91,7 +91,7 @@ You can start with one module and connect others later while reusing the same pe
 
 ## Key Field Implementations
 
-The Empasy engineering team has evolved SyncSeries based on hands-on experience delivering enterprise projects across education, retail and home appliances, mobility and security, and public and energy sectors.
+The Empasy engineering team has evolved SyncVerse Suite based on hands-on experience delivering enterprise projects across education, retail and home appliances, mobility and security, and public and energy sectors.
 
 | Industry | Applied Modules | Key Implementation Details |
 | :--- | :--- | :--- |

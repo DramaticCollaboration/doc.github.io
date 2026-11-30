@@ -75,4 +75,4 @@ If you require a detailed technical review, PoC support, or architecture consult
 
 - **Technical & Sales Inquiries**: `poh@empasy.com`
 - **Phone**: `+82-507-1360-8169`
-- **Operator**: Empasy Inc. Solution Development Team | Empasy SyncSeries
+- **Operator**: Empasy Inc. Solution Development Team | Empasy SyncVerse Suite

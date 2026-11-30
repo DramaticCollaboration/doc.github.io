@@ -4,7 +4,7 @@ description: Vue 3, Vite, TypeScript를 기반으로 구축된 지능형 관리�
 head:
   - - meta
     - name: keywords
-      content: SyncAdmin, Vue 3, Vite, TypeScript, 관리 시스템 템플릿, 백오피스 개발, 관리자 대시보드, 프론트엔드 개발, AI 대시보드, 기업용 시스템, Pinia, 다국어 지원, 권한 관리, 테마 커스터마이징, UI 프레임워크, ERP 시스템, CRM 시스템, 데이터 시각화, 엠파시, Sync Series
+      content: SyncAdmin, Vue 3, Vite, TypeScript, 관리 시스템 템플릿, 백오피스 개발, 관리자 대시보드, 프론트엔드 개발, AI 대시보드, 기업용 시스템, Pinia, 다국어 지원, 권한 관리, 테마 커스터마이징, UI 프레임워크, ERP 시스템, CRM 시스템, 데이터 시각화, 엠파시, SyncVerse 제품군
   - - meta
     - property: og:title
       content: "SyncAdmin: AI 연동에 최적화된 Vue 3 백오피스 프레임워크"
@@ -25,9 +25,9 @@ dir:
 # SyncAdmin: 지능형 백오피스 시스템을 위한 프론트엔드 표준 (아카이브)
 
 > [!NOTE]
-> **전사 프론트엔드 표준 통합 안내**: `SyncAdmin`의 설계 자산과 컴포넌트 체계는 현재 SyncSeries 11대 엔터프라이즈 제품군(`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`)의 **`admin/` (Vue 3 + Vben Admin + DB 단일 원천 동적 라우팅)** 표준 프론트엔드 아키텍처로 전면 내재화되었습니다.
+> **전사 프론트엔드 표준 통합 안내**: `SyncAdmin`의 설계 자산과 컴포넌트 체계는 현재 SyncVerse 제품군 11대 엔터프라이즈 제품군(`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`)의 **`admin/` (Vue 3 + Vben Admin + DB 단일 원천 동적 라우팅)** 표준 프론트엔드 아키텍처로 전면 내재화되었습니다.
 
-SyncAdmin은 Vue 3, Vite, TypeScript를 기반으로 설계된 기업용 관리 시스템 프론트엔드 표준입니다. 단순한 데이터 CRUD 인터페이스를 넘어, SyncSeries의 11대 AI 에이전트(`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`)와 유기적으로 연동되어 시스템의 상태를 모니터링하고 제어할 수 있는 지능형 대시보드 환경을 제공합니다.
+SyncAdmin은 Vue 3, Vite, TypeScript를 기반으로 설계된 기업용 관리 시스템 프론트엔드 표준입니다. 단순한 데이터 CRUD 인터페이스를 넘어, SyncVerse 제품군의 11대 AI 에이전트(`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`)와 유기적으로 연동되어 시스템의 상태를 모니터링하고 제어할 수 있는 지능형 대시보드 환경을 제공합니다.
 
 ## 1. AI 친화적인 프론트엔드 아키텍처
 

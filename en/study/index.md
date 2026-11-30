@@ -1,6 +1,6 @@
 ---
 title: "Engineering Research Archive (Study)"
-description: "An in-depth technical research and architecture analysis collection covering the core SyncSeries technology stack: Playwright, Vision-LLM, MCP, Hybrid RAG, and high-performance Java runtimes."
+description: "An in-depth technical research and architecture analysis collection covering the core SyncVerse Suite technology stack: Playwright, Vision-LLM, MCP, Hybrid RAG, and high-performance Java runtimes."
 head:
   - - meta
     - name: keywords
@@ -22,7 +22,7 @@ sort: 1
 
 # Engineering Research Archive (Study)
 
-This archive documents in-depth research on implementation principles, performance benchmarks, and architecture design patterns for the core technology stack powering Empasy SyncSeries products (SyncETA, SyncVerse, SyncBoot, SyncCrawl, and more).
+This archive documents in-depth research on implementation principles, performance benchmarks, and architecture design patterns for the core technology stack powering Empasy SyncVerse Suite products (SyncETA, SyncVerse, SyncBoot, SyncCrawl, and more).
 
 ---
 

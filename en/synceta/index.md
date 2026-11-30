@@ -111,7 +111,7 @@ sequenceDiagram
 
 ---
 
-## Live UI Screens and Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Project Dashboard & Execution Analytics
 Monitors overall test runs, pass-rate trends, failure cause ratios, active schedules, and live SSL certificate expiration status in one workspace with instant report generation.

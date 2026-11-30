@@ -21,7 +21,7 @@ description: モックオブジェクト（Mock）を排除し、Testcontainers�
 2. **非決定的なAI動作の検証限界**:
    - エージェントが生成した動的SQLクエリやJSONパラメータが、実際のデータベースドライバやターゲットAPIで正常にパースされるかどうかは、実インフラとの通信なしに正確に判別することが困難です。
 
-そのため、SyncSeries では **Zero-Mock 原則**を基本方針として適用しています。
+そのため、SyncVerse 製品群 では **Zero-Mock 原則**を基本方針として適用しています。
 > *「エージェントおよびツールのテストは、仮の Mock オブジェクトの代わりに Docker ベースの Testcontainers で起動した実際の PostgreSQL 18.6、Redis、MinIO インフラ上で実測検証することを推奨します。」*
 
 ```mermaid

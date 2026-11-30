@@ -26,7 +26,7 @@ sort: 1
 > **Guide for Non-Developers & Evaluation Teams**: Visit the [SyncAPIM Product Homepage (empasy.io)](https://empasy.io/en/solutions/sync-apim.html){target="_blank" rel="noopener"} for an accessible product overview, explore the zero-install interactive UI at the [Unified Demo Portal](https://demo.empasy.io/en/products/sync-apim/#demo){target="_blank" rel="noopener"}, or download brochures and proposal PDFs from the [Proposals Archive](/en/proposals/).
 
 > [!IMPORTANT]
-> **SyncSeries 4-Tier API Security & Control Agent (`SYNC_APIM`)**: `SyncAPIM` collects all API traffic flowing in front of microservices and legacy WAS servers in real time to autonomously execute **lexical token grammar fingerprinting (`SqlXssLexicalTokenizer`)**, **real-time attack pattern detection & targeted endpoint virtual patching integrated with `SyncWatch` (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **kernel eBPF blocking**, **automatic cataloging of unregistered shadow APIs**, **OpenAPI 3.0.1 specification drift diagnostics**, and **dynamic masking across 8 personal/financial PII categories**.
+> **SyncVerse Suite 4-Tier API Security & Control Agent (`SYNC_APIM`)**: `SyncAPIM` collects all API traffic flowing in front of microservices and legacy WAS servers in real time to autonomously execute **lexical token grammar fingerprinting (`SqlXssLexicalTokenizer`)**, **real-time attack pattern detection & targeted endpoint virtual patching integrated with `SyncWatch` (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **kernel eBPF blocking**, **automatic cataloging of unregistered shadow APIs**, **OpenAPI 3.0.1 specification drift diagnostics**, and **dynamic masking across 8 personal/financial PII categories**.
 
 ## 1. Core Architecture and Technical Standards
 
@@ -57,7 +57,7 @@ sort: 1
 5. **Sensitive Data Masking (`/waf/sensitivity`)**: Manages real-time masking rules for 8 PII categories: bank account numbers, email addresses, credit card numbers, national ID numbers, names, passwords, IP addresses, and phone numbers
 6. **Alert Email History (`/waf/warning_mails`)**: Tracks alert notifications sent to security officers upon high-risk attack blocks or shadow API discoveries
 
-## Live Screens and Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. API Security Control and Real-Time Traffic & Threat Dashboard
 Monitor real-time API traffic trends, threat blocking status, and newly discovered shadow API counts processed by the collection, detection, and blocking pipeline at a glance.

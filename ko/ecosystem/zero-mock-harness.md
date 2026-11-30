@@ -1,7 +1,7 @@
 ---
 title: "Zero-Mock 엔터프라이즈 품질 하네스 및 검증 프로토콜"
 sidebarTitle: "Zero-Mock 품질 하네스"
-description: "SyncSeries 전사 코어 에이전트 및 공통 모듈에 적용된 Mock 전면 금지, RFC 7807 표준 에러 처리, 4-Cycle 품질 검증 및 자동화 감사 스크립트 명세"
+description: "SyncVerse 제품군 전사 코어 에이전트 및 공통 모듈에 적용된 Mock 전면 금지, RFC 7807 표준 에러 처리, 4-Cycle 품질 검증 및 자동화 감사 스크립트 명세"
 head:
   - - meta
     - name: keywords
@@ -15,7 +15,7 @@ sort: 35
 Testcontainers 기반 실제 Spring Boot 및 PostgreSQL 테스트 코드 작성법은 [실환경 기반 테스트 가이드](/sdk/zero-mock-testing)에서 확인할 수 있습니다.
 :::
 
-SyncSeries는 상용 소프트웨어의 신뢰성을 확보하기 위해 하드코딩된 가짜 응답을 지양하고, 실제 DB 및 네트워크 연동 환경에서 검증하는 **Zero-Mock 원칙**과 **4-Cycle 품질 검증 프로토콜**을 기본 방침으로 적용합니다.
+SyncVerse 제품군은 상용 소프트웨어의 신뢰성을 확보하기 위해 하드코딩된 가짜 응답을 지양하고, 실제 DB 및 네트워크 연동 환경에서 검증하는 **Zero-Mock 원칙**과 **4-Cycle 품질 검증 프로토콜**을 기본 방침으로 적용합니다.
 
 ---
 
@@ -75,7 +75,7 @@ graph TD
 
 ## 4. 릴리스 품질 게이트: 전사 테스트케이스(TC) 및 Playwright E2E 검증 기준
 
-SyncSeries는 릴리스 전 제품군(13개 파트 · 209개 사용 시나리오 × 5대 차원 `HAPPY_PATH` / `VALIDATION` / `BOUNDARY` / `STATE` / `PERMISSION`)에 대해 총 **1,045개 테스트 케이스(`L1`~`L5`)** 와 Playwright 헤드리스 브라우저 기반 고해상도(`1920×1080`) 화면 렌더링 검증을 릴리스 게이트로 적용합니다.
+SyncVerse 제품군은 릴리스 전 제품군(13개 파트 · 209개 사용 시나리오 × 5대 차원 `HAPPY_PATH` / `VALIDATION` / `BOUNDARY` / `STATE` / `PERMISSION`)에 대해 총 **1,045개 테스트 케이스(`L1`~`L5`)** 와 Playwright 헤드리스 브라우저 기반 고해상도(`1920×1080`) 화면 렌더링 검증을 릴리스 게이트로 적용합니다.
 
 | 검증 항목 | 검증 대상 | 릴리스 게이트 통과 기준 |
 |:---|:---|:---|

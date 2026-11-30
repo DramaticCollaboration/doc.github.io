@@ -60,7 +60,7 @@ graph LR
 
 ---
 
-## Live Screens & Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Hybrid Headless CMS Content Publishing & Traffic Control Dashboard
 Monitors Nuxt 3 SSR web server integration status, article publishing trends, AI agent authoring queues, and search quality metrics in real time.

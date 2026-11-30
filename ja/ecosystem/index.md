@@ -1,12 +1,12 @@
 ---
-title: SyncSeries 統合アーキテクチャおよびモジュール連携構造
+title: SyncVerse 製品群 統合アーキテクチャおよびモジュール連携構造
 shortTitle: エコシステム概要
 category: はじめに
 sort: 1
-description: SyncSeriesの11種類のドメインモジュール、SyncSDK、および6種類の共通基盤モジュールが4-Tier構造と標準REST・MCPプロトコルで連携するエンタープライズアーキテクチャの概要
+description: SyncVerse 製品群の11種類のドメインモジュール、SyncSDK、および6種類の共通基盤モジュールが4-Tier構造と標準REST・MCPプロトコルで連携するエンタープライズアーキテクチャの概要
 ---
 
-# SyncSeries 統合アーキテクチャおよびモジュール連携構造
+# SyncVerse 製品群 統合アーキテクチャおよびモジュール連携構造
 
 > **読者ガイド**: 本ドキュメントは、開発者およびシステムアーキテクト向けの技術概要です。非開発者向けのサービス紹介は[株式会社エムパシー公式サイト (empasy.io)](https://empasy.io/ja/pages/index.html)、インストール不要の体験は[統合デモポータル (demo.empasy.io)](https://demo.empasy.io/ja/)、導入提案書PDFは[提案書資料室 (/ja/proposals/)](/ja/proposals/)、コア技術用語の定義は[全社技術用語集 (/ja/glossary/)](/ja/glossary/)でご確認いただけます。
 
@@ -16,7 +16,7 @@ description: SyncSeriesの11種類のドメインモジュール、SyncSDK、お
 
 ## 1. アーキテクチャ概要および設計原則
 
-**SyncSeries**は、個別ソフトウェアがサイロ状に分離して運用されていた従来のIT構造を整備し、共通のバックオフィス・認証・監査基盤の上で各ドメインモジュールが標準プロトコルを通じて相互通信・協調する**モジュール型 A2A (Agent-to-Agent) 運用アーキテクチャ**です。
+**SyncVerse 製品群**は、個別ソフトウェアがサイロ状に分離して運用されていた従来のIT構造を整備し、共通のバックオフィス・認証・監査基盤の上で各ドメインモジュールが標準プロトコルを通じて相互通信・協調する**モジュール型 A2A (Agent-to-Agent) 運用アーキテクチャ**です。
 
 全社のコアサービスおよび共通モジュールは、**Java 25**、**Spring Boot 4.0**、**AgentScope Java (`io.agentscope:agentscope-harness:2.0.2`)**、**PostgreSQL 18.6 (`pgvector`)** の単一標準技術スタック上で稼働し、以下の3つの設計原則に従います。
 
@@ -28,7 +28,7 @@ description: SyncSeriesの11種類のドメインモジュール、SyncSDK、お
 
 ## 2. 4-Tier 全社アーキテクチャおよびコアモジュール構成
 
-SyncSeriesは、役割と責任に応じて4つの階層からなる11種類のエンタープライズモジュール（`SyncVerse`、`SyncInsight`、`SyncLLM`、`SyncAPIM`、`SyncWatch`、`SyncBoot`、`SyncCMS`、`SyncShop`、`SyncOps`、`SyncETA`、`SyncCrawl`）、コーディングエンジン連携SDK（`SyncSDK`）、および6種類の共通基盤モジュール（`sync-core`、`sync-module-ai`、`sync-module-nl2sql`、`sync-module-audit`、`sync-module-deploy`、`sync-module-rag`）で構成されています。
+SyncVerse 製品群は、役割と責任に応じて4つの階層からなる11種類のエンタープライズモジュール（`SyncVerse`、`SyncInsight`、`SyncLLM`、`SyncAPIM`、`SyncWatch`、`SyncBoot`、`SyncCMS`、`SyncShop`、`SyncOps`、`SyncETA`、`SyncCrawl`）、コーディングエンジン連携SDK（`SyncSDK`）、および6種類の共通基盤モジュール（`sync-core`、`sync-module-ai`、`sync-module-nl2sql`、`sync-module-audit`、`sync-module-deploy`、`sync-module-rag`）で構成されています。
 
 ```mermaid
 flowchart TB
@@ -114,9 +114,9 @@ sequenceDiagram
 
 ---
 
-## 4. アーキテクチャ観点での比較 (個別構築 vs SyncSeries 統合構造)
+## 4. アーキテクチャ観点での比較 (個別構築 vs SyncVerse 製品群 統合構造)
 
-| 領域 | 個別システム分散運用方式 | SyncSeries 共通基盤統合構造 |
+| 領域 | 個別システム分散運用方式 | SyncVerse 製品群 共通基盤統合構造 |
 |:---|:---|:---|
 | **新機能およびAPI拡張** | 認証・権限・ロギング・監査基盤をプロジェクトごとに重複実装 | `SyncBoot`共通基盤、Canonical URL（`/api/v1/{product}/*`）、6種類の共有モジュールを再利用 |
 | **変更反映および復旧** | 手動DBバックアップおよび障害発生時のログ手動追跡・復旧 | 変更前スナップショット保全、多者間HITL承認ゲート、補償トランザクションベースのロールバック |
@@ -128,7 +128,7 @@ sequenceDiagram
 
 ## 5. 次のステップ
 
-- **[全社技術用語集 (Glossary)](/ja/glossary/)**: SyncSeriesコア技術用語の公式定義（SSOT）
+- **[全社技術用語集 (Glossary)](/ja/glossary/)**: SyncVerse 製品群コア技術用語の公式定義（SSOT）
 - **[標準 MCP プロトコル仕様](/ja/ecosystem/mcp-protocol)**: エージェント間のツール呼び出しおよびメッセージング規格
 - **[AgentScope Java 標準ガイド](/ja/ecosystem/agentscope-guide)**: Spring Boot 4.0 & Java 25バックエンドエージェント開発標準
 - **[共有モジュール & SDK アーキテクチャ](/ja/ecosystem/shared-modules-and-sdk)**: 6種類の共通モジュール（`sync-core`、`sync-module-*`）および`SyncSDK`構造

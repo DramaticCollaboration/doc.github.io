@@ -22,7 +22,7 @@ sort: 1
 
 # SyncCMS: エンタープライズAIハイブリッドヘッドレスCMS
 
-> **非開発者・導入検討向けのご案内**: 分かりやすい製品紹介は [SyncCMS 製品ホームページ（cms.empasy.io）](https://empasy.io/ja/solutions/sync-cms.html){target="_blank" rel="noopener"} にて、インストール不要の画面体験は [統合デモポータル](https://demo.empasy.io/ja/products/sync-cms/#demo){target="_blank" rel="noopener"} にてご利用いただけます。また、紹介書・提案書のPDFは [提案書資料室](/ja/proposals/) からダウンロードいただけます。
+> **非開発者・導入検討向けのご案内**: 分かりやすい製品紹介は [SyncCMS 製品ホームページ（cms.empasy.io）](https://empasy.io/ja/solutions/sync-cms.html){target="_blank" rel="noopener"} にて、インストール不要のライブデモは [統合デモポータル](https://demo.empasy.io/ja/products/sync-cms/#demo){target="_blank" rel="noopener"} にてご利用いただけます。また、紹介書・提案書のPDFは [提案書資料室](/ja/proposals/) からダウンロードいただけます。
 
 **SyncCMS**（`https://empasy.io/ja/solutions/sync-cms.html`）は、対顧客向けWebポータル、モバイルアプリなど企業のあらゆるデジタル接点において、**Nuxt 3 SSR高速レンダリング、Copywriter-SEO-Publisher 3段階協業パイプライン（`CmsSwarmWorkflowService`）、HTML Headメタ情報の動的中央管理、および次世代AI検索（AEO/GEO）最適化を提供するエンタープライズ・ハイブリッドヘッドレスCMS**です。
 
@@ -60,7 +60,7 @@ graph LR
 
 ---
 
-## 実稼働画面および主要ワークフロー
+## 主要運用画面および主要ワークフロー
 
 ### 1. ハイブリッドヘッドレスCMS コンテンツ公開・トラフィック管制ダッシュボード
 Nuxt 3 SSR Webサーバーの連携状況、記事公開の推移、AIエージェントの執筆キュー、および検索品質指標をリアルタイムにモニタリングします。

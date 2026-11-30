@@ -21,7 +21,7 @@ Mock objects commonly used in traditional unit testing (such as Mockito's `when(
 2. **Limitations in Verifying Non-Deterministic AI Behavior**:
    - Whether dynamically generated SQL queries or JSON parameters from an agent are properly parsed by the actual database driver or target API cannot be accurately determined without communicating with real infrastructure.
 
-Accordingly, SyncSeries adopts the **Zero-Mock principle** as its baseline policy:
+Accordingly, SyncVerse Suite adopts the **Zero-Mock principle** as its baseline policy:
 > *"For agent and tool tests, empirical verification on real PostgreSQL 18.6, Redis, and MinIO infrastructure powered by Docker-based Testcontainers is recommended instead of fake mock objects."*
 
 ```mermaid

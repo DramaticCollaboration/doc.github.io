@@ -21,7 +21,7 @@ sort: 50
 - **多段階ツールチェイニング**：データベーススキーマ生成 (SyncBoot)、クローリング (SyncCrawl)、E2E テスト (SyncETA) など、複数エージェント間での逐次・並列メッセージ交換が発生します。
 - **従来の OS プラットフォームスレッドの限界**：1 スレッドあたり約 1MB のスタックメモリを占有するため、同時アクティブエージェントが数千個に増加するとスレッドプールの枯渇 (`OutOfMemoryError: unable to create native thread`) およびコンテキストスイッチングのオーバーヘッドによりシステム性能が急激に低下します。
 
-SyncSeries の Java バックエンド標準フレームワークである **SyncBoot** と **AgentScope Java** (`io.agentscope:agentscope-harness`) は、この課題を解決するために **Java 25 仮想スレッド (Virtual Threads)** をデフォルトランタイムとして採用しています。
+SyncVerse 製品群 の Java バックエンド標準フレームワークである **SyncBoot** と **AgentScope Java** (`io.agentscope:agentscope-harness`) は、この課題を解決するために **Java 25 仮想スレッド (Virtual Threads)** をデフォルトランタイムとして採用しています。
 
 ---
 
@@ -128,4 +128,4 @@ public void dispatchAgentMessage(AgentMessage msg) {
 
 Java 25 仮想スレッドと AgentScope Java を組み合わせることで、従来のリアクティブプログラミング (WebFlux) が抱えていた複雑な非同期チェイニングコードやデバッグの困難さを排除し、**従来の同期型ブロッキングコードスタイルを維持しながら極めて高い同時処理性能** を達成できます。
 
-SyncSeries のすべての Spring Boot ベースバックエンドサービス (SyncBoot、SyncVerse Core、SyncCMS Server) は、本アーキテクチャを全社標準として準拠し、デプロイされます。
+SyncVerse 製品群 のすべての Spring Boot ベースバックエンドサービス (SyncBoot、SyncVerse Core、SyncCMS Server) は、本アーキテクチャを全社標準として準拠し、デプロイされます。

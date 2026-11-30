@@ -1,19 +1,19 @@
 ---
-title: "SyncSeries 製品紹介書および導入提案書（PDFダウンロード）"
-description: "SyncSeries 統合パンフレット・マスター提案書、および全12製品群（SyncVerse、SyncInsight、SyncLLM、SyncWatch、SyncBoot、SyncCMS、SyncShop、SyncOps、SyncAPIM、SyncETA、SyncCrawl、SyncSDK）の個別紹介書・導入提案書 PDF ダウンロードセンター"
+title: "SyncVerse 製品群 製品紹介書および導入提案書（PDFダウンロード）"
+description: "SyncVerse 製品群 統合パンフレット・マスター提案書、および全12製品群（SyncVerse、SyncInsight、SyncLLM、SyncWatch、SyncBoot、SyncCMS、SyncShop、SyncOps、SyncAPIM、SyncETA、SyncCrawl、SyncSDK）の個別紹介書・導入提案書 PDF ダウンロードセンター"
 ---
 
 # 製品紹介書および導入提案書（PDFダウンロード）
 
-社内の導入稟議、経営陣への報告、アーキテクチャ技術審査、次世代 SI/AX 事業の提案に添付してプレゼンテーション資料としても活用できる **SyncSeries 公式サマリーパンフレット（8ページ）、全社統合導入提案書（21ページ）、および製品別技術紹介書・導入提案書（12〜15ページ、16:9 ワイドプレゼンテーション規格）** の一覧です。
+社内の導入稟議、経営陣への報告、アーキテクチャ技術審査、次世代 SI/AX 事業の提案に添付してプレゼンテーション資料としても活用できる **SyncVerse 製品群 公式サマリーパンフレット（8ページ）、全社統合導入提案書（21ページ）、および製品別技術紹介書・導入提案書（12〜15ページ、16:9 ワイドプレゼンテーション規格）** の一覧です。
 
-すべての資料は、導入検討担当者および技術意思決定者が適用範囲、アーキテクチャ、セキュリティ統制方式を的確に把握できるよう、実際の稼働画面と構成図で構成されています。
+すべての資料は、導入検討担当者および技術意思決定者が適用範囲、アーキテクチャ、セキュリティ統制方式を的確に把握できるよう、主要運用画面と構成図で構成されています。
 
 * **製品別提案書（12p）標準目次**：
   1. **製品定義および4大コア機能サマリー**（表紙）
   2. **導入背景と解決課題**（業務・開発・セキュリティ組織における主要ボトルネックと解決アーキテクチャ）
   3. **動作手順と承認ガバナンス**（4ステップの処理フローおよび AI 自動処理と担当者承認（HITL）の役割分担）
-  4. **実画面に基づく主要機能 1〜4**（適用業務の文脈、主要統制機能および高解像度稼働画面）
+  4. **運用画面に基づく主要機能 1〜4**（適用業務の文脈、主要統制機能および高解像度稼働画面）
   5. **3重の安全装置および運用統制**（事前ブロックガードレール・変更前後 Diff 比較承認・スナップショットによる以前の状態への復元）
   6. **社内既存システム連携およびモジュール間協働構成**（単独導入 vs 統合ワークスペース連携）
   7. **導入前後の運用プロセス比較（Before vs After）および期待効果**
@@ -25,8 +25,8 @@ description: "SyncSeries 統合パンフレット・マスター提案書、お�
 
 | 資料名 | 対象読者および主な収録内容 | ページ数 | ダウンロード |
 | :--- | :--- | :---: | :---: |
-| **SyncSeries 統合サマリーパンフレット**<br>(`SyncSeries_Brochure_v1.0.pdf`) | **経営陣・業務部門長・全体構成の要約確認用**<br>• 従来の業務システムおよび応答型チャットボットによる業務自動化の構造的限界<br>• 4-Tier 全体構成および12の専門モジュール役割マップ<br>• エンタープライズ3大安全装置（差分比較承認・ポリシー遮断・スナップショット即時復元）と導入フレームワーク | 8p | [PDFダウンロード](/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" download="SyncSeries_Brochure_v1.0.pdf"} |
-| **SyncSeries 全社統合導入提案書**<br>(`SyncSeries_Master_Proposal.pdf`) | **CIO・CTO・PMO・デジタルトランスフォーメーション（AX/DX）企画チーム技術審査用**<br>• 業務・開発・セキュリティ組織のボトルネック診断および2つの実行パス（運用自動化 vs ソフトウェア開発）<br>• 12モジュール詳細機能・実画面、商用バーティカル事例および知的財産権の現況<br>• 3つの複合モジュール協働シナリオ、導入前後比較、推奨サーバー仕様および段階的ロードマップ | 21p | [PDFダウンロード](/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" download="SyncSeries_Master_Proposal.pdf"} |
+| **SyncVerse 製品群 統合サマリーパンフレット**<br>(`SyncSeries_Brochure_v1.0.pdf`) | **経営陣・業務部門長・全体構成の要約確認用**<br>• 従来の業務システムおよび応答型チャットボットによる業務自動化の構造的限界<br>• 4-Tier 全体構成および12の専門モジュール役割マップ<br>• エンタープライズ3大安全装置（差分比較承認・ポリシー遮断・スナップショット即時復元）と導入フレームワーク | 8p | [PDFダウンロード](/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" download="SyncSeries_Brochure_v1.0.pdf"} |
+| **SyncVerse 製品群 全社統合導入提案書**<br>(`SyncSeries_Master_Proposal.pdf`) | **CIO・CTO・PMO・デジタルトランスフォーメーション（AX/DX）企画チーム技術審査用**<br>• 業務・開発・セキュリティ組織のボトルネック診断および2つの実行パス（運用自動化 vs ソフトウェア開発）<br>• 12モジュール詳細機能・主要インターフェース、商用バーティカル事例および知的財産権の現況<br>• 3つの複合モジュール協働シナリオ、導入前後比較、推奨サーバー仕様および段階的ロードマップ | 21p | [PDFダウンロード](/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" download="SyncSeries_Master_Proposal.pdf"} |
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "全社共有モジュールおよびAIコーディングSDKアーキテクチャ"
 sidebarTitle: "共有モジュール & SDK"
-description: "SyncSeriesの全社6大共通モジュール(sync-core、sync-module-*)と15大AIコーディングエンジニアリングSDK(sync-sdk)のアーキテクチャ設計および連携ガイド"
+description: "SyncVerse 製品群の全社6大共通モジュール(sync-core、sync-module-*)と15大AIコーディングエンジニアリングSDK(sync-sdk)のアーキテクチャ設計および連携ガイド"
 head:
   - - meta
     - name: keywords
@@ -11,7 +11,7 @@ sort: 25
 
 # 全社共有モジュールおよびAIコーディングSDKアーキテクチャ
 
-SyncSeriesは、ルート `pom.xml` のマルチモジュール体系のもとで個別ドメインサービスとエージェント間の重複コードを排除し、全社で一貫したアーキテクチャ原則（Java 25、Spring Boot 4.0、AgentScope Java 2.0.2、PostgreSQL 18.6）を適用するため、**6大共通基盤モジュール（`sync-core`、`sync-module-*`）**と**15大AIコーディングエンジニアリングSDK（`sync-sdk`）**を標準化して運用しています。
+SyncVerse 製品群は、ルート `pom.xml` のマルチモジュール体系のもとで個別ドメインサービスとエージェント間の重複コードを排除し、全社で一貫したアーキテクチャ原則（Java 25、Spring Boot 4.0、AgentScope Java 2.0.2、PostgreSQL 18.6）を適用するため、**6大共通基盤モジュール（`sync-core`、`sync-module-*`）**と**15大AIコーディングエンジニアリングSDK（`sync-sdk`）**を標準化して運用しています。
 
 ---
 

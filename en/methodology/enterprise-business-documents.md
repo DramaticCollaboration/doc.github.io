@@ -265,7 +265,7 @@ Private conglomerates are particularly sensitive to **group-wide standard IT gov
 
 | Regulation & Audit Area | Core Compliance Requirements & Rules | Mandatory Documents to Prepare & Submit |
 | :--- | :--- | :--- |
-| **Intellectual Property (IP) Ownership** | - Ownership of deliverable copyrights (client exclusive vs. joint ownership)<br>- License protection for Empasy core solutions (SyncSeries/SyncVerse) | - Software License Supply Agreement<br>- IP Ownership & Non-Exclusive Usage Rights Special Terms |
+| **Intellectual Property (IP) Ownership** | - Ownership of deliverable copyrights (client exclusive vs. joint ownership)<br>- License protection for Empasy core solutions (SyncVerse Suite/SyncVerse) | - Software License Supply Agreement<br>- IP Ownership & Non-Exclusive Usage Rights Special Terms |
 | **Group Security / Infra Standards**| - Group internal authentication (SSO, corporate portal integration)<br>- Compliance with approved standard cloud (CSP) and infrastructure policies | - System Architecture Compliance Review<br>- Group Integrated Authentication (SSO) Integration Certificate |
 | **Payment Terms & Collateral**| - Milestone payment schedule (30% kickoff, 40% interim, 30% final)<br>- Verification of electronic promissory notes, Win-Win Payment, or purchasing card terms | - Milestone Progress Certificate & Tax Invoice<br>- Contract Performance Bond & Warranty Performance Bond Policies |
 | **Open Source (OSS) Compliance**| - Strict prohibition of commercial license contamination (GPL, AGPL)<br>- Passing corporate OSS scanning tools (FOSSID, Black Duck) | - OSS License Verification Certificate & SBOM (`EMP-P4-07`)<br>- Open Source Notice (`NOTICE`) |

@@ -1,6 +1,6 @@
 ---
 title: "엔지니어링 작업 일지 및 포스트모텀 (Logs)"
-description: "SyncSeries 제품군 개발, 배포, 운영 과정에서 발생한 기술적 난제, 장애 원인 분석(RCA), 메모리 튜닝 및 성능 최적화 실무 기록 아카이브입니다."
+description: "SyncVerse 제품군 개발, 배포, 운영 과정에서 발생한 기술적 난제, 장애 원인 분석(RCA), 메모리 튜닝 및 성능 최적화 실무 기록 아카이브입니다."
 head:
   - - meta
     - name: keywords

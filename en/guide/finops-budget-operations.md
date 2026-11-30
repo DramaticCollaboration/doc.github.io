@@ -12,7 +12,7 @@ description: Guide to configuring organization-level monthly AI token spending l
 
 As the adoption of generative AI models and autonomous agents expands, organizations must control the risk of unexpected cloud API billing charges caused by excessive prompt invocations or infinite loops in specific departments.
 
-The SyncSeries FinOps module enables organizations to predict AI operating costs in advance and keep spending within planned budget limits through **granular token expenditure quota management at the organization (department/project) level** and **intelligent multi-tier model routing**.
+The SyncVerse Suite FinOps module enables organizations to predict AI operating costs in advance and keep spending within planned budget limits through **granular token expenditure quota management at the organization (department/project) level** and **intelligent multi-tier model routing**.
 
 ```mermaid
 flowchart TD

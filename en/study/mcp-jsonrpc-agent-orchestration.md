@@ -4,7 +4,7 @@ description: "An architectural study analyzing the Model Context Protocol (MCP) 
 head:
   - - meta
     - name: keywords
-      content: Model Context Protocol, MCP, JSON-RPC 2.0, AI Agent Orchestration, Tool Registry, SyncVerse, SyncSeries
+      content: Model Context Protocol, MCP, JSON-RPC 2.0, AI Agent Orchestration, Tool Registry, SyncVerse, SyncVerse Suite
   - - meta
     - property: og:title
       content: "Model Context Protocol (MCP) JSON-RPC Specification Analysis and Tool Orchestration | Empasy"
@@ -134,7 +134,7 @@ MCP specifies two standard transport mechanisms:
 
 ---
 
-## 5. Applying Multi-Agent Orchestration in SyncSeries
+## 5. Applying Multi-Agent Orchestration in SyncVerse Suite
 
 The SyncVerse central orchestrator coordinates domain agents (SyncBoot, SyncCMS, SyncETA) over MCP and embeds the following enterprise patterns:
 

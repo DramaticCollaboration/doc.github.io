@@ -3,14 +3,14 @@ title: Kubernetes Deployment and GitOps Operations Pipeline
 shortTitle: K8s & GitOps Pipeline
 category: Infrastructure & Security
 sort: 4
-description: Operations guide for declarative configuration deployment of SyncSeries enterprise services using Helm charts and ArgoCD, and KEDA-based autoscaling
+description: Operations guide for declarative configuration deployment of SyncVerse Suite enterprise services using Helm charts and ArgoCD, and KEDA-based autoscaling
 ---
 
 # Kubernetes Deployment and GitOps Operations Pipeline
 
 ## 1. GitOps Operations Framework Overview
 
-SyncSeries production environments adopt the **GitOps** methodology to guarantee consistency and traceability across infrastructure configurations.
+SyncVerse Suite production environments adopt the **GitOps** methodology to guarantee consistency and traceability across infrastructure configurations.
 
 Development and operations teams are restricted from running `kubectl` commands directly against production Kubernetes clusters to apply changes; all service deployments, environment variable updates, and scaling configurations are performed declaratively through commits and Pull Requests in the Git repository.
 
@@ -112,7 +112,7 @@ spec:
 
 ## 4. KEDA-Based Event-Driven Autoscaling
 
-When large-scale task requests or batch crawling workloads arrive, relying solely on CPU metrics makes it difficult to respond promptly to sudden load spikes. SyncSeries leverages **KEDA (Kubernetes Event-driven Autoscaling)** to perform proactive scale-out based on message queue length (`Queue Length`).
+When large-scale task requests or batch crawling workloads arrive, relying solely on CPU metrics makes it difficult to respond promptly to sudden load spikes. SyncVerse Suite leverages **KEDA (Kubernetes Event-driven Autoscaling)** to perform proactive scale-out based on message queue length (`Queue Length`).
 
 ```yaml
 apiVersion: keda.sh/v1alpha1

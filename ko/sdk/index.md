@@ -12,9 +12,9 @@ description: Spring Boot 기반 AgentScope 하네스 연동부터 첫 번째 ReA
 
 ## 1. 개요
 
-SyncSeries 개발자 센터는 사내 엔지니어 및 파트너사 개발자가 기존 비즈니스 시스템(Spring Boot 백엔드, 사내 ERP/CRM 등)을 **표준 AI 에이전트 생태계로 손쉽게 통합하고 확장**할 수 있도록 표준 SDK와 가이드를 제공합니다.
+SyncVerse 제품군 개발자 센터는 사내 엔지니어 및 파트너사 개발자가 기존 비즈니스 시스템(Spring Boot 백엔드, 사내 ERP/CRM 등)을 **표준 AI 에이전트 생태계로 손쉽게 통합하고 확장**할 수 있도록 표준 SDK와 가이드를 제공합니다.
 
-SyncSeries의 에이전트는 프레임워크 전반에서 검증된 자바 기반의 `AgentScope Java`(`io.agentscope:agentscope-harness`) 및 Anthropic의 표준 인터페이스 규격인 **Model Context Protocol(MCP)**을 기반으로 개발됩니다.
+SyncVerse 제품군의 에이전트는 프레임워크 전반에서 검증된 자바 기반의 `AgentScope Java`(`io.agentscope:agentscope-harness`) 및 Anthropic의 표준 인터페이스 규격인 **Model Context Protocol(MCP)**을 기반으로 개발됩니다.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
 Spring Boot 4.0 환경에서 최소한의 설정으로 동작 가능한 첫 번째 AI 에이전트를 구성하는 표준 절차입니다.
 
 ### 1단계: Maven 의존성 추가
-프로젝트의 `pom.xml` 파일에 SyncSeries SDK 코어 모듈을 추가합니다:
+프로젝트의 `pom.xml` 파일에 SyncVerse 제품군 SDK 코어 모듈을 추가합니다:
 
 ```xml
 <dependency>
@@ -132,7 +132,7 @@ public class SupportAgentController {
 
 ---
 
-## 실제 구동 화면 및 핵심 워크플로우
+## 주요 운영 화면 및 핵심 워크플로우
 
 ### 1. 15대 멀티 코딩 에이전트 엔진 런타임 핫스왑 및 라우팅 관제
 `ANTIGRAVITY`, `CLAUDE_CODE`, `GITHUB_COPILOT`, `CODEX_CLI`, `GEMINI_CLI`, `CURSOR_CLI`, `OPENHANDS`, `OPENSWE` 등 15대 코딩 엔진의 상태와 동적 모델 매핑을 단일 인터페이스로 제어합니다.

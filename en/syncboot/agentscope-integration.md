@@ -60,7 +60,7 @@ flowchart LR
 
 ## 3. Autonomous Domain Entity Generation Service via ReActAgent
 
-In accordance with SyncSeries standards, field injection (`@Autowired`) is strictly prohibited, and constructor injection via `@RequiredArgsConstructor` is enforced:
+In accordance with SyncVerse Suite standards, field injection (`@Autowired`) is strictly prohibited, and constructor injection via `@RequiredArgsConstructor` is enforced:
 
 ```java
 package com.empasy.sync.boot.service;

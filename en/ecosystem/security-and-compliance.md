@@ -1,12 +1,12 @@
 ---
 title: Security Whitepaper and Compliance
-description: Empasy SyncSeries Zero Data Retention policy, air-gapped on-premises architecture, cryptographic standards, and enterprise governance specifications
+description: Empasy SyncVerse Suite Zero Data Retention policy, air-gapped on-premises architecture, cryptographic standards, and enterprise governance specifications
 sort: 60
 ---
 
 # Enterprise Security Whitepaper and Compliance Guide
 
-Empasy Inc. implements compliance-aligned data protection and security governance across the entire **SyncSeries AI Operating Ecosystem** for regulated industries—including finance, public sector, manufacturing, and large-scale digital platforms—that demand strict information security and regulatory compliance.
+Empasy Inc. implements compliance-aligned data protection and security governance across the entire **SyncVerse Suite AI Operating Ecosystem** for regulated industries—including finance, public sector, manufacturing, and large-scale digital platforms—that demand strict information security and regulatory compliance.
 
 ---
 
@@ -68,7 +68,7 @@ flowchart TB
 * **ABAC (Attribute-Based Access Control)**: Blocks unauthorized access in real time through dynamic policy evaluation based on IP ranges, department codes, operating hours, and request risk scores.
 
 ### 3.2 Real-Time Automatic PII Masking Engine
-SyncSeries inline proxies and the SyncLLM gateway detect sensitive data patterns in request and response payloads in real time using regular expressions and Named Entity Recognition (NER), automatically obfuscating them:
+SyncVerse Suite inline proxies and the SyncLLM gateway detect sensitive data patterns in request and response payloads in real time using regular expressions and Named Entity Recognition (NER), automatically obfuscating them:
 * **Resident / Foreigner Registration Number (National ID)**: `700101-1******`
 * **Credit Card Number**: `5424-****-****-1234`
 * **Bank Account Number**: All segments masked except the last 4 digits

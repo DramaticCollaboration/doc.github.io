@@ -1,12 +1,12 @@
 ---
-title: SyncSeries Unified Architecture and Module Integration
+title: SyncVerse Suite Unified Architecture and Module Integration
 shortTitle: Ecosystem Overview
 category: Getting Started
 sort: 1
-description: Enterprise architecture overview detailing how the 11 SyncSeries domain modules, SyncSDK, and 6 shared foundation modules integrate across a 4-tier architecture using standard REST and MCP protocols
+description: Enterprise architecture overview detailing how the 11 SyncVerse Suite domain modules, SyncSDK, and 6 shared foundation modules integrate across a 4-tier architecture using standard REST and MCP protocols
 ---
 
-# SyncSeries Unified Architecture and Module Integration
+# SyncVerse Suite Unified Architecture and Module Integration
 
 > **Reader's Guide**: This document is a technical overview for developers and system architects. For a non-technical service introduction, visit the [Empasy Official Website (empasy.io)](https://empasy.io/en/pages/index.html). For installation-free hands-on demos, visit the [Unified Demo Portal (demo.empasy.io)](https://demo.empasy.io/en/). For adoption proposal PDFs, see the [Proposal Repository (/en/proposals/)](/en/proposals/), and for core technical term definitions, refer to the [Enterprise Technical Glossary (/en/glossary/)](/en/glossary/).
 
@@ -16,7 +16,7 @@ description: Enterprise architecture overview detailing how the 11 SyncSeries do
 
 ## 1. Architecture Overview and Design Principles
 
-**SyncSeries** reorganizes traditional IT landscapes—where individual software applications operated as isolated silos—into a **modular A2A (Agent-to-Agent) operating architecture** in which domain modules communicate and collaborate through standard protocols on top of a shared back-office, authentication, and auditing foundation.
+**SyncVerse Suite** reorganizes traditional IT landscapes—where individual software applications operated as isolated silos—into a **modular A2A (Agent-to-Agent) operating architecture** in which domain modules communicate and collaborate through standard protocols on top of a shared back-office, authentication, and auditing foundation.
 
 Core enterprise services and shared modules run on a single standardized technology stack comprising **Java 25**, **Spring Boot 4.0**, **AgentScope Java (`io.agentscope:agentscope-harness:2.0.2`)**, and **PostgreSQL 18.6 (`pgvector`)**, following three foundational design principles:
 
@@ -28,7 +28,7 @@ Core enterprise services and shared modules run on a single standardized technol
 
 ## 2. 4-Tier Enterprise Architecture and Core Module Composition
 
-SyncSeries consists of 11 enterprise modules organized across four tiers by role and responsibility (`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`), a coding engine integration SDK (`SyncSDK`), and 6 shared foundation modules (`sync-core`, `sync-module-ai`, `sync-module-nl2sql`, `sync-module-audit`, `sync-module-deploy`, `sync-module-rag`).
+SyncVerse Suite consists of 11 enterprise modules organized across four tiers by role and responsibility (`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`), a coding engine integration SDK (`SyncSDK`), and 6 shared foundation modules (`sync-core`, `sync-module-ai`, `sync-module-nl2sql`, `sync-module-audit`, `sync-module-deploy`, `sync-module-rag`).
 
 ```mermaid
 flowchart TB
@@ -114,9 +114,9 @@ sequenceDiagram
 
 ---
 
-## 4. Architectural Comparison (Siloed Build vs. SyncSeries Unified Architecture)
+## 4. Architectural Comparison (Siloed Build vs. SyncVerse Suite Unified Architecture)
 
-| Area | Siloed / Distributed System Operation | SyncSeries Shared-Foundation Unified Architecture |
+| Area | Siloed / Distributed System Operation | SyncVerse Suite Shared-Foundation Unified Architecture |
 |:---|:---|:---|
 | **New Features & API Expansion** | Authentication, authorization, logging, and auditing re-implemented per project | Reuses `SyncBoot` foundation, Canonical URLs (`/api/v1/{product}/*`), and 6 shared modules |
 | **Change Deployment & Recovery** | Manual DB backups and manual log tracing/rollback upon incidents | Pre-change snapshot preservation, multi-party HITL approval gates, compensating-transaction rollback |
@@ -128,7 +128,7 @@ sequenceDiagram
 
 ## 5. Next Steps
 
-- **[Enterprise Technical Glossary](/en/glossary/)**: Official Single Source of Truth (SSOT) definitions for core SyncSeries technical terminology
+- **[Enterprise Technical Glossary](/en/glossary/)**: Official Single Source of Truth (SSOT) definitions for core SyncVerse Suite technical terminology
 - **[Standard MCP Protocol Specification](/en/ecosystem/mcp-protocol)**: Inter-agent tool invocation and messaging standards
 - **[AgentScope Java Standard Guide](/en/ecosystem/agentscope-guide)**: Spring Boot 4.0 & Java 25 backend agent development standards
 - **[Shared Modules & SDK Architecture](/en/ecosystem/shared-modules-and-sdk)**: Structure of the 6 shared modules (`sync-core`, `sync-module-*`) and `SyncSDK`

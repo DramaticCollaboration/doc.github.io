@@ -22,7 +22,7 @@ sort: 1
 
 # SyncShop: 지능형 커머스 운영 플랫폼 개요
 
-> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncShop 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-shop.html){target="_blank" rel="noopener"}에서, 설치 없는 화면 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-shop/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
+> **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncShop 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-shop.html){target="_blank" rel="noopener"}에서, 설치 없는 라이브 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-shop/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
 SyncShop은 비즈니스 유연성과 채널 확장성을 위해 백엔드 상거래 로직과 프론트엔드 표현층을 분리한 **Headless eCommerce** 플랫폼입니다.
 
@@ -78,7 +78,7 @@ graph LR
 
 ---
 
-## 실제 구동 화면 및 핵심 워크플로우
+## 주요 운영 화면 및 핵심 워크플로우
 
 ### 1. 옴니채널 매출, 주문, 재고 및 에이전트 관제 대시보드
 9대 분산 마이크로서비스의 실시간 매출, 주문 처리율, 가용 재고 및 다이내믹 프라이싱 에이전트 상태를 한눈에 관제합니다.

@@ -1,11 +1,11 @@
 ---
 layout: home
-title: "SyncSeries 公式技術ドキュメント・開発者ガイド"
+title: "SyncVerse 製品群 公式技術ドキュメント・開発者ガイド"
 
 hero:
     name: "エムパシー技術ドキュメント"
-    text: "SyncSeries 導入・構成・連携ガイド"
-    tagline: "共通基盤（SyncBoot）上の中核4製品と用途別7モジュールの構成、API仕様、運用ガイドの公式ドキュメントです。"
+    text: "SyncVerse 製品群 導入・構成・連携ガイド"
+    tagline: "共通基盤（SyncBoot）上の中核6製品と用途別5モジュールの構成、API仕様、運用ガイドの公式ドキュメントです。"
     actions:
       - text: 連携構造を見る
         link: /ja/ecosystem/
@@ -20,13 +20,13 @@ hero:
 head:
   - - meta
     - name: keywords
-      content: エムパシー技術ドキュメント, Empasy Docs, SyncSeries マニュアル, SyncVerse, SyncETA, SyncBoot, SyncCMS, SyncInsight, SyncLLM, SyncCrawl, SyncAPIM, SyncWatch, SyncShop, SyncOps, API ドキュメント
+      content: エムパシー技術ドキュメント, Empasy Docs, SyncVerse 製品群 マニュアル, SyncVerse, SyncETA, SyncBoot, SyncCMS, SyncInsight, SyncLLM, SyncCrawl, SyncAPIM, SyncWatch, SyncShop, SyncOps, API ドキュメント
   - - meta
     - property: og:title
-      content: "エムパシー技術ドキュメント (Empasy Docs) — SyncSeries 公式開発・運用ガイド"
+      content: "エムパシー技術ドキュメント (Empasy Docs) — SyncVerse 製品群 公式開発・運用ガイド"
   - - meta
     - property: og:description
-      content: "Empasy SyncSeries 主力ソリューション4種および業務別拡張モジュールの導入、アーキテクチャ、API連携、運用ガイドを提供します。"
+      content: "Empasy SyncVerse 製品群 中核ソリューション6種および目的別拡張モジュール5種の導入、アーキテクチャ、API連携、運用ガイドを提供します。"
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -42,33 +42,33 @@ footer: Copyright © 2026 Empasy Inc. All rights reserved.
 ## 本ドキュメントポータルの役割
 
 > 本サイト（`doc.empasy.com`）は、**開発者およびシステム運用者向けの公式技術マニュアルおよび技術用語の信頼できる唯一の情報源（SSOT）**です。
-> 非開発者向けのわかりやすい製品紹介は[株式会社エムパシー公式サイト（empasy.io）](https://empasy.io/ja/pages/index.html)の各製品ページで、インストール不要の画面体験は[統合デモポータル（demo.empasy.io）](https://demo.empasy.io/ja/)でご利用いただけます。また、エコシステム全体の標準技術用語は[全社技術用語集（/ja/glossary/）](/ja/glossary/)でご確認いただけます。
+> 非開発者向けのわかりやすい製品紹介は[株式会社エムパシー公式サイト（empasy.io）](https://empasy.io/ja/pages/index.html)の各製品ページで、インストール不要のライブデモは[統合デモポータル（demo.empasy.io）](https://demo.empasy.io/ja/)でご利用いただけます。また、エコシステム全体の標準技術用語は[全社技術用語集（/ja/glossary/）](/ja/glossary/)でご確認いただけます。
 
 ---
 
 ## 単一の共通基盤とモジュール一覧
 
-SyncSeries は互いに関連性のない11個の個別システムを別々に構築したものではなく、**共通のバックオフィス・認証・監査基盤（`SyncBoot` および共通モジュール）上で、実際の企業プロジェクトで繰り返し必要とされた業務機能をモジュール単位で整理したアーキテクチャ**です。
+SyncVerse 製品群 は互いに関連性のない11個の個別システムを別々に構築したものではなく、**共通のバックオフィス・認証・監査基盤（`SyncBoot` および共通モジュール）上で、実際の企業プロジェクトで繰り返し必要とされた業務機能をモジュール単位で整理したアーキテクチャ**です。
 
 必要な領域から始めて、後から他のモジュールをつなぐ際も権限体系と共通仕様（REST / MCP）をそのまま使えます。上部の構成図からAPIパスと連携関係を確認するか、下記の一覧から各ガイドへ移動できます。
 
-### 主力ソリューション 4種
+### 中核ソリューション 6種
 
 | ソリューション | 役割概要 | ドキュメント |
 | :--- | :--- | :--- |
 | **SyncVerse** | 要件整理、タスク配分、品質チェック参照、担当者による段階的承認および履歴管理 | [SyncVerse ガイド →](/ja/syncverse/) |
 | **SyncETA** | デスクトップシナリオ記録（Windows/macOS）、画面変更補正、デプロイ前後の画面比較テスト | [SyncETA ガイド →](/ja/synceta/) |
+| **SyncLLM** | マルチ AI モデル統合接続、類似質問キャッシング、部門別予算管理および個人情報マスキング処理 | [SyncLLM ガイド →](/ja/syncllm/) |
+| **SyncAPIM** | トラフィックベースの未登録 API 識別、OpenAPI 仕様不一致診断、脅威検知および機密情報マスキング | [SyncAPIM ガイド →](/ja/syncapim/) |
 | **SyncBoot** | Spring Boot 4.0・Java 25・PostgreSQL 18.6 ベースの社内管理システム標準（権限・電子決裁・監査ログ） | [SyncBoot ガイド →](/ja/syncboot/) |
 | **SyncCMS** | マルチサイトコンテンツ作成・レビュー・承認、検索・アクセシビリティ事前チェック、多言語ページ管理 | [SyncCMS ガイド →](/ja/synccms/) |
 
-### 目的別拡張モジュール 7種
+### 目的別拡張モジュール 5種
 
 | 領域 | ソリューション | 役割概要 | ドキュメント |
 | :--- | :--- | :--- | :--- |
-| **データ・AI** | **SyncInsight** | 読み取り専用ベースの自然言語データ照会（NL2SQL）、要約レポートおよびデータソース追跡 | [SyncInsight ガイド →](/ja/syncinsight/) |
-| **データ・AI** | **SyncLLM** | マルチ AI モデル統合接続、類似質問キャッシング、部門別予算管理および個人情報マスキング処理 | [SyncLLM ガイド →](/ja/syncllm/) |
-| **データ・AI** | **SyncCrawl** | 構造変更対応の公開 Web データ収集、ノイズ除去および構造化ドキュメント・ベクトル保存 | [SyncCrawl ガイド →](/ja/synccrawl/) |
-| **セキュリティ管理** | **SyncAPIM** | トラフィックベースの未登録 API 識別、OpenAPI 仕様不一致診断、脅威検知および機密情報マスキング | [SyncAPIM ガイド →](/ja/syncapim/) |
+| **データ・分析** | **SyncInsight** | 読み取り専用ベースの自然言語データ照会（NL2SQL）、要約レポートおよびデータソース追跡 | [SyncInsight ガイド →](/ja/syncinsight/) |
+| **データ・分析** | **SyncCrawl** | 構造変更対応の公開 Web データ収集、ノイズ除去および構造化ドキュメント・ベクトル保存 | [SyncCrawl ガイド →](/ja/synccrawl/) |
 | **セキュリティ管理** | **SyncWatch** | 国内外の主要セキュリティ脆弱性情報の収集・正規化、コード点検および API 防御ルールの管理・配信 | [SyncWatch ガイド →](/ja/syncwatch/) |
 | **業務・サービス** | **SyncShop** | 8つの独立マイクロサービスベースの EC、最低マージン基準確認による価格調整および旧価格復元 | [SyncShop ガイド →](/ja/syncshop/) |
 | **業務・サービス** | **SyncOps** | SI プロジェクト契約単価対比の実投入損益、要員配置ガント、4大保証保険・下請期限および研究ノート管理 | [SyncOps ガイド →](/ja/syncops/) |
@@ -91,7 +91,7 @@ SyncSeries は互いに関連性のない11個の個別システムを別々に�
 
 ## 主な現場導入事例
 
-株式会社エムパシーのエンジニアリングチームは、教育、流通・家電、モビリティ・セキュリティ、公共・エネルギー分野の企業プロジェクトで培った経験をもとに SyncSeries を発展させてきました。
+株式会社エムパシーのエンジニアリングチームは、教育、流通・家電、モビリティ・セキュリティ、公共・エネルギー分野の企業プロジェクトで培った経験をもとに SyncVerse 製品群 を発展させてきました。
 
 | 産業分野 | 適用モジュール | 主な実施内容 |
 | :--- | :--- | :--- |

@@ -21,7 +21,7 @@ head:
 
 # SyncBoot: デジタルバックエンドフレームワーク概要
 
-> **非開発者・導入検討向け案内**: 分かりやすい製品紹介は [SyncBoot 製品ホームページ（boot.empasy.io）](https://empasy.io/ja/solutions/sync-boot.html){target="_blank" rel="noopener"} で、インストール不要の画面体験は [統合デモポータル](https://demo.empasy.io/ja/products/sync-boot/#demo){target="_blank" rel="noopener"} でご利用いただけます。紹介資料・提案書 PDF は [提案書資料室](/ja/proposals/) からダウンロードできます。
+> **非開発者・導入検討向け案内**: 分かりやすい製品紹介は [SyncBoot 製品ホームページ（boot.empasy.io）](https://empasy.io/ja/solutions/sync-boot.html){target="_blank" rel="noopener"} で、インストール不要のライブデモは [統合デモポータル](https://demo.empasy.io/ja/products/sync-boot/#demo){target="_blank" rel="noopener"} でご利用いただけます。紹介資料・提案書 PDF は [提案書資料室](/ja/proposals/) からダウンロードできます。
 
 SyncBoot はビジネスドメインのコンテキストを認識し、データベース運用と API 開発を支援する Java ベースのエンタープライズバックエンドプラットフォームです。
 
@@ -83,7 +83,7 @@ SyncBoot はドメイン管理、セキュリティ、バッチ、プロトコ�
 
 ---
 
-## 実際の稼働画面およびコアワークフロー
+## 主要運用画面および主要ワークフロー
 
 ### 1. バックオフィス経営実績および予算・承認リードタイム統合ダッシュボード
 編成に対する実執行予算、AI バックオフィス自動化削減額、平均電子稟議処理リードタイム、全社バックオフィス SLA 遵守率および部署別の執行状況を 1 画面でモニタリングします。

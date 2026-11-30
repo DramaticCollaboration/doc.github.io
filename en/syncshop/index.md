@@ -78,7 +78,7 @@ graph LR
 
 ---
 
-## Live UI Screens and Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Omnichannel Sales, Order, Inventory, and Agent Control Dashboard
 Monitor real-time revenue, order throughput, available stock, and dynamic pricing agent status across the 9 distributed microservices at a glance.

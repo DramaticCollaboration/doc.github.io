@@ -12,9 +12,9 @@ description: Spring Boot ベースの AgentScope ハーネス連携から最初�
 
 ## 1. 概要
 
-SyncSeries 開発者センターでは、社内エンジニアやパートナー企業の開発者が既存のビジネスシステム（Spring Boot バックエンド、社内 ERP/CRM など）を**標準 AI エージェントエコシステムへ容易に統合・拡張**できるよう、標準 SDK とガイドを提供しています。
+SyncVerse 製品群 開発者センターでは、社内エンジニアやパートナー企業の開発者が既存のビジネスシステム（Spring Boot バックエンド、社内 ERP/CRM など）を**標準 AI エージェントエコシステムへ容易に統合・拡張**できるよう、標準 SDK とガイドを提供しています。
 
-SyncSeries のエージェントは、フレームワーク全体で検証された Java ベースの `AgentScope Java`（`io.agentscope:agentscope-harness`）および Anthropic の標準インターフェース仕様である **Model Context Protocol (MCP)** に基づいて開発されます。
+SyncVerse 製品群 のエージェントは、フレームワーク全体で検証された Java ベースの `AgentScope Java`（`io.agentscope:agentscope-harness`）および Anthropic の標準インターフェース仕様である **Model Context Protocol (MCP)** に基づいて開発されます。
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
 Spring Boot 4.0 環境において、最小限の設定で動作可能な最初の AI エージェントを構成する標準手順です。
 
 ### ステップ 1: Maven 依存関係の追加
-プロジェクトの `pom.xml` ファイルに SyncSeries SDK コアモジュールを追加します:
+プロジェクトの `pom.xml` ファイルに SyncVerse 製品群 SDK コアモジュールを追加します:
 
 ```xml
 <dependency>
@@ -132,7 +132,7 @@ public class SupportAgentController {
 
 ---
 
-## 実際の動作画面および主要ワークフロー
+## 主要運用画面および主要ワークフロー
 
 ### 1. 15 種のマルチコーディングエージェントエンジン・ランタイムホットスワップおよびルーティング管制
 `ANTIGRAVITY`、`CLAUDE_CODE`、`GITHUB_COPILOT`、`CODEX_CLI`、`GEMINI_CLI`、`CURSOR_CLI`、`OPENHANDS`、`OPENSWE` など 15 種のコーディングエンジンの状態と動的モデルマッピングを単一インターフェースで制御します。

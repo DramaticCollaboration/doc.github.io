@@ -3,14 +3,14 @@ title: 쿠버네티스 배포 및 GitOps 운영 파이프라인
 shortTitle: K8s & GitOps 파이프라인
 category: 인프라 & 보안
 sort: 4
-description: Helm 차트 및 ArgoCD를 활용한 SyncSeries 전사 서비스의 선언적 형상 배포와 KEDA 기반 오토스케일링 운영 가이드
+description: Helm 차트 및 ArgoCD를 활용한 SyncVerse 제품군 전사 서비스의 선언적 형상 배포와 KEDA 기반 오토스케일링 운영 가이드
 ---
 
 # 쿠버네티스 배포 및 GitOps 운영 파이프라인
 
 ## 1. GitOps 운영 체계 개요
 
-SyncSeries의 전사 프로덕션 환경은 인프라 구성의 일관성과 추적성을 보장하기 위해 **GitOps** 방법론을 채택하고 있습니다.
+SyncVerse 제품군의 전사 프로덕션 환경은 인프라 구성의 일관성과 추적성을 보장하기 위해 **GitOps** 방법론을 채택하고 있습니다.
 
 개발팀이나 운영팀이 프로덕션 쿠버네티스 클러스터에 직접 `kubectl` 명령어를 실행하여 변경하는 행위는 제한되며, 모든 서비스 배포, 환경변수 갱신, 스케일링 설정은 Git 리포지토리의 커밋과 Pull Request를 통해 선언적으로 수행됩니다.
 
@@ -112,7 +112,7 @@ spec:
 
 ## 4. KEDA 기반 이벤트 주도형 오토스케일링
 
-대규모 작업 요청이나 배치 크롤링 작업이 인입될 때 단순 CPU 지표만으로는 급격한 부하 증가에 제때 대응하기 어렵습니다. SyncSeries는 **KEDA(Kubernetes Event-driven Autoscaling)**를 활용하여 메시지 큐의 대기열(Queue Length)에 기반한 선제적 스케일아웃을 수행합니다.
+대규모 작업 요청이나 배치 크롤링 작업이 인입될 때 단순 CPU 지표만으로는 급격한 부하 증가에 제때 대응하기 어렵습니다. SyncVerse 제품군은 **KEDA(Kubernetes Event-driven Autoscaling)**를 활용하여 메시지 큐의 대기열(Queue Length)에 기반한 선제적 스케일아웃을 수행합니다.
 
 ```yaml
 apiVersion: keda.sh/v1alpha1

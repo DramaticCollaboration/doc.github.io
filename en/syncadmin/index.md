@@ -4,7 +4,7 @@ description: An intelligent admin dashboard template built on Vue 3, Vite, and T
 head:
   - - meta
     - name: keywords
-      content: SyncAdmin, Vue 3, Vite, TypeScript, admin system template, back-office development, admin dashboard, frontend development, AI dashboard, enterprise system, Pinia, i18n, permission management, theme customization, UI framework, ERP system, CRM system, data visualization, Empasy, SyncSeries
+      content: SyncAdmin, Vue 3, Vite, TypeScript, admin system template, back-office development, admin dashboard, frontend development, AI dashboard, enterprise system, Pinia, i18n, permission management, theme customization, UI framework, ERP system, CRM system, data visualization, Empasy, SyncVerse Suite
   - - meta
     - property: og:title
       content: "SyncAdmin: Vue 3 Back-Office Framework Optimized for AI Integration"
@@ -25,9 +25,9 @@ dir:
 # SyncAdmin: Frontend Standard for Intelligent Back-Office Systems (Archive)
 
 > [!NOTE]
-> **Enterprise Frontend Standard Consolidation Notice**: The design assets and component system of `SyncAdmin` have been fully internalized into the **`admin/` (Vue 3 + Vben Admin + DB Single-Source Dynamic Routing)** standard frontend architecture across the 11 SyncSeries enterprise products (`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`).
+> **Enterprise Frontend Standard Consolidation Notice**: The design assets and component system of `SyncAdmin` have been fully internalized into the **`admin/` (Vue 3 + Vben Admin + DB Single-Source Dynamic Routing)** standard frontend architecture across the 11 SyncVerse Suite enterprise products (`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`).
 
-SyncAdmin is an enterprise management system frontend standard designed on Vue 3, Vite, and TypeScript. Beyond a simple data CRUD interface, it integrates organically with the 11 SyncSeries AI agents (`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`) to provide an intelligent dashboard environment capable of monitoring and controlling system status.
+SyncAdmin is an enterprise management system frontend standard designed on Vue 3, Vite, and TypeScript. Beyond a simple data CRUD interface, it integrates organically with the 11 SyncVerse Suite AI agents (`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`) to provide an intelligent dashboard environment capable of monitoring and controlling system status.
 
 ## 1. AI-Friendly Frontend Architecture
 

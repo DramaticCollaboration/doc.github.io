@@ -1,12 +1,12 @@
 ---
 title: 릴리스 노트 및 변경 이력 (Changelog)
-description: 엠파시 SyncSeries 플랫폼의 버전별 주요 기능 개선, 보안 업데이트 및 아키텍처 결정 기록(ADR)
+description: 엠파시 SyncVerse 제품군 플랫폼의 버전별 주요 기능 개선, 보안 업데이트 및 아키텍처 결정 기록(ADR)
 sort: 70
 ---
 
 # 엔터프라이즈 릴리스 노트 & 변경 이력
 
-SyncSeries의 버전별 주요 업데이트, 보안 패치, 성능 개선 및 아키텍처 변경 기록(Architecture Decision Records)을 투명하게 안내합니다.
+SyncVerse 제품군의 버전별 주요 업데이트, 보안 패치, 성능 개선 및 아키텍처 변경 기록(Architecture Decision Records)을 투명하게 안내합니다.
 
 ---
 
@@ -99,7 +99,7 @@ SyncSeries의 버전별 주요 업데이트, 보안 패치, 성능 개선 및 �
 ## [v2.0.0] - 2025-09-01
 
 ### 플래그십 상용 릴리스
-* **SyncSeries 전사 3-Layer 아키텍처 상용 릴리스**:
+* **SyncVerse 제품군 전사 3-Layer 아키텍처 상용 릴리스**:
   * Layer 1: 거버넌스 및 자율 협업 계층 (SyncVerse, SyncInsight)
   * Layer 2: 도메인 특화 자율 에이전트 계층 (SyncEta, SyncBoot, SyncCMS, SyncCrawl, SyncLLM)
   * Layer 3: 플랫폼 공통 인프라 계층 (6-File SQL (db/00_extensions.sql ~ 05_sample_dev.sql) 구조, MCP JSON-RPC 버스)

@@ -31,7 +31,7 @@ flowchart LR
 
 ## 2. Real-Time PII (Personally Identifiable Information) Masking Pipeline
 
-SyncSeries inbound and outbound filters combine a high-performance regular expression (Regex) engine and a lightweight Named Entity Recognition (NER) model in a two-stage pipeline to mask sensitive information within 1 millisecond.
+SyncVerse Suite inbound and outbound filters combine a high-performance regular expression (Regex) engine and a lightweight Named Entity Recognition (NER) model in a two-stage pipeline to mask sensitive information within 1 millisecond.
 
 ### 1) Masking Rules and Token Substitution Specification
 | PII Type | Detection Pattern Criteria | Substitution Token Format |
@@ -75,7 +75,7 @@ If input text contains typical hijacking attempts such as the following, the LLM
 
 ## 4. OWASP Top 10 for LLM Compliance Matrix
 
-| OWASP LLM Vulnerability | SyncSeries Mitigation Solution |
+| OWASP LLM Vulnerability | SyncVerse Suite Mitigation Solution |
 | :--- | :--- |
 | **LLM01: Prompt Injection** | XML sandboxing, inbound regex guardrails, strict system prompt isolation |
 | **LLM02: Insecure Output Handling** | Outbound HTML/SQL escaping, runtime AST validation (`SqlSecurityGuardrail`) |

@@ -10,7 +10,7 @@ description: Guide to building a high-performance AI inference engine based on v
 
 ## 1. Overview and Background
 
-To prevent core enterprise business logic, financial transaction records, personal information, or source code from being transmitted to external commercial APIs (e.g., OpenAI, Anthropic), SyncSeries supports an architecture that serves proprietary open-source models (e.g., Llama-3.3, OpenAI-o3) within physically isolated internal private clouds and on-premise GPU server environments.
+To prevent core enterprise business logic, financial transaction records, personal information, or source code from being transmitted to external commercial APIs (e.g., OpenAI, Anthropic), SyncVerse Suite supports an architecture that serves proprietary open-source models (e.g., Llama-3.3, OpenAI-o3) within physically isolated internal private clouds and on-premise GPU server environments.
 
 This guide covers procedures for partitioning available GPU resources and ensuring serving stability in an internal data center environment using the high-performance inference engine **vLLM** and NVIDIA hardware virtualization technology **MIG (Multi-Instance GPU)**.
 

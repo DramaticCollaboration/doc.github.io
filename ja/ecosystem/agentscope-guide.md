@@ -3,14 +3,14 @@ title: AgentScope Java 標準開発ガイド
 shortTitle: AgentScope ガイド
 category: コア標準
 sort: 3
-description: SyncSeries Java バックエンド (Spring Boot) 全社標準フレームワークである AgentScope Java (io.agentscope) の実装ガイド
+description: SyncVerse 製品群 Java バックエンド (Spring Boot) 全社標準フレームワークである AgentScope Java (io.agentscope) の実装ガイド
 ---
 
 # AgentScope Java 標準開発ガイド
 
 ## 1. 全社フレームワーク標準宣言
 
-SyncSeries のすべての Java (Spring Boot) ベースのサブプロジェクト (SyncVerse, SyncBoot, SyncCMS, SyncShop, SyncCrawl, SyncInsight) は、AI エージェントロジックの実装において **`AgentScope Java` (`io.agentscope:agentscope-harness`)** を単一の標準フレームワークとして採用します。
+SyncVerse 製品群 のすべての Java (Spring Boot) ベースのサブプロジェクト (SyncVerse, SyncBoot, SyncCMS, SyncShop, SyncCrawl, SyncInsight) は、AI エージェントロジックの実装において **`AgentScope Java` (`io.agentscope:agentscope-harness`)** を単一の標準フレームワークとして採用します。
 
 ### 1.1 Maven 依存関係の設定
 
@@ -30,7 +30,7 @@ AgentScope Java の中核である `ReActAgent` は、Thought (思考)、Action 
 
 ### 2.1 エージェント Bean の定義と依存性注入
 
-SyncSeries の **Mandatory Lombok Rule** に従い、コンストラクタの手動記述を禁止し、`@RequiredArgsConstructor` と `private final` を適用します。
+SyncVerse 製品群 の **Mandatory Lombok Rule** に従い、コンストラクタの手動記述を禁止し、`@RequiredArgsConstructor` と `private final` を適用します。
 
 ```java
 package com.empasy.sync.boot.agent;

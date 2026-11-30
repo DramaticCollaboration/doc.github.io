@@ -1,19 +1,19 @@
 ---
-title: "SyncSeries 제품 소개서 및 도입 제안서 (PDF 다운로드)"
-description: "SyncSeries 통합 브로셔·마스터 제안서 및 12개 전 제품군(SyncVerse, SyncInsight, SyncLLM, SyncWatch, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncAPIM, SyncETA, SyncCrawl, SyncSDK) 개별 소개서·도입제안서 PDF 다운로드 센터"
+title: "SyncVerse 제품군 제품 소개서 및 도입 제안서 (PDF 다운로드)"
+description: "SyncVerse 제품군 통합 브로셔·마스터 제안서 및 12개 전 제품군(SyncVerse, SyncInsight, SyncLLM, SyncWatch, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncAPIM, SyncETA, SyncCrawl, SyncSDK) 개별 소개서·도입제안서 PDF 다운로드 센터"
 ---
 
 # 제품 소개서 및 도입 제안서 (PDF 다운로드)
 
-사내 도입 품의, 경영진 보고, 아키텍처 기술 심의, 차세대 SI/AX 사업 제안에 첨부하고 발표 자료로 활용할 수 있는 **SyncSeries 공식 요약 브로셔(8페이지), 전사 통합 도입 제안서(21페이지) 및 제품별 기술 소개서·도입 제안서(12~15페이지, 16:9 와이드 프레젠테이션 규격)** 모음입니다.
+사내 도입 품의, 경영진 보고, 아키텍처 기술 심의, 차세대 SI/AX 사업 제안에 첨부하고 발표 자료로 활용할 수 있는 **SyncVerse 제품군 공식 요약 브로셔(8페이지), 전사 통합 도입 제안서(21페이지) 및 제품별 기술 소개서·도입 제안서(12~15페이지, 16:9 와이드 프레젠테이션 규격)** 모음입니다.
 
-모든 문서는 도입 검토 담당자와 기술 의사결정자가 제품의 적용 범위, 아키텍처, 보안 통제 방식을 명확히 파악할 수 있도록 실제 구동 화면과 구조 도식으로 구성되어 있습니다.
+모든 문서는 도입 검토 담당자와 기술 의사결정자가 제품의 적용 범위, 아키텍처, 보안 통제 방식을 명확히 파악할 수 있도록 주요 운영 화면과 구조 도식으로 구성되어 있습니다.
 
 * **제품별 제안서(12p) 표준 목차**:
   1. **제품 정의 및 4대 핵심 기능 요약** (표지)
   2. **도입 배경 및 해결 과제** (현업·개발·보안 조직의 주요 운영 병목과 해결 아키텍처)
   3. **동작 절차 및 승인 거버넌스** (4단계 처리 흐름 및 AI 자동 처리와 담당자 승인(HITL) 역할 분담)
-  4. **실제 운영 화면 기반 주요 기능 1~4** (적용 업무 맥락, 핵심 제어 기능 및 고해상도 구동 화면)
+  4. **주요 운영 화면 기반 핵심 기능 1~4** (적용 업무 맥락, 핵심 제어 기능 및 고해상도 구동 화면)
   5. **3중 안전장치 및 운영 통제** (사전 차단 가드레일 · 변경 전후 Diff 비교 승인 · 스냅샷 기반 이전 상태 복원)
   6. **기존 시스템 연동 및 모듈 간 협업 구조** (단독 도입 vs 통합 워크스페이스 연동)
   7. **도입 전·후 운영 프로세스 비교(Before vs After) 및 기대 효과**
@@ -25,8 +25,8 @@ description: "SyncSeries 통합 브로셔·마스터 제안서 및 12개 전 제
 
 | 문서명 | 대상 독자 및 주요 수록 내용 | 분량 | 다운로드 |
 | :--- | :--- | :---: | :---: |
-| **SyncSeries 통합 요약 브로셔**<br>(`SyncSeries_Brochure_v1.0.pdf`) | **경영진 · 현업 부서장 · 전체 구성 요약 검토용**<br>• 기존 업무 시스템 및 질의응답형 챗봇의 운영 자동화 한계 분석<br>• 4-Tier 전체 구조 및 12개 전문 모듈 역할 지도<br>• 엔터프라이즈 3대 안전장치(변경 비교 승인 · 정책 기반 차단 · 스냅샷 즉시 복원) 및 도입 프레임워크 | 8p | [PDF 다운로드](/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" download="SyncSeries_Brochure_v1.0.pdf"} |
-| **SyncSeries 전사 통합 도입 제안서**<br>(`SyncSeries_Master_Proposal.pdf`) | **CIO · CTO · PMO · 디지털 전환(AX/DX) 기획팀 기술 심의용**<br>• 현업과 개발·보안 조직의 병목 진단 및 2가지 실행 경로(운영 자동화 vs 소프트웨어 개발)<br>• 12개 모듈 상세 기능·실제 화면, 상용 버티컬 서비스 사례 및 지식재산권 현황<br>• 3대 복합 모듈 협업 시나리오, 도입 전후 비교, 권장 서버 사양 및 단계별 로드맵 | 21p | [PDF 다운로드](/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" download="SyncSeries_Master_Proposal.pdf"} |
+| **SyncVerse 제품군 통합 요약 브로셔**<br>(`SyncSeries_Brochure_v1.0.pdf`) | **경영진 · 현업 부서장 · 전체 구성 요약 검토용**<br>• 기존 업무 시스템 및 질의응답형 챗봇의 운영 자동화 한계 분석<br>• 4-Tier 전체 구조 및 12개 전문 모듈 역할 지도<br>• 엔터프라이즈 3대 안전장치(변경 비교 승인 · 정책 기반 차단 · 스냅샷 즉시 복원) 및 도입 프레임워크 | 8p | [PDF 다운로드](/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" download="SyncSeries_Brochure_v1.0.pdf"} |
+| **SyncVerse 제품군 전사 통합 도입 제안서**<br>(`SyncSeries_Master_Proposal.pdf`) | **CIO · CTO · PMO · 디지털 전환(AX/DX) 기획팀 기술 심의용**<br>• 현업과 개발·보안 조직의 병목 진단 및 2가지 실행 경로(운영 자동화 vs 소프트웨어 개발)<br>• 12개 모듈 상세 기능·주요 인터페이스, 상용 버티컬 서비스 사례 및 지식재산권 현황<br>• 3대 복합 모듈 협업 시나리오, 도입 전후 비교, 권장 서버 사양 및 단계별 로드맵 | 21p | [PDF 다운로드](/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" download="SyncSeries_Master_Proposal.pdf"} |
 
 ---
 

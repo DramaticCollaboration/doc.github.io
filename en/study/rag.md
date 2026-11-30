@@ -104,7 +104,7 @@ flowchart TD
 
 ## 5. Implementation with AgentScope Java & PostgreSQL 18.6 pgvector {#5-implementation-with-agentscope-java-postgresql-186-pgvector}
 
-This is a production implementation example based on the SyncSeries enterprise standard stack: **Spring Boot 4.0**, **AgentScope Java (`io.agentscope:agentscope-harness:2.0.2`)**, **Lombok (`@RequiredArgsConstructor`, `@Slf4j`)**, and **PostgreSQL 18.6 (`pgvector`)**.
+This is a production implementation example based on the SyncVerse Suite enterprise standard stack: **Spring Boot 4.0**, **AgentScope Java (`io.agentscope:agentscope-harness:2.0.2`)**, **Lombok (`@RequiredArgsConstructor`, `@Slf4j`)**, and **PostgreSQL 18.6 (`pgvector`)**.
 
 ### 5.1 Maven Dependency Configuration (`pom.xml`)
 

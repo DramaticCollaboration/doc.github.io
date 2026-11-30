@@ -14,7 +14,7 @@ export default withMermaid(
     title: "Empasy Docs (엠파시 기술 문서)",
     titleTemplate: ":title | Empasy Docs (엠파시 기술 문서)",
     description:
-      "엠파시(Empasy) Sync Series 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM 아키텍처 및 개발 가이드",
+      "엠파시(Empasy) SyncVerse 제품군 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM 아키텍처 및 개발 가이드",
 
     rewrites: {
       "ko/:rest*": ":rest*",
@@ -172,9 +172,9 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
           ? "ja"
           : "ko";
       const defaultLocaleDesc: Record<"ko" | "en" | "ja", string> = {
-        ko: "엠파시(Empasy) Sync Series 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM 아키텍처 및 개발 가이드",
-        en: "Official Empasy SyncSeries Technical Documentation Portal — Architecture, API specifications, and developer guides for SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, and SyncLLM",
-        ja: "株式会社エムパシー (Empasy Inc.) SyncSeries 公式技術ドキュメントポータル — SyncVerse、SyncWatch、SyncAPIM、SyncETA、SyncBoot、SyncCMS、SyncShop、SyncOps、SyncInsight、SyncCrawl、SyncLLM のアーキテクチャ・API仕様・開発ガイド",
+        ko: "엠파시(Empasy) SyncVerse 제품군 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM 아키텍처 및 개발 가이드",
+        en: "Official Empasy SyncVerse Suite Technical Documentation Portal — Architecture, API specifications, and developer guides for SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, and SyncLLM",
+        ja: "株式会社エムパシー (Empasy Inc.) SyncVerse 製品群 公式技術ドキュメントポータル — SyncVerse、SyncWatch、SyncAPIM、SyncETA、SyncBoot、SyncCMS、SyncShop、SyncOps、SyncInsight、SyncCrawl、SyncLLM のアーキテクチャ・API仕様・開発ガイド",
       };
       const pageTitle = pageData.frontmatter.title || pageData.title || "Empasy Docs";
       const pageDesc =
@@ -311,14 +311,14 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         title: "Empasy Docs (엠파시 기술 문서)",
         titleTemplate: ":title | Empasy Docs (엠파시 기술 문서)",
         description:
-          "엠파시(Empasy) Sync Series 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM 아키텍처 및 개발 가이드",
+          "엠파시(Empasy) SyncVerse 제품군 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM 아키텍처 및 개발 가이드",
         head: [
           [
             "meta",
             {
               name: "keywords",
               content:
-                "엠파시, Empasy, AI 테스트 자동화, 테스트 자동화, 노코드 QA, 셀렉터 자가 치유, Sync Series, SyncVerse, SyncWatch, SyncAPIM, SyncInsight, SyncETA, 씽크이티에이, SyncCrawl, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncLLM, AI 에이전트, AI 오케스트레이션, API 보안, 위협 인텔리전스, FinOps",
+                "엠파시, Empasy, AI 테스트 자동화, 테스트 자동화, 노코드 QA, 셀렉터 자가 치유, SyncVerse 제품군, SyncVerse, SyncWatch, SyncAPIM, SyncInsight, SyncETA, 씽크이티에이, SyncCrawl, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncLLM, AI 에이전트, AI 오케스트레이션, API 보안, 위협 인텔리전스, FinOps",
             },
           ],
         ],
@@ -347,26 +347,26 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                 "^/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|proposals)/",
               items: [
                 {
-                  text: "주력 솔루션 (4종)",
+                  text: "핵심 솔루션 (6종)",
                   items: [
                     { link: "/syncverse/", text: "SyncVerse — 협업·승인 통합 관리" },
                     { link: "/synceta/", text: "SyncETA — AI 테스트 자동화 · 데스크톱 앱" },
+                    { link: "/syncllm/", text: "SyncLLM — AI 비용 · 개인정보 관리" },
+                    { link: "/syncapim/", text: "SyncAPIM — API 현황 · 보안 관리" },
                     { link: "/syncboot/", text: "SyncBoot — 기업 업무 시스템 기반" },
                     { link: "/synccms/", text: "SyncCMS — 웹사이트 · 다국어 관리" },
                   ],
                 },
                 {
-                  text: "데이터 · AI 확장 모듈",
+                  text: "데이터 · 분석 확장 모듈 (2종)",
                   items: [
                     { link: "/syncinsight/", text: "SyncInsight — 대화형 데이터 조회" },
-                    { link: "/syncllm/", text: "SyncLLM — AI 비용 · 개인정보 관리" },
                     { link: "/synccrawl/", text: "SyncCrawl — 웹 데이터 자동 수집" },
                   ],
                 },
                 {
-                  text: "보안 · 업무 확장 모듈",
+                  text: "보안 · 업무 확장 모듈 (3종)",
                   items: [
-                    { link: "/syncapim/", text: "SyncAPIM — API 현황 · 보안 관리" },
                     { link: "/syncwatch/", text: "SyncWatch — 보안 취약점 · 규칙 관리" },
                     { link: "/syncshop/", text: "SyncShop — 쇼핑몰 · 가격 관리" },
                     { link: "/syncops/", text: "SyncOps — SI 프로젝트 · 손익 관리" },
@@ -457,14 +457,14 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         title: "Empasy Docs",
         titleTemplate: ":title | Empasy Docs",
         description:
-          "Official Empasy SyncSeries Technical Documentation Portal — Architecture, API specifications, and developer guides for SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, and SyncLLM",
+          "Official Empasy SyncVerse Suite Technical Documentation Portal — Architecture, API specifications, and developer guides for SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, and SyncLLM",
         head: [
           [
             "meta",
             {
               name: "keywords",
               content:
-                "Empasy, AI Test Automation, Test Automation, Self-Healing QA, No-Code E2E Testing, SyncSeries, SyncVerse, SyncWatch, SyncAPIM, SyncInsight, SyncETA, SyncCrawl, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncLLM, AI Agent, Multi-Agent Orchestration, MCP, API Security, Threat Intelligence, FinOps",
+                "Empasy, AI Test Automation, Test Automation, Self-Healing QA, No-Code E2E Testing, SyncVerse Suite, SyncVerse, SyncWatch, SyncAPIM, SyncInsight, SyncETA, SyncCrawl, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncLLM, AI Agent, Multi-Agent Orchestration, MCP, API Security, Threat Intelligence, FinOps",
             },
           ],
         ],
@@ -493,26 +493,26 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                 "^/en/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|proposals)/",
               items: [
                 {
-                  text: "Flagship Solutions (4)",
+                  text: "Core Solutions (6)",
                   items: [
                     { link: "/en/syncverse/", text: "SyncVerse — Orchestration & Approvals" },
                     { link: "/en/synceta/", text: "SyncETA — AI Test Automation Desktop App" },
+                    { link: "/en/syncllm/", text: "SyncLLM — AI Cost & Privacy Gateway" },
+                    { link: "/en/syncapim/", text: "SyncAPIM — API Inventory & WAF Governance" },
                     { link: "/en/syncboot/", text: "SyncBoot — Enterprise Back-Office Core" },
                     { link: "/en/synccms/", text: "SyncCMS — Web & Multilingual CMS" },
                   ],
                 },
                 {
-                  text: "Data & AI Extension Modules",
+                  text: "Data & Analytics Modules (2)",
                   items: [
                     { link: "/en/syncinsight/", text: "SyncInsight — Conversational Data Analytics" },
-                    { link: "/en/syncllm/", text: "SyncLLM — AI Cost & Privacy Gateway" },
                     { link: "/en/synccrawl/", text: "SyncCrawl — Adaptive Web Data Collection" },
                   ],
                 },
                 {
-                  text: "Security & Operations Modules",
+                  text: "Security & Operations Modules (3)",
                   items: [
-                    { link: "/en/syncapim/", text: "SyncAPIM — API Inventory & WAF Governance" },
                     { link: "/en/syncwatch/", text: "SyncWatch — Threat Feeds & Rule Compiler" },
                     { link: "/en/syncshop/", text: "SyncShop — MSA Commerce & Margin Control" },
                     { link: "/en/syncops/", text: "SyncOps — SI Project P&L & Compliance" },
@@ -603,14 +603,14 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         title: "Empasy Docs (技術ドキュメント)",
         titleTemplate: ":title | Empasy Docs",
         description:
-          "株式会社エムパシー (Empasy Inc.) SyncSeries 公式技術ドキュメントポータル — SyncVerse、SyncWatch、SyncAPIM、SyncETA、SyncBoot、SyncCMS、SyncShop、SyncOps、SyncInsight、SyncCrawl、SyncLLM のアーキテクチャ・API仕様・開発ガイド",
+          "株式会社エムパシー (Empasy Inc.) SyncVerse 製品群 公式技術ドキュメントポータル — SyncVerse、SyncWatch、SyncAPIM、SyncETA、SyncBoot、SyncCMS、SyncShop、SyncOps、SyncInsight、SyncCrawl、SyncLLM のアーキテクチャ・API仕様・開発ガイド",
         head: [
           [
             "meta",
             {
               name: "keywords",
               content:
-                "Empasy, エムパシー, AIテスト自動化, テスト自動化, 自己修復QA, ノーコードE2Eテスト, SyncSeries, SyncVerse, SyncWatch, SyncAPIM, SyncInsight, SyncETA, SyncCrawl, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncLLM, AIエージェント, マルチエージェント, MCP, APIセキュリティ, 脅威インテリジェンス, FinOps",
+                "Empasy, エムパシー, SyncVerse 製品群, AIテスト自動化, テスト自動化, 自己修復QA, ノーコードE2Eテスト, SyncVerse Suite, SyncVerse, SyncWatch, SyncAPIM, SyncInsight, SyncETA, SyncCrawl, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncLLM, AIエージェント, マルチエージェント, MCP, APIセキュリティ, 脅威インテリジェンス, FinOps",
             },
           ],
         ],
@@ -639,26 +639,26 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                 "^/ja/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|proposals)/",
               items: [
                 {
-                  text: "主力ソリューション (4種)",
+                  text: "中核ソリューション (6種)",
                   items: [
                     { link: "/ja/syncverse/", text: "SyncVerse — 協業・承認統合管理" },
                     { link: "/ja/synceta/", text: "SyncETA — AIテスト自動化・デスクトップアプリ" },
+                    { link: "/ja/syncllm/", text: "SyncLLM — AIコスト・個人情報管理" },
+                    { link: "/ja/syncapim/", text: "SyncAPIM — API棚卸し・WAF防御" },
                     { link: "/ja/syncboot/", text: "SyncBoot — 企業業務システム基盤" },
                     { link: "/ja/synccms/", text: "SyncCMS — Web・多言語サイト管理" },
                   ],
                 },
                 {
-                  text: "データ・AI 拡張モジュール",
+                  text: "データ・分析 拡張モジュール (2種)",
                   items: [
                     { link: "/ja/syncinsight/", text: "SyncInsight — 対話型データ分析" },
-                    { link: "/ja/syncllm/", text: "SyncLLM — AIコスト・個人情報管理" },
                     { link: "/ja/synccrawl/", text: "SyncCrawl — Webデータ自動収集" },
                   ],
                 },
                 {
-                  text: "セキュリティ・業務モジュール",
+                  text: "セキュリティ・業務モジュール (3種)",
                   items: [
-                    { link: "/ja/syncapim/", text: "SyncAPIM — API棚卸し・WAF防御" },
                     { link: "/ja/syncwatch/", text: "SyncWatch — 脆弱性収集・ルール生成" },
                     { link: "/ja/syncshop/", text: "SyncShop — MSA型EC・利益率保護" },
                     { link: "/ja/syncops/", text: "SyncOps — SIプロジェクト損益・法令管理" },

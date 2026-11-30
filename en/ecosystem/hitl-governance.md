@@ -11,7 +11,7 @@ description: Three-tier Human-in-the-Loop (HITL) approval levels ensuring system
 ## 1. Enterprise Safety Principles
 
 The greatest risks to guard against in an autonomous AI operating ecosystem are **unforeseen side effects and data corruption**.  
-To maximize autonomy while systematically controlling risk, SyncSeries operates **3-Tier HITL Safety Tiers** and the **Saga Compensating Transaction Pattern** as enterprise-wide standards.
+To maximize autonomy while systematically controlling risk, SyncVerse Suite operates **3-Tier HITL Safety Tiers** and the **Saga Compensating Transaction Pattern** as enterprise-wide standards.
 
 ---
 

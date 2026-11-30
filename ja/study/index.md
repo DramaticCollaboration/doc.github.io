@@ -1,6 +1,6 @@
 ---
 title: "エンジニアリング研究アーカイブ (Study)"
-description: "SyncSeriesの主要技術スタックであるPlaywright、Vision-LLM、MCP、ハイブリッドRAG、高性能Javaランタイムに関する深層技術研究およびアーキテクチャ分析資料集です。"
+description: "SyncVerse 製品群の主要技術スタックであるPlaywright、Vision-LLM、MCP、ハイブリッドRAG、高性能Javaランタイムに関する深層技術研究およびアーキテクチャ分析資料集です。"
 head:
   - - meta
     - name: keywords
@@ -22,7 +22,7 @@ sort: 1
 
 # エンジニアリング研究アーカイブ (Study)
 
-本スペースは、株式会社エムパシー（Empasy）のSyncSeries（SyncETA、SyncVerse、SyncBoot、SyncCrawlなど）製品群の基盤となる主要技術スタックについて、実装原理や性能ベンチマーク、アーキテクチャ設計パターンを深く研究し記録する技術アーカイブです。
+本スペースは、株式会社エムパシー（Empasy）のSyncVerse 製品群（SyncETA、SyncVerse、SyncBoot、SyncCrawlなど）製品群の基盤となる主要技術スタックについて、実装原理や性能ベンチマーク、アーキテクチャ設計パターンを深く研究し記録する技術アーカイブです。
 
 ---
 

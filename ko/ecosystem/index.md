@@ -1,12 +1,12 @@
 ---
-title: SyncSeries 통합 아키텍처 및 모듈 연동 구조
+title: SyncVerse 제품군 통합 아키텍처 및 모듈 연동 구조
 shortTitle: 생태계 개요
 category: 시작하기
 sort: 1
-description: SyncSeries 11종 도메인 모듈, SyncSDK 및 6종 공통 기반 모듈이 4-Tier 구조와 표준 REST·MCP 프로토콜로 연동되는 엔터프라이즈 아키텍처 개요
+description: SyncVerse 제품군 11종 도메인 모듈, SyncSDK 및 6종 공통 기반 모듈이 4-Tier 구조와 표준 REST·MCP 프로토콜로 연동되는 엔터프라이즈 아키텍처 개요
 ---
 
-# SyncSeries 통합 아키텍처 및 모듈 연동 구조
+# SyncVerse 제품군 통합 아키텍처 및 모듈 연동 구조
 
 > **독자 안내**: 본 문서는 개발자 및 시스템 아키텍트용 기술 개요입니다. 비개발자용 서비스 소개는 [엠파시 공식 홈페이지(empasy.io)](https://empasy.io/), 설치 없는 체험은 [통합 데모 포털(demo.empasy.io)](https://demo.empasy.io/), 도입 제안서 PDF는 [제안서 자료실(/proposals/)](/proposals/), 핵심 기술 용어 정의는 [전사 기술 용어집(/glossary/)](/glossary/)에서 확인하실 수 있습니다.
 
@@ -16,7 +16,7 @@ description: SyncSeries 11종 도메인 모듈, SyncSDK 및 6종 공통 기반 �
 
 ## 1. 아키텍처 개요 및 설계 원칙
 
-**SyncSeries**는 개별 소프트웨어가 사일로 형태로 분리되어 운영되던 전통적인 IT 구조를 정비하여, 공통 백오피스·인증·감사 기반 위에서 각 도메인 모듈이 표준 프로토콜을 통해 상호 통신하고 협업하는 **모듈형 A2A(Agent-to-Agent) 운영 아키텍처**입니다.
+**SyncVerse 제품군**은 개별 소프트웨어가 사일로 형태로 분리되어 운영되던 전통적인 IT 구조를 정비하여, 공통 백오피스·인증·감사 기반 위에서 각 도메인 모듈이 표준 프로토콜을 통해 상호 통신하고 협업하는 **모듈형 A2A(Agent-to-Agent) 운영 아키텍처**입니다.
 
 전사 핵심 서비스 및 공통 모듈은 **Java 25**, **Spring Boot 4.0**, **AgentScope Java (`io.agentscope:agentscope-harness:2.0.2`)**, **PostgreSQL 18.6 (`pgvector`)** 단일 표준 기술 스택 위에서 구동되며, 세 가지 설계 원칙을 따릅니다:
 
@@ -28,7 +28,7 @@ description: SyncSeries 11종 도메인 모듈, SyncSDK 및 6종 공통 기반 �
 
 ## 2. 4-Tier 전사 아키텍처 및 핵심 모듈 구성
 
-SyncSeries는 역할과 책임에 따라 4개 계층의 11종 엔터프라이즈 모듈(`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`), 코딩 엔진 연동 SDK(`SyncSDK`), 그리고 6종 공통 기반 모듈(`sync-core`, `sync-module-ai`, `sync-module-nl2sql`, `sync-module-audit`, `sync-module-deploy`, `sync-module-rag`)로 구성됩니다.
+SyncVerse 제품군은 역할과 책임에 따라 4개 계층의 11종 엔터프라이즈 모듈(`SyncVerse`, `SyncInsight`, `SyncLLM`, `SyncAPIM`, `SyncWatch`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncETA`, `SyncCrawl`), 코딩 엔진 연동 SDK(`SyncSDK`), 그리고 6종 공통 기반 모듈(`sync-core`, `sync-module-ai`, `sync-module-nl2sql`, `sync-module-audit`, `sync-module-deploy`, `sync-module-rag`)로 구성됩니다.
 
 ```mermaid
 flowchart TB
@@ -114,9 +114,9 @@ sequenceDiagram
 
 ---
 
-## 4. 아키텍처 관점 비교 (개별 구축 vs SyncSeries 통합 구조)
+## 4. 아키텍처 관점 비교 (개별 구축 vs SyncVerse 제품군 통합 구조)
 
-| 영역 | 개별 시스템 분산 운영 방식 | SyncSeries 공통 기반 통합 구조 |
+| 영역 | 개별 시스템 분산 운영 방식 | SyncVerse 제품군 공통 기반 통합 구조 |
 |:---|:---|:---|
 | **신규 기능 및 API 확장** | 인증·권한·로깅·감사 기반을 프로젝트마다 반복 구현 | `SyncBoot` 공통 기반, Canonical URL(`/api/v1/{product}/*`), 6종 공유 모듈 재사용 |
 | **변경 반영 및 복구** | 수동 DB 백업 및 장애 시 로그 수동 추적·원복 | 변경 전 스냅샷 보존, 다자간 HITL 승인 게이트, 보상 트랜잭션 기반 롤백 |
@@ -128,7 +128,7 @@ sequenceDiagram
 
 ## 5. 다음 단계
 
-- **[전사 기술 용어집 (Glossary)](/glossary/)**: SyncSeries 핵심 기술 용어 공식 정의(SSOT)
+- **[전사 기술 용어집 (Glossary)](/glossary/)**: SyncVerse 제품군 핵심 기술 용어 공식 정의(SSOT)
 - **[표준 MCP 프로토콜 명세](/ecosystem/mcp-protocol)**: 에이전트 간 도구 호출 및 메시징 규격
 - **[AgentScope Java 표준 가이드](/ecosystem/agentscope-guide)**: Spring Boot 4.0 & Java 25 백엔드 에이전트 개발 표준
 - **[공유 모듈 & SDK 아키텍처](/ecosystem/shared-modules-and-sdk)**: 6종 공통 모듈(`sync-core`, `sync-module-*`) 및 `SyncSDK` 구조

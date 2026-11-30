@@ -1,17 +1,17 @@
 ---
-title: SyncSeries Technical Glossary
+title: SyncVerse Suite Technical Glossary
 sidebarTitle: Technical Glossary
-description: Official Single Source of Truth (SSOT) definitions for core technical terms used across the Empasy SyncSeries enterprise architecture and its 11-product suite (MCP, A2A, AgentScope Java, NL2SQL, RAG/GraphRAG, pgvector, HITL, eBPF, WAF, RBAC, Zero-Mock, Canonical URL, MSA, Playwright Self-Healing, CVSS/CVE/STIX, FinOps, and Semantic Cache).
+description: Official Single Source of Truth (SSOT) definitions for core technical terms used across the Empasy SyncVerse Suite enterprise architecture and its 11-product suite (MCP, A2A, AgentScope Java, NL2SQL, RAG/GraphRAG, pgvector, HITL, eBPF, WAF, RBAC, Zero-Mock, Canonical URL, MSA, Playwright Self-Healing, CVSS/CVE/STIX, FinOps, and Semantic Cache).
 head:
   - - meta
     - name: keywords
-      content: Technical Glossary, SyncSeries Glossary, MCP, A2A, AgentScope Java, NL2SQL, RAG, GraphRAG, pgvector, HITL, eBPF, WAF, RBAC, Zero-Mock, Canonical URL, MSA, Playwright Self-Healing, CVSS, CVE, STIX, FinOps, Semantic Cache, Empasy
+      content: Technical Glossary, SyncVerse Suite Glossary, MCP, A2A, AgentScope Java, NL2SQL, RAG, GraphRAG, pgvector, HITL, eBPF, WAF, RBAC, Zero-Mock, Canonical URL, MSA, Playwright Self-Healing, CVSS, CVE, STIX, FinOps, Semantic Cache, Empasy
   - - meta
     - property: og:title
-      content: SyncSeries Technical Glossary
+      content: SyncVerse Suite Technical Glossary
   - - meta
     - property: og:description
-      content: Official Single Source of Truth (SSOT) definitions for standard technical terms across the Empasy SyncSeries architecture and product suite
+      content: Official Single Source of Truth (SSOT) definitions for standard technical terms across the Empasy SyncVerse Suite architecture and product suite
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -21,9 +21,9 @@ head:
 sort: 1
 ---
 
-# SyncSeries Technical Glossary
+# SyncVerse Suite Technical Glossary
 
-> **Document Scope**: This page is the **official Single Source of Truth (SSOT) for Empasy and SyncSeries technical terminology** maintained by `doc.empasy.com`. For non-technical or procurement-oriented product overviews, please refer to the [Empasy Official Website (empasy.io)](https://empasy.io/en/pages/index.html) and the [Unified Demo Portal (demo.empasy.io)](https://demo.empasy.io/en/).
+> **Document Scope**: This page is the **official Single Source of Truth (SSOT) for Empasy and SyncVerse Suite technical terminology** maintained by `doc.empasy.com`. For non-technical or procurement-oriented product overviews, please refer to the [Empasy Official Website (empasy.io)](https://empasy.io/en/pages/index.html) and the [Unified Demo Portal (demo.empasy.io)](https://demo.empasy.io/en/).
 
 ---
 
@@ -42,17 +42,17 @@ sort: 1
 
 ### MCP (Model Context Protocol) {#mcp}
 * **Quick Summary**: A standard communication protocol between AI agents and enterprise systems or tools.
-* **Technical Definition**: An open protocol based on JSON-RPC 2.0 that enables LLMs and agent runtimes to discover and invoke external Tools, Resources, and Prompts using standardized schemas. Every domain module in SyncSeries exposes standard MCP tools over SSE or Streamable HTTP transport layers.
+* **Technical Definition**: An open protocol based on JSON-RPC 2.0 that enables LLMs and agent runtimes to discover and invoke external Tools, Resources, and Prompts using standardized schemas. Every domain module in SyncVerse Suite exposes standard MCP tools over SSE or Streamable HTTP transport layers.
 * **Related Documentation**: [Standard MCP Protocol Specification](/en/ecosystem/mcp-protocol) · [Custom MCP Tool Development](/en/sdk/custom-mcp-tool) · [SyncVerse MCP Registry](/en/syncverse/mcp-tool-registry)
 
 ### A2A (Agent-to-Agent) {#a2a}
 * **Quick Summary**: A collaborative architecture in which software modules (agents) responsible for distinct business domains exchange and coordinate tasks.
 * **Technical Definition**: A distributed agent collaboration architecture where the central orchestrator (`SyncVerse`) decomposes high-level business requests into subtask units (DAGs) and coordinates completion by exchanging asynchronous messages and state events across domain agents (`SyncBoot`, `SyncCMS`, `SyncShop`, `SyncInsight`, `SyncAPIM`, `SyncWatch`, `SyncOps`, `SyncETA`, `SyncCrawl`, and `SyncLLM`).
-* **Related Documentation**: [SyncSeries Ecosystem Architecture](/en/ecosystem/) · [Cross-Module E2E Integration Scenarios](/en/ecosystem/e2e-workflow) · [SyncVerse Architecture](/en/syncverse/architecture)
+* **Related Documentation**: [SyncVerse Suite Ecosystem Architecture](/en/ecosystem/) · [Cross-Module E2E Integration Scenarios](/en/ecosystem/e2e-workflow) · [SyncVerse Architecture](/en/syncverse/architecture)
 
 ### AgentScope Java {#agentscope-java}
 * **Quick Summary**: The standard framework for reliably executing AI reasoning and tool invocations in Java (Spring Boot) environments.
-* **Technical Definition**: The single standard AI agent runtime (`io.agentscope:agentscope-harness`) adopted across SyncSeries Java 25 and Spring Boot 4.0 backends. It provides `ReActAgent`-based reasoning-action loops, `MsgHub`-based multi-agent message broadcasting, and structured tool binding while strictly separating database transaction boundaries (`@Transactional`) from long-running LLM and MCP I/O calls.
+* **Technical Definition**: The single standard AI agent runtime (`io.agentscope:agentscope-harness`) adopted across SyncVerse Suite Java 25 and Spring Boot 4.0 backends. It provides `ReActAgent`-based reasoning-action loops, `MsgHub`-based multi-agent message broadcasting, and structured tool binding while strictly separating database transaction boundaries (`@Transactional`) from long-running LLM and MCP I/O calls.
 * **Related Documentation**: [AgentScope Java Standard Guide](/en/ecosystem/agentscope-guide) · [SyncBoot AgentScope Integration in Practice](/en/syncboot/agentscope-integration) · [Virtual Threads & AgentScope Study](/en/study/springboot-virtual-threads-agentscope)
 
 ### HITL (Human-in-the-Loop) {#hitl}
@@ -66,7 +66,7 @@ sort: 1
 
 ### NL2SQL (Natural Language to SQL) {#nl2sql}
 * **Quick Summary**: A technology that automatically translates everyday natural-language questions into safe database queries.
-* **Technical Definition**: A capability that combines user natural-language queries with database metadata and schema context to generate executable SQL statements. SyncSeries (`sync-module-nl2sql`, `SyncInsight`) uses the **Apache Calcite AST parser** to permit read-only `SELECT` queries exclusively, block `INSERT`, `UPDATE`, `DELETE`, `DROP`, and unauthorized table access at the syntax-tree level, and enforce mandatory `LIMIT` guardrails.
+* **Technical Definition**: A capability that combines user natural-language queries with database metadata and schema context to generate executable SQL statements. SyncVerse Suite (`sync-module-nl2sql`, `SyncInsight`) uses the **Apache Calcite AST parser** to permit read-only `SELECT` queries exclusively, block `INSERT`, `UPDATE`, `DELETE`, `DROP`, and unauthorized table access at the syntax-tree level, and enforce mandatory `LIMIT` guardrails.
 * **Related Documentation**: [SyncInsight NL2SQL Data Analytics](/en/syncinsight/nl2sql-and-data) · [Shared Modules & SDK](/en/ecosystem/shared-modules-and-sdk)
 
 ### RAG / GraphRAG (Retrieval-Augmented Generation) {#rag-graphrag}
@@ -78,7 +78,7 @@ sort: 1
 
 ### pgvector {#pgvector}
 * **Quick Summary**: A PostgreSQL extension that handles both structured relational data and AI semantic search in a single database without a separate dedicated vector DB.
-* **Technical Definition**: An open-source extension that natively supports storing high-dimensional floating-point vector (`vector`) columns and performing HNSW / IVFFlat approximate nearest neighbor (ANN) similarity searches inside PostgreSQL 18.6. SyncSeries manages relational data, full-text search (`pg_trgm`), and vector search (`pgvector`) within a single PostgreSQL 18.6 transaction boundary without operating redundant external vector stores.
+* **Technical Definition**: An open-source extension that natively supports storing high-dimensional floating-point vector (`vector`) columns and performing HNSW / IVFFlat approximate nearest neighbor (ANN) similarity searches inside PostgreSQL 18.6. SyncVerse Suite manages relational data, full-text search (`pg_trgm`), and vector search (`pgvector`) within a single PostgreSQL 18.6 transaction boundary without operating redundant external vector stores.
 * **Related Documentation**: [SyncBoot PostgreSQL 18.6 Local Environment](/en/syncboot/h2) · [SyncCrawl Architecture](/en/synccrawl/architecture) · [SyncOps Architecture](/en/syncops/architecture)
 
 ### FinOps (AI / Cloud Financial Operations) {#finops}
@@ -97,17 +97,17 @@ sort: 1
 
 ### Canonical URL (Enterprise Single Standard API Path) {#canonical-url}
 * **Quick Summary**: A path standard that unifies API addresses across all modules under one consistent convention to eliminate integration ambiguity.
-* **Technical Definition**: An API design principle that maps exactly one canonical path (`/api/v1/{product}/{resource}`) per resource so SyncSeries backend controllers and frontend callers match 1:1. By prohibiting multi-path array mappings and proxy path rewrites, it eliminates route mismatches across the API gateway, documentation, authorization, and security detection (`SyncAPIM`).
+* **Technical Definition**: An API design principle that maps exactly one canonical path (`/api/v1/{product}/{resource}`) per resource so SyncVerse Suite backend controllers and frontend callers match 1:1. By prohibiting multi-path array mappings and proxy path rewrites, it eliminates route mismatches across the API gateway, documentation, authorization, and security detection (`SyncAPIM`).
 * **Related Documentation**: [SyncBoot System Architecture](/en/syncboot/architecture) · [SyncAPIM Architecture](/en/syncapim/architecture)
 
 ### MSA (Microservices Architecture) {#msa}
 * **Quick Summary**: An architecture that splits business capabilities such as orders, payments, search, and authentication into independent services to isolate failures and scale each independently.
-* **Technical Definition**: An architectural style that decomposes a large monolithic application into independently deployable and scalable services aligned with domain boundaries. In SyncSeries, it is applied to `SyncShop` (composed of independent modules including Gateway, Auth, Admin, Portal, Search, Monitor, MBG, and MCP Server) and `SyncAPIM` (4-JVM performance isolation architecture) to ensure high throughput and fault isolation.
+* **Technical Definition**: An architectural style that decomposes a large monolithic application into independently deployable and scalable services aligned with domain boundaries. In SyncVerse Suite, it is applied to `SyncShop` (composed of independent modules including Gateway, Auth, Admin, Portal, Search, Monitor, MBG, and MCP Server) and `SyncAPIM` (4-JVM performance isolation architecture) to ensure high throughput and fault isolation.
 * **Related Documentation**: [SyncShop System Architecture](/en/syncshop/architecture) · [SyncAPIM 4-JVM Architecture](/en/syncapim/architecture)
 
 ### RBAC (Role-Based Access Control) {#rbac}
 * **Quick Summary**: An authorization system that controls which menus users can view and which actions they can execute based on their job function and role.
-* **Technical Definition**: A security model that controls access by mapping roles (`sys_role`) to menu, feature, and button permissions (`sys_permission`, `sys_role_permission`) rather than assigning permissions directly to individual users. SyncSeries frontends prohibit static menu hardcoding and dynamically fetch only the current user's authorized permission tree from the backend authorization API (`/api/v1/{product}/sys/permission/getUserPermissionByToken`).
+* **Technical Definition**: A security model that controls access by mapping roles (`sys_role`) to menu, feature, and button permissions (`sys_permission`, `sys_role_permission`) rather than assigning permissions directly to individual users. SyncVerse Suite frontends prohibit static menu hardcoding and dynamically fetch only the current user's authorized permission tree from the backend authorization API (`/api/v1/{product}/sys/permission/getUserPermissionByToken`).
 * **Related Documentation**: [SyncBoot Security & Multi-Tenancy](/en/syncboot/enterprise-security) · [Security Whitepaper & Compliance](/en/ecosystem/security-and-compliance)
 
 ### Zero-Mock (Live Integration Integrity Standard) {#zero-mock}

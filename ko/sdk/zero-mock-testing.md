@@ -21,7 +21,7 @@ description: 가짜 객체(Mock)를 배제하고 Testcontainers 실환경에서 
 2. **비결정적 AI 동작 검증 한계**:
    - 에이전트가 생성한 동적 SQL 질의나 JSON 파라미터가 실제 데이터베이스 드라이버나 타깃 API에서 정상 파싱되는지 여부는 실제 인프라와의 통신 없이는 정확히 판별하기 어렵습니다.
 
-따라서 SyncSeries는 **Zero-Mock 원칙**을 기본 방침으로 적용합니다:
+따라서 SyncVerse 제품군은 **Zero-Mock 원칙**을 기본 방침으로 적용합니다:
 > *"에이전트 및 도구 테스트는 가짜 Mock 객체 대신 Docker 기반 Testcontainers로 구동된 실제 PostgreSQL 18.6, Redis, MinIO 인프라 상에서 실측 검증하는 것을 권장합니다."*
 
 ```mermaid

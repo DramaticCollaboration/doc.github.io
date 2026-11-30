@@ -12,7 +12,7 @@ description: A practical guide to packaging existing internal databases and REST
 
 **Model Context Protocol (MCP)** is an open JSON-RPC 2.0 communication specification used by AI agents to interact with external data sources such as databases, internal ERPs, and deployment pipelines.
 
-SyncSeries provides a standardized, annotation-based tool registration mechanism that exposes internal legacy system capabilities as structured JSON Schema tools, enabling agents to invoke them autonomously (Tool Calling) as needed.
+SyncVerse Suite provides a standardized, annotation-based tool registration mechanism that exposes internal legacy system capabilities as structured JSON Schema tools, enabling agents to invoke them autonomously (Tool Calling) as needed.
 
 ```mermaid
 sequenceDiagram
@@ -34,7 +34,7 @@ sequenceDiagram
 
 ## 2. Implementing Java-Based Custom Tools
 
-`SyncSeries` backend modules can immediately register standard Spring Bean methods as MCP tools using the `@Tool` annotation.
+`SyncVerse Suite` backend modules can immediately register standard Spring Bean methods as MCP tools using the `@Tool` annotation.
 
 ### 1) Defining the Tool Class and Schema
 ```java

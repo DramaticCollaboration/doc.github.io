@@ -1,7 +1,7 @@
 ---
 title: "階層型マルチエージェント連携アーキテクチャおよびA2A通信"
 sidebarTitle: "システムアーキテクチャ"
-description: "SyncSeries 4-Tierプラットフォームの実行モデルであるSyncVerse 3-Layer（L1ドメインワーカー、L2中央オーケストレーター、L3全社意思決定）の階層構造と、標準MCPベースのAgent-to-Agent（A2A）通信メカニズムを解説します。"
+description: "SyncVerse 製品群 4-Tierプラットフォームの実行モデルであるSyncVerse 3-Layer（L1ドメインワーカー、L2中央オーケストレーター、L3全社意思決定）の階層構造と、標準MCPベースのAgent-to-Agent（A2A）通信メカニズムを解説します。"
 head:
   - - meta
     - name: keywords
@@ -17,7 +17,7 @@ sort: 2
 
 # 階層型マルチエージェント連携アーキテクチャおよびA2A通信
 
-SyncVerseは、SyncSeriesの**4-Tierプラットフォーム体系**（共通基盤Tier 4を含む）の上で複雑なエンタープライズ業務を体系的に調整するため、**3つの実行階層（Layer 1〜3）によるエージェント協業構造**と**標準MCP（Model Context Protocol）ベースのAgent-to-Agent（A2A）通信網**を採用しています。
+SyncVerseは、SyncVerse 製品群の**4-Tierプラットフォーム体系**（共通基盤Tier 4を含む）の上で複雑なエンタープライズ業務を体系的に調整するため、**3つの実行階層（Layer 1〜3）によるエージェント協業構造**と**標準MCP（Model Context Protocol）ベースのAgent-to-Agent（A2A）通信網**を採用しています。
 
 ---
 
@@ -166,7 +166,7 @@ SyncVerseは、エンタープライズ環境の大規模トラフィックと�
 
 ## 4. AdminサーバーおよびMCPサーバーの役割分離（非同期登録による起動ブロッキング排除）
 
-SyncSeries配下のすべてのサブプロジェクトは、管理画面を担当するAdminサーバーと、エージェント協調ツールを提供するMCPサーバーの責務を厳密に分離して運用します。
+SyncVerse 製品群配下のすべてのサブプロジェクトは、管理画面を担当するAdminサーバーと、エージェント協調ツールを提供するMCPサーバーの責務を厳密に分離して運用します。
 
 ```mermaid
 graph TD

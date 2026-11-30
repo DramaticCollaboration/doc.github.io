@@ -115,7 +115,7 @@ sequenceDiagram
 
 ---
 
-## Live Screens & Core Workflows
+## Operational Interfaces & Core Workflows
 
 ### 1. Executive Summary Dashboard & Contract Project P&L Control
 Monitor enterprise-wide total contract value, real-time operating margins by project, staffing utilization (M/M), and legal compliance alerts from a single executive dashboard.

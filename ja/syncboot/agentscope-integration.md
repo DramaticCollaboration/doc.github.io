@@ -60,7 +60,7 @@ flowchart LR
 
 ## 3. ReActAgent によるドメインエンティティ自律生成サービス
 
-SyncSeries 標準に従い、フィールドインジェクション（`@Autowired`）を厳格に禁止し、`@RequiredArgsConstructor` ベースのコンストラクタインジェクションを適用します。
+SyncVerse 製品群 標準に従い、フィールドインジェクション（`@Autowired`）を厳格に禁止し、`@RequiredArgsConstructor` ベースのコンストラクタインジェクションを適用します。
 
 ```java
 package com.empasy.sync.boot.service;
