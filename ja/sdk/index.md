@@ -8,7 +8,7 @@ description: Spring Boot ベースの AgentScope ハーネス連携から最初�
 
 # Sync SDK および開発者センター
 
-> **製品紹介書兼導入提案書のダウンロード**: [SyncSDK_Proposal.pdf (12p)](/downloads/proposals/SyncSDK_Proposal.pdf){target="_blank" download="SyncSDK_Proposal.pdf"} · [全製品群提案書一覧](/ja/proposals/)
+> **製品紹介書兼導入提案書のダウンロード**: [SyncSDK_Proposal.pdf (13p)](https://empasy.io/downloads/proposals/SyncSDK_Proposal.pdf){target="_blank" rel="noopener noreferrer"} · [全製品群提案書一覧](/ja/proposals/)
 
 ## 1. 概要
 

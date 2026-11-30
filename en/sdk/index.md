@@ -8,7 +8,7 @@ description: Developer quickstart guide to go from Spring Boot AgentScope harnes
 
 # Sync SDK and Developer Center
 
-> **Download Product Overview & Proposal**: [SyncSDK_Proposal.pdf (12p)](/downloads/proposals/SyncSDK_Proposal.pdf){target="_blank" download="SyncSDK_Proposal.pdf"} · [All Product Proposals](/en/proposals/)
+> **Download Product Overview & Proposal**: [SyncSDK_Proposal.pdf (13p)](https://empasy.io/downloads/proposals/SyncSDK_Proposal.pdf){target="_blank" rel="noopener noreferrer"} · [All Product Proposals](/en/proposals/)
 
 ## 1. Overview
 
