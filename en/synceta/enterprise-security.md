@@ -41,7 +41,15 @@ This page covers where data is processed in SyncETA and how AI models, credentia
 
 ## AI models and API keys
 
-![Project settings — AI settings on the Test settings tab](../../ko/synceta/image/screens/settings-test.png)
+![Project settings — AI settings on the Test settings tab](../../ko/synceta/image/screens/settings-test-ai.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **AI settings** — A summary of this project's model and creativity |
+| 2 | **Project LLM connections** — Model connections used only in this project |
+| 3 | **[Add LLM]** — Registers a connection with `Endpoint`, `Model name`, and `API key`. Only the project owner can do this. |
+| 4 | **Registered connection** — Name, Endpoint, key status, and edit and delete buttons. The key value is never shown again. |
+| 5 | **Model and Creativity** — Choose from the shared models and this project's connected models. |
 
 | Type | Registered and managed by | Scope |
 | :--- | :--- | :--- |
@@ -66,7 +74,17 @@ When you generate a scenario with a dataset attached, the actual dataset values 
 
 ![Site auth management](../../ko/synceta/image/screens/site-auth.png)
 
-**Site Auth Management** stores the test accounts that the AI uses to log in during generation and runs. For each account, you set the account alias, site origin (more than one allowed), login ID and password, sort order, and whether it's active.
+| No. | Description |
+| :-: | :--- |
+| 1 | **[Add]** — Registers a new account. |
+| 2 | **Account List** — Account alias, site origin, ID, and active/inactive |
+| 3 | **Account Alias** |
+| 4 | **Site Origin** — Add more than one with [Add Origin]. An address already used by another account can't be registered. |
+| 5 | **Login ID and password** — The password is shown masked and changes only when you enter a new value. |
+| 6 | **Activate** — When off, the AI doesn't use this account. |
+| 7 | **[Save]** |
+
+**Site Auth Management** stores the test accounts that the AI uses to log in during generation and runs. For each account, you set the account alias (③), site origin (④, more than one allowed), login ID and password (⑤), sort order, and whether it's active (⑥).
 
 - Passwords are encrypted with **AES-256-GCM** and stored on the server, and only masked values are returned to the screen and the API. An existing account's password changes only when you enter a new value.
 - Only the person who registered an account can view, edit, or delete it in the account list (system administrators excepted). The add, edit, and delete buttons appear only for roles with permission for that action.
@@ -77,14 +95,32 @@ When you generate a scenario with a dataset attached, the actual dataset values 
 
 ![Role Management — permissions by menu](../../ko/synceta/image/screens/roles.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **Role List** — [Add Role] and the number of members per role |
+| 2 | **Role Name**, plus the number of members and permissions |
+| 3 | **[Duplicate] / [Delete Role]** |
+| 4 | **Show menu** — When off, that menu doesn't appear in the sidebar. |
+| 5 | **Action permission chips** — For example, New Scenario, Edit Scenario, Delete Scenario, Download Scenario, Copy Scenario |
+| 6 | **[All]** — Turns all permissions in the group on or off at once. |
+| 7 | **[Save Role]** |
+
 - Passwords are stored on the server only as hashes (bcrypt). After 5 wrong password attempts, login is locked for 10 minutes; resetting the password with **Forgot password?** unlocks it immediately.
-- In **Role Management**, you set menu access and per-menu action permissions (create, edit, delete, and so on) for each role. Only the project owner can invite members, change members' roles, and add roles.
+- In **Role Management**, you set menu access (④) and per-menu action permissions (⑤, create, edit, delete, and so on) for each role. Only the project owner can invite members, change members' roles, and add roles.
 - Server APIs that change data check **on the server** whether the requesting user is a member of the project and whether their role allows the action. Permissions aren't handled just by hiding buttons on screen. Project owners and system administrators are allowed every action.
 - Tools run by the **Chatbot** also work only within the same role permissions.
 
 ## External agents
 
 ![Project settings — External agents](../../ko/synceta/image/screens/settings-agents.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Connection status** — Waiting for your agent, Connected, and so on |
+| 2 | **Allowed addresses summary** — The addresses that can be tested |
+| 3 | **[Allowed addresses] / [Setup] / [Turn off connection]** |
+| 4 | **[Issue a new key]** — Issue a key with a key alias for each connection. |
+| 5 | **Connection key list** — Key alias, masked key, issue time, last connection, [Copy] and [Delete] |
 
 The MCP server for external coding agents (`http://127.0.0.1:19473/mcp`) is protected by the following rules.
 
@@ -96,6 +132,17 @@ The MCP server for external coding agents (`http://127.0.0.1:19473/mcp`) is prot
 | Key storage | Keys that can be copied again are encrypted with the OS secure store. On PCs where the secure store isn't available, a key can be copied only right after it's issued. |
 | Key deletion | Tools using that key are disconnected immediately, and tests in progress that were handed off with that key are stopped. Other keys are unaffected. |
 | Allowed addresses | Requests are rejected if the requested address and start URL aren't in the **Web addresses to test** list. |
+
+Edit the allowed address list with **[Allowed addresses]**.
+
+![External agents — editing allowed addresses](../../ko/synceta/image/screens/agent-origins.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Allowed address list** — The addresses the agent can test |
+| 2 | **Add an address** — Type an address to add it. |
+| 3 | **Suggested addresses** — Click to add one right away. |
+| 4 | **[Save addresses] / [Cancel]** — Saving keeps the keys as they are and doesn't stop jobs in progress. |
 
 Connection info and job records are stored in the app data folder on that PC, and job records keep the requested test content and results as is. Don't commit connection keys to source repositories, and don't put passwords or secret keys in test requests. Even with a local connection, AI model calls and scenario and run history storage go through the server. For setup details, see [MCP integration](./mcp-and-cicd).
 

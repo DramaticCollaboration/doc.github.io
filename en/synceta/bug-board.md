@@ -22,6 +22,17 @@ Each bug is managed as one **tracking ticket**. A ticket isn't a separate scenar
 
 ![Bug Kanban by status](../../ko/synceta/image/screens/bug-board.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | Total watched bugs (N) and the count in each column |
+| 2 | View switch — By status / By assignee / By priority / By bug type / By URL / By scenario |
+| 3 | Filter chips — Assigned to me / Unassigned / Overdue / Not rechecked / P0·P1 |
+| 4 | Search — ticket number, title, URL, scenario |
+| 5 | **[Download]** (Excel) and **[Refresh]** |
+| 6 | The four columns — Backlog / Still present / Resolved / Closed |
+| 7 | Ticket card |
+| 8 | Sort — **Board order** by default |
+
 ## How tickets are created
 
 | Route | When | Starting column |
@@ -62,9 +73,20 @@ When the Still present column exceeds 10 tickets, its count is highlighted in re
 
 ## Ticket information
 
-Click a card to open the ticket details. On the left are **When it was found** (reason, photos, how to find it), **Why it is not a bug**, the **Activity log**, and **Comments**; on the right are what to do now and **Ticket details**.
+Click a card to open the ticket details. On the left are **When it was found** (②, reason, photos, how to find it), **Why it is not a bug**, the **Activity log** (③), and **Comments** (⑧); on the right are what to do now (④) and **Ticket details** (⑤⑥⑦).
 
 ![Ticket details](../../ko/synceta/image/screens/bug-ticket-detail.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Status banner — current verdict (for example, not fixed yet), last checked, created time, and check count |
+| 2 | **When it was found** — severity, bug type, description, how to find it, photos of where it was clicked and the screen it landed on, and the found URL |
+| 3 | **Activity log** |
+| 4 | Check whether it's fixed with **[Check now]** · Is it a real bug? **[Real bug]** / **[Not a bug]** |
+| 5 | Status — Backlog / Still present / Resolved / Closed |
+| 6 | Assignee, priority, due date, start date, completion date |
+| 7 | Run history (check count) and source scenario |
+| 8 | **Comments** — mention members with `@`. |
 
 | Item | Description |
 | --- | --- |
@@ -75,6 +97,17 @@ Click a card to open the ticket details. On the left are **When it was found** (
 | Due date · Start date · Completion date | Only dates are stored. The card shows the days left until the due date (D-N, Due today) or "Nd overdue". |
 
 Cards also show the bug type, found page, last checked time, check count ("Checked Nx"), and days since filing ("Day N").
+
+![Ticket card](../../ko/synceta/image/screens/bug-card.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Ticket number and priority |
+| 2 | Title, bug type chip, and due date mark |
+| 3 | Source scenario, found URL, and assignee |
+| 4 | Status message, days since filing ("Day N"), and last checked time |
+| 5 | **[Check now]** — reruns the source scenario to check. |
+| 6 | **[Not a bug]** / **[It is a real bug]** on Backlog cards |
 
 ## Views, sorting, filters, and search
 
@@ -91,22 +124,27 @@ Changing the **Board grouping** lets you split the same tickets into columns by 
 
 ![By assignee view](../../ko/synceta/image/screens/bug-board-assignee.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **By assignee** view |
+| 2 | A column for each assignee, including an **Unassigned** column |
+
 - **Sort**: Board order · Due soonest · Priority · Least recently checked · Newest. When not sorted by board order, you can't drag to reorder within a column.
 - **Filter chips**: Assigned to me · Unassigned · Overdue · Not rechecked · P0·P1. Turning on several leaves only tickets that match all of them. "Not rechecked" means tickets in Still present that have never had a check run.
 - **Search**: Find by ticket number, title, URL, or scenario name.
 
 ## Classifying the Backlog
 
-Backlog cards have only two buttons, because the job in this column is judgment, not fixing.
+Backlog cards have only two buttons (card image ⑥), because the job in this column is judgment, not fixing.
 
 - **[It is a real bug]**: Moves the ticket to Still present and starts tracking. This only changes the classification, not the verdict, so later run results are still applied automatically.
 - **[Not a bug]**: Moves the ticket to Closed, and the same issue isn't filed again. For link and design defects, a window opens where you write the behavior to accept as normal and the scope, and what you save is registered in the project settings' **Ticket exclusions**. For details, see [Ticket exclusions](./inspection#ticket-exclusions-accepted-behavior).
 
-To change your judgment, click **[Undo not-a-bug mark]** or **[Real bug]** in the ticket details. From a card's ⋮ menu, you can choose **Mark as resolved**, **Close as unresolved**, **Watch again** (follows run result verdicts again), or **Stop watching** (deletes the ticket). To judge an already classified ticket again, drag it back to the Backlog column.
+To change your judgment, click **[Undo not-a-bug mark]** or **[Real bug]** (ticket details image ④) in the ticket details. From a card's ⋮ menu, you can choose **Mark as resolved**, **Close as unresolved**, **Watch again** (follows run result verdicts again), or **Stop watching** (deletes the ticket). To judge an already classified ticket again, drag it back to the Backlog column.
 
 ## Rechecking with [Check now]
 
-**[Check now]** reruns the source scenario against the ticket's URL to check whether the bug is still there.
+**[Check now]** (card image ⑤, ticket details image ④) reruns the source scenario against the ticket's URL to check whether the bug is still there.
 
 1. The source scenario runs against the page where the ticket was found. For tickets with a separately saved verification step from the run screen (Found during verification), that check step is appended to the end of the run and replayed.
 2. Once the run is saved, other tickets of the same scenario that can be judged from that result are updated as well.
@@ -135,7 +173,7 @@ In **Comments**, you can mention project members with `@`. Mentioned members are
 
 ## Downloading as Excel
 
-Click **[Download]** at the top to open the **Download tickets as Excel** window.
+Click **[Download]** (board image ⑤) at the top to open the **Download tickets as Excel** window.
 
 | Option | Description |
 | --- | --- |
@@ -148,3 +186,10 @@ The file includes columns for ticket number, title, column, check status, bug ty
 ## Viewing from scenario details
 
 Scenario details include a **Bugs watched in this scenario (N)** board. It's the same board as the Bug Kanban opened with only that scenario's tickets, so dragging, verdicts, [Check now], and ticket details work exactly the same. Ticket count badges appear in the folder tree and on scenario cards, and in the Bug Kanban's ticket details you can open the scenario with **Go to source scenario**.
+
+![Bug board in scenario details](../../ko/synceta/image/screens/scenario-bugs.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Bugs watched in this scenario (N)** — the count in each column. Click to expand. |
+| 2 | The bug board inside the scenario — view switch, filters, and cards |

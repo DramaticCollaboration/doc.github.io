@@ -80,7 +80,18 @@ Steps marked with the **AI call** badge in the record list and run results call 
 
 Regular steps such as clicks, input, page navigation, and element or text validation are replayed as saved and don't call the AI. AI selection in self-healing is the one exception, and it runs only when an element can't be found.
 
+In run details, you can check the status and duration of each replayed step (⑤).
+
 ![Step list in run details](../../ko/synceta/image/screens/run-history-detail.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Scenario name, run time, run type, browser, priority, and starting URL |
+| 2 | **[Generate Report]**, **[Rerun]**, and more |
+| 3 | Result summary and next actions (**[Generate Review]**, **[Schedule regular runs]**, **[Apply to other URLs]**) and the run result image |
+| 4 | **Run result** — passed count and start–end time |
+| 5 | Step rows — number, status, tab, step name, and duration |
+| 6 | **[Result Filter]** |
 
 ## Verdict principles
 

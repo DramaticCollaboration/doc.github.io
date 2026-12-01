@@ -22,32 +22,45 @@ A dataset manages scenario input values as a table. Columns are **variables**, a
 
 Go to **Test Resources > Dataset** in the left menu. You can search the list by title, description, creator, or last editor.
 
-- **[New Dataset]**: Creates a new dataset.
-- **[Download Form]**: Downloads the Excel template for registering data.
+![Dataset list screen](../../ko/synceta/image/screens/dataset-list.png)
 
-Datasets filled with AI auto-fill also show the **AI model used**.
+| No. | Description |
+| :-: | :--- |
+| 1 | **[Download Form]** — Downloads the Excel template for registering data. |
+| 2 | **[New Dataset]** — Creates a new dataset. |
+| 3 | **Search dataset title** — Searches datasets. |
+| 4 | **Dataset row** — Shows the title and description, AI model used, and created/updated time. Datasets filled with AI auto-fill also show the **AI model used**. |
 
 ## Create a dataset
 
-![Dataset editor](../../ko/synceta/image/screens/dataset.png)
+![Dataset editor](../../ko/synceta/image/screens/dataset-edit.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Basic Information** — Dataset title, dataset description, AI model used |
+| 2 | **[Create from Excel]** — Fills the sheet from an Excel file. |
+| 3 | Variable (column) headers — A lock icon marks a private variable. |
+| 4 | Data rows — Each row is used for one run. |
+| 5 | **[Save Dataset]** |
 
 1. Click **[New Dataset]**.
-2. Under **Basic Information**, enter the dataset title and description.
-3. Fill in the variables (columns) and data rows in the **Dataset Input** spreadsheet. If you have an Excel file, import it with **[Create from Excel]**.
-4. Click **[Save Dataset]**.
+2. Under **Basic Information** (①), enter the dataset title and description.
+3. Fill in the variables (columns) (③) and data rows (④) in the **Dataset Input** spreadsheet. If you have an Excel file, import it with **[Create from Excel]** (②).
+4. Click **[Save Dataset]** (⑤).
 
 ### Edit the spreadsheet
 
 Select a cell and right-click to open the following menu.
 
-| Menu | Description |
-| :--- | :--- |
-| Add Variable / Rename Variable / Delete Variable | Manages columns. You can't create two variables with the same name. |
-| Set as Private Variable / Unset Private Variable | Marks a column as holding sensitive values such as passwords. Values in private columns are masked on screen and encrypted when saved. |
-| Add Data Row / Delete Data Row | Enter the number of rows to add several rows at once. |
-| Load Variable List from Scenario | Pick a scenario to add, as columns, only the variables it uses that the sheet doesn't have yet. Existing columns, data, and private flags stay as they are. |
-| Import Excel File | Replaces the current sheet's contents with the data in the file. |
-| Auto-Fill Data with AI | AI generates mock data that matches the variable names and fills it in. See below. |
+![Spreadsheet right-click menu](../../ko/synceta/image/screens/dataset-context.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Add Variable / Rename Variable / Delete Variable** — Manages columns. You can't create two variables with the same name. **Set as Private Variable** (**Unset Private Variable** on a private column) marks a column as holding sensitive values such as passwords. Values in private columns are masked on screen and encrypted when saved. |
+| 2 | **Add Data Row / Delete Data Row** — Enter the number of rows to add several rows at once. |
+| 3 | **Load Variable List from Scenario** — Pick a scenario to add, as columns, only the variables it uses that the sheet doesn't have yet. Existing columns, data, and private flags stay as they are. |
+| 4 | **Auto-Fill Data with AI** — AI generates mock data that matches the variable names and fills it in. See below. |
+| 5 | **Import Excel File** — Replaces the current sheet's contents with the data in the file. |
 
 ### Import from Excel
 
@@ -55,9 +68,18 @@ Put the variable names in the first row. If you use the template downloaded from
 
 ### Auto-fill data with AI
 
+![Auto-Fill Data with AI dialog](../../ko/synceta/image/screens/dataset-ai-fill.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Apply Scope** — **Fill Selected Cells Only** / **Fill All Cells** |
+| 2 | **Request Note** — Describe the data you want. |
+| 3 | **Model** — The AI model to use |
+| 4 | **[Fill]** |
+
 1. Select the area to fill, right-click, and choose **Auto-Fill Data with AI**.
-2. Under **Apply Scope**, choose **Fill Selected Cells Only** or **Fill All Cells**.
-3. If needed, write a **Request Note** (for example, "Generate data for Korea"), check the model to use, and click **[Fill]**.
+2. Under **Apply Scope** (①), choose **Fill Selected Cells Only** or **Fill All Cells**.
+3. If needed, write a **Request Note** (②; for example, "Generate data for Korea"), check the **Model** (③) to use, and click **[Fill]** (④).
 
 Only the variable names of the columns to fill, the number of rows, and the request note are sent to the AI. Values already in the sheet are not sent. While data is being generated, "Generating mock data" is shown.
 

@@ -23,23 +23,35 @@ This scenario isn't built by AI generating steps. Just choose the URL list and i
 ## How to create one
 
 1. On the **Scenario** screen, click **[Create Scenario]**.
-2. Under "What would you like to do?", choose **Find broken links and design defects** in the **Defect Detection** group.
-3. Enter the **URLs to inspect**, one per line. The first URL becomes the starting URL, and the rest go into the target URLs. There is one scenario, and each run repeats the same inspection for every URL.
-4. Under **Inspection items**, turn on whichever of Link inspection, Display inspection, and Your own checks you need. Turning on a group selects all of its sub-items, so just turn off the ones you don't need.
-5. Check the folder to save to (the folder you were viewing or the last one you used is pre-filled). If needed, set the title, description, priority, and whether to **Create Test Review After Run** in **Advanced settings**.
-6. Click **[Save only]** or **[Save and start inspection]**.
+2. Under "What would you like to do?", choose **Find broken links and design defects** (①) in the **Defect Detection** group.
+3. Enter the **URLs to inspect** (②), one per line. You can add more with **[Add URL]** or **[Import Excel]**. The first URL becomes the starting URL, and the rest go into the target URLs. There is one scenario, and each run repeats the same inspection for every URL.
+4. Check the **Scenario Save Folder** (③) (the folder you were viewing or the last one you used is pre-filled).
+5. Expand **Advanced settings** and, under **Inspection items**, turn on whichever of Link inspection, Display inspection, and Your own checks you need (see the [Inspection items](#inspection-items) image). Turning on a group selects all of its sub-items, so just turn off the ones you don't need. If needed, also set the title, description, priority, and whether to **Create Test Review After Run** here.
+6. Click **[Save only]** (⑤) or **[Save and start inspection]** (⑥).
 
-![Create Scenario dialog](../../ko/synceta/image/screens/create-dialog.png)
+![Create Scenario — Find broken links and design defects](../../ko/synceta/image/screens/create-card-inspection.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Find broken links and design defects** — the page inspection card in the **Defect Detection** group. |
+| 2 | **URLs to inspect** — enter one per line. Add more with **[Add URL]** or **[Import Excel]**. |
+| 3 | **Scenario Save Folder** — the folder the scenario is saved to. |
+| 5 | **[Save only]** — saves the scenario only. |
+| 6 | **[Save and start inspection]** — saves and starts the inspection right away. |
 
 Clicking **[Start inspection]** on a saved inspection scenario lets you confirm the page URL to inspect and the inspection browser language (for example, `en-US`, `ja-JP`) before starting. A URL you change here applies only to this inspection; the URL saved in the scenario doesn't change. Inspection runs in the background without a browser window, so you can use other screens in the meantime.
 
 ## Inspection items
 
-| Group | What it looks at |
-| --- | --- |
-| Link inspection | Whether every link on the page opens properly. |
-| Display inspection | Visible defects such as overlap, broken images, and duplicated text. |
-| Your own checks | AI checks the page exactly as you wrote it. |
+Inspection items are inside **Advanced settings** in the create dialog. Turning on a group's switch selects all of its sub-items.
+
+![Inspection items in Advanced settings](../../ko/synceta/image/screens/create-inspection-items.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Link inspection** — whether every link on the page opens properly. See the table below for its 4 sub-items. |
+| 2 | **Display inspection** — visible defects such as overlap, broken images, and duplicated text. See the table below for its 7 sub-items. |
+| 3 | **Your own checks** — AI checks the page exactly as you wrote it. |
 
 ### Link inspection sub-items
 
@@ -86,7 +98,23 @@ Expanding each card shows progress for each sub-step. If the page doesn't have t
 | Link inspection | Open the page → Collect links → Check menu labels and disabled buttons → Check links within the page → Check that links open → Check links to other sites → Check document files → Check redirects for unexpected destinations → Try controls with no link destination → Try dropdown entries and options → Capture where issues appear and where they lead |
 | Design inspection | Open the page and take a full screenshot → Check for overlaps, overflow, and empty areas → Review the screen with AI → Check text readability over images → Check carousel controls, images, and indicators → Check for stretched images → Check for repeated sections → Try dropdowns and expandable controls → Capture findings and excluded items → Save screenshots |
 
+![Link inspection sub-steps](../../ko/synceta/image/screens/inspection-links.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Inspection step title and type (**Inspect all page links**), with the **AI call** badge |
+| 2 | Sub-step progress — from opening the page to capturing where issues appear and where they lead |
+| 3 | **Collect links** result — number of links collected |
+| 4 | **Try dropdown entries and options** result — groups, attempts, completed, excluded, incomplete/needs review, and issues |
+
 ![Design inspection sub-steps](../../ko/synceta/image/screens/inspection-steps.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Inspection step title and type (**Inspect page layout**), with the **AI call** badge |
+| 2 | Sub-step progress — after inspecting at the run browser size, it repeats for each added screen size (for example, 360×800). |
+| 3 | Full screenshot size |
+| 4 | **Try dropdowns and expandable controls** result — candidates, number clicked, opened, and issues |
 
 Step status is shown as **Waiting / In progress / Completed / Findings / Check incomplete / Partly checked / Needs review / Skipped**. **Check incomplete** doesn't mean there's a problem with the site. Problems already found stay in the results, and each step also shows "what to do next".
 
@@ -119,6 +147,18 @@ The inspection result screen shows **Pages completed / Findings / Incomplete pag
 | Photos | For link defects, ① where it was clicked and ② the screen it landed on; for display defects, ① the location on screen and ② a close-up. Click to enlarge. |
 | Developer details | The original reason, target URL, and values used to find it again (selectors and so on) |
 
+If **Create Test Review After Run** is on, the **Test review** in the run history details also shows AI's verdict and the verified items. For details, see [Test review](./scenario-run#test-review).
+
+![Test review](../../ko/synceta/image/screens/test-review.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Include Generation Log** and **[Re-analyze]** — choose whether to include the generation log and analyze the review again. |
+| 2 | Verdict (Success / Partial success / Failure) and test purpose |
+| 3 | Summary (records run and what was checked) and the verification bar |
+| 4 | **Follow-up Actions** — what to do next. |
+| 5 | **Verified** items list — expand an item to see its rationale. |
+
 ## How verdicts are made
 
 For automated inspection, flagging something wrongly costs more than missing it, so SyncETA uses different safeguards for confirming a defect and for dismissing one.
@@ -149,16 +189,29 @@ graph LR
 
 ### Ticket exclusions (accepted behavior)
 
-Clicking **[Not a bug]** on a design inspection or link inspection defect opens the **Add accepted behavior** window.
+Clicking **[Not a bug]** on a design inspection or link inspection defect opens the **Add accepted behavior** window. You can also open the same window with **[Add rule]** in **Project Settings → Ticket exclusions**.
 
-| Input | Description |
-| --- | --- |
-| What behavior should be accepted? (reason) | Optional. If filled in, it applies to the same kind of issue on the same element of the same page; if left blank, it applies only to exactly the same issue as now. |
-| Inspection | Design inspection / Link inspection |
-| Scope | Entire project / This page / Same element on this page |
-| Page URL | Applies only to the chosen page; issues on other pages are still watched. |
-| Apply to future inspections | When off, the item is only kept and isn't applied to ticket filing. |
+![Add accepted behavior](../../ko/synceta/image/screens/exclusion-add.png)
 
-Registered rules can be disabled, enabled again, edited, or deleted on the **Rules** tab of **Project Settings → Ticket exclusions**, and the **Excluded findings** tab shows the 100 most recent exclusion records. For rules with a reason, AI compares them with new defects and excludes a defect only when there is on-screen evidence for every condition. If the rule can't be confirmed, the defect isn't excluded automatically and a ticket is filed. Excluded defects also remain in the inspection results as "Excluded by user policy".
+| No. | Description |
+| :-: | :--- |
+| 1 | **Inspection** — Design inspection / Link inspection |
+| 2 | **Scope** — This page / Entire project. In a window opened from a specific defect, **Same element on this page** is also available. |
+| 3 | **Page URL** — applies only to the chosen page; issues on other pages are still watched. |
+| 4 | **What behavior should be accepted?** — optional. If filled in, it applies to the same kind of issue on the same element of the same page; if left blank, it applies only to exactly the same issue as now. |
+| 5 | **Apply to future inspections** — when off, the item is only kept and isn't applied to ticket filing. |
+| 6 | **[Add rule]** — registers the rule. |
+
+Registered rules are managed in **Project Settings → Ticket exclusions**.
 
 ![Ticket exclusions settings](../../ko/synceta/image/screens/settings-exclusions.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **[Add rule]** — opens the Add accepted behavior window. |
+| 2 | Filter by inspection — All / Design inspection / Link inspection |
+| 3 | Registered items — inspection, scope, sentence, page URL, and time registered |
+| 4 | **Active** / **Inactive** — turns the rule off or back on. |
+| 5 | **Excluded findings** — the 100 most recent exclusion records |
+
+Registered items (③) can be disabled, enabled again (④), edited, or deleted. For rules with a reason, AI compares them with new defects and excludes a defect only when there is on-screen evidence for every condition. If the rule can't be confirmed, the defect isn't excluded automatically and a ticket is filed. Excluded defects also remain in the inspection results as "Excluded by user policy".

@@ -39,6 +39,19 @@ The first time you sign in after signing up, the **Register Profile** screen ope
 
 Click your profile photo in the top right to see [User Settings], [Close Project], and [Logout]. Click [User Settings] to open the **Profile Settings** screen.
 
+![Profile Settings](../../ko/synceta/image/screens/profile.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Profile Photo** — Change it with [Shuffle] or [Change Photo]. |
+| 2 | **Basic Information** — Tester name and organization. [Check Availability] checks whether the name conflicts with someone else's. |
+| 3 | **Preferences** — Language, theme, max concurrent generation & runs, allow push notifications |
+| 4 | **[Change Password]** — See [Change password](#change-password) below. |
+| 5 | **[Save Profile]** — Saves your changes. |
+| 6 | **[Delete Account]** — See [Delete account](#delete-account) below. |
+
+Each item is described below.
+
 | Item | Description |
 | :--- | :--- |
 | **Profile Photo** | Change it with [Change Photo]. |
@@ -49,15 +62,15 @@ Click your profile photo in the top right to see [User Settings], [Close Project
 | **Max Concurrent Generation & Runs** | How many scenario generations and page inspection runs this PC runs at once (1–5, default 5). Lower it if AI responses are slow or your PC is struggling. |
 | **Allow Push Notifications** | Receive run result and mention notifications as desktop push notifications. |
 
-Click [Save Profile] after making changes.
+Click **[Save Profile]** (⑤) after making changes.
 
 ### Change password
 
-Click [Change Password] in Profile Settings and enter your **Current Password**, **New Password**, and **Confirm New Password**. The new password must differ from the current one.
+Click **[Change Password]** (④) in Profile Settings and enter your **Current Password**, **New Password**, and **Confirm New Password**. The new password must differ from the current one.
 
 ### Delete account
 
-Click [Delete Account] in Profile Settings and enter the confirmation text to delete your account.
+Click **[Delete Account]** (⑥) in Profile Settings and enter the confirmation text to delete your account.
 
 ::: warning
 Account deletion can't be undone, and you can't sign up again with the same email. Projects you own are left without an owner, so member and role management and project deletion can no longer be performed.
@@ -65,33 +78,60 @@ Account deletion can't be undone, and you can't sign up again with the same emai
 
 ## Notifications
 
-The **Notifications** button in the header shows the number of unread notifications and the title of the most recent one. Click it to open the notification list, grouped into Today / Yesterday / Last 7 days / Earlier.
+The **Notifications** button in the header shows the number of unread notifications and the title of the most recent one. Click it to open the notification list, grouped into Today / Yesterday / Last 7 days / Earlier (③).
 
 ![Notification list](../../ko/synceta/image/screens/notifications.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **Notifications** — The total number of notifications is shown next to the title; close the list with the close button at the far right. |
+| 2 | **[All] / [External tests]** — Filters which notifications to show. |
+| 3 | **Date groups** — Today / Yesterday / Last 7 days / Earlier |
+| 4 | **Notification card** — Type, time received, and content. Click it to go to the related screen. |
+| 5 | **[Mark all read]** — Marks every notification as read at once. |
+
 - Notifications you receive: scenario generation completed or failed, questions that need your input during generation, run results such as scenario run completed, scheduled run failures, comment mentions, AI cost alerts, and results of tests requested by external agents
-- Clicking a notification takes you to the related screen (run details, scenario, and so on).
-- Use the filter at the top to show **All** or only **External tests**, and click [Mark all read] to mark everything as read at once.
+- Clicking a notification card (④) takes you to the related screen (run details, scenario, and so on).
+- Use the filter at the top (②) to show **All** or only **External tests**, and click **[Mark all read]** (⑤) to mark everything as read at once.
 - **Mentions**: In comments on bug tickets, run history, datasets, and validation scripts, type `@` and pick a member, and that member gets a notification like "○○ mentioned ○○ in a comment".
 
 ## Member management
 
-In the sidebar, go to **Project Management > Member Management** to invite project members and set their roles. There are two tabs, **Members** and **Pending**, and you can search by name or email and filter by role.
+In the sidebar, go to **Project Management > Member Management** to invite project members and set their roles. There are two tabs, **Members** and **Pending** (②), and you can search by name or email and filter by role (③).
 
 ![Member management](../../ko/synceta/image/screens/members.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **[Invite Member]** — Invites members by email. |
+| 2 | **[Members n] / [Pending n] tabs** |
+| 3 | **Name/email search and role filter** |
+| 4 | **Member row** — Name, email, and date joined |
+| 5 | **Role selector** — Changes the member's role. Only the project owner can change it. |
+
 ### Invite by email
 
-1. Click [Invite Member].
-2. Enter the **Emails to invite**. Separate multiple addresses with commas or line breaks (up to 20 at a time).
-3. Choose a **Role** and click [Invite].
+![Invite Member window](../../ko/synceta/image/screens/member-invite.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Emails to invite** — Separate multiple addresses with commas or line breaks (up to 20 at a time). |
+| 2 | **Role** — The role to give the people you invite |
+| 3 | **Notes** — Shows how existing users and people who aren't users yet are each invited. |
+| 4 | **[Invite n]** — Sends an invitation to each email you entered. |
+
+1. Click [Invite Member] on the member management screen.
+2. Enter the **Emails to invite** (①). Separate multiple addresses with commas or line breaks (up to 20 at a time).
+3. Choose a **Role** (②) and click [Invite].
+
+As the notes at the bottom of the window (③) say, the invitation works differently depending on whether the person is already a user.
 
 - If the person is already a SyncETA user, they become a member immediately and receive a notification email.
 - If not, they receive an invitation email. When they sign up with that email, the project appears in their list with the role you chose. Until they sign up, they remain on the **Pending** tab, where you can [Resend email] or [Cancel invitation]. If the email fails to send, it's shown as "Email not sent".
 
 ### Change a member's role or remove a member
 
-On each row of the **Members** tab, change the role or click [Remove from project]. Removed members can be invited again later. The owner gets an **Owner** badge and you get a **You** badge, and neither the owner nor yourself can be removed.
+On each row of the **Members** tab, change the role (⑤ on the member management screen above) or click [Remove from project]. Removed members can be invited again later. The owner gets an **Owner** badge and you get a **You** badge, and neither the owner nor yourself can be removed.
 
 ::: info
 Only the **project owner** can invite members, change roles, or remove members. Other members see "Only the project owner can change this.", and the server blocks such requests under the same rule.
@@ -103,15 +143,25 @@ In the sidebar, go to **Project Management > Role Management** to set which menu
 
 ![Role management](../../ko/synceta/image/screens/roles.png)
 
-1. Click [Add Role] to create a "New Role". If a similar role exists, you can start with [Duplicate].
-2. Enter the **Role Name**.
-3. In **Allowed Permissions**, turn on permissions for each menu group (Home / Test Design & Run / Monitoring / Test Resources / Project Management).
-   - **Show menu**: When off, that menu doesn't appear in the left sidebar.
-   - **Action permissions**: Click the chips for each menu to turn them on. For example, New Scenario, Edit Scenario, Delete Scenario, Copy Scenario, and Download Scenario for scenarios; Create, Edit, Run Now, and Delete for the scheduler; Use for the chatbot
-   - Use a group's [All] to turn everything on or off at once, and search with **Search menus and permissions**.
-4. "n unsaved change(s)" is shown at the bottom. Save with [Save Role] or cancel with [Revert].
+| No. | Description |
+| :-: | :--- |
+| 1 | **Role List** — [Add Role] and the number of members per role |
+| 2 | **Role Name**, plus the number of members and permissions (permissions on / total) |
+| 3 | **[Duplicate] / [Delete Role]** |
+| 4 | **Show menu** — When off, that menu doesn't appear in the left sidebar. |
+| 5 | **Action permission chips** — For example, New Scenario, Edit Scenario, Delete Scenario, Download Scenario, Copy Scenario |
+| 6 | **[All]** — Turns all permissions in the group on or off at once. |
+| 7 | **[Save Role]** — Saves the permission changes. |
 
-You can't [Delete Role] for your own role or a role that members are using. When a project is created, an **Admin** role with every permission turned on is created automatically.
+1. Click **[Add Role]** (①) to create a "New Role". If a similar role exists, you can start with **[Duplicate]** (③).
+2. Enter the **Role Name** (②).
+3. In **Allowed Permissions**, turn on permissions for each menu group (Home / Test Design & Run / Monitoring / Test Resources / Project Management).
+   - **Show menu** (④): When off, that menu doesn't appear in the left sidebar.
+   - **Action permissions** (⑤): Click the chips for each menu to turn them on. For example, New Scenario, Edit Scenario, Delete Scenario, Copy Scenario, and Download Scenario for scenarios; Create, Edit, Run Now, and Delete for the scheduler; Use for the chatbot
+   - Use a group's **[All]** (⑥) to turn everything on or off at once, and search with **Search menus and permissions**.
+4. "n unsaved change(s)" is shown at the bottom. Save with **[Save Role]** (⑦) or cancel with [Revert].
+
+You can't **[Delete Role]** (③) for your own role or a role that members are using. When a project is created, an **Admin** role with every permission turned on is created automatically.
 
 ### How permissions are applied
 

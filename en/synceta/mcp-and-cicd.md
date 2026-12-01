@@ -46,9 +46,32 @@ Set this up in the **Project Settings → External agents** tab. The connection 
 2. **Paste**: A connection key is issued, and the command or configuration for the tool you chose is shown. Copy it, paste it into your terminal or config file, and click **[I pasted it]**.
 3. **First test**: When the tool connects, "Waiting for your tool to connect" changes to "Connection confirmed." Copy the **Request** text shown and paste it into your coding tool's chat to start the first test.
 
+Once the connection has started, the tab shows the connection status and the keys you issued.
+
 ![External agents settings](../../ko/synceta/image/screens/settings-agents.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **Connection status** — Waiting for your agent, Connected, and so on |
+| 2 | **Allowed addresses summary** — The addresses that can be tested |
+| 3 | **[Allowed addresses] / [Setup] / [Turn off connection]** |
+| 4 | **[Issue a new key]** — Issue a separate connection key for each tool. |
+| 5 | **Connection key list** — Key alias, masked key, issue time, last connection, [Copy] and [Delete] |
+
 ## Register in each tool
+
+Even after connecting, click **[Setup]** to see the registration command for each tool and the request text again.
+
+![Registration steps and request text](../../ko/synceta/image/screens/agent-setup.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Tool selection** — Claude Code and Codex: paste in terminal; Cursor and Antigravity: add to settings file |
+| 2 | **Registration command** — Contains the MCP address and connection key. The key is shown masked. |
+| 3 | **[Copy]** — Copies the registration command. |
+| 4 | **Notes** — Tool-specific notes, such as confirming the connection and restarting the tool |
+| 5 | **Request** — The first request to send to the agent. Choose a language and copy it. |
+| 6 | **Standing instructions for your agent** — See [Request text and standing instructions](#request-text-and-standing-instructions) below. |
 
 The app names the connection in the format `synceta-<first 8 characters of the project ID>`. In the examples below, `synceta-xxxxxxxx` and `<YOUR_KEY>` are replaced with the actual values shown in the app when you copy them.
 
@@ -96,19 +119,28 @@ In PowerShell, the first command becomes `$env:SYNCETA_TOKEN_XXXXXXXX='<YOUR_KEY
 
 For both tools, leave the existing server list as it is and add only this entry. Antigravity reads the address from the `serverUrl` field, not Cursor's `url`. Other tools that support local Streamable HTTP MCP and the Authorization header can use the same values as the Cursor configuration.
 
-![Registration steps and request text](../../ko/synceta/image/screens/agent-setup.png)
-
 ## Connection keys and allowed addresses
 
-After connecting, you manage the following in the same tab.
+After connecting, you manage the following in the same tab. Click **[Allowed addresses]** to edit the list of allowed addresses.
+
+![Editing allowed addresses](../../ko/synceta/image/screens/agent-origins.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Allowed address list** — The addresses the agent can test |
+| 2 | **Add an address** — Type an address to add it. You can paste a full address; the path is removed automatically. |
+| 3 | **Suggested addresses** — Click to add one right away. |
+| 4 | **[Save addresses] / [Cancel]** — Saving keeps the keys as they are and doesn't stop jobs in progress. |
+
+The items you manage in the tab are as follows.
 
 | Item | Description |
 | --- | --- |
-| Allowed addresses | The addresses the agent can test (1–50, http or https). Addresses that aren't registered aren't opened. Of local and private addresses, the generation browser opens only the ones registered here. Clicking **[Save addresses]** keeps the keys as they are and doesn't stop jobs in progress. |
+| Allowed addresses | The addresses the agent can test (1–50, http or https). Addresses that aren't registered aren't opened. Of local and private addresses, the generation browser opens only the ones registered here. Clicking **[Save addresses]** (④) keeps the keys as they are and doesn't stop jobs in progress. |
 | Connection key | Issue up to 20 keys, each with a **Key name** (1–50 characters, no duplicates) for a tool. You can copy or delete a key from the list at any time. Deleting a key disconnects the tools using it immediately and stops tests in progress that were handed off with that key. |
 | Turn off connection | Stops external tests in progress and suspends all keys until you turn it back on. The keys and job records are kept, and **[Reconnect]** uses the same keys as before. |
 
-The connection status is shown as Connected, Not set up yet, Connection off, Port in use, and so on, along with the last connection time. If another program is using port 19473, close that program and restart the app.
+The connection status is shown as Waiting for your agent, Connected, Not set up yet, Connection off, Port in use, and so on, along with the last connection time. If another program is using port 19473, close that program and restart the app.
 
 ::: tip Key management
 Don't commit keys to a repository. If the PC doesn't support an OS secure store, the key can be copied only right after it's issued.
@@ -161,15 +193,34 @@ If the app closes during a job, that job is left as "Interrupted," and it doesn'
 Tests handed off by an agent remain as assets, just like regular scenarios.
 
 - **Folder**: Saved in a folder at least two levels deep, such as "Product area → Feature or workflow." A matching folder is reused if one exists; otherwise, only the missing parts are created.
-- **Agent badge**: The logo of the requesting tool appears in the scenario list, details, and cards ("Created with Claude Code").
-- **Case ID**: The ID set by the agent appears as a **Test case ID** badge and isn't included in the title. A new request with the same ID regenerates this scenario instead of creating a new one.
-- **Verification sources**: Shows the request ID and case ID that produced the current version, the expected results in the request and their sources (User requirement · Project specification · Interface contract · Acceptance test), and the linked validation steps that check them.
-- **Version history**: Each regeneration adds a version: v1, v2, and so on. Each version records a reason (First generation · Request changed · Regenerated, same request · Regenerated in the app · Restored vN) and an outcome (Completed · Partial · Failed), and you can compare the steps of two versions or restore one. The scenario ID, folder, and run history stay the same.
+- **Agent badge** (⑤): The logo of the requesting tool appears in the scenario list, details, and cards ("Created with Claude Code").
+- **Case ID** (⑤): The ID set by the agent appears as a **Test case ID** badge and isn't included in the title. A new request with the same ID regenerates this scenario instead of creating a new one.
+- **Verification sources** (⑥): Shows the request ID and case ID that produced the current version, the expected results in the request and their sources (User requirement · Project specification · Interface contract · Acceptance test), and the linked validation steps that check them.
+- **Version history** (version chip in ⑤): Each regeneration adds a version: v1, v2, and so on. Each version records a reason (First generation · Request changed · Regenerated, same request · Regenerated in the app · Restored vN) and an outcome (Completed · Partial · Failed), and you can compare the steps of two versions or restore one. The scenario ID, folder, and run history stay the same.
 
 ![Scenario screen showing the agent badge and case ID](../../ko/synceta/image/screens/scenario-list.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **Folder / URL / Document tabs under [Web]** |
+| 2 | **Scenarios by folder tree** — Sort, collapse all, new folder |
+| 3 | **[Create Scenario]** |
+| 4 | **Scenario title, description, and location** |
+| 5 | **Meta row** — Priority, creation type, agent badge, case ID, version, browser, creation time |
+| 6 | **Tool buttons** — [Verification sources], delete, more, [View Records], [Run] |
+| 7 | **Summary of the last run** and next actions |
+| 8 | **Bugs watched in this scenario** |
+| 9 | **Run History** |
+
 ## External test history
 
-Jobs handed off by agents appear under the **External tests** filter in the header notification center and the **External tests** tab in the chatbot's past chats. Click **View job record** to open a window with the progress status and elapsed time, **[Send answer]** for answering questions directly, **[Stop job]**, and **[View results]**. In the results window, check the per-case verdict, expected results, and failure details (expected and actual), and go to the run with **Open run history**.
+![External tests filter in the notification center](../../ko/synceta/image/screens/notifications-external.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **[External tests]** — Shows only notifications for jobs handed off by agents. |
+| 2 | **External test notifications** — The result of a test requested by a coding agent (Not fully verified / Passed / Failed) and its case ID |
+
+Jobs handed off by agents appear under the **External tests** filter (①) in the header notification center and the **External tests** tab in the chatbot's past chats. Click **View job record** to open a window with the progress status and elapsed time, **[Send answer]** for answering questions directly, **[Stop job]**, and **[View results]**. In the results window, check the per-case verdict, expected results, and failure details (expected and actual), and go to the run with **Open run history**.
 
 Job records are stored on the PC that ran the test. They can't be opened on another PC, so check them on the PC that ran the test.

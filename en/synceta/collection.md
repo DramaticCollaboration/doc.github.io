@@ -24,17 +24,54 @@ If scenarios need to carry over login state or an open screen from one to the ne
 
 Go to **Test Design & Run > Collection** in the left menu. The list shows each collection's title, description, execution mode (serial/parallel), and created time, and you can search by title and description.
 
+![Collection list screen](../../ko/synceta/image/screens/collection-list.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **[New Collection]** — Opens the Create Collection screen. |
+| 2 | **Search collection title** — Searches collections. |
+| 3 | **Collection row** — Shows the title and description, execution mode, and created time. Click it to open the collection details. |
+
 ## Creating a collection
 
-![Collection edit screen](../../ko/synceta/image/screens/collection.png)
+![Create Collection screen — basic info and execution mode](../../ko/synceta/image/screens/collection-new-1.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Collection Basic Info** — Enter the collection title and description. |
+| 2 | **Execution Mode** — Choose serial or parallel. |
+| 3 | **Record Run Interval** — Wait time (ms) between records. |
+| 4 | **[Add Scenario]** — Opens the **Import Scenarios** dialog. |
 
 1. Click **[New Collection]** to open the **Create Collection** screen.
-2. Enter the collection title and description in **Collection Basic Info**.
-3. Choose serial or parallel in **Execution Mode**.
-4. Enter the wait time (ms) between records in **Record Run Interval**.
-5. In **Scenario Composition**, click **[Add Scenario]**, then expand folders in **Import Scenarios** and choose the scenarios to add.
-6. For serial runs, set the run order by drag and drop or with the [Move up], [Move down], [Move to top], and [Move to bottom] buttons. To remove one, click **[Exclude]**.
-7. Check the settings below for each scenario, then click **[Save Collection]**.
+2. Enter the collection title and description in **Collection Basic Info** (①).
+3. Choose serial or parallel in **Execution Mode** (②).
+4. Enter the wait time (ms) between records in **Record Run Interval** (③).
+5. In **Scenario Composition**, click **[Add Scenario]** (④).
+
+![Import Scenarios dialog](../../ko/synceta/image/screens/collection-pick.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Scenarios by folder** — Expand folders to find scenarios. |
+| 2 | Scenarios to import — You can choose several at once. |
+| 3 | Selected count — Shows how many scenarios you chose. |
+| 4 | **[Import Scenarios]** — Adds the chosen scenarios to Scenario Composition. |
+
+6. In the **Import Scenarios** dialog, expand folders in **Scenarios by folder** (①), choose the scenarios to add (②), check the selected count (③), and click **[Import Scenarios]** (④).
+
+![Scenario Composition — run order and per-scenario settings](../../ko/synceta/image/screens/collection-new-2.png)
+
+| No. | Description |
+| :-: | :--- |
+| 5 | **Run Order** — Drag and drop to change the order. |
+| 6 | **[Move up]·[Move down]·[Move to top]·[Move to bottom]·[Exclude]** — Buttons to move a scenario or remove it from the collection. |
+| 7 | **Browser Settings** — Run Browser, Screen Size (W × H), Browser Options (Headless, Close After Run) |
+| 8 | **Run Options** — Dataset, Repeat Count, Execution Mode |
+| 9 | **[Save Collection]** — Saves the collection. |
+
+7. For serial runs, set the run order by dragging **Run Order** (⑤) or with the [Move up], [Move down], [Move to top], and [Move to bottom] buttons (⑥). To remove one, click **[Exclude]** (⑥).
+8. Check **Browser Settings** (⑦) and **Run Options** (⑧) for each scenario, then click **[Save Collection]** (⑨).
 
 ### Per-scenario settings
 
@@ -62,9 +99,27 @@ Running in parallel means logging in to the same site at the same time, so on si
 
 ## Running a collection
 
-1. Open a collection from the list, and the details screen shows the execution mode, number of scenarios, record interval, and **Scenario Composition**.
-2. Click **[Run Collection]**.
-3. In the run options, decide whether to **Save Video** and click **[Run]**. Saving video automatically turns on closing the browser.
+![Collection details screen](../../ko/synceta/image/screens/collection-detail.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Scenarios in Collection** — The list of scenarios in the collection. |
+| 2 | Collection title and description, execution mode, number of scenarios, and record interval |
+| 3 | **Scenario Composition** — Run browser, dataset, and repeat count for each scenario |
+| 4 | **[Delete Collection]**·**[Edit Collection]** |
+| 5 | **[Run Collection]** — Opens the run options dialog. |
+
+1. Open a collection from the list, and the details screen shows the execution mode, number of scenarios, record interval (②), and **Scenario Composition** (③).
+2. Click **[Run Collection]** (⑤).
+
+![Run Collection dialog](../../ko/synceta/image/screens/collection-run.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Save Video** — Records the run as a video. |
+| 2 | **[Run]** — Starts the collection run. |
+
+3. In the run options, decide whether to **Save Video** (①) and click **[Run]** (②). Saving video automatically turns on closing the browser.
 4. During the run, each scenario shows its status as waiting → running → success/failed/user aborted.
 
 If another run is already in progress or results are being saved, run it again after that finishes. To run it repeatedly at set times, register the collection with the [Scheduler](./scheduler).
@@ -81,6 +136,15 @@ Collection run history accumulates on the **Collection** tab of **Monitoring > R
 | :--- | :--- |
 | Collection Run History | Search by run result (how many of the scenarios failed), collection name, run time, execution mode, and execution type (batch/manual). Runs from a schedule are "Batch". |
 | Run details | Shows the **Scenarios in Collection** list and **Scenario Run Results** (n passed of total, number failed) as a snapshot from the time of the run. Select a scenario to see its per-step results. |
+
+![Collection run history details screen](../../ko/synceta/image/screens/collection-result.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Scenarios in Collection** — Choose **All (n)** or a single scenario to see its results. |
+| 2 | Run summary — n/n passed, execution mode, and run time. It's a snapshot saved at the time of the run, so it may differ from the current collection settings. |
+| 3 | **Scenario Run Results** — Results for each scenario. |
+| 4 | **Run Result** — Per-step results and **[Result Filter]** |
 
 How to read each scenario's results (step results, screenshots and video, test review, report) is the same as in [Running scenarios and reviewing results](./scenario-run). On the scenario run history tab, change **Run scope** to include collections and stories, and scenario runs inside collections are searched as well.
 
