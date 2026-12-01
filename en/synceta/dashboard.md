@@ -1,80 +1,119 @@
 ---
-title: "Dashboard and Result Analysis Guide"
-description: "Guide to monitoring test execution statistics, synchronized playback of failure-point DOM snapshots and MP4 recordings, console error collection, and SSL certificate monitoring."
+title: "Project dashboard"
+description: "Covers the SyncETA project dashboard: filters, summary cards, the execution result distribution, success rate trend, failure reason ratio, and bug status charts, the test results table, SSL certificate status, and PDF report generation."
 head:
   - - meta
     - name: keywords
-      content: SyncETA, Dashboard, Test Report, Error Video Playback, DOM Snapshot, Console Error Collection, SSL Certificate Monitoring
+      content: SyncETA, project dashboard, test success rate, failure reasons, bug status, test results, unable to check, SSL certificate, PDF report
   - - meta
     - property: og:title
-      content: "Dashboard and Result Analysis Guide | SyncETA"
+      content: "Project dashboard | SyncETA"
   - - meta
     - property: og:description
-      content: "Guide to analyzing SyncETA test execution statistics, playing failure-point videos, and diagnosing DOM states."
+      content: "See run status, success rate trends, failure reasons, bug status, and SSL certificate status on one screen, and create a period report as a PDF."
 sort: 800
 ---
 
-# Dashboard and Result Analysis Guide
+# Project dashboard
 
-The SyncETA dashboard provides a centralized monitoring interface where you can review overall project test pass rates and pinpoint failure causes at a glance.
+The **Project Dashboard** is the first screen you see when you open a project (at the top of the sidebar). It shows test run status, the success rate trend, failure reasons, bug status, and SSL certificate status on one screen, and you can turn the same content into a period report PDF.
 
----
+![Project dashboard](../../ko/synceta/image/screens/dashboard.png)
 
-## 1. Execution Statistics and Trend Analysis
+The top right of the screen shows **Members**, **Last updated** (when the project information was last changed), and your **Role**.
 
-You can filter by execution period and test execution type (**`Batch`**, **`Manual`**) to inspect comprehensive quality metrics.
+## Filters
 
-![Dashboard main view](../../ko/synceta/image/dashboard/main.png)
+**Filters** start collapsed, with the current conditions shown as summary chips. Click [Expand] to change the conditions.
 
-### Key Monitoring Metrics
-- **Total Executions (`Total`)**: Cumulative pass and failure counts for scenarios and records filtered by the selected period and execution type (`Batch`/`Manual`)
-- **Pass Rate by Priority (`Priority High`)**: Focused monitoring of execution pass/failure counts and pass rates for high-priority core business scenarios
-- **Assertion Pass Rate**: Step-by-step verification match rate across assertions (DOM, value, and Vision)
+| Item | Options | Default |
+| :--- | :--- | :--- |
+| **Run Type** | All / Schedule / Manual / Smoke Test (Schedule means "Batch" runs in run history) | All |
+| **Query Period** | Today / 1 Week / 1 Month / Custom (start date to end date) | 1 Month |
 
-![Execution statistics cards](../../ko/synceta/image/dashboard/total.png)
+The filters apply to the test count, successes, and failures in the summary cards, the execution result distribution, the success rate trend, the failure reason ratio, the test results table, and the report. Bug status and **Bugs to look at first** are based on the tickets open right now, regardless of the period.
 
----
+## Summary cards
 
-## 2. Failure-Point Diagnostics and Synchronized Video Playback
+| Card | What it shows | Click to open |
+| :--- | :--- | :--- |
+| **Test Runs** | Total number of test runs in the period | Run history |
+| **Successful Tests** | Number of successes and the success rate | Run history (successes only) |
+| **Failed Tests** | Number of failures and the failure rate | Run history (failures only) |
+| **Active Schedules** | Number of schedules that are turned on | [Scheduler](./scheduler) |
+| **Active Scenarios** | Number of registered scenarios | Scenarios |
+| **Watched Bugs** | Number of tickets collected on the bug kanban, plus the resolved and closed counts | [Bug Kanban](./bug-board) |
+| **Generate Report** | — | Creates a period report PDF ([below](#generate-report-pdf)) |
 
-Click a failed test case to inspect the exact browser state at the moment the error occurred.
+::: info How the success rate is calculated
+The success rate is successes ÷ (successes + failures). Runs stopped by a user are neither successes nor failures, so they're left out.
+:::
 
-![Execution result details](../../ko/synceta/image/dashboard/row_detail.png)
+## Execution result distribution
 
-### Timeline-Synchronized Video Playback
-The recorded execution video is synchronized with the step-by-step record timeline. Clicking any record immediately jumps the video to the exact moment that action was performed.
+Shows the recent run status and success rate for the whole project as a grid of cells. Choose the view at the top right.
 
-![Synchronized video playback](../../ko/synceta/image/dashboard/auto_play.png)
-![Video timeline focus](../../ko/synceta/image/dashboard/auto_play2.png)
-![Multi-tab video inspection](../../ko/synceta/image/dashboard/open1111.png)
+- **Per Run**: Each cell is one run. Success, failure, and user abort are shown in different colors. When there are many runs, the label reads "latest n runs."
+- **Daily**: Each cell is one day. Days with both successes and failures are shown as **Mixed**.
 
-### Jump to Error Record Location
-Clicking an error log automatically scrolls the view to the exact record in the list that triggered the error.
+Click a cell to open the details of that run.
 
-![Scroll to error record](../../ko/synceta/image/dashboard/move.png)
-![Jump to error timestamp in video](../../ko/synceta/image/dashboard/move_video.png)
+## Analysis charts
 
----
+- **Success Rate Trend**: A line showing the daily success rate in the period, with the period **Average** shown next to the title.
+- **Failure Reason Ratio**: A donut chart that splits the steps that failed in the period into **Run Failure** (failures of action steps such as clicks and input), **Validation Failure** (failures of validation steps), and **URL Mismatch**. The center shows the total **Failures**. Steps that couldn't be checked are usually the result of an earlier failure, so they aren't counted as a reason.
+- **Bug Status · By status**: A donut chart that splits the bug kanban tickets into **Backlog / Still present / Resolved / Closed**. If no bugs have been collected, a notice appears instead.
 
-## 3. Team Collaboration and Comments
+## Test results table
 
-Add issue comments directly to specific steps in a test result and mention teammates (`@username`) to share defects and collaborate quickly.
+![Test results table and SSL certificate status](../../ko/synceta/image/screens/dashboard-results.png)
 
-![Write a comment](../../ko/synceta/image/dashboard/comment.png)
-![Check mention notifications](../../ko/synceta/image/dashboard/mention.png)
+Results for each scenario run in the period.
 
----
-
-## 4. Automatically Collected Diagnostic Data
-
-During test execution, SyncETA automatically captures supplementary diagnostic telemetry at both the browser and infrastructure levels.
-
-| Collected Item | Description |
+| Column | Description |
 | :--- | :--- |
-| **DOM Hierarchy Snapshot** | Preserves the full DOM tree and node attributes at the time each event occurred |
-| **Browser Console Errors** | Automatically collects JavaScript runtime errors and warnings logged to the webpage console during execution |
-| **SSL Certificate Expiration** | Checks the SSL/TLS certificate validity period for the target service domain and alerts on upcoming expirations |
+| **Scenario Title** | If any run failed, an "n failed" label is added. |
+| **Total Runs** | Number of runs in the period |
+| **Validation Failures** | Number of validation steps that failed |
+| **Run Failures** | Number of action steps (clicks, input, and so on) that failed |
+| **Unable to Check** | Number of steps that couldn't be checked in this run because an earlier step failed or the URL didn't match. These aren't counted as failures. |
+| **Step pass rate** | The share of judged steps that passed (skipped steps excluded, decimals truncated). A single failure keeps it below 100%. |
+| **Details** | Expands to list the runs (success / failure / user abort per run, plus the number of steps that couldn't be checked). Click a run to go to its run details. |
 
-![DOM snapshot details](../../ko/synceta/image/dashboard/select_dom.png)
-![Console error collection](../../ko/synceta/image/dashboard/console_err.png)
-![SSL certificate check](../../ko/synceta/image/dashboard/ssl.png)
+## Bugs to look at first
+
+Shows up to 8 open bug tickets to look at first, sorted by **overdue → priority → longest since last checked**.
+
+- The header summarizes **Overdue n**, **Not rechecked n**, and **Unassigned n**.
+- Each row shows the ticket number, priority, and due date, with **Unassigned** and **Not rechecked** labels where they apply.
+- Click a row to open the ticket details over the dashboard. Click [Open bug kanban] to go to the full board.
+
+## SSL certificate status
+
+**Certificate Status** shows the certificate state of `https` domains among the project scenarios' start URLs, visited addresses, and target URLs. The server checks them once a day. Certificates with problems are listed first, followed by those closest to expiring.
+
+- Each card shows the domain, issuer and key algorithm, **Expiry Date**, and **Remaining** time (n days).
+- The color changes to caution at 50 days or less and to danger at 30 days or less.
+- Problem states are shown as **Expired**, **Name mismatch**, **Untrusted**, or **Unreachable** instead of the remaining days.
+
+## Generate report (PDF)
+
+Click **Generate Report** in the summary cards to create a period report as a PDF based on the current filters (query period and run type). You're asked where to save it.
+
+| Section | Contents |
+| :--- | :--- |
+| Summary | Runs, success rate, failed runs, scenarios run, new bugs, and resolved bugs, compared with the previous period of the same length. |
+| Run Trend | How runs went over the period |
+| Results by Scenario | Status, number of runs, success rate, and last run for each scenario |
+| Failure Analysis | Failed scenarios, the steps that failed, and why |
+| Bugs | Newly registered bugs, resolved bugs, and bugs still open |
+| Schedules | Runs and failures per schedule |
+| SSL Certificates | Certificate status per domain |
+| Scenarios Not Run | Scenarios that weren't run even once in the period |
+| Appendix. Run History | List of runs |
+
+Sections with no content are left out. Bugs and certificates don't use the run type filter and reflect the time the report was created. You can also ask the [chatbot](./assistant) for the same report, for example "Make last month's report."
+
+::: tip Today's briefing
+The summary you get the first time you open the project each day (schedule failures, newly failing scenarios, new bugs, and so on) comes from the chatbot, not the dashboard. See [Chatbot - Tell me first](./assistant#tell-me-first-and-today-s-briefing).
+:::

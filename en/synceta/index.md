@@ -1,16 +1,16 @@
 ---
-title: "SyncETA: AI Test Automation and Self-Healing QA Platform"
-description: "SyncETA is an enterprise AI test automation solution providing AI-powered scenario generation, Playwright-based distributed parallel execution, failure root-cause analysis, Vision AI visual regression verification, and selector Self-Healing."
+title: "SyncETA: AI test automation and no-code E2E web QA platform"
+description: "SyncETA is a no-code AI test automation desktop app that builds E2E web test scenarios from plain sentences, test case documents, or browser recordings, and covers running with self-healing replay, broken link and design defect inspection, Bug Kanban rechecks, and MCP integration with coding agents."
 head:
   - - meta
     - name: keywords
-      content: AI Test Automation, Test Automation, SyncETA, QA Test Automation, Self-Healing Test Automation, Regression Testing, Playwright, MCP, Model Context Protocol, Visual Regression, Self-Healing, CI/CD, Enterprise QA, Empasy
+      content: AI test automation, no-code test automation, E2E testing, web QA, regression testing, broken link check, design defect check, Bug Kanban, self-healing, Playwright, MCP, coding agent, SyncETA, Empasy
   - - meta
     - property: og:title
-      content: "SyncETA: AI Test Automation and Self-Healing QA Platform"
+      content: "SyncETA: AI test automation and no-code E2E web QA platform"
   - - meta
     - property: og:description
-      content: "Supports test scenario generation, Playwright MCP execution, failure root-cause analysis, Vision AI visual verification, and Self-Healing pipelines."
+      content: "Build scenarios from sentences, documents, or recordings, then handle runs with self-healing replay, broken link and design defect inspection, Bug Kanban [Check now] rechecks, and coding agent MCP integration in one app."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -20,159 +20,113 @@ head:
 sort: 10
 ---
 
-# SyncETA: AI Test Automation · Self-Healing Web QA Platform
+# SyncETA: AI test automation and no-code E2E web QA platform
 
-> **Non-Developers & Adoption Evaluation Guide**: For an accessible product overview, visit the [SyncETA Official Product Page (empasy.io)](https://empasy.io/en/solutions/sync-eta.html){target="_blank" rel="noopener"} or [SyncETA Standalone Site (eta.empasy.io)](https://eta.empasy.io/en/){target="_blank" rel="noopener"}. For desktop installation and live hands-on evaluation, visit the [Unified Demo Portal](https://demo.empasy.io/en/products/sync-eta/#demo){target="_blank" rel="noopener"}. You can also read the [2026 AI Test Automation Tools Comparison Guide](https://empasy.io/en/blog/ai-test-automation-tools-comparison-2026.html){target="_blank" rel="noopener"} and download the 15-page brochure PDF in the [Proposals Library](/en/proposals/).
+> **Evaluating SyncETA?** For a plain-language product overview, see the [SyncETA product page (empasy.io)](https://empasy.io/en/solutions/sync-eta.html){target="_blank" rel="noopener"}. Installers are on the [SyncETA download page](https://empasy.io/en/download_eta.html){target="_blank" rel="noopener"}, and the product brochure and proposal PDFs are in the [Proposals Library](/en/proposals/).
 
-**SyncETA** automates the entire web quality verification lifecycle without writing brittle scripts: **browser action recording (with security keypad, cookie banner bypass, and PII masking), Excel and one-line prompt test conversion using representative/sample URLs, multi-account simultaneous testing, scenario-free link and layout-overlap audits with explicit `[Needs Review]` triage, and Bug Kanban immediate `[Check Now]` re-verification**—powered by Playwright MCP parallel execution and adaptive element recovery.
+**SyncETA** is a desktop app that lets you build UI tests for web services without code, run them repeatedly, and track the bugs you find through to the end. Write the test you want as a sentence, upload a test case document, or click through the site in a browser yourself, and the process is saved as a **scenario** made up of steps (records). Scenarios are replayed in a Playwright-based browser, results are kept with per-step screenshots, video, and an AI test review, and site bugs are managed as tickets on the **Bug Kanban**.
 
-::: tip Instant Desktop Application Launch Guide
-SyncETA provides a desktop application (v0.0.66) that lets you immediately test local and staging websites without setting up separate server infrastructure.  
-Download the Windows (x64, arm64) and macOS (Apple Silicon, Intel) installers for free from the **[Empasy Official Download Page (empasy.io)](https://empasy.io/en/download_eta.html)** and run your first test locally without separate server setup.
+::: tip Installation
+SyncETA is a desktop app for Windows (x64, ARM64) and macOS (Apple Silicon, Intel). Download the installer from the [download page](https://empasy.io/en/download_eta.html){target="_blank" rel="noopener"}; later versions are updated from inside the app. The UI is available in Korean, English, Japanese, and Chinese. For everything from installation to your first run, see the [Quickstart](./quickstart).
 :::
 
----
+## Who it's for
 
-## Comparison of AI Test Automation Approaches (Code Generation vs. Autonomous E2E Agent)
+| Audience | Main features used |
+| :--- | :--- |
+| Product planners, QA staff | Scenario generation from sentences and Excel test cases, reviewing run results, Bug Kanban |
+| Developers | Local tests requested over MCP by coding agents (Claude Code, Codex, Cursor, Antigravity), failure diagnosis |
+| Operations and quality managers | Scheduled runs with the scheduler, dashboards and period reports, member, role, and AI cost management |
 
-| Category | Legacy Script Automation (Selenium / Standalone Playwright) | Code-Generation Assistants (Claude Code / GitHub Copilot) | Autonomous E2E QA Agent (**Empasy SyncETA**) |
+## Key feature areas
+
+### 1. AI scenario generation
+In the **[Create Scenario]** dialog on the scenario screen, choose what you want to do. For regression testing, you can **Describe the test you want**, **Get test recommendations** (enter a site URL and AI explores it and suggests what to test), **Create from a test case document** (Excel, CSV), or **Build it by clicking yourself**. For defect detection, there is **Find broken links and design defects**. If you register other pages built on the same template as **comparison samples**, the same checks also run on the samples during generation, separating site conventions from real bugs. → [Scenario creation](./scenario-create)
+
+### 2. Running and self-healing replay
+Saved scenarios run in the browser of your choice (Chrome, Edge, Chromium, Firefox, Safari (WebKit)) with a repeat count, dataset, and target URLs. If an element can't be found at its saved location, SyncETA narrows down candidates on the page and scores them; only when no candidate is clear does AI pick the element that matches the intent, **from among those candidates**. The chosen element is confirmed again on the actual page before the run continues. → [Scenario run](./scenario-run), [Self-healing](./self-healing-and-vision)
+
+### 3. Broken link and design defect inspection
+Page inspection works as **inspection steps** inside a scenario. It runs 4 **Link inspection** checks (in-page anchors, external and download links, whether the landing page matches what was clicked, video playback) and 7 **Display inspection** checks (overlap, broken images, blank areas, overflow, duplicate content, raw values shown, unresponsive carousel buttons) across multiple screen sizes, and AI verifies **Your own checks** exactly as you wrote them. Ambiguous results are set aside as **Needs review**, and behavior you accept as normal is registered under **Ticket exclusions** so tickets aren't created for it again. → [Page inspection](./inspection)
+
+### 4. Bug Kanban
+Bugs that are found are managed in the columns **Backlog → Still present → Resolved → Closed**. Each ticket has a number (project key-number), assignee, priority (P0–P4), due date, comment mentions, and an activity log, and **[Check now]** reinspects the site to determine right away whether the bug remains. Pressing **[Not a bug]** moves the ticket to Closed and the same issue isn't filed again. → [Bug Kanban](./bug-board)
+
+### 5. Coding agent MCP integration
+Issue a connection key in **Project Settings > External agents**, and coding agents on the same PC can request tests through the local MCP server (`http://127.0.0.1:19473/mcp`) and receive per-case verdicts, screenshots, and diagnostics. Scenarios created from requests accumulate in a designated folder as regression assets, with case IDs and version history kept. → [MCP integration](./mcp-and-cicd)
+
+### 6. Datasets, collections, stories, and the scheduler
+A **Dataset** is a table of input values swapped in on each run. A **Collection** runs multiple scenarios, each in its own browser, while a **Story** runs multiple scenarios back to back in one browser. The **Scheduler** runs scenarios, collections, and stories on a set cycle and sends results by email or Slack webhook. → [Dataset](./dataset), [Collection](./collection), [Story](./story), [Scheduler](./scheduler)
+
+### 7. Dashboard, reports, and chatbot
+The **Project Dashboard** shows test counts, pass rate trends, failure cause breakdowns, bug status, and SSL certificate expiry dates, and produces period reports as PDF. The **Chatbot** at the top handles tasks such as failure diagnosis, period and bug summaries, and creating scenarios and schedules, within the user's role permissions. → [Dashboard](./dashboard), [Chatbot](./assistant)
+
+### 8. Team, AI model, and cost management
+Invite members by email and split menu and action permissions by role. Permissions are checked not only in the UI but also in the server API. For each project, choose the AI model used for generation, verification, and review, and you can register an in-house model server (OpenAI-compatible endpoint) for that project only. Token usage history shows estimated costs, and you can set cost alerts. → [Project](./project), [Security and on-premises](./enterprise-security)
+
+![SyncETA scenario screen — folder tree, scenario details, run history](../../ko/synceta/image/screens/scenario-list.png)
+
+## The flow at a glance
+
+```mermaid
+flowchart LR
+    A["Select project"] --> B["Create scenario<br/>Sentence · Document · Recording · Recommendation · Inspection"]
+    B --> C["Run<br/>Self-healing when needed"]
+    C --> D["Review results<br/>Per-step screenshots · Video · Test review"]
+    D --> E["Bug Kanban<br/>Backlog → Still present"]
+    E -->|"[Check now] after fix"| F["Resolved / Closed"]
+    C -.-> G["Scheduled runs<br/>Dashboard · Reports"]
+```
+
+1. On the home screen, choose a project or create a new one.
+2. On the scenario screen, use **[Create Scenario]** to pick a method and build a scenario.
+3. Run the scenario and check the cause of any failure in the run results and the automatically generated **test review**.
+4. Track site bugs on the Bug Kanban with an assignee and priority, and recheck them with **[Check now]** after they're fixed.
+5. Group tests you want to repeat into collections or stories and register them with the scheduler.
+
+![Project dashboard — summary cards, run result distribution, pass rate trend, failure causes, bug status](../../ko/synceta/image/screens/dashboard.png)
+
+## How it compares
+
+| | Script frameworks (Selenium, Playwright code) | Code-generating AI assistants | SyncETA |
 | :--- | :--- | :--- | :--- |
-| **Scenario Authoring** | Developers manually write CSS/XPath selector code | Prompts generate draft unit/integration test code | **No-code browser action recording & automatic generation/direct execution from natural language or Excel** |
-| **Self-Healing on UI Changes** | Not supported (tests fail immediately on class/DOM changes) | Requires manual re-prompting and developer code edits | **Real-time Self-Healing of broken selectors via Vision-LLM and DOM context reasoning (93.0% across 1,200 internal runs)** |
-| **Visual Regression Verification** | Naive pixel comparison (false positives on minor banner/font shifts) | Code-level assertion focus (limited rendered layout verification) | **Vision AI automatically detects layout collapse and element occlusion before/after deployment** |
-| **Target Users & Cost** | Requires dedicated automation engineers; high maintenance effort | Assists developers with unit/integration tests; per-call token billing | **Shared no-code E2E regression testing for PMs, QA, and developers; no recurring LLM token charges on repeated runs** |
+| Writing tests | Developers write selectors and assertion code by hand | A prompt produces a draft of test code that developers review and run | Request with a sentence or document and the steps AI actually performed in the browser are saved as a scenario; record and the order you clicked is saved |
+| Handling UI changes | Fix selectors by hand | Ask again and fix the code | If the saved location fails, candidates are scored, AI chooses only from those candidates, and the choice is reconfirmed on the actual page |
+| Reviewing results | Framework reports and traces | Depends on the code's runtime environment | Per-step screenshots and video, AI test review, Bug Kanban tickets |
+| Site-wide defects | Requires separate tools or code | Requires a separate request | Broken link and design defect inspection steps, web accessibility checks |
+| Skills needed | Coding | Coding and code review | No coding required; add validation scripts (JavaScript) when needed |
 
----
+Script frameworks offer fine-grained control through code and are easy to put into CI. SyncETA runs on that same execution engine (Playwright) and moves scenario authoring, maintenance, and result management into a UI, so we recommend using it alongside developer-focused code tests.
 
-## Four Core Functional Areas
+## Contents
 
-```mermaid
-graph LR
-    A["SyncETA Four Core Areas"] --> B["1. User Action Recording & Normalization"]
-    A --> C["2. Playwright MCP Distributed Execution"]
-    A --> D["3. Vision AI Visual Regression Verification"]
-    A --> E["4. Self-Healing & Orchestration"]
+### Getting started
+- [Architecture](./architecture) — Desktop app, server, browser runs, and AI model connections
+- [Quickstart](./quickstart) — Installation, login, creating and running your first scenario
+- [Account](./account) — Sign-up, login, profile
+- [Project](./project) — Project creation and settings, members and roles
 
-    B -.-> B1["Selenium-Based Event/DOM Extraction & YAML/JSON Conversion"]
-    C -.-> C1["Chrome, Firefox, Edge Multi-Browser Parallel Execution"]
-    D -.-> D1["Perceptual Detection of Layout Collapse & Element Occlusion"]
-    E -.-> E1["Broken Selector Detection & SyncVerse Approval Integration"]
-```
+### Creating and running scenarios
+- [Scenario creation](./scenario-create) — Creation methods, comparison samples, recording
+- [Scenario run](./scenario-run) — Run options, results, test reviews, version history
+- [Page inspection](./inspection) — Broken links, design defects, web accessibility
+- [Bug Kanban](./bug-board) — Ticket management and [Check now] rechecks
 
-1. **User Action Recording & Normalization**:
-   - Captures real browser interactions (clicks, inputs, page navigations, tab switches) in real time.
-   - Normalizes collected events into standard JSON/YAML formats along with XPath, CSS Selectors, and DOM hierarchy metadata.
+### Test groups and resources
+- [Collection](./collection) — Run multiple scenarios, each in its own browser
+- [Story](./story) — Run multiple scenarios back to back in one browser
+- [Dataset](./dataset) — Input value tables and data-driven runs
+- [Scheduler](./scheduler) — Scheduled runs and notifications
 
-2. **Playwright MCP-Based Distributed Test Execution**:
-   - Executes tests in parallel across multi-browser environments (Chromium, Firefox, WebKit) via standard Model Context Protocol (MCP) tools.
-   - When an error occurs during execution, captures the DOM snapshot, console logs, and video recording at the exact point of failure.
+### Monitoring and assistant
+- [Dashboard](./dashboard) — Run status, bug status, period reports
+- [Chatbot](./assistant) — Assistant for diagnosis, summaries, and running tasks
 
-3. **Vision AI-Based Visual Regression Verification**:
-   - Moves beyond naive pixel comparison by using Vision models to detect overlapping components, clipped text, and broken layouts.
-   - Supports configuring Ignored Regions to mask dynamic rendering areas.
+### Advanced features and operations
+- [Self-healing](./self-healing-and-vision) — How elements are found again and verified
+- [MCP integration](./mcp-and-cicd) — Connecting coding agents and the tool list
+- [Security and on-premises](./enterprise-security) — Data paths, permissions, credential storage
+- [Glossary](./glossary) — Terms that appear in the app
 
-4. **Selector Self-Healing & Control Plane Integration (Self-Healing & Governance)**:
-   - When an existing identifier breaks due to UI changes, analyzes the screen structure to compute the optimal replacement selector.
-   - Rather than modifying code unilaterally, updates test assets only after Human-in-the-Loop approval from the SyncVerse control plane and QA engineers.
-
----
-
-## 5-Stage End-to-End Test Pipeline
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor QA as QA Engineer / Tester
-    participant REC as SyncETA Recorder
-    participant MCP as Playwright MCP Server
-    participant VIS as Vision AI Engine
-    participant CTL as Control Plane (SyncVerse / CI/CD)
-
-    QA->>REC: Record Web Interactions (Click / Input)
-    REC->>CTL: Register Normalized Scenario (JSON/YAML)
-    CTL->>MCP: run_playwright (Parallel Test Execution)
-    MCP-->>VIS: Forward Execution Screenshots & DOM
-    alt Passed Normally
-        VIS-->>CTL: Visual Verification Passed (Pass)
-    else UI Change / Selector Error Detected
-        VIS-->>CTL: Defect Report + Alternative Selector Suggestion
-        CTL->>QA: Request Change Approval (Human-in-the-Loop)
-    end
-```
-
----
-
-## Key Business Benefits
-
-- **Reduced Test Script Maintenance**: Rapidly repairs broken scripts caused by UI updates through the Self-Healing pipeline.
-- **Shorter Cross-Browser Verification Cycles**: Reduces total regression test duration via Playwright MCP-based parallel execution.
-- **High-Precision Visual Integrity**: Blocks layout regressions prior to release with Vision AI verification immune to pixel noise.
-- **Standard Protocol Interoperability**: Provides an HTTP SSE-based MCP interface for seamless integration with internal CI/CD systems (Jenkins, GitHub Actions) and AI orchestrators.
-
----
-
-## Operational Interfaces & Core Workflows
-
-### 1. Project Dashboard & Execution Analytics
-Monitors overall test runs, pass-rate trends, failure cause ratios, active schedules, and live SSL certificate expiration status in one workspace with instant report generation.
-
-![SyncETA Project Dashboard & Execution Analytics](/images/screenshots/sync-eta/screen_01.png)
-
-### 2. Browser Action Recorder & Real-Time DOM Verification
-Captures clicks, inputs, and scrolls into reusable blocks while automatically handling financial virtual security keypads, global cookie consent banners, and personal data masking.
-
-![SyncETA Browser Action Recorder & Live DOM Verification](/images/screenshots/sync-eta/screen_02.png)
-
-### 3. Excel Test Sheet & One-Line Prompt Conversion
-Uploads existing Excel/CSV test specifications to batch-generate selected scenarios and applies them across multiple regional or product pages via representative and sample URLs.
-
-![SyncETA Excel Test Sheet & One-Line Prompt Conversion](/images/screenshots/sync-eta/screen_03.png)
-
-### 4. Multi-Account Simultaneous Testing & Synchronized Video Replay
-Runs two independent login sessions (such as customer Tab 0 and administrator Tab 1) side by side to validate cross-role workflows with separate per-tab logs and video replays.
-
-![SyncETA Multi-Account Simultaneous Execution History](/images/screenshots/sync-eta/screen_04.png)
-
-### 5. Site Knowledge Graph Link Audit & Visual Defect Detection
-Without pre-written scripts, audits all sub-links (404 errors and destination mismatches), text overlaps, empty regions, and media playback, flagging uncertain items as `[Needs Review]` with screenshots.
-
-![SyncETA Site Knowledge Graph & Visual Defect Detection](/images/screenshots/sync-eta/screen_05.png)
-
-### 6. Bug Kanban Board & Immediate `[Check Now]` Re-Verification
-Manages screenshot-attached defect tickets across Backlog, Open, Resolved, and Closed columns with duplicate blocking, retained `[Not a Bug]` dispositions, and immediate re-verification.
-
-![SyncETA Bug Kanban Board & Immediate Re-Verification](/images/screenshots/sync-eta/screen_06.png)
-
----
-
-## Documentation Index
-
-### 1. Overview & System Architecture
-- [System Architecture & Pipeline](./architecture) - 4-tier architecture and component communication structure
-- [Quickstart Guide](./quickstart) - Launching local environments and running your first test
-
-### 2. Practitioner User Guide
-- [Account & Workspace Management](./account) - Sign-up, profile configuration, and environment management
-- [Project Management](./project) - Creating projects, roles/permissions (RBAC), and member invitations
-- [Scenario Recording & Editor](./scenario-create) - Browser recording, wait conditions, assertions, and recovery scripts
-- [Scenario Execution Options](./scenario-run) - Cross-browser, multi-resolution, background parallel execution, and scheduler
-- [Collection Management](./collection) - Configuring sequential/parallel batch execution across multiple scenarios
-- [Story Workflows](./story) - Flowchart-based conditional scenario branching and dynamic chaining
-- [Dataset Management](./dataset) - Excel integration, input parameter substitution (Data-Driven Testing), and boundary value datasets
-- [Dashboard & Result Analysis](./dashboard) - Execution statistics, console error collection, failure-point DOM snapshots, and video analysis
-
-### 3. Mobile Test Engineering
-- [Mobile E2E System Architecture](./mobile-testing-architecture) - Overall architecture for Android & iOS physical device capture and regression testing
-- [Dual Automation Engine Specification](./mobile-dual-engine) - Playwright Android and Appium 3.7+ dual-engine architecture
-- [Ultra-Low-Latency Mirroring & Capture](./mobile-live-mirroring) - Direct MJPEG 60 FPS screen streaming and asynchronous dual-track capture
-- [Device Farm Scheduler](./device-farm-scheduler) - Redis distributed lock-based unattended overnight batch runs and visual regression verification
-
-### 4. Advanced Integration & Enterprise
-- [Visual Regression & Self-Healing](./self-healing-and-vision) - Vision AI layout verification and selector calibration workflow
-- [MCP Protocol & CI/CD Integration](./mcp-and-cicd) - HTTP SSE standard Tool Schema and pipeline integration specification
-- [Enterprise Security & On-Premises](./enterprise-security) - Local LLM integration, internal air-gapped network support, and data masking
-- [Technical Glossary](./glossary) - Definitions of Record, Scenario, Collection, Story, MCP, and more
-
-### 5. Core Foundational Patents
-- [Korean Registered Patent No. 10-2025-0125736](../patents/registered-web-action-recording) - AI Natural Language Test Case Automation Based on Web Browser Action Recording
-- [Pending Patent Application No. 21](../patents/21-mobile-gesture-nlp) - Mobile Gesture Analysis and Natural Language Test Automation System
+### Related patents
+- [Registered Patent No. 10-2025-0125736 — AI natural-language test case automation based on web browser action recording](../patents/registered-web-action-recording)

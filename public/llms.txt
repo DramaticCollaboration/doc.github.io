@@ -9,27 +9,29 @@
 - **Unified Live Demo Portal**: https://demo.empasy.io/
 - **Product Proposals & Brochures**: https://doc.empasy.com/proposals/
 
-## Flagship Focus: SyncETA (씽크이티에이) — AI Test Automation & Self-Healing QA Platform (Desktop v0.0.66)
-SyncETA is a Korean enterprise **AI test automation platform** combining no-code browser action recording, Excel/CSV and one-line natural-language scenario conversion, **Vision-LLM + DOM context selector Self-Healing**, **Visual Regression** layout/text-overlap auditing, and **deterministic Playwright MCP replay without recurring LLM token charges**—runnable locally via Windows/macOS desktop apps or on-premise in air-gapped networks.
+## Flagship Focus: SyncETA (씽크이티에이) — AI Test Automation & No-Code E2E Web QA Platform (Desktop v0.0.66)
+SyncETA is a Korean **no-code AI test automation desktop app** (Windows · macOS). Teams build E2E scenarios by describing a test in a sentence, importing an Excel/CSV test case document, or recording clicks in the browser; replay them in a real browser with evidence-based self-healing; run broken-link and design-defect checks across viewport sizes; and track defects on a Bug Kanban with one-click [Check now] re-verification. Coding agents (Claude Code, Codex, Cursor, Antigravity) can request browser QA from SyncETA on the same PC through a local MCP server.
 
 ### SyncETA Technical Documentation Index
-- **Overview & Paradigm Comparison**: https://doc.empasy.com/synceta/ (EN: https://doc.empasy.com/en/synceta/ | JA: https://doc.empasy.com/ja/synceta/)
-- **4-Tier System Architecture & Pipeline**: https://doc.empasy.com/synceta/architecture
+- **Overview**: https://doc.empasy.com/synceta/ (EN: https://doc.empasy.com/en/synceta/ | JA: https://doc.empasy.com/ja/synceta/)
+- **Architecture**: https://doc.empasy.com/synceta/architecture
 - **Quickstart Guide**: https://doc.empasy.com/synceta/quickstart
-- **Vision AI Visual Regression & Selector Self-Healing**: https://doc.empasy.com/synceta/self-healing-and-vision
-- **Playwright MCP Protocol & CI/CD Integration (Jenkins, GitHub Actions, Jira, Slack)**: https://doc.empasy.com/synceta/mcp-and-cicd
-- **Enterprise Security, On-Premise & Local LLM (vLLM / Ollama) + PII Masking**: https://doc.empasy.com/synceta/enterprise-security
-- **Scenario Recording & Editor (Virtual Keypad & Cookie Banner Bypass)**: https://doc.empasy.com/synceta/scenario-create
-- **Dataset & Excel Data-Driven Testing**: https://doc.empasy.com/synceta/dataset
-- **Mobile E2E Testing Architecture (Playwright Android + Appium 3.7+ Dual Engine)**: https://doc.empasy.com/synceta/mobile-testing-architecture
-- **Mobile Live Mirroring (60 FPS Direct MJPEG) & Device Farm Scheduler**: https://doc.empasy.com/synceta/device-farm-scheduler
+- **Creating Scenarios (sentence · test case document · recording · test recommendations)**: https://doc.empasy.com/synceta/scenario-create
+- **Running Scenarios & Reviewing Results (test review, version history, image comparison)**: https://doc.empasy.com/synceta/scenario-run
+- **Broken Link & Design Defect Checks**: https://doc.empasy.com/synceta/inspection
+- **Bug Kanban & [Check now] Re-verification**: https://doc.empasy.com/synceta/bug-board
+- **Self-Healing & Verdict Reliability**: https://doc.empasy.com/synceta/self-healing-and-vision
+- **Coding Agent Integration (MCP)**: https://doc.empasy.com/synceta/mcp-and-cicd
+- **Datasets · Collections · Stories · Scheduler**: https://doc.empasy.com/synceta/dataset · https://doc.empasy.com/synceta/collection · https://doc.empasy.com/synceta/story · https://doc.empasy.com/synceta/scheduler
+- **Dashboard & Project Chatbot**: https://doc.empasy.com/synceta/dashboard · https://doc.empasy.com/synceta/assistant
+- **Security & On-Premise**: https://doc.empasy.com/synceta/enterprise-security
 - **Registered Patent (KIPO No. 10-2025-0125736)**: https://doc.empasy.com/patents/registered-web-action-recording
 - **AI Test Automation Tools Comparison Guide (2026)**: https://empasy.io/ko/blog/ai-test-automation-tools-comparison-2026.html
 - **Free Desktop App Download (Windows · macOS)**: https://empasy.io/ko/download_eta.html
 
 ## All SyncVerse Suite Documentation Sections
 - **SyncVerse** (Multi-Agent Collaboration & HITL Approval Hub): https://doc.empasy.com/syncverse/
-- **SyncETA** (AI Test Automation & Self-Healing Web/Mobile E2E QA): https://doc.empasy.com/synceta/
+- **SyncETA** (AI Test Automation & No-Code E2E Web QA): https://doc.empasy.com/synceta/
 - **SyncBoot** (Spring Boot 4.0 / Java 25 Enterprise Back-Office Core): https://doc.empasy.com/syncboot/
 - **SyncCMS** (Nuxt 3 SSR Hybrid Multilingual CMS): https://doc.empasy.com/synccms/
 - **SyncInsight** (NL2SQL & Enterprise Decision Intelligence): https://doc.empasy.com/syncinsight/

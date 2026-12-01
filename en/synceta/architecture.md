@@ -1,95 +1,123 @@
 ---
-title: "System Architecture and Pipeline"
-description: "Explains SyncETA's 4-tier architecture, Selenium-based event recording, Playwright MCP parallel executor, Vision AI validation engine, and self-healing pipeline."
+title: "SyncETA architecture"
+description: "Describes how SyncETA is built: the Electron desktop app (Quasar/Vue renderer and main process), local Playwright browser runs, local MCP servers for AI generation and external agents, the NestJS backend and worker, PostgreSQL, Redis, and file storage, and the AI model relay."
 head:
   - - meta
     - name: keywords
-      content: SyncETA, System Architecture, Playwright MCP, Selenium, Vision AI, Self-Healing, 4-Tier Architecture, Regression Testing
+      content: SyncETA architecture, Electron, Quasar, Vue, NestJS, PostgreSQL, Redis, BullMQ, Playwright, Playwright MCP, MCP server, Socket.IO, tus, LLM gateway, Docker, Kubernetes
   - - meta
     - property: og:title
-      content: "System Architecture and Pipeline | SyncETA"
+      content: "SyncETA architecture | Empasy"
   - - meta
     - property: og:description
-      content: "Detailed explanation of SyncETA's 4-tier architecture, distributed test execution, and self-healing mechanisms."
+      content: "The actual makeup of SyncETA: desktop app, local browser runs, local MCP servers, backend and worker, data stores, and AI model relay."
 sort: 20
 ---
 
-# System Architecture and Pipeline
+# SyncETA architecture
 
-SyncETA handles the entire lifecycle—from browser event capture to distributed execution, visual validation, and self-healing—through a modular 4-tier architecture.
+SyncETA is split into a **desktop app that runs on the user's PC** and a **server the team shares**. Work that launches a browser to record, generate with AI, run, or inspect pages happens on the PC, while the server handles shared data such as projects, scenarios, run history, and bug tickets, as well as scheduled runs (the scheduler) and the AI model relay.
 
----
-
-## 4-Tier Architecture Diagram
+## Overall structure
 
 ```mermaid
-graph TD
-    subgraph Layer1 ["1. Interaction & Recording Layer"]
-        A1[Web Browser Inspector]
-        A2[Selenium Event Interceptor]
-        A3["DOM & XPath Normalizer"]
+flowchart LR
+    subgraph PC["User PC — SyncETA desktop app (Electron)"]
+        UI["UI<br/>Quasar · Vue 3"]
+        MAIN["Main process<br/>Recording · Runs · Inspection"]
+        PMCP["Playwright MCP server<br/>127.0.0.1 · for AI generation"]
+        AQA["External agent MCP server<br/>127.0.0.1:19473/mcp"]
+        BR["Playwright browsers<br/>Chromium · Chrome · Edge · Firefox · WebKit"]
+        UI <-->|IPC| MAIN
+        MAIN --> PMCP --> BR
+        MAIN --> BR
+        AQA --> MAIN
     end
+    AGENT["Coding agent<br/>same PC"] -->|"Bearer connection key"| AQA
+    BR --> SITE["Website under test"]
 
-    subgraph Layer2 ["2. Orchestration & Protocol Layer"]
-        B1[SyncETA Core Server - NestJS]
-        B2[Scenario Repository - PostgreSQL]
-        B3[Model Context Protocol Server - HTTP SSE]
+    subgraph SRV["SyncETA server"]
+        API["Backend API<br/>NestJS"]
+        WK["Worker<br/>Scheduled runs · headless"]
+        DB[("PostgreSQL")]
+        RD[("Redis<br/>Queue · Cache · Notifications")]
+        FS[("File storage<br/>Screenshots · Video")]
     end
-
-    subgraph Layer3 ["3. Execution & Validation Layer"]
-        C1[Playwright Multi-Browser Engine]
-        C2["Chromium / Firefox / WebKit Workers"]
-        C3[Vision AI Layout Analysis Engine]
-    end
-
-    subgraph Layer4 ["4. Governance & Self-Healing Layer"]
-        D1[Broken Selector Detection]
-        D2[Alternative Selector Generator]
-        D3["SyncVerse / QA Approval Console"]
-    end
-
-    A1 --> A2 --> A3 --> B1
-    B1 <--> B2
-    B1 --> B3 --> C1
-    C1 --> C2
-    C2 --> C3
-    C3 -->|"Defect / Change Detected"| D1
-    D1 --> D2 --> D3
+    MAIN -->|"HTTPS API · tus upload"| API
+    UI <-->|"Socket.IO notifications"| API
+    API --> DB
+    API --> RD
+    API --> FS
+    WK --> RD
+    WK --> DB
+    API -->|"Model relay"| LLM["AI models<br/>Shared · Project-only"]
 ```
 
----
+## Desktop app (Electron)
 
-## Detailed Capabilities and Tech Stack by Layer
+| Component | Role |
+| :--- | :--- |
+| Renderer (Quasar · Vue 3) | All screens. UI in Korean, English, Japanese, and Chinese. The chatbot and the live run view can be split into separate windows. |
+| Main process | Handles recording, scenario/collection/story runs, uploading run results, and in-app updates (electron-updater). |
+| Page inspection worker | Runs broken link and design defect inspection in a separate utility process so UI work doesn't slow down. |
+| Playwright MCP server | A local server bundled with the app (based on `@playwright/mcp`). Used when the AI model operates the browser through MCP tools during AI scenario generation. Listens only on `127.0.0.1`. |
+| External agent MCP server | A local server you turn on in **Project Settings > External agents**. At `http://127.0.0.1:19473/mcp`, it accepts only requests from the same PC that carry a Bearer connection key. |
+| Runtime | Node.js and Playwright browsers. Included in the Windows installer; downloaded on first launch on macOS. |
 
-### 1. Interaction & Recording Layer
-- **Selenium Event Interceptor**: Captures user interactions on web pages in real time, including clicks (`click`), text inputs (`input/change`), scrolling (`scroll`), and tab switches (`tab switch`).
-- **DOM Normalizer**: Collects absolute/relative XPath expressions, unique CSS IDs, class combinations, and hierarchical paths for each target node to build a resilient array of selectors.
-- **Standard Format Serialization**: Serializes captured interaction data into a platform-independent JSON/YAML scenario format.
+Browsers are driven by Playwright. You choose the run browser from Chromium, Chrome, Edge, Firefox, and Safari (WebKit). Because recording, runs, and inspection all happen in the browser on the user's PC, you can also test intranet, VPN, and development server addresses that open from that PC. However, during AI generation the browser blocks requests to private network addresses other than the starting URL (see [Security and on-premises](./enterprise-security#site-access-scope)).
 
-### 2. Orchestration & Protocol Layer
-- **NestJS Core Server**: Manages scenario versioning, per-project isolation, dataset mapping, and execution schedules.
-- **MCP (Model Context Protocol) Server**: Communicates statelessly with external AI orchestrators (SyncVerse) and CI/CD pipelines over HTTP Server-Sent Events (SSE).
-- **JWT-Based Authorization (AuthZ)**: Validates tenant and role claims during inter-system communication to block unauthorized test execution requests.
+## Server
 
-### 3. Execution & Validation Layer
-- **Playwright MCP Engine**: Launches Chromium, Firefox, and WebKit browser containers from collected scenarios to run tests in parallel.
-- **Video & Snapshot Capture**: Captures DOM trees and screenshots before and after each test step, and archives a 5-second MP4 screen recording around any failure point.
-- **Vision AI Layout Engine**: Analyzes rendered screenshots to detect overlapping components, text clipping, and broken responsive viewport layouts.
+| Component | Role |
+| :--- | :--- |
+| Backend API (NestJS) | Handles login and tokens, projects, members, and role permissions, scenarios, records, and versions, run history, bug tickets, comments, and notifications, the chatbot, the AI model relay, and sending email. |
+| Worker | A process running the same codebase in the worker role. It takes scheduled jobs from the Redis queue (BullMQ) and runs them in a headless browser. |
+| PostgreSQL | Stores all business data, including projects, scenarios, run history, and tickets (TypeORM). |
+| Redis | Used for the scheduled job queue, caching, failed login counts and refresh tokens, and relaying notifications from worker to API (pub/sub). |
+| File storage | Keeps screenshots, run videos, and attachments in the server's upload folder. The desktop app uploads using resumable uploads (tus). |
+| HTML validation server | The validation server (nu-validator) used by the **HTML Standard/Validation Check** run option. Web accessibility checks are performed by injecting axe-core into the page. |
 
-### 4. Governance & Self-Healing Layer
-- **Broken Selector Detection**: When a web application deployment invalidates an existing DOM selector, instead of failing immediately, the engine uses a vision model to locate the target element visually.
-- **Alternative Selector Generation**: Extracts the updated DOM path of the located UI element to generate candidate replacement selectors.
-- **Human-in-the-Loop Governance**: Rather than letting AI overwrite test code autonomously, SyncETA sends change approval requests to the admin console and SyncVerse to ensure reliability.
+Real-time notifications in the UI (mentions, schedule results, and so on) are delivered over Socket.IO. Notifications raised in the worker go through Redis, and the API server sends them to the relevant user.
 
----
+## Where each task runs
 
-## Data Flow Lifecycle
+| Task | Runs on | Flow |
+| :--- | :--- | :--- |
+| AI scenario generation (sentence, document, recommendation) | User PC | AI model (via server relay) → local Playwright MCP server → browser. Performed actions are saved as records. |
+| Recording yourself | User PC | Saves the order of what the user clicked in the browser as records. |
+| Scenario, collection, and story runs | User PC | Replays saved records with Playwright. Self-healing kicks in only when an element can't be found. |
+| Page inspection | User PC | Inspects links and display state in the inspection worker process. |
+| Scheduled runs | Server worker | Runs in a headless browser and records results in run history and notifications (email, Slack webhook). |
+| External agent requests | User PC | Coding agent → external agent MCP server → the app's generation and run flow. Results are kept as scenarios and run history. |
+| Storing results | Server | Run history is saved through the API; screenshots and video through tus upload. |
 
-| Stage | Data Flow | Data Format | Description |
-| :--- | :--- | :--- | :--- |
-| **1. Capture** | Browser -> Recorder | `Raw Event Object` | Coordinates, timestamp, event type, and raw DOM snippet |
-| **2. Store** | Recorder -> PostgreSQL | `Scenario JSON` | Normalized step list, variable binding keys, and wait/assertion conditions |
-| **3. Dispatch** | CI/CD -> MCP Server | `MCP Tool Call (JSON)` | `scenario_id`, `browser_type`, `viewport`, and `dataset_id` |
-| **4. Execute** | MCP Server -> Playwright | `Headless Context` | Script execution inside isolated browser instances |
-| **5. Collect** | Playwright -> Storage | `Result Payload` | Pass/fail status, elapsed time, failed DOM, console logs, and MP4 video |
-| **6. Analyze** | Storage -> Vision Engine | `Visual Diff Request` | Visual discrepancy analysis between baseline and current screenshots |
+::: info Scheduler reach
+Because the scheduler runs on the server worker, it can only run scheduled tests against **addresses the server can reach**. For sites that only open on the intranet, run them manually from a PC, or consider an installed deployment that puts the server inside your network.
+:::
+
+## AI model connections
+
+- Models are chosen **per project**. The model and creativity under **Project Settings > Test settings > AI settings** are used for that project's generation, verification, and review, and apply the same way to every member.
+- **Shared models** are models a system administrator has registered on the server; projects can only select them.
+- **Project LLM connections** are OpenAI-compatible models the project owner registers with an `Endpoint`, `Model name`, and `API key`. You can register an in-house model server or a `localhost` address, and it is visible only in that project.
+- The desktop app doesn't call model providers directly; it goes through the **server's model relay**. The server decrypts the stored key and sends the request to the provider, and the user's login token is never passed to the provider.
+- When generating with a dataset attached, actual dataset values are replaced with variable names in model requests.
+
+For security details, see [Security and on-premises](./enterprise-security).
+
+## Deployment
+
+| Item | Details |
+| :--- | :--- |
+| Desktop app | Windows NSIS installer (x64, ARM64), macOS DMG (Apple Silicon, Intel, Apple-notarized). New versions are updated from inside the app. |
+| Server | The backend and worker are built as container images and run on Docker Compose or Kubernetes. The backend and worker can be scaled separately, and the upload folder lives on a shared volume. |
+| Server address | The server address the desktop app connects to is included in the app build. |
+
+An installed deployment that places the same components (backend, worker, PostgreSQL, Redis, file storage) on your own infrastructure is arranged during adoption discussions. Considerations for running on an internal network are covered in [Security and on-premises](./enterprise-security).
+
+## Related documents
+
+- [Quickstart](./quickstart) — Installation and first run
+- [Self-healing](./self-healing-and-vision) — How elements are found again during a run
+- [MCP integration](./mcp-and-cicd) — Tools and settings for the external agent MCP server
+- [Scheduler](./scheduler) — Setting up scheduled runs

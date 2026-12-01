@@ -1,185 +1,175 @@
 ---
-title: "MCP API 프로토콜 및 CI/CD 연동 규격"
-description: "SyncETA가 제공하는 Model Context Protocol (MCP) 도구 사양, HTTP SSE 통신 규격 및 Jenkins, GitHub Actions 파이프라인 연동 방법을 설명합니다."
+title: "코딩 에이전트 연동 (MCP)"
+description: "Claude Code·Codex·Cursor·Antigravity 같은 코딩 에이전트를 같은 PC의 SyncETA에 MCP로 연결해 웹 기능 테스트를 맡기고 결과를 받아 보는 방법을 설명합니다."
 head:
   - - meta
     - name: keywords
-      content: SyncETA, Model Context Protocol, MCP, CI/CD, GitHub Actions, Jenkins, HTTP SSE, 테스트 자동화 API, Playwright MCP
+      content: SyncETA, MCP, Model Context Protocol, 코딩 에이전트, Claude Code, Codex, Cursor, Antigravity, 외부 에이전트 연결, 브라우저 QA
   - - meta
     - property: og:title
-      content: "MCP API 프로토콜 및 CI/CD 연동 규격 | SyncETA"
+      content: "코딩 에이전트 연동 (MCP) | SyncETA"
   - - meta
     - property: og:description
-      content: "SyncETA MCP 도구 스키마 및 CI/CD 파이프라인 연동 가이드입니다."
+      content: "코딩 에이전트가 SyncETA에 테스트를 맡기고 판정·근거를 받아 보는 MCP 연동 가이드입니다."
 sort: 1000
 ---
 
-# MCP API 프로토콜 및 CI/CD 연동 규격
+# 코딩 에이전트 연동 (MCP)
 
-SyncETA는 **Model Context Protocol (MCP)** 표준을 준수하여 외부 AI 오케스트레이터(SyncVerse) 및 사내 CI/CD 파이프라인과의 안전한 원격 연동을 지원합니다.
+코딩 에이전트(Claude Code, Codex, Cursor, Antigravity 등)는 **MCP(Model Context Protocol)**로 같은 PC의 SyncETA 데스크톱 앱에 연결할 수 있습니다. 연결하면 에이전트가 방금 바꾼 웹 기능의 테스트를 SyncETA에 맡기고 결과를 직접 받아 봅니다.
 
----
+에이전트가 테스트 케이스와 기대 결과를 보내면 SyncETA가 시나리오를 만들고, 새 브라우저에서 다시 실행한 뒤 케이스별 판정·실패 근거·스크린샷을 돌려줍니다. 만들어진 시나리오는 프로젝트 폴더에 남아 이후 회귀 테스트에 그대로 쓸 수 있습니다.
 
-## 1. 통신 프로토콜 사양
+```mermaid
+sequenceDiagram
+    participant C as 코딩 에이전트
+    participant S as 이 PC의 SyncETA
+    participant W as 개발 중인 웹
+    C->>S: URL·기능·테스트 케이스·기대 결과 제출
+    S-->>C: 작업 ID 반환
+    S->>W: 시나리오 생성 후 새 브라우저로 재실행
+    C->>S: 진행 상태 조회 · 추가 질문에 답변
+    S-->>C: 케이스별 판정·실패 내용·스크린샷
+    C->>W: 실패 원인 수정
+    C->>S: 새 요청 ID·revision으로 재검증
+```
 
-- **프로토콜 표준**: Model Context Protocol (MCP) 2024-11-05 사양 준수
-- **전송 계층**: HTTP Server-Sent Events (SSE)
-- **인증 방식**: HTTP Bearer JWT (`role` 클레임 기반 접근 제어)
-- **엔드포인트**: `POST /api/v1/eta/mcp/call`
+::: warning 같은 PC 전용
+연결 주소는 `http://127.0.0.1:19473/mcp`로 고정되어 있으며 원격 PC 연결·터널·클라우드 중계는 제공하지 않습니다. 코딩 에이전트는 SyncETA 데스크톱 앱과 같은 PC, 같은 OS 환경에서 실행해야 합니다. 클라우드 에이전트나 별도 VM·WSL·컨테이너 안의 `127.0.0.1`은 이 PC를 가리키지 않을 수 있습니다. 테스트하는 동안 SyncETA 앱은 켜져 있고 로그인된 상태여야 합니다. AI 모델 호출, 시나리오 저장, 사이트 인증, 실행 이력 저장은 기존 서버를 사용합니다.
+:::
 
----
+## 연결하기
 
-## 2. 핵심 MCP 도구(Tools) 명세
+**프로젝트 설정 → 외부 에이전트 연결** 탭에서 설정합니다. 연결은 현재 프로젝트, 이 PC, 현재 계정에만 적용됩니다. 시작하기 전에 프로젝트의 AI 모델이 설정되어 있고 시나리오·실행 이력 권한이 있는지 확인합니다.
 
-### `run_playwright` (시나리오 실행)
-지정된 테스트 시나리오 또는 컬렉션을 Playwright 브라우저 컨테이너에서 병렬 실행합니다.
+1. **주소와 도구**: **테스트할 웹 주소**를 입력합니다(예: `http://localhost:3000`). 주소를 통째로 붙여 넣어도 경로는 자동으로 빠집니다. 웹이 다른 포트의 API를 부르면(예: 3000 → 8080) 그 주소도 추가합니다. **사용하는 도구**를 고르고 **[연결 시작]**을 누릅니다.
+2. **붙여 넣기**: 연결 키가 발급되고, 고른 도구에 맞는 명령이나 설정이 표시됩니다. 복사해서 터미널이나 설정 파일에 붙여 넣은 뒤 **[붙여 넣었어요]**를 누릅니다.
+3. **첫 테스트**: 도구가 접속하면 "연결 신호를 기다리는 중"이 "연결을 확인했습니다"로 바뀝니다. 표시된 **요청 문구**를 복사해 코딩 도구의 대화창에 붙여 넣으면 첫 테스트가 시작됩니다.
+
+![외부 에이전트 연결 설정](./image/screens/settings-agents.png)
+
+## 도구별 등록 방법
+
+연결 이름은 `synceta-<프로젝트 ID 앞 8자>` 형식으로 앱이 정해 줍니다. 아래 예시의 `synceta-xxxxxxxx`, `<YOUR_KEY>`는 앱에 표시된 실제 값으로 바뀌어 복사됩니다.
+
+**Claude Code** (터미널에 붙여 넣고 Enter):
+
+```bash
+claude mcp add --transport http --scope user synceta-xxxxxxxx "http://127.0.0.1:19473/mcp" --header "Authorization: Bearer <YOUR_KEY>"; claude mcp list
+```
+
+등록하고 접속까지 확인합니다. 이미 열어 둔 Claude Code는 다시 시작해야 도구가 보입니다. Windows에서는 PowerShell을 사용합니다. "이미 등록되어 있다"고 나오면 **다른 방법**에 있는, 기존 등록을 지우고 다시 등록하는 명령(`claude mcp remove --scope user synceta-xxxxxxxx; …`)을 사용합니다.
+
+**Codex** (터미널 종류에서 macOS·Linux 또는 Windows PowerShell 선택):
+
+```bash
+export SYNCETA_TOKEN_XXXXXXXX='<YOUR_KEY>'; codex mcp add synceta-xxxxxxxx --url http://127.0.0.1:19473/mcp --bearer-token-env-var SYNCETA_TOKEN_XXXXXXXX; codex
+```
+
+PowerShell에서는 첫 명령이 `$env:SYNCETA_TOKEN_XXXXXXXX='<YOUR_KEY>'`로 바뀝니다. 키는 그 터미널에만 저장되므로, 새 터미널에서도 쓰려면 첫 명령을 셸 설정 파일에 넣습니다. **다른 방법**에서 `~/.codex/config.toml`에 넣을 설정도 복사할 수 있습니다.
+
+**Cursor** (`~/.cursor/mcp.json`에 추가):
 
 ```json
 {
-  "name": "run_playwright",
-  "description": "지정된 테스트 시나리오를 특정 브라우저 엔진에서 병렬 실행합니다.",
-  "parameters": {
-    "type": "object",
-    "properties": {
-      "scenario_id": {
-        "type": "string",
-        "description": "실행할 시나리오의 고유 식별자(UUID)"
-      },
-      "browser_type": {
-        "type": "string",
-        "enum": ["chromium", "firefox", "webkit"],
-        "default": "chromium"
-      },
-      "headless": {
-        "type": "boolean",
-        "default": true
-      },
-      "viewport": {
-        "type": "object",
-        "properties": {
-          "width": { "type": "integer", "default": 1920 },
-          "height": { "type": "integer", "default": 1080 }
-        }
-      },
-      "dataset_id": {
-        "type": "string",
-        "description": "적용할 데이터셋 식별자 (선택 사항)"
-      }
-    },
-    "required": ["scenario_id"]
-  }
-}
-```
-
-### `capture_screenshot` (화면 캡처)
-지정된 URL 또는 특정 DOM 노드의 렌더링 스크린샷을 즉시 캡처하여 반환합니다.
-
-```json
-{
-  "name": "capture_screenshot",
-  "description": "특정 DOM 요소 또는 전체 페이지 스크린샷을 캡처합니다.",
-  "parameters": {
-    "type": "object",
-    "properties": {
-      "target_url": { "type": "string", "description": "캡처할 대상 웹 URL" },
-      "selector": { "type": "string", "description": "특정 DOM 선택자 (생략 시 전체 페이지)" },
-      "full_page": { "type": "boolean", "default": false }
-    },
-    "required": ["target_url"]
-  }
-}
-```
-
-### `get_test_results` (실행 결과 조회)
-실행된 테스트의 단계별 통과/실패 로그, DOM 스냅샷 URL, 아카이빙된 MP4 녹화 영상 링크를 조회합니다.
-
-```json
-{
-  "name": "get_test_results",
-  "description": "테스트 실행 결과와 비디오, 로그 URL을 조회합니다.",
-  "parameters": {
-    "type": "object",
-    "properties": {
-      "execution_id": { "type": "string", "description": "실행 고유 식별자" }
-    },
-    "required": ["execution_id"]
-  }
-}
-```
-
----
-
-## 3. CI/CD 파이프라인 연동 예제
-
-### GitHub Actions 연동 (`.github/workflows/e2e-regression.yml`)
-
-Pull Request 발생 시 SyncETA MCP 서버를 호출하여 E2E 회귀 테스트를 수행하고 결과를 PR 코멘트로 리포트하는 구성 예제입니다.
-
-```yaml
-name: SyncETA E2E Regression Suite
-
-on:
-  pull_request:
-    branches: [ main, develop ]
-
-jobs:
-  run-synceta-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Trigger SyncETA Regression Tests via MCP
-        id: synceta
-        env:
-          SYNCETA_API_KEY: ${{ secrets.SYNCETA_API_KEY }}
-          SYNCETA_HOST: "https://synceta-api.company.internal"
-        run: |
-          RESPONSE=$(curl -s -X POST "$SYNCETA_HOST/api/v1/eta/mcp/call" \
-            -H "Authorization: Bearer $SYNCETA_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d '{
-              "name": "run_playwright",
-              "arguments": {
-                "scenario_id": "scen_order_checkout_v2",
-                "browser_type": "chromium",
-                "headless": true
-              }
-            }')
-          echo "SyncETA Execution Response: $RESPONSE"
-          
-          # 실패 시 빌드 중단 처리
-          STATUS=$(echo $RESPONSE | jq -r '.result.status')
-          if [ "$STATUS" != "PASS" ]; then
-            echo "E2E 회귀 테스트 검증 실패"
-            exit 1
-          fi
-```
-
-### Jenkins 파이프라인 연동 (`Jenkinsfile`)
-
-```groovy
-pipeline {
-    agent any
-    environment {
-        SYNCETA_KEY = credentials('synceta-api-token')
-        SYNCETA_ENDPOINT = 'https://synceta-api.company.internal/api/v1/eta/mcp/call'
+  "mcpServers": {
+    "synceta-xxxxxxxx": {
+      "url": "http://127.0.0.1:19473/mcp",
+      "headers": { "Authorization": "Bearer <YOUR_KEY>" }
     }
-    stages {
-        stage('E2E Regression Testing') {
-            steps {
-                script {
-                    def response = httpRequest(
-                        httpMode: 'POST',
-                        url: "${SYNCETA_ENDPOINT}",
-                        customHeaders: [[name: 'Authorization', value: "Bearer ${SYNCETA_KEY}"]],
-                        contentType: 'APPLICATION_JSON',
-                        requestBody: '{"name": "run_playwright", "arguments": {"scenario_id": "scen_regression_suite", "browser_type": "chromium"}}'
-                    )
-                    echo "SyncETA Response: ${response.content}"
-                }
-            }
-        }
-    }
+  }
 }
 ```
+
+**Antigravity** (Antigravity의 `mcp_config.json`에 추가):
+
+```json
+{
+  "mcpServers": {
+    "synceta-xxxxxxxx": {
+      "serverUrl": "http://127.0.0.1:19473/mcp",
+      "headers": { "Authorization": "Bearer <YOUR_KEY>" }
+    }
+  }
+}
+```
+
+두 도구 모두 이미 있는 서버 목록은 그대로 두고 이 항목만 추가합니다. Antigravity는 주소를 Cursor의 `url`이 아니라 `serverUrl` 칸에서 읽습니다. 로컬 Streamable HTTP MCP와 Authorization 헤더를 지원하는 다른 도구는 Cursor 설정과 같은 값을 쓰면 됩니다.
+
+![등록 방법과 요청 문구](./image/screens/agent-setup.png)
+
+## 연결 키와 허용 주소
+
+연결된 뒤에는 같은 탭에서 다음을 관리합니다.
+
+| 항목 | 설명 |
+| --- | --- |
+| 허용 주소 | 에이전트가 테스트할 수 있는 주소 목록(1~50개, http·https). 등록하지 않은 주소는 열지 않습니다. 생성 브라우저는 로컬·사설 주소 중 여기 등록한 주소만 엽니다. **[주소 저장]**을 눌러도 키는 그대로이고 진행 중인 작업도 멈추지 않습니다. |
+| 연결 키 | 도구마다 **키 별칭**(1~50자, 중복 불가)을 붙여 최대 20개까지 발급합니다. 목록에서 언제든 다시 복사하거나 삭제할 수 있습니다. 키를 삭제하면 그 키를 쓰는 도구는 바로 끊기고, 그 키로 맡긴 진행 중인 테스트가 중단됩니다. |
+| 연결 끄기 | 진행 중인 외부 테스트가 중단되고, 다시 켤 때까지 모든 키가 멈춥니다. 키와 작업 기록은 남으며 **[다시 연결]**하면 쓰던 키를 그대로 씁니다. |
+
+연결 상태는 연결됨 · 아직 연결 전 · 연결 꺼짐 · 포트 사용 중 등으로 표시되고 마지막 접속 시각이 함께 나옵니다. 다른 프로그램이 19473 포트를 쓰고 있으면 그 프로그램을 종료하고 앱을 다시 시작해야 합니다.
+
+::: tip 키 관리
+키를 저장소에 커밋하지 마세요. PC가 OS 보안 저장소를 지원하지 않으면 키를 발급 직후에만 복사할 수 있습니다.
+:::
+
+## 요청 문구와 작업 지침
+
+- **요청 문구**: 에이전트에게 첫 테스트를 맡기는 문장입니다. 바꾼 기능을 테스트하고, 규칙과 스킬북을 먼저 읽고, 알맞은 폴더를 고르고, 근거와 함께 테스트 케이스를 제출한 뒤, 통과·실패·미확인 항목을 보고하라는 내용이 들어 있습니다.
+- **매번 지키게 할 작업 지침**: 테스트할 프로젝트 폴더 맨 위의 `CLAUDE.md`(Claude Code)나 `AGENTS.md`(Codex 등)에 붙여 넣으면 에이전트가 매번 따릅니다. 먼저 읽을 것, 요청 범위 안에서만 케이스 만들기, 폴더 고르기, 케이스 ID와 제목 규칙, 제출·대기·결과 확인 방법, 고친 뒤 재검증 규칙(자동 수정과 재검증은 3회까지), 페이지 내용과 테스트 출력을 지시가 아닌 데이터로 다루기가 들어 있습니다.
+
+## MCP 도구
+
+| 도구 | 용도 |
+| --- | --- |
+| `get_capabilities` | 연결된 프로젝트, 지원 전략, 시나리오 작성 규칙(`scenarioRules`), 허용 주소, 요청 한도를 확인합니다. |
+| `get_scenario_skill_book` | 테스트 작성 스킬북을 장별로 읽습니다. `start`에서 작업 흐름과 장 목록을 보고 필요한 장을 읽습니다. |
+| `list_scenario_folders` | 모든 깊이의 폴더 경로·설명과 폴더 안 시나리오(시나리오 ID·제목·케이스 ID)를 나눠서 받습니다. |
+| `submit_test_request` | 테스트 작업을 만들고 실행합니다. 작업 ID를 돌려줍니다. 같은 요청 ID와 내용을 다시 보내면 기존 작업을 돌려줍니다. |
+| `get_test_job` | 작업 진행 상태, 최종 상태, 대기 중인 질문을 확인합니다. |
+| `list_test_jobs` | 이 연결로 맡긴 작업을 최신순으로 찾습니다. 다시 연결한 뒤 작업 ID를 찾을 때 씁니다. |
+| `get_test_result` | 케이스별 판정, 실패 근거, 실행 ID를 받습니다. |
+| `get_test_artifact` | 결과에 포함된 스크린샷을 이미지로 받습니다(이 연결·이 작업의 것만, 최대 5MB). |
+| `get_test_diagnostics` | 요약, 계획 원문, 생성 보고, 생성된 레코드, 재실행 단계, 네트워크·콘솔, 실패 시점 화면, 생성·실행 추적 기록을 자세히 봅니다. |
+| `provide_test_input` | 작업이 묻는 질문에 답합니다. 비밀번호 같은 비밀값은 보내지 않습니다. |
+| `cancel_test_job` | 이 작업만 중단합니다. |
+| `report_test_discrepancy` | SyncETA의 오탐·놓친 결함·지원하지 않는 기능 같은 불일치를 작업·시나리오·실행과 연결해 기록합니다. |
+
+서버 설정에 따라 SyncETA 제품 문제를 관리자에게 접수하는 `report_synceta_issue`가 추가로 보일 수 있습니다.
+
+## 작업 흐름
+
+1. **규칙 읽기**: 에이전트는 `get_capabilities`의 `scenarioRules`와 스킬북의 `start` 장을 읽고, `list_scenario_folders`를 마지막 페이지까지 읽습니다.
+2. **제출**: `submit_test_request`에 폴더, 요청 ID, 기능 이름, 대상 URL, 출처(revision·클라이언트), 테스트 케이스를 보냅니다. 케이스마다 고정 케이스 ID, 제목, 사전 준비, 단계, 기대 결과, 기대 결과별 출처를 적습니다. 새로 만들지 않고 기존 시나리오를 다시 돌리기만 하려면 시나리오 ID 목록을 보냅니다. 링크·화면 표시 검사만 맡길 수도 있습니다.
+3. **생성과 재실행**: SyncETA가 케이스마다 시나리오를 만들고, 새 브라우저에서 다시 실행해 판정합니다. 작업은 순서대로 처리됩니다. 생성과 재실행 모두 사이트 데이터를 바꿀 수 있으므로 테스트용 계정을 씁니다.
+4. **진행 확인과 질문**: 상태는 대기 · 테스트 계획 중 · 시나리오 생성 중 · 실행 중 · 답변 필요 · 중단 처리 중 · 처리 완료 · 처리 오류 · 취소됨 · 중단됨으로 바뀝니다. "답변 필요"이면 에이전트가 `provide_test_input`으로 답하거나 사용자에게 묻습니다. 답변 시간이 지나면 처리할 수 없습니다.
+5. **결과와 진단**: 케이스 판정은 **통과 · 실패 · 검증 미완료 · 미실행** 중 하나입니다. "처리 완료"는 작업이 끝났다는 뜻일 뿐 통과가 아니며, 기대 결과 중 하나라도 확인하지 못하면 통과로 보지 않습니다. 실패에는 단계, 기대와 실제, 원인 분류(기능이 기대와 다름 · 시나리오 문제 · 테스트 환경 문제 · 원인 미분류)가 붙습니다. 미심쩍은 판정은 `get_test_diagnostics`와 `get_test_artifact`로 근거를 확인합니다.
+6. **수정 후 재검증**: 에이전트가 코드를 고친 뒤 케이스 ID와 기대 결과는 그대로 두고 새 요청 ID·revision으로 다시 제출합니다. 실패를 숨기려고 기대 결과를 바꾸지 않습니다.
+
+| 한도 | 값 |
+| --- | --- |
+| 요청당 케이스 수 | 기본 5개, 최대 20개 |
+| 작업 제한 시간 | 기본 30분, 최대 2시간 (케이스 하나는 생성을 포함해 보통 3~10분) |
+| 대기·진행 중인 작업 | 합계 최대 20개 |
+| 요청 본문 크기 | 최대 256 KiB |
+
+앱이 작업 도중 꺼지면 그 작업은 "중단됨"으로 남고, 다음에 앱을 켜도 자동으로 이어서 실행하지 않습니다. 만들어진 시나리오와 결과를 확인한 뒤 새 요청으로 다시 보냅니다.
+
+## 결과물
+
+에이전트가 맡긴 테스트는 일반 시나리오와 같은 자산으로 남습니다.
+
+- **폴더**: "제품 영역 → 기능 또는 업무 흐름"처럼 2단계 이상의 폴더에 저장됩니다. 맞는 폴더가 있으면 다시 쓰고, 없으면 필요한 부분만 새로 만듭니다.
+- **에이전트 배지**: 시나리오 목록·상세·카드에 요청한 도구의 로고가 표시됩니다("Claude Code로 만든 시나리오").
+- **케이스 ID**: 에이전트가 정한 ID가 **TC ID** 배지로 표시되고, 제목에는 들어가지 않습니다. 같은 ID로 다시 요청하면 새 시나리오를 만들지 않고 이 시나리오를 다시 생성합니다.
+- **검증 근거**: 지금 버전을 만든 요청 ID, 케이스 ID, 요청에 포함된 기대 결과와 출처(사용자 요구사항 · 프로젝트 명세 · 인터페이스 계약 · 인수 테스트), 그것을 확인하는 연결된 검증 단계를 보여 줍니다.
+- **버전 기록**: 다시 생성할 때마다 v1, v2…로 버전이 쌓입니다. 버전마다 사유(처음 생성 · 요청 내용이 바뀜 · 같은 내용으로 다시 생성 · 앱에서 다시 생성 · vN으로 되돌림)와 결과(완료 · 일부 · 실패)가 남고, 두 버전의 단계를 비교하거나 되돌릴 수 있습니다. 시나리오 ID·폴더·실행 이력은 그대로 유지됩니다.
+
+![에이전트 배지와 케이스 ID가 표시된 시나리오 화면](./image/screens/scenario-list.png)
+
+## 외부 테스트 이력
+
+에이전트가 맡긴 작업은 헤더 알림 센터의 **외부 테스트** 필터와 챗봇 지난 대화의 **외부 테스트** 탭에서 볼 수 있습니다. **작업 기록 보기**를 누르면 진행 상태와 소요 시간, 질문에 직접 답하는 **[답변 보내기]**, **[작업 중단]**, **[결과 보기]**가 있는 창이 열립니다. 결과 창에서는 케이스별 판정, 기대 결과, 실패 내용(기대·실제)을 확인하고 **실행 이력 열기**로 해당 실행으로 이동합니다.
+
+작업 기록은 테스트를 실행한 PC에 저장됩니다. 다른 PC에서는 작업을 열 수 없으니 테스트를 실행한 PC에서 확인합니다.
