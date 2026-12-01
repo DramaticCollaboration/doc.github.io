@@ -1,95 +1,123 @@
 ---
-title: "システムアーキテクチャおよびパイプライン"
-description: "SyncETAの4層アーキテクチャ、Seleniumベースのイベント記録、Playwright MCP並列実行エンジン、Vision AI検証エンジン、および自己修復パイプラインの内部構造を説明します。"
+title: "SyncETA アーキテクチャ"
+description: "SyncETAを構成するElectronデスクトップアプリ（Quasar・Vueレンダラーとメインプロセス）、ローカルPlaywrightブラウザ実行、AI生成用・外部エージェント用のローカルMCPサーバー、NestJSバックエンドとワーカー、PostgreSQL・Redis・ファイルストレージ、AIモデル中継の構成を説明します。"
 head:
   - - meta
     - name: keywords
-      content: SyncETA, システムアーキテクチャ, Playwright MCP, Selenium, Vision AI, Self-Healing, 4層アーキテクチャ, 回帰テスト
+      content: SyncETA アーキテクチャ, Electron, Quasar, Vue, NestJS, PostgreSQL, Redis, BullMQ, Playwright, Playwright MCP, MCPサーバー, Socket.IO, tus, LLMゲートウェイ, Docker, Kubernetes
   - - meta
     - property: og:title
-      content: "システムアーキテクチャおよびパイプライン | SyncETA"
+      content: "SyncETA アーキテクチャ | エムパシー(Empasy)"
   - - meta
     - property: og:description
-      content: "SyncETAの4層アーキテクチャと分散テスト実行および自己修復メカニズムを詳しく説明します。"
+      content: "デスクトップアプリ、ローカルブラウザ実行、ローカルMCPサーバー、バックエンド・ワーカー、データストア、AIモデル中継へとつながるSyncETAの実際の構成です。"
 sort: 20
 ---
 
-# システムアーキテクチャおよびパイプライン
+# SyncETA アーキテクチャ
 
-SyncETAは、ブラウザイベントのキャプチャから分散実行、視覚的検証、自己修復に至る全プロセスをモジュール化された4層アーキテクチャで処理します。
+SyncETAは、**ユーザーのPCで動作するデスクトップアプリ**と**チームで共有するサーバー**に分かれます。ブラウザを起動して録画・AI生成・実行・ページ検査を行う処理はPCで行い、プロジェクト・シナリオ・実行履歴・バグチケットなどの共有データ、定期実行（スケジューラー）、AIモデルの中継はサーバーが担当します。
 
----
-
-## 4層アーキテクチャダイアグラム
+## 全体構成
 
 ```mermaid
-graph TD
-    subgraph Layer1 ["1. Interaction & Recording Layer"]
-        A1[Webブラウザインスペクター]
-        A2[Selenium Event Interceptor]
-        A3["DOM & XPath Normalizer"]
+flowchart LR
+    subgraph PC["ユーザーPC — SyncETAデスクトップアプリ (Electron)"]
+        UI["画面<br/>Quasar · Vue 3"]
+        MAIN["メインプロセス<br/>録画 · 実行 · 検査"]
+        PMCP["Playwright MCPサーバー<br/>127.0.0.1 · AI生成用"]
+        AQA["外部エージェントMCPサーバー<br/>127.0.0.1:19473/mcp"]
+        BR["Playwrightブラウザ<br/>Chromium · Chrome · Edge · Firefox · WebKit"]
+        UI <-->|IPC| MAIN
+        MAIN --> PMCP --> BR
+        MAIN --> BR
+        AQA --> MAIN
     end
+    AGENT["コーディングエージェント<br/>同じPC"] -->|"Bearer接続キー"| AQA
+    BR --> SITE["テスト対象Webサイト"]
 
-    subgraph Layer2 ["2. Orchestration & Protocol Layer"]
-        B1[SyncETA Core Server - NestJS]
-        B2[Scenario Repository - PostgreSQL]
-        B3[Model Context Protocol Server - HTTP SSE]
+    subgraph SRV["SyncETAサーバー"]
+        API["バックエンドAPI<br/>NestJS"]
+        WK["ワーカー<br/>スケジュール実行 · headless"]
+        DB[("PostgreSQL")]
+        RD[("Redis<br/>キュー · キャッシュ · 通知")]
+        FS[("ファイルストレージ<br/>スクリーンショット · 動画")]
     end
-
-    subgraph Layer3 ["3. Execution & Validation Layer"]
-        C1[Playwright Multi-Browser Engine]
-        C2["Chromium / Firefox / WebKit Workers"]
-        C3[Vision AI Layout Analysis Engine]
-    end
-
-    subgraph Layer4 ["4. Governance & Self-Healing Layer"]
-        D1[Broken Selector Detection]
-        D2[Alternative Selector Generator]
-        D3["SyncVerse / QA Approval Console"]
-    end
-
-    A1 --> A2 --> A3 --> B1
-    B1 <--> B2
-    B1 --> B3 --> C1
-    C1 --> C2
-    C2 --> C3
-    C3 -->|"不具合 / 変更検知"| D1
-    D1 --> D2 --> D3
+    MAIN -->|"HTTPS API · tusアップロード"| API
+    UI <-->|"Socket.IO通知"| API
+    API --> DB
+    API --> RD
+    API --> FS
+    WK --> RD
+    WK --> DB
+    API -->|"モデル中継"| LLM["AIモデル<br/>共通 · プロジェクト専用"]
 ```
 
----
+## デスクトップアプリ（Electron）
 
-## 各層の詳細機能および技術スタック
+| 構成要素 | 役割 |
+| :--- | :--- |
+| レンダラー（Quasar · Vue 3） | すべての画面。韓国語・英語・日本語・中国語のUI。チャットボットと実行画面の表示は別ウィンドウに分離できます。 |
+| メインプロセス | 直接録画、シナリオ・コレクション・ストーリーの実行、実行結果のアップロード、アプリ内アップデート（electron-updater）を処理します。 |
+| ページ検査ワーカー | リンク切れ・デザイン欠陥の検査を別のユーティリティプロセスで実行し、画面操作が遅くならないようにします。 |
+| Playwright MCPサーバー | アプリに同梱されたローカルサーバー（`@playwright/mcp`ベース）です。AIシナリオ生成中にAIモデルがMCPツールでブラウザを操作するときに使います。`127.0.0.1`でのみ待ち受けます。 |
+| 外部エージェントMCPサーバー | **プロジェクト設定 > 外部エージェント連携**で有効にするローカルサーバーです。`http://127.0.0.1:19473/mcp`で、Bearer接続キーを持つ同じPCからのリクエストのみを受け付けます。 |
+| 実行ランタイム | Node.jsとPlaywrightブラウザ。Windowsのインストーラーに含まれ、macOSは初回起動時にダウンロードします。 |
 
-### 1. Interaction & Recording Layer（インタラクションおよび記録層）
-- **Selenium Event Interceptor**：ユーザーがWeb画面上で実行するクリック（`click`）、テキスト入力（`input/change`）、スクロール（`scroll`）、タブ切り替え（`tab switch`）イベントをリアルタイムでインターセプトして記録します。
-- **DOM Normalizer**：イベント発生対象ノードの絶対/相対XPath、固有CSS ID、Classの組み合わせ、階層パスを収集し、柔軟なセレクター配列を構成します。
-- **標準フォーマットシリアライズ**：収集されたデータは、プラットフォーム非依存のJSON/YAMLシナリオフォーマットへシリアライズされます。
+ブラウザの実行にはPlaywrightを使います。実行ブラウザはChromium・Chrome・Edge・Firefox・Safari（WebKit）から選びます。録画・実行・検査はすべてユーザーPCのブラウザで行われるため、PCからアクセスできる社内ネットワーク・VPN・開発サーバーのアドレスもテストできます。ただし、AI生成中のブラウザは開始URL以外のプライベートネットワークアドレスへのリクエストをブロックします（[セキュリティ・オンプレミス](./enterprise-security#サイトへのアクセス範囲)を参照）。
 
-### 2. Orchestration & Protocol Layer（オーケストレーションおよびプロトコル層）
-- **NestJSベース コアサーバー**：シナリオのバージョン管理、プロジェクト別分離、データセットマッピング、および実行スケジュールを統括管理します。
-- **MCP (Model Context Protocol) Server**：外部AIオーケストレーター（SyncVerse）およびCI/CDパイプラインとHTTP Server-Sent Events（SSE）ベースでステートレス（Stateless）通信を行います。
-- **JWTベース認可（AuthZ）**：システム間通信時にテナントおよびロールクレームを検証し、未認可のテスト実行リクエストを遮断します。
+## サーバー
 
-### 3. Execution & Validation Layer（実行および視覚検証層）
-- **Playwright MCP Engine**：収集されたシナリオに基づき、Chromium、Firefox、WebKitブラウザコンテナを起動して並列テストを実行します。
-- **ビデオ & スナップショットキャプチャ**：各テストステップ実行前後のDOMツリーとスクリーンショットをキャプチャし、失敗時点では前後5秒間の画面録画（MP4）をアーカイブします。
-- **Vision AI Layout Engine**：レンダリングされたスクリーンショットを解析し、コンポーネントの重なり（Overlapping）、テキストの見切れ（Clipping）、レスポンシブビューポートのレイアウト崩れを検出します。
+| 構成要素 | 役割 |
+| :--- | :--- |
+| バックエンドAPI（NestJS） | ログイン・トークン、プロジェクト・メンバー・ロール権限、シナリオ・レコード・バージョン、実行履歴、バグチケット・コメント・通知、チャットボット、AIモデル中継、メール送信を処理します。 |
+| ワーカー | 同じコードベースをワーカーロールで実行したプロセスです。Redisキュー（BullMQ）からスケジュールジョブを受け取り、ブラウザをheadlessで起動して実行します。 |
+| PostgreSQL | プロジェクト、シナリオ、実行履歴、チケットなど、すべての業務データを保存します（TypeORM）。 |
+| Redis | スケジュールジョブのキュー、キャッシュ、ログイン失敗回数・リフレッシュトークン、ワーカー → APIへの通知の受け渡し（pub/sub）に使います。 |
+| ファイルストレージ | スクリーンショット・実行動画・添付ファイルをサーバーのアップロードフォルダに保管します。デスクトップアプリはレジューム可能なアップロード（tus）方式でアップロードします。 |
+| HTML検査サーバー | 実行オプションの**HTML標準・妥当性検証**に使う検査サーバー（nu-validator）です。ウェブアクセシビリティ検査は、axe-coreをページに挿入して実行します。 |
 
-### 4. Governance & Self-Healing Layer（ガバナンスおよび自己修復層）
-- **Broken Selector Detection**：Webアプリケーションのデプロイにより既存のDOMセレクターが一致しなくなった場合、即座に失敗処理とせず、ビジョンモデルを通じて対象要素の視覚的位置を探索します。
-- **代替セレクター生成**：探索されたUI要素の新しいDOMパスを抽出し、代替セレクター候補群を生成します。
-- **Human-in-the-Loopガバナンス**：AIが任意にテストコードを上書きすることなく、管理者コンソールおよびSyncVerseへ変更承認リクエストを送信することで信頼性を担保します。
+画面のリアルタイム通知（メンション、スケジュール結果など）はSocket.IOで届けられます。ワーカーで発生した通知は、Redisを経由してAPIサーバーが該当ユーザーに送信します。
 
----
+## 処理ごとの実行場所
 
-## データフロー仕様（Data Flow Lifecycle）
+| 処理 | 実行場所 | 流れ |
+| :--- | :--- | :--- |
+| AIシナリオ生成（文章・文書・推薦） | ユーザーPC | AIモデル（サーバー中継）→ ローカルPlaywright MCPサーバー → ブラウザ。実行した操作がレコードとして保存されます。 |
+| 直接録画 | ユーザーPC | ユーザーがブラウザでクリックした順序をレコードとして保存します。 |
+| シナリオ・コレクション・ストーリーの実行 | ユーザーPC | 保存されたレコードをPlaywrightで再生します。要素が見つからないときのみ自己修復が動作します。 |
+| ページ検査 | ユーザーPC | 検査ワーカープロセスでリンク・表示状態を検査します。 |
+| スケジューラーによる定期実行 | サーバーワーカー | headlessブラウザで実行し、結果を実行履歴と通知（メール・Slack Webhook）として残します。 |
+| 外部エージェントからの依頼 | ユーザーPC | コーディングエージェント → 外部エージェントMCPサーバー → アプリの生成・実行フロー。結果はシナリオと実行履歴として残ります。 |
+| 結果の保存 | サーバー | 実行履歴はAPIで、スクリーンショット・動画はtusアップロードで保存します。 |
 
-| 段階 | データ主体 | データフォーマット | 説明 |
-| :--- | :--- | :--- | :--- |
-| **1. Capture** | Browser -> Recorder | `Raw Event Object` | 座標、タイムスタンプ、イベントタイプ、生DOMスニペット |
-| **2. Store** | Recorder -> PostgreSQL | `Scenario JSON` | 正規化されたステップ一覧、変数バインディングキー、待機/検証条件 |
-| **3. Dispatch** | CI/CD -> MCP Server | `MCP Tool Call (JSON)` | `scenario_id`, `browser_type`, `viewport`, `dataset_id` |
-| **4. Execute** | MCP Server -> Playwright | `Headless Context` | 分離されたブラウザインスタンスでスクリプトを実行 |
-| **5. Collect** | Playwright -> Storage | `Result Payload` | 合否結果、所要時間、失敗DOM、コンソールログ、MP4ビデオ |
-| **6. Analyze** | Storage -> Vision Engine | `Visual Diff Request` | 基準画像と現在画像間の視覚的誤差分析 |
+::: info スケジューラーのアクセス範囲
+スケジューラーはサーバーワーカーで実行されるため、**サーバーからアクセスできるアドレス**のみ予約実行できます。社内ネットワークでのみ開けるサイトは、PCで手動実行するか、サーバーを社内に置くインストール型構成をご検討ください。
+:::
+
+## AIモデルの接続
+
+- モデルは**プロジェクト単位**で選びます。**プロジェクト設定 > テスト設定 > AI設定**のモデル・創造性は、そのプロジェクトの生成・検証・レビューに使われ、すべてのメンバーに同じく適用されます。
+- **共通モデル**はシステム管理者がサーバーに登録したモデルで、プロジェクトでは選択のみ可能です。
+- **プロジェクトLLM接続**は、プロジェクトの所有者が`Endpoint`・`Model name`・`API key`で登録するOpenAI互換モデルです。社内のモデルサーバーや`localhost`のアドレスも登録でき、そのプロジェクトでのみ表示されます。
+- デスクトップアプリはモデルプロバイダーを直接呼び出さず、**サーバーのモデル中継**を経由します。サーバーが保存されたキーを復号してプロバイダーにリクエストし、ユーザーのログイントークンはプロバイダーに渡しません。
+- データセットを接続して生成するときは、データセットの実際の値がモデルへのリクエストで変数名に置き換えられて送られます。
+
+セキュリティの詳細は[セキュリティ・オンプレミス](./enterprise-security)を参照してください。
+
+## 配布形態
+
+| 区分 | 内容 |
+| :--- | :--- |
+| デスクトップアプリ | Windows NSISインストーラー（x64・ARM64）、macOS DMG（Apple Silicon・Intel、Apple公証済み）。新しいバージョンはアプリ内で更新します。 |
+| サーバー | バックエンド・ワーカーをコンテナイメージとしてビルドし、Docker ComposeまたはKubernetesで運用します。バックエンドとワーカーは個別にスケールでき、アップロードフォルダは共有ボリュームに置きます。 |
+| サーバーアドレス | デスクトップアプリが接続するサーバーアドレスは、アプリのビルドに含まれます。 |
+
+同じ構成要素（バックエンド・ワーカー・PostgreSQL・Redis・ファイルストレージ）を社内インフラに置くインストール型構成は、導入時の協議で決定します。社内ネットワークで運用する際の考慮事項は[セキュリティ・オンプレミス](./enterprise-security)にまとめています。
+
+## 関連ドキュメント
+
+- [クイックスタート](./quickstart) — インストールと初回実行
+- [自己修復](./self-healing-and-vision) — 実行中に要素を再び見つける方式
+- [MCP連携](./mcp-and-cicd) — 外部エージェントMCPサーバーのツールと設定
+- [スケジューラー](./scheduler) — 定期実行の設定

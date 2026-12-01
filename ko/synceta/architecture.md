@@ -1,95 +1,123 @@
 ---
-title: "시스템 아키텍처 및 파이프라인"
-description: "SyncETA의 4계층 아키텍처, Selenium 기반 이벤트 레코딩, Playwright MCP 병렬 실행기, Vision AI 검증 엔진 및 자가 치유 파이프라인의 내부 구조를 설명합니다."
+title: "SyncETA 아키텍처"
+description: "SyncETA를 이루는 Electron 데스크톱 앱(Quasar·Vue 렌더러와 메인 프로세스), 로컬 Playwright 브라우저 실행, AI 생성용·외부 에이전트용 로컬 MCP 서버, NestJS 백엔드와 워커, PostgreSQL·Redis·파일 저장소, AI 모델 중계 구조를 설명합니다."
 head:
   - - meta
     - name: keywords
-      content: SyncETA, 시스템 아키텍처, Playwright MCP, Selenium, Vision AI, Self-Healing, 4계층 아키텍처, 회귀 테스트
+      content: SyncETA 아키텍처, Electron, Quasar, Vue, NestJS, PostgreSQL, Redis, BullMQ, Playwright, Playwright MCP, MCP 서버, Socket.IO, tus, LLM 게이트웨이, Docker, Kubernetes
   - - meta
     - property: og:title
-      content: "시스템 아키텍처 및 파이프라인 | SyncETA"
+      content: "SyncETA 아키텍처 | 엠파시(Empasy)"
   - - meta
     - property: og:description
-      content: "SyncETA의 4계층 아키텍처와 분산 테스트 실행 및 자가 치유 메커니즘을 상세히 설명합니다."
+      content: "데스크톱 앱, 로컬 브라우저 실행, 로컬 MCP 서버, 백엔드·워커, 데이터 저장소, AI 모델 중계로 이어지는 SyncETA의 실제 구성입니다."
 sort: 20
 ---
 
-# 시스템 아키텍처 및 파이프라인
+# SyncETA 아키텍처
 
-SyncETA는 브라우저 이벤트 캡처부터 분산 실행, 시각적 검증, 자가 치유에 이르는 전 과정을 모듈화된 4계층 아키텍처로 처리합니다.
+SyncETA는 **사용자 PC에서 도는 데스크톱 앱**과 **팀이 함께 쓰는 서버**로 나뉩니다. 브라우저를 띄워 녹화·AI 생성·실행·페이지 검사를 하는 일은 PC에서 하고, 프로젝트·시나리오·실행 이력·버그 티켓 같은 공유 데이터와 정기 실행(스케줄러), AI 모델 중계는 서버가 맡습니다.
 
----
-
-## 4계층 아키텍처 다이어그램
+## 전체 구성
 
 ```mermaid
-graph TD
-    subgraph Layer1 ["1. Interaction & Recording Layer"]
-        A1[웹 브라우저 인스펙터]
-        A2[Selenium Event Interceptor]
-        A3["DOM & XPath Normalizer"]
+flowchart LR
+    subgraph PC["사용자 PC — SyncETA 데스크톱 앱 (Electron)"]
+        UI["화면<br/>Quasar · Vue 3"]
+        MAIN["메인 프로세스<br/>녹화 · 실행 · 검사"]
+        PMCP["Playwright MCP 서버<br/>127.0.0.1 · AI 생성용"]
+        AQA["외부 에이전트 MCP 서버<br/>127.0.0.1:19473/mcp"]
+        BR["Playwright 브라우저<br/>Chromium · Chrome · Edge · Firefox · WebKit"]
+        UI <-->|IPC| MAIN
+        MAIN --> PMCP --> BR
+        MAIN --> BR
+        AQA --> MAIN
     end
+    AGENT["코딩 에이전트<br/>같은 PC"] -->|"Bearer 연결 키"| AQA
+    BR --> SITE["테스트 대상 웹사이트"]
 
-    subgraph Layer2 ["2. Orchestration & Protocol Layer"]
-        B1[SyncETA Core Server - NestJS]
-        B2[Scenario Repository - PostgreSQL]
-        B3[Model Context Protocol Server - HTTP SSE]
+    subgraph SRV["SyncETA 서버"]
+        API["백엔드 API<br/>NestJS"]
+        WK["워커<br/>스케줄 실행 · headless"]
+        DB[("PostgreSQL")]
+        RD[("Redis<br/>큐 · 캐시 · 알림")]
+        FS[("파일 저장소<br/>스크린샷 · 영상")]
     end
-
-    subgraph Layer3 ["3. Execution & Validation Layer"]
-        C1[Playwright Multi-Browser Engine]
-        C2["Chromium / Firefox / WebKit Workers"]
-        C3[Vision AI Layout Analysis Engine]
-    end
-
-    subgraph Layer4 ["4. Governance & Self-Healing Layer"]
-        D1[Broken Selector Detection]
-        D2[Alternative Selector Generator]
-        D3["SyncVerse / QA Approval Console"]
-    end
-
-    A1 --> A2 --> A3 --> B1
-    B1 <--> B2
-    B1 --> B3 --> C1
-    C1 --> C2
-    C2 --> C3
-    C3 -->|"결함 / 변경 감지"| D1
-    D1 --> D2 --> D3
+    MAIN -->|"HTTPS API · tus 업로드"| API
+    UI <-->|"Socket.IO 알림"| API
+    API --> DB
+    API --> RD
+    API --> FS
+    WK --> RD
+    WK --> DB
+    API -->|"모델 중계"| LLM["AI 모델<br/>공용 · 프로젝트 전용"]
 ```
 
----
+## 데스크톱 앱 (Electron)
 
-## 계층별 상세 기능 및 기술 스택
+| 구성 요소 | 역할 |
+| :--- | :--- |
+| 렌더러 (Quasar · Vue 3) | 모든 화면. 한국어·영어·일본어·중국어 UI. 챗봇과 실행 화면 보기는 별도 창으로 분리할 수 있습니다. |
+| 메인 프로세스 | 직접 녹화, 시나리오·콜렉션·스토리 실행, 실행 결과 업로드, 앱 내 업데이트(electron-updater)를 처리합니다. |
+| 페이지 검사 워커 | 깨진 링크·디자인 결함 검사를 별도 유틸리티 프로세스에서 돌려 화면 작업이 느려지지 않게 합니다. |
+| Playwright MCP 서버 | 앱에 함께 들어 있는 로컬 서버(`@playwright/mcp` 기반)입니다. AI 시나리오 생성 중 AI 모델이 MCP 도구로 브라우저를 조작할 때 씁니다. `127.0.0.1`에서만 열립니다. |
+| 외부 에이전트 MCP 서버 | **프로젝트 설정 > 외부 에이전트 연결**에서 켜는 로컬 서버입니다. `http://127.0.0.1:19473/mcp`에서 Bearer 연결 키가 있는 같은 PC의 요청만 받습니다. |
+| 실행 런타임 | Node.js와 Playwright 브라우저. Windows 설치 파일에 포함되어 있고, macOS는 첫 실행 때 내려받습니다. |
 
-### 1. Interaction & Recording Layer (상호작용 및 녹화 계층)
-- **Selenium Event Interceptor**: 사용자가 웹 화면에서 수행하는 클릭(`click`), 텍스트 입력(`input/change`), 스크롤(`scroll`), 탭 전환(`tab switch`) 이벤트를 실시간으로 가로채어 기록합니다.
-- **DOM Normalizer**: 이벤트 발생 대상 노드의 절대/상대 XPath, 고유 CSS ID, Class 조합, 계층 경로를 수집하여 유연한 선택자 배열을 구성합니다.
-- **표준 포맷 직렬화**: 수집된 데이터는 플랫폼 독립적인 JSON/YAML 시나리오 포맷으로 직렬화됩니다.
+브라우저 실행은 Playwright로 합니다. 실행 브라우저는 Chromium·Chrome·Edge·Firefox·Safari(WebKit) 중에서 고릅니다. 녹화·실행·검사가 모두 사용자 PC의 브라우저에서 이루어지므로, PC에서 열리는 사내망·VPN·개발 서버 주소도 테스트할 수 있습니다. 단, AI 생성 중의 브라우저는 시작 URL 외의 사설망 주소 요청을 막습니다([보안·온프레미스](./enterprise-security#사이트-접근-범위) 참고).
 
-### 2. Orchestration & Protocol Layer (오케스트레이션 및 프로토콜 계층)
-- **NestJS 기반 코어 서버**: 시나리오 버전 관리, 프로젝트별 격리, 데이터셋 매핑 및 실행 스케줄을 총괄 관리합니다.
-- **MCP (Model Context Protocol) Server**: 외부 AI 오케스트레이터(SyncVerse) 및 CI/CD 파이프라인과 HTTP Server-Sent Events(SSE) 기반으로 무상태(Stateless) 통신을 수행합니다.
-- **JWT 기반 인가(AuthZ)**: 시스템 간 통신 시 테넌트 및 역할 클레임을 검증하여 인가되지 않은 테스트 실행 요청을 차단합니다.
+## 서버
 
-### 3. Execution & Validation Layer (실행 및 시각 검증 계층)
-- **Playwright MCP Engine**: 수집된 시나리오를 바탕으로 Chromium, Firefox, WebKit 브라우저 컨테이너를 구동하여 병렬 테스트를 수행합니다.
-- **비디오 & 스냅샷 캡처**: 각 테스트 스텝 실행 전후의 DOM 트리와 스크린샷을 캡처하며, 실패 시점에는 전후 5초 분량의 화면 녹화본(MP4)을 아카이빙합니다.
-- **Vision AI Layout Engine**: 렌더링된 스크린샷을 분석하여 컴포넌트 겹침(Overlapping), 텍스트 잘림(Clipping), 반응형 뷰포트 레이아웃 붕괴를 검출합니다.
+| 구성 요소 | 역할 |
+| :--- | :--- |
+| 백엔드 API (NestJS) | 로그인·토큰, 프로젝트·멤버·역할 권한, 시나리오·레코드·버전, 실행 이력, 버그 티켓·댓글·알림, 챗봇, AI 모델 중계, 메일 발송을 처리합니다. |
+| 워커 | 같은 코드베이스를 워커 역할로 실행한 프로세스입니다. Redis 큐(BullMQ)에서 스케줄 작업을 받아 브라우저를 headless로 띄워 실행합니다. |
+| PostgreSQL | 프로젝트, 시나리오, 실행 이력, 티켓 등 모든 업무 데이터를 저장합니다 (TypeORM). |
+| Redis | 스케줄 작업 큐, 캐시, 로그인 실패 횟수·리프레시 토큰, 워커 → API 알림 전달(pub/sub)에 씁니다. |
+| 파일 저장소 | 스크린샷·실행 영상·첨부 파일을 서버의 업로드 폴더에 보관합니다. 데스크톱 앱은 이어 올리기(tus) 방식으로 올립니다. |
+| HTML 검사 서버 | 실행 옵션의 **HTML 표준/유효성 검사**에 쓰는 검사 서버(nu-validator)입니다. 웹 접근성 검사는 axe-core를 페이지에 넣어 수행합니다. |
 
-### 4. Governance & Self-Healing Layer (거버넌스 및 자가 치유 계층)
-- **Broken Selector Detection**: 웹 애플리케이션의 배포로 인해 기존 DOM 선택자가 일치하지 않을 경우, 즉시 실패 처리하지 않고 비전 모델을 통해 대상 요소의 시각적 위치를 탐색합니다.
-- **대체 선택자 생성**: 탐색된 UI 요소의 새로운 DOM 경로를 추출하여 대체 선택자 후보군을 생성합니다.
-- **Human-in-the-Loop 거버넌스**: AI가 임의로 테스트 코드를 덮어쓰지 않고, 관리자 콘솔 및 SyncVerse에 변경 승인 요청을 전송하여 신뢰성을 담보합니다.
+화면의 실시간 알림(멘션, 스케줄 결과 등)은 Socket.IO로 전달됩니다. 워커에서 생긴 알림은 Redis를 거쳐 API 서버가 해당 사용자에게 보냅니다.
 
----
+## 작업별 실행 위치
 
-## 데이터 흐름 사양 (Data Flow Lifecycle)
+| 작업 | 실행 위치 | 흐름 |
+| :--- | :--- | :--- |
+| AI 시나리오 생성 (문장·문서·추천) | 사용자 PC | AI 모델(서버 중계) → 로컬 Playwright MCP 서버 → 브라우저. 실행한 동작이 레코드로 저장됩니다. |
+| 직접 녹화 | 사용자 PC | 사용자가 브라우저에서 누른 순서를 레코드로 저장합니다. |
+| 시나리오·콜렉션·스토리 실행 | 사용자 PC | 저장된 레코드를 Playwright로 재생합니다. 요소를 못 찾을 때만 자가 치유가 동작합니다. |
+| 페이지 검사 | 사용자 PC | 검사 워커 프로세스에서 링크·표시 상태를 검사합니다. |
+| 스케줄러 정기 실행 | 서버 워커 | headless 브라우저로 실행하고 결과를 실행 이력과 알림(이메일·Slack 웹훅)으로 남깁니다. |
+| 외부 에이전트 요청 | 사용자 PC | 코딩 에이전트 → 외부 에이전트 MCP 서버 → 앱의 생성·실행 흐름. 결과는 시나리오와 실행 이력으로 남습니다. |
+| 결과 저장 | 서버 | 실행 이력은 API로, 스크린샷·영상은 tus 업로드로 저장합니다. |
 
-| 단계 | 데이터 주체 | 데이터 포맷 | 설명 |
-| :--- | :--- | :--- | :--- |
-| **1. Capture** | Browser -> Recorder | `Raw Event Object` | 좌표, 타임스탬프, 이벤트 타입, 원시 DOM 스니펫 |
-| **2. Store** | Recorder -> PostgreSQL | `Scenario JSON` | 정규화된 스텝 목록, 변수 바인딩 키, 대기/검증 조건 |
-| **3. Dispatch** | CI/CD -> MCP Server | `MCP Tool Call (JSON)` | `scenario_id`, `browser_type`, `viewport`, `dataset_id` |
-| **4. Execute** | MCP Server -> Playwright | `Headless Context` | 격리된 브라우저 인스턴스에서 스크립트 실행 |
-| **5. Collect** | Playwright -> Storage | `Result Payload` | 통과 여부, 소요 시간, 실패 DOM, 콘솔 로그, MP4 비디오 |
-| **6. Analyze** | Storage -> Vision Engine | `Visual Diff Request` | 기준 이미지와 현재 이미지 간의 시각적 오차 분석 |
+::: info 스케줄러의 접근 범위
+스케줄러는 서버 워커에서 실행되므로 **서버에서 접근할 수 있는 주소**만 예약 실행할 수 있습니다. 사내망에서만 열리는 사이트는 PC에서 수동 실행하거나, 서버를 사내에 두는 설치형 구성을 검토하세요.
+:::
+
+## AI 모델 연결
+
+- 모델은 **프로젝트 단위**로 고릅니다. **프로젝트 설정 > 테스트 설정 > AI 설정**의 모델·창의성은 그 프로젝트의 생성·검증·리뷰에 쓰이며 멤버 모두에게 같게 적용됩니다.
+- **공용 모델**은 시스템 관리자가 서버에 등록한 모델로, 프로젝트에서는 선택만 할 수 있습니다.
+- **프로젝트 LLM 연결**은 프로젝트 소유자가 `Endpoint`·`Model name`·`API key`로 등록하는 OpenAI 호환 모델입니다. 사내 모델 서버나 `localhost` 주소도 등록할 수 있고, 그 프로젝트에서만 보입니다.
+- 데스크톱 앱은 모델 공급자를 직접 부르지 않고 **서버의 모델 중계**를 거칩니다. 서버가 저장된 키를 복호화해 공급자에 요청하며, 사용자의 로그인 토큰은 공급자로 전달하지 않습니다.
+- 데이터셋을 연결해 생성할 때는 데이터셋의 실제 값이 모델 요청에서 변수 이름으로 바뀌어 전달됩니다.
+
+자세한 보안 사항은 [보안·온프레미스](./enterprise-security)를 참고하세요.
+
+## 배포 형태
+
+| 구분 | 내용 |
+| :--- | :--- |
+| 데스크톱 앱 | Windows NSIS 설치 파일(x64·ARM64), macOS DMG(Apple Silicon·Intel, Apple 공증). 새 버전은 앱 안에서 업데이트합니다. |
+| 서버 | 백엔드·워커를 컨테이너 이미지로 빌드해 Docker Compose 또는 Kubernetes에서 운영합니다. 백엔드와 워커는 따로 늘릴 수 있고, 업로드 폴더는 공유 볼륨에 둡니다. |
+| 서버 주소 | 데스크톱 앱이 접속할 서버 주소는 앱 빌드에 포함됩니다. |
+
+같은 구성 요소(백엔드·워커·PostgreSQL·Redis·파일 저장소)를 사내 인프라에 두는 설치형 구성은 도입 협의를 통해 정합니다. 사내망 운영 시 고려 사항은 [보안·온프레미스](./enterprise-security)에 정리되어 있습니다.
+
+## 관련 문서
+
+- [빠른 시작](./quickstart) — 설치와 첫 실행
+- [자가 치유](./self-healing-and-vision) — 실행 중 요소를 다시 찾는 방식
+- [MCP 연동](./mcp-and-cicd) — 외부 에이전트 MCP 서버의 도구와 설정
+- [스케줄러](./scheduler) — 정기 실행 설정
