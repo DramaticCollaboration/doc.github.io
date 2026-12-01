@@ -28,6 +28,15 @@ Click **Monitoring > Scheduler** in the sidebar to open the **Scheduler List**.
 
 ![Scheduler list](../../ko/synceta/image/screens/scheduler-list.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **[Server load]** — Shows the server's execution workers and queue. |
+| 2 | **[Time View]** — Shows each day's booked schedules by hour. |
+| 3 | **[New Scheduler]** — Opens the Create Scheduler screen. |
+| 4 | **Status** — On/off switch |
+| 5 | **Run Interval**·**Next Run**·**Last Run** |
+| 6 | **Actions** — [Delete]·[Run History]·[Edit]·[Run] (run now) |
+
 | Column | Description |
 | :--- | :--- |
 | **Title** | The scheduler name. Search by title in the search box at the top. |
@@ -39,18 +48,24 @@ Click **Monitoring > Scheduler** in the sidebar to open the **Scheduler List**.
 | **Created at** | When the scheduler was created |
 | **Actions** | [Run]: run now · [Edit] · [Run History] · [Delete] |
 
-Above the list are the [Server load], [Time View], and [New Scheduler] buttons.
+Above the list are the [Server load] (①), [Time View] (②), and [New Scheduler] (③) buttons.
 
 ## Create a scheduler
 
+![Create Scheduler screen — basic info, run options, and run interval](../../ko/synceta/image/screens/scheduler-new-1.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Scheduler Basic Info** — Scheduler title and description |
+| 2 | **Run Options** — **Scheduler Status**, **Web Accessibility Check** |
+| 3 | **Run Interval** — Quick picks (daily at 09:00 / daily at 18:00 / daily at 00:00 / every hour at minute 0 / weekdays at 09:00), minute·hour·day·month·day-of-week chips, the CRON expression, and a run preview |
+
 1. Click [New Scheduler]. The **Create Scheduler** screen opens.
-2. Under **Scheduler Basic Info**, enter the **Scheduler Title** (required, up to 200 characters) and **Scheduler Description**.
-3. Set the **Run Interval**.
-4. Under **Content Configuration**, click [Select Content] and choose what to run.
+2. Under **Scheduler Basic Info** (①), enter the **Scheduler Title** (required, up to 200 characters) and **Scheduler Description**.
+3. In **Run Options** (②), set the scheduler status and web accessibility check, then set the **Run Interval** (③).
+4. Under **Content Configuration**, click [Select Content] and choose what to run. See [Select content](#select-content) below.
 5. Set the run options for that target and the **Run result notifications**.
 6. Click [Save Scheduler].
-
-![Create Scheduler screen](../../ko/synceta/image/screens/scheduler-new.png)
 
 ::: tip Register straight from a run result
 When a scenario run succeeds, the [Schedule regular runs] button below the run result opens the Create Scheduler screen with that scenario already selected.
@@ -58,7 +73,7 @@ When a scenario run succeeds, the [Schedule regular runs] button below the run r
 
 ### Run interval
 
-Set the schedule in the cron editor by combining minute, hour, day, month, and day of the week. Common schedules (daily at 09:00, daily at 18:00, daily at 00:00, every hour on the hour, and weekdays at 09:00) can be added with one click, and the schedule you set is shown again as a sentence below.
+Set the schedule in the cron editor by combining minute, hour, day, month, and day of the week. Common schedules (daily at 09:00, daily at 18:00, daily at 00:00, every hour at minute 0, and weekdays at 09:00) can be added with one click, and the schedule you set is shown again as a sentence below.
 
 - If you choose a schedule that runs more than 12 times a day, a warning appears: "With this schedule it runs n times on each run day."
 - If the previous run hasn't finished yet, that occurrence is skipped and recorded as **Skipped** in the history.
@@ -66,7 +81,16 @@ Set the schedule in the cron editor by combining minute, hour, day, month, and d
 
 ### Select content
 
-Click [Select Content] to open the **Select Schedule Content** window. Pick one item in the **Scenario / Collection / Story** tabs (you can search by title or description) and click [Select Content]. For a collection, its **Sequential Run / Concurrent Run** mode is shown as well.
+![Create Scheduler screen — content and run options](../../ko/synceta/image/screens/scheduler-new-2.png)
+
+| No. | Description |
+| :-: | :--- |
+| 4 | **Content Configuration** — The [Select Content] button and the selected target card |
+| 5 | **Target URLs** — [Add URL]·[Import Excel] |
+| 6 | **Run Browser** — Browser and browser size |
+| 7 | **Dataset**·**Repeat Count (Serial Run)**·**Record Run Interval** |
+
+In **Content Configuration** (④), click [Select Content] to open the **Select Schedule Content** window. Pick one item in the **Scenario / Collection / Story** tabs (you can search by title or description) and click [Select Content]. For a collection, its **Sequential Run / Concurrent Run** mode is shown as well.
 
 ### Run options
 
@@ -74,16 +98,25 @@ Click [Select Content] to open the **Select Schedule Content** window. Pick one 
 | :--- | :--- | :--- |
 | **Scheduler Status** | All | When active, the scheduler runs automatically on the set schedule. When inactive, it doesn't run. |
 | **Web Accessibility Check** | Scenario | Checks web accessibility every time the URL changes during the run and saves the results to the run history. |
-| **Target URLs** | Scenario | Registers a job for each URL and runs each one the specified number of times. If left empty, the scenario runs with its default start URL. |
-| **Browser** | Scenario, Story | Chromium / Edge / Firefox / Safari / Chrome. Initially filled in with the target's recording browser. |
-| **Browser Size** | Scenario, Story | Width and height (px). Initially filled in with the target's recording resolution. |
-| **Dataset** | Scenario, Story | The [dataset](./dataset) to use. The target runs once per row. |
-| **Repeat Count (Serial Run)** | Scenario, Story | How many times to repeat in sequence per run (1 or more) |
-| **Record Run Interval** | All | Wait time between steps (ms) |
+| **Target URLs** (⑤) | Scenario | Registers a job for each URL and runs each one the specified number of times. If left empty, the scenario runs with its default start URL. |
+| **Browser** (⑥) | Scenario, Story | Chromium / Edge / Firefox / Safari / Chrome. Initially filled in with the target's recording browser. |
+| **Browser Size** (⑥) | Scenario, Story | Width and height (px). Initially filled in with the target's recording resolution. |
+| **Dataset** (⑦) | Scenario, Story | The [dataset](./dataset) to use. The target runs once per row. |
+| **Repeat Count (Serial Run)** (⑦) | Scenario, Story | How many times to repeat in sequence per run (1 or more) |
+| **Record Run Interval** (⑦) | All | Wait time between steps (ms) |
 
 Use **Target URLs** to run the same scenario on several pages. For example, if you list several solution pages under `https://empasy.io`, a separate job is registered for each URL, and the run history is also kept separately for each URL.
 
 ### Run result notifications
+
+![Create Scheduler screen — run result notifications](../../ko/synceta/image/screens/scheduler-new-3.png)
+
+| No. | Description |
+| :-: | :--- |
+| 8 | **Run result notifications** — **Notify by email** with **Email**, **Notify in Slack** with **Slack webhook URL** |
+| 9 | **[Save Scheduler]** |
+
+After setting notifications, click **[Save Scheduler]** (⑨).
 
 | Item | Description |
 | :--- | :--- |
@@ -100,6 +133,13 @@ Click [Run] in the list, then click [Run Now] in the **Force Start Scheduler** c
 
 Click [Run History] in the list to open the **Schedule History** window.
 
+![Schedule History window](../../ko/synceta/image/screens/scheduler-history.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | History columns — Created, Status, Type, Run Count, Target URL, Reason, Job ID, Dispatch ID, View run result |
+| 2 | A failed occurrence — **Reason** shows why it failed. |
+
 | Column | Description |
 | :--- | :--- |
 | **Created** | When the occurrence started |
@@ -115,14 +155,31 @@ Click [View run result] to open the run details for that occurrence. To see tren
 
 [Server load] shows the execution workers and queue for the whole server (shared by all projects). Check it when schedules seem to run late.
 
-- The number of **Registered workers**, **Waiting tests**, and **Running tests**
-- Each worker's status (the job it's running), **Checked at**, and [Refresh]
+![Server load window](../../ko/synceta/image/screens/scheduler-queue.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Number of **Registered workers**·**Waiting tests**·**Running tests** |
+| 2 | Each worker's status and number of **Active jobs** |
+
+- The number of **Registered workers**, **Waiting tests**, and **Running tests** (①)
+- Each worker's status (the job it's running) (②), **Checked at**, and [Refresh]
 
 Completed jobs and schedule definitions aren't counted. The view reflects the queue at the moment you check it.
 
 ## Timeline view
 
-Click [Time View] to open the **Scheduler Timeline View**. Pick a date in the calendar on the left, and the schedules booked for that day appear on the right as an hourly timeline. Use **Reserved Hours**, **Total Schedules**, and **Timeline Density** to find busy times. Click an item to open **Scheduler Details** (title, description, type, status, cron expression, execution description, repeat count, and execution interval).
+Click [Time View] to open the **Scheduler Timeline View**.
+
+![Scheduler Timeline View](../../ko/synceta/image/screens/scheduler-timeview.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Select Date** — Pick a date within the viewable range (D+30). |
+| 2 | **Total Schedules**·**Active**·**Reserved Time** |
+| 3 | Hourly timeline — The schedules booked for each hour |
+
+Pick a date in the calendar on the left (①), and the schedules booked for that day appear on the right as an hourly timeline (③). Use **Reserved Hours**, **Total Schedules** (②), and **Timeline Density** to find busy times. Click an item to open **Scheduler Details** (title, description, type, status, cron expression, execution description, repeat count, and execution interval).
 
 ## Permissions
 

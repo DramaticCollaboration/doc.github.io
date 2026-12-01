@@ -66,6 +66,18 @@ Invite members by email and split menu and action permissions by role. Permissio
 
 ![SyncETA scenario screen — folder tree, scenario details, run history](../../ko/synceta/image/screens/scenario-list.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **Folder / URL / Document tabs under [Web]** |
+| 2 | **Scenarios by folder tree** |
+| 3 | **[Create Scenario]** |
+| 4 | **Scenario title, description, and location** |
+| 5 | **Meta row** — Priority, creation type, agent badge, case ID, version, browser, creation time |
+| 6 | **Tool buttons** — [Verification sources], delete, more, [View Records], [Run] |
+| 7 | **Summary of the last run** and next actions |
+| 8 | **Bugs watched in this scenario** |
+| 9 | **Run History** |
+
 ## The flow at a glance
 
 ```mermaid
@@ -85,6 +97,16 @@ flowchart LR
 5. Group tests you want to repeat into collections or stories and register them with the scheduler.
 
 ![Project dashboard — summary cards, run result distribution, pass rate trend, failure causes, bug status](../../ko/synceta/image/screens/dashboard.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Filters** — Run type and period |
+| 2 | **Summary cards** — Test runs, successful, failed, active schedules, active scenarios, watched bugs |
+| 3 | **[Generate Report]** — Period report PDF |
+| 4 | **Execution result distribution** — Per run / Daily |
+| 5 | **Success rate trend** |
+| 6 | **Failure reason ratio** — Run failure, validation failure, URL mismatch |
+| 7 | **Bug status and ratio by status** |
 
 ## How it compares
 

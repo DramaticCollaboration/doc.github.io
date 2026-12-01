@@ -18,12 +18,21 @@ sort: 850
 
 The **Chatbot** is a dedicated bot that each project has. Ask it a question and it looks up the project data to answer; after you confirm, it also does work for you, such as creating and running scenarios, registering schedules, and organizing bug tickets. You set the bot's face and name in **AI Tester Bot** under [Project Settings > Basic Information](./project#basic-information), and its answers use the model and creativity set in **Test settings > AI settings** on the same screen.
 
-![Chatbot panel](../../ko/synceta/image/screens/assistant.png)
-
 ## How to open it
 
-1. With a project open, click the bot face button (the bot's name) on the right side of the header. The button appears only if your role has the **Chatbot > Use** permission.
-2. Type a question in the **Ask anything** box at the bottom of the panel and click [Send]. At first, **Suggested prompts** for the current screen appear.
+![Chatbot panel](../../ko/synceta/image/screens/assistant.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Bot button** — The bot face button (the bot's name) in the header. Click it to open the chatbot. |
+| 2 | **Panel header** — Chat title, back (list of past chats), [New chat], [Settings], and close |
+| 3 | **Answer** — Shows below it which tools were used and what was checked. |
+| 4 | **Confirmation card** — Previews what will change. [Apply] to proceed, or [Cancel] to skip it. |
+| 5 | **Question input** — The **Ask anything** box |
+| 6 | **[Auto-run]** — When on, create, edit, and run actions proceed right away without asking. Deletion always asks for confirmation. |
+
+1. With a project open, click the bot face button (①, the bot's name) on the right side of the header. The button appears only if your role has the **Chatbot > Use** permission.
+2. Type a question in the **Ask anything** box (⑤) at the bottom of the panel and click [Send]. At first, **Suggested prompts** for the current screen appear.
 3. While the bot is writing an answer, you can stop it with [Stop]. Each answer has [Copy answer].
 
 ### Detach it into a separate window
@@ -32,13 +41,13 @@ Drag the bot button in the header down onto the screen to detach the chatbot int
 
 ### Manage chats
 
-- Start a new chat with [New chat], and reopen earlier ones from [Past chats]. Each chat has [Rename chat] and [Delete].
+- Start a new chat with [New chat] in the panel header (②), and reopen earlier ones from [Past chats]. Each chat has [Rename chat] and [Delete].
 - Only you can see your chats. Other members of the same project can't see them.
 - The **External tests** tab in the past chats list shows tests requested by external coding agents (see [Coding agent integration](./mcp-and-cicd)).
 
 ## What it can do
 
-The chatbot picks the right tools for your question. The panel shows which tools it used and what it checked.
+The chatbot picks the right tools for your question. The panel shows which tools it used and what it checked (③ in the image above).
 
 | Category | What it can do |
 | :--- | :--- |
@@ -65,9 +74,9 @@ The chatbot works only within your role's permissions. It uses the same permissi
 
 ## Confirmation cards and auto-run
 
-Any action other than a lookup (create, edit, run, delete) isn't carried out right away; a **confirmation card** appears first. The card shows the target and the values that will change. Click the matching button ([Create] / [Apply] / [Run] / [Delete]) to proceed, or [Cancel] to skip it. If a request can't go ahead, such as running a scenario that has no steps, no card appears and the chatbot tells you why.
+Any action other than a lookup (create, edit, run, delete) isn't carried out right away; a **confirmation card** (④ in the image above) appears first. The card shows the target and the values that will change. Click the matching button ([Create] / [Apply] / [Run] / [Delete]) to proceed, or [Cancel] to skip it. If a request can't go ahead, such as running a scenario that has no steps, no card appears and the chatbot tells you why.
 
-Turn on [Auto-run] below the input box to have create, edit, and run actions proceed right away without asking.
+Turn on **[Auto-run]** (⑥) below the input box to have create, edit, and run actions proceed right away without asking.
 
 ::: warning
 Even with [Auto-run] on, **deletes always ask for confirmation**. Auto-run is off by default and is saved only for your account on this PC. You can also turn it on or off in the panel's [Settings].

@@ -30,9 +30,32 @@ Only scenarios whose generation is complete can be run. A scenario whose generat
 
 ## Run options
 
-Clicking **[Run]** opens the **Run Scenario** dialog.
+1. Clicking **[Run]** opens the **Run Scenario** dialog.
+2. In **Run Data** (①), set the dataset, repeat count (serial/parallel), and record run interval.
+3. To run somewhere other than the starting URL, enter it in **Target URLs** (②).
+4. Turn on **Page Inspection** (③) if needed.
 
-![Run options](../../ko/synceta/image/screens/run-options.png)
+![Run options — Run Data, Target URLs, Page Inspection](../../ko/synceta/image/screens/run-options.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Run Data** — Dataset, repeat count with serial/parallel, record run interval |
+| 2 | **Target URLs** — Add with **[Add URL]** or **[Import Excel]**. If left blank, the run starts from the starting URL; several URLs run in order, with history saved per URL. |
+| 3 | **Page Inspection** — Turn on link inspection and display inspection. |
+
+5. Check **Browser** (④) and **Run Options** (⑤).
+6. To open with the same settings next time, check **Save preset for this scenario** (⑥), then click **[Run]** (⑦).
+
+![Run options — Browser, Run Options, Run](../../ko/synceta/image/screens/run-options-2.png)
+
+| No. | Description |
+| :-: | :--- |
+| 4 | **Browser** — Run browser and viewport size. The browser settings used at recording time are shown for reference. |
+| 5 | **Run Options** — Headless browser, show live screen, save video, close browser after run, HTML standard/validation check, and more |
+| 6 | **Save preset for this scenario** — Saves these run settings to the scenario. |
+| 7 | **[Run]** — Starts the run. |
+
+Each item is described below.
 
 | Section | Item | Description |
 | :--- | :--- | :--- |
@@ -60,6 +83,18 @@ If you check **Save preset for this scenario** and run, this scenario opens with
 
 When a run finishes, a **Summary of the last run** appears at the top of the details screen. It shows the verdict, the first step that failed (expected and actual values, or the reason for failure), the duration, the run environment, and a comparison with the previous run.
 
+![Summary of the last run and next actions](../../ko/synceta/image/screens/run-summary.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Summary of the last run** — Success/failure, number passed, duration, result compared with the previous run, run environment |
+| 2 | **[Run details and report]** — Opens the run history details. |
+| 3 | **[Generate Review]** — Creates an AI test review. |
+| 4 | **[Schedule regular runs]** — Opens the schedule registration screen. |
+| 5 | **[Apply to other URLs]** — Creates copies for other pages with the same template. |
+| 6 | **At generation / Run result** — Final-screen images from generation time and from this run. |
+| 7 | **[Compare final images]** — Compares the two final images side by side or overlaid. |
+
 | Verdict | Meaning | Recommended next action |
 | :--- | :--- | :--- |
 | Success | Finished with no failed steps. | **[Schedule regular runs]**, **[Apply to other URLs]** |
@@ -67,21 +102,50 @@ When a run finishes, a **Summary of the last run** appears at the top of the det
 | Run Error | Some steps couldn't be run. | **[Fix the broken record]**, **[Rerun]**, **[Regenerate]** |
 | User Aborted / The run did not reach the end | The user stopped it, or it ended without running the remaining steps. | **[Rerun]** |
 
-Regardless of the verdict, you can open the run history details with **[Run details and report]** and check the AI test review with **[Generate Review]** or **[View Review]**. [Regenerate] isn't recommended for failures that differ from expectations, because the verification may be rebuilt around the bug and bury it.
+Regardless of the verdict, you can open the run history details with **[Run details and report]** (②) and check the AI test review with **[Generate Review]** (③) or **[View Review]**. [Regenerate] isn't recommended for failures that differ from expectations, because the verification may be rebuilt around the bug and bury it.
 
 ### Compare final images
 
 When both the screen from generation time and the screen from this run's result are available, **[Compare final images]** appears. In **Side by side** view, you can zoom and pan both screens together; in **Overlay** view, adjust the transparency to find what changed.
 
+1. Click **[Compare final images]** in the result summary.
+2. In **[Side by side]** (①) view, compare the image at generation (③) with the run result image (④). With **Zoom and pan together** (②) on, both screens move together when you zoom with the wheel or drag to pan.
+
+![Compare final images — Side by side](../../ko/synceta/image/screens/image-compare.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **[Side by side] / [Overlay]** — Choose the comparison mode. |
+| 2 | **Zoom and pan together** — When on, zooms and pans both screens together. |
+| 3 | **At generation** — The final screen and time when the scenario was created. |
+| 4 | **Run result** — The final screen and time of this run. |
+
+3. In **[Overlay]** (①), move the transparency slider (②) between at generation ↔ run result to find what changed.
+
+![Compare final images — Overlay](../../ko/synceta/image/screens/image-overlay.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **[Overlay]** — Shows the two screens on top of each other. |
+| 2 | **Transparency slider** — Adjusts the blend between at generation and run result. |
+
 ## Test review
 
 A test review is AI's analysis of the run log, summarizing the test purpose, the result for each verification item, and follow-up actions. If "Create Test Review After Run" is on in the run options, it's created automatically after the run finishes, and you're notified when it's done. Generating a review incurs AI usage costs.
 
-![Test review](../../ko/synceta/image/screens/test-review.png)
+![Test review — verdict, summary, follow-up actions, verified items](../../ko/synceta/image/screens/test-review.png)
 
-- The top shows counts of **Verified / Validation Mismatch / Not Verified**, and each item comes with its verification result, rationale, and log evidence.
-- From **Follow-up Actions**, you can **[Rerun]**, or use **[Regenerate]** to build a new chat scenario based on the review's analysis (the existing scenario is kept).
-- In the run history details, you can choose whether to **Include Generation Log** and then **[Generate Review]** or **[Re-analyze]**.
+| No. | Description |
+| :-: | :--- |
+| 1 | **Include Generation Log, [Re-analyze]** — Choose whether to analyze the generation log too, and rebuild the review. |
+| 2 | **Verdict and test purpose** — The Success / Partial Success / Failed verdict and what this test set out to check. |
+| 3 | **Summary** — Summarizes the records run and what was checked, with a bar showing verification result counts. |
+| 4 | **Follow-up Actions** — What to do next. If nothing is needed, it shows "No further action is needed." |
+| 5 | **Verified Items** — The items verified as expected. Expand one to see its evidence. |
+
+- The top (③) shows counts of **Verified / Validation Mismatch / Not Verified**, and each item comes with its verification result, rationale, and log evidence (⑤).
+- From **Follow-up Actions** (④), you can **[Rerun]**, or use **[Regenerate]** to build a new chat scenario based on the review's analysis (the existing scenario is kept).
+- In the run history details, you can choose whether to **Include Generation Log** and then **[Generate Review]** or **[Re-analyze]** (①).
 
 ## Run history
 
@@ -89,12 +153,15 @@ Search all run records in **Monitoring > Run History** in the left menu. All dat
 
 ![Run history list](../../ko/synceta/image/screens/run-history-list.png)
 
-| Item | Contents |
-| :--- | :--- |
-| Tabs | Scenario / Tracking (runs that checked watched bugs) / Collection / Story |
-| Search filters | Query period (today, one week, one month, custom), execution type (batch, manual, smoke test), run scope (scenario runs only / include collections and stories), scenario name, target URL |
-| Columns | Run result (success, failed, user aborted), scenario name, run time, target URL, execution type, environment (browser, size), version, checks and records (whether HTML validity, web accessibility, video, and test review are present) |
-| Bulk actions | Download Selected Reports, Generate Reviews for Selected, Delete Selected |
+| No. | Description |
+| :-: | :--- |
+| 1 | **Scenario / Tracking / Collection / Story** — Tabs by run type. Tracking holds runs that checked watched bugs. |
+| 2 | **Query Period** — Today, 1 Week, 1 Month, Custom |
+| 3 | **Execution Type** — All, Batch, Manual, Smoke Test. For run scope, choose **Scenario runs only** / **Include collections and stories**. |
+| 4 | **Scenario name, target URL** — Search by name and target URL. Enter several target URLs with **[Add URL]** and **[Import Excel]**. |
+| 5 | **Select all results** — Selects every run found. For selected runs you can Download Selected Reports, Generate Reviews for Selected, or Delete Selected. |
+| 6 | **Selection, run result** — Checkbox and run result (success, failed, user aborted). |
+| 7 | **Execution Type, Environment, Version, Checks & records** — Execution type, environment (browser, size), the version run, and checks and records (whether HTML validity, web accessibility, video, and test review are present). |
 
 A "Portability issue" badge marks a run that seems to have failed not because of a site bug but because records are tied to the product or country used at generation time. Bug tickets aren't created for these runs.
 
@@ -102,13 +169,34 @@ A "Portability issue" badge marks a run that seems to have failed not because of
 
 ![Run history details](../../ko/synceta/image/screens/run-history-detail.png)
 
-- Top: **[View Scenario Details]**, **[Download Run Video]**, **[Generate Report]**, **[Rerun]** (runs again with the same settings as this run)
-- Run result: Step statuses are tallied as passed, failed, error, and not executed, and **Result Filter** shows only the steps you want. For repeated runs, flip through the iterations. The run video and **Process Log** are shown too.
+| No. | Description |
+| :-: | :--- |
+| 1 | **Scenario name and run info** — Run time, run method, browser, priority, starting URL, as they were at the time of the run. |
+| 2 | **Top buttons** — **[Generate Report]**, **[Rerun]**, and more |
+| 3 | **Result summary and next actions** — **[Generate Review]**, **[Schedule regular runs]**, **[Apply to other URLs]**, and the run result image |
+| 4 | **Run result** — Number passed and start–end time |
+| 5 | **Step row** — Number, status, tab, step name, duration. Click to expand the step details. |
+| 6 | **[Result Filter]** — Shows only steps with the statuses you want. |
+
+- Top (②): **[View Scenario Details]**, **[Download Run Video]**, **[Generate Report]**, **[Rerun]** (runs again with the same settings as this run)
+- Run result (④): Step statuses are tallied as passed, failed, error, and not executed, and **Result Filter** (⑥) shows only the steps you want. For repeated runs, flip through the iterations. The run video and **Process Log** are shown too.
 - Test review, comments, run log download
 
-Expanding a step shows the following tabs. Only tabs with content are shown.
+Expanding a step row (⑤) shows the following tabs. Only tabs with content are shown.
 
-![Expanded step](../../ko/synceta/image/screens/run-step-detail.png)
+![Expanded step — Summary tab, related logs, capture](../../ko/synceta/image/screens/run-step-detail.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Tabs** — Only tabs with content are shown, such as Summary, Network, Priority, and JSON. |
+| 2 | **URL, tab** — The address and browser tab this step ran in. |
+| 3 | **Related Logs** — Counts of console errors, notifications, and network requests |
+| 4 | **Message** — The step's run message. |
+| 5 | **Capture** — The step's screen. |
+| 6 | **Test review** — Choose whether to **Include Generation Log** and click **[Generate Review]**. |
+| 7 | **Comment** — Leave a comment and call in members with **Mention**. |
+
+The contents of each tab:
 
 | Tab | Contents |
 | :--- | :--- |
@@ -117,6 +205,7 @@ Expanding a step shows the following tabs. Only tabs with content are shown.
 | HTML Validity / Web Accessibility Check | Results when the run was made with those options on |
 | Priority | Changes the record's priority (high, medium, low). It's also applied to the original record but not to past history. |
 | Templates | Selector candidates found by self-healing and their sources (see [Self-healing](./self-healing-and-vision)) |
+| JSON | Shows this step's run record as JSON. |
 
 ### Generate report
 
@@ -127,8 +216,15 @@ Click **[Generate Report]**, then in **Choose Report Contents** pick what to inc
 Apply a successful scenario to other pages that use the same template.
 
 1. Click **[Apply to other URLs]** in the result summary.
-2. Enter URLs one per line in **URLs to inspect**.
-3. Click **[Create copies]**, and a separate copy of the scenario is created for each URL. Running a copy performs the same checks again against that page.
+2. Enter URLs one per line in **URLs to inspect** (①).
+3. Click **[Create copies]** (②), and a separate copy of the scenario is created for each URL. Running a copy performs the same checks again against that page.
+
+![Apply to other URLs](../../ko/synceta/image/screens/apply-urls.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **URLs to inspect** — Enter URLs of other pages that use the same template, one per line. |
+| 2 | **[Create copies]** — Creates a scenario copy for each URL. |
 
 To try another URL just once without creating copies, use **Target URLs** in the run options.
 
@@ -140,7 +236,16 @@ Clicking **[Schedule regular runs]** on a successful run opens the schedule regi
 
 Each time you regenerate a scenario or edit steps by hand, the version goes up by one. Check it from the version chip in scenario details or **Version history** in the More Options menu.
 
-- Each version shows its reason (First generation, Edited by hand, Request changed, Regenerated, same request, Regenerated in the app, and so on) and number of steps.
-- Set **Compare with** to compare added, deleted, and changed steps between two versions.
+![Version history — version list and per-step changes](../../ko/synceta/image/screens/version-history.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Version list** — Version number, reason, result, time, and number of steps. The version in use is marked **Current**. |
+| 2 | **Selected version info** — Result, time, creator, Request ID |
+| 3 | **Compare with** — Choose a version to compare, and the numbers of added, removed, and changed steps and the change in checks are shown. |
+| 4 | **Per-step changes** — Each step is marked as added, removed, or changed. |
+
+- Each version shows its reason (First generation, Edited by hand, Request changed, Regenerated, same request, Regenerated in the app, and so on) and number of steps (①).
+- Set **Compare with** (③) to compare added, deleted, and changed steps between two versions (④).
 - **[Restore]** returns to a previous version's steps. A restore is also kept as a new version, so no history is lost, and the scenario ID, folder, and run history stay the same. It requires edit permission, and you can't restore while generation is in progress.
 - The **Version** column in the run history list and the details screen show which version (such as `v3`) each run used, fixed at that time. Runs from before version history existed are blank.

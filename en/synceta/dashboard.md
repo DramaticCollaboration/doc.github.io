@@ -20,6 +20,16 @@ The **Project Dashboard** is the first screen you see when you open a project (a
 
 ![Project dashboard](../../ko/synceta/image/screens/dashboard.png)
 
+| No. | Description |
+| :-: | :--- |
+| 1 | **Filters** — summary chips for run type and period, and **[Expand]** |
+| 2 | Summary cards — Test Runs, Successful Tests, Failed Tests, Active Schedules, Active Scenarios, Watched Bugs |
+| 3 | **Generate Report** — creates a period report PDF. |
+| 4 | **Execution result distribution** — **Per Run** / **Daily**, success, failure, and user abort |
+| 5 | **Success Rate Trend** — daily success rate and the period average |
+| 6 | **Failure Reason Ratio** — Run Failure, Validation Failure, URL Mismatch |
+| 7 | **Bug Status · By status** — Backlog, Still present, Resolved, Closed |
+
 The top right of the screen shows **Members**, **Last updated** (when the project information was last changed), and your **Role**.
 
 ## Filters
@@ -30,6 +40,12 @@ The top right of the screen shows **Members**, **Last updated** (when the projec
 | :--- | :--- | :--- |
 | **Run Type** | All / Schedule / Manual / Smoke Test (Schedule means "Batch" runs in run history) | All |
 | **Query Period** | Today / 1 Week / 1 Month / Custom (start date to end date) | 1 Month |
+
+![Expanded filters](../../ko/synceta/image/screens/dashboard-filter.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Expanded **Filters** — **Run Type** (All / Schedule / Manual / Smoke Test) and **Query Period** (Today / 1 Week / 1 Month / Custom). Click **[Collapse]** to fold them again. |
 
 The filters apply to the test count, successes, and failures in the summary cards, the execution result distribution, the success rate trend, the failure reason ratio, the test results table, and the report. Bug status and **Bugs to look at first** are based on the tickets open right now, regardless of the period.
 
@@ -66,7 +82,13 @@ Click a cell to open the details of that run.
 
 ## Test results table
 
-![Test results table and SSL certificate status](../../ko/synceta/image/screens/dashboard-results.png)
+![Test results table](../../ko/synceta/image/screens/dashboard-results.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Test results** and the total count |
+| 2 | Scenario row — Total Runs, Validation Failures, Run Failures, Unable to Check, Step pass rate |
+| 3 | Expanded run list — result, run time, run type, browser, and URL. Click a run to go to its run details. |
 
 Results for each scenario run in the period.
 
@@ -86,13 +108,21 @@ Shows up to 8 open bug tickets to look at first, sorted by **overdue → priorit
 
 - The header summarizes **Overdue n**, **Not rechecked n**, and **Unassigned n**.
 - Each row shows the ticket number, priority, and due date, with **Unassigned** and **Not rechecked** labels where they apply.
-- Click a row to open the ticket details over the dashboard. Click [Open bug kanban] to go to the full board.
+- Click a row to open the ticket details over the dashboard. Click **[Open bug kanban]** (②) to go to the full board.
+
+![Bugs to look at first and certificate status](../../ko/synceta/image/screens/dashboard-bugs-ssl.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Bugs to look at first** — overdue → priority → longest since last checked, up to 8 |
+| 2 | **[Open bug kanban]** |
+| 3 | **Certificate Status** — domain, issuer, expiry date, and days remaining |
 
 ## SSL certificate status
 
-**Certificate Status** shows the certificate state of `https` domains among the project scenarios' start URLs, visited addresses, and target URLs. The server checks them once a day. Certificates with problems are listed first, followed by those closest to expiring.
+**Certificate Status** (③) shows the certificate state of `https` domains among the project scenarios' start URLs, visited addresses, and target URLs. The server checks them once a day. Certificates with problems are listed first, followed by those closest to expiring.
 
-- Each card shows the domain, issuer and key algorithm, **Expiry Date**, and **Remaining** time (n days).
+- Each row shows the domain, issuer and key algorithm, **Expiry Date**, and **Remaining** time (n days).
 - The color changes to caution at 50 days or less and to danger at 30 days or less.
 - Problem states are shown as **Expired**, **Name mismatch**, **Untrusted**, or **Unreachable** instead of the remaining days.
 

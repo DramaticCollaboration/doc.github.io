@@ -22,9 +22,52 @@ A story runs multiple scenarios in sequence as one flow. When cards (scenarios) 
 
 Go to **Test Design & Run > Story** in the left menu. Search by story title, description, creator, or last editor, and open a new canvas with **[New Story]**.
 
+![Story list screen](../../ko/synceta/image/screens/story-list.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **[New Story]** — Opens a new canvas. |
+| 2 | **Search story title** — Searches stories. |
+| 3 | **Story row** — Shows the title and description, created time, and modified time. Click it to open the story details. |
+
+## Create a story
+
+![Create Story screen — empty canvas and scenario panel](../../ko/synceta/image/screens/story-new-empty.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Empty canvas — Clicking [+] in the list on the right adds cards in order. You can also drag them anywhere. |
+| 2 | **Scenarios** / **Story Tabs** — Switches the right panel. |
+| 3 | **Search scenarios by name** and type filter (**All types**) |
+| 4 | **[+]** — Appends the scenario as a card. |
+| 5 | **[Save Story]** |
+
+1. Click **[New Story]** to open an empty canvas (①).
+2. In the **Scenarios** panel on the right (②), find a scenario (③) and click **[+]** (④) to append the card after the selected card (or after the last card if none is selected). A connection with the default policy is created along with it. You can also drag the card anywhere on the canvas; in that case, connect it yourself as in the next step.
+
+![Create Story screen — connected cards and card details](../../ko/synceta/image/screens/story-new-nodes.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | Connected scenario cards — Show the Start/End marks and the number of records. |
+| 2 | Selected card — The right panel switches to the card details. |
+| 3 | Canvas tools — Undo/Redo, Zoom Out/Zoom In, **Fit to screen**, **Arrange** |
+| 4 | **Records to run** — Start record to end record |
+| 5 | **Tab to run in** |
+| 6 | **[Open Scenario]**·**[Remove from story]** |
+| 7 | **[Save Story]** |
+
+3. To continue to another card, click **[Add Connection]** on the card, pick the target in **Select Scenario to Connect**, and click **[Next]**. Then set the connection policy.
+4. Select a card (②) and set **Records to run** (④, start record to end record) and **Tab to run in** (⑤).
+5. Click **[Save Story]** (⑦), then set the title, description, and **Default Browser** (browser and browser size) in the **Save Story** dialog.
+
+::: tip Create one directly from a prerequisite scenario
+When you run a scenario that was created with a **prerequisite scenario** such as login, a notice says it must be run as a story together with the prerequisite scenario and shows **[Create Story]**. Clicking it creates a story that connects the prerequisite scenario to the follow-up scenario. You set the prerequisite scenario in the advanced settings described in [Create scenarios](./scenario-create).
+:::
+
 ## Canvas layout
 
-![Story canvas](../../ko/synceta/image/screens/story.png)
+See the two screenshots in [Create a story](#create-a-story) above.
 
 | Area | Description |
 | :--- | :--- |
@@ -41,18 +84,6 @@ Go to **Test Design & Run > Story** in the left menu. Search by story title, des
 | `Delete` / `Backspace` | Remove the selected card or connection |
 | `Esc` | Close the card details |
 
-## Create a story
-
-1. Click **[New Story]**.
-2. Click **[+]** in the scenario list on the right to append the card after the selected card (or after the last card if none is selected). A connection with the default policy is created along with it. You can also drag the card anywhere on the canvas; in that case, connect it yourself as in the next step.
-3. To continue to another card, click **[Add Connection]** on the card, pick the target in **Select Scenario to Connect**, and click **[Next]**. Then set the connection policy.
-4. Select a card and set **Records to run** (start record to end record) and **Tab to run in**.
-5. When you save, set the title, description, and **Default Browser** (browser and browser size) in the **Save Story** dialog.
-
-::: tip Create one directly from a prerequisite scenario
-When you run a scenario that was created with a **prerequisite scenario** such as login, a notice says it must be run as a story together with the prerequisite scenario and shows **[Create Story]**. Clicking it creates a story that connects the prerequisite scenario to the follow-up scenario. You set the prerequisite scenario in the advanced settings described in [Create scenarios](./scenario-create).
-:::
-
 ## Reuse tabs
 
 - When you add a card, a tab is created automatically, and by default the cards keep using the same tab. Change this only when you want to use separate tabs.
@@ -63,6 +94,17 @@ When you run a scenario that was created with a **prerequisite scenario** such a
 
 Click a connection line to open **Connection Policy Settings**. Here you set the condition for moving to the next scenario and how the URL, browser size, and session are handled.
 
+![Connection Policy Settings dialog](../../ko/synceta/image/screens/story-edge.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Transition Condition** — **Default Condition** / **Record Outcome**. Set **Priority** right below it. |
+| 2 | **Wait Between Scenarios** (ms) |
+| 3 | **On URL Mismatch** — **Strict** / **Force Navigate** |
+| 4 | **Browser Size** — **Force Match** / **Keep Size** |
+| 5 | **Session Policy** — **Keep** / **Clear Cookies/Storage** |
+| 6 | **[Disconnect]** — Removes this connection. |
+
 | Item | Options | Description |
 | :--- | :--- | :--- |
 | Transition Condition | **Default Condition** / **Record Outcome** | The default condition is used when no other condition applies. With Record Outcome, the flow takes this connection based on the **Base Record** and its outcome (**On Success** / **On Failure**). |
@@ -72,7 +114,7 @@ Click a connection line to open **Connection Policy Settings**. Here you set the
 | Browser Size | **Force Match** (default) / **Keep Size** | Resizes to the width × height used when the next scenario was created, or keeps the current size. |
 | Session Policy | **Keep** (default) / **Clear Cookies/Storage** | Carries cookies and storage over, or clears them before moving on. |
 
-To send the flow to different scenarios on success and on failure, create several connections from the same card with different conditions. For example, if the last record of the "Log in" card succeeds, go to the "Order" card; if it fails, go to the "Find password" card. To remove a connection, click **[Disconnect]** in Connection Policy Settings.
+To send the flow to different scenarios on success and on failure, create several connections from the same card with different conditions. For example, if the last record of the "Log in" card succeeds, go to the "Order" card; if it fails, go to the "Find password" card. To remove a connection, click **[Disconnect]** (⑥) in Connection Policy Settings.
 
 ```mermaid
 flowchart LR
@@ -93,8 +135,35 @@ Cards that aren't connected to a previous card don't run, and the canvas counts 
 
 ## Run a story
 
-1. On the story details screen, click **[Run Story]**.
-2. Review the run options (dataset, repeat count and serial/parallel, record run interval, browser, video saving, and so on) and click **[Run]**. The options mean the same as in [Run scenarios and view results](./scenario-run).
+![Story details screen](../../ko/synceta/image/screens/story-detail.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **[Back to List]**, story title, and number of scenarios |
+| 2 | Canvas — The connected scenario flow |
+| 3 | Story info — Title and description, browser and size |
+| 4 | **Story Run Result** — Results appear here after you run the story. |
+| 5 | **[Delete Story]**·**[Edit Story]** |
+| 6 | **[Run Story]** — Opens the run options dialog. |
+
+1. On the story details screen, click **[Run Story]** (⑥).
+
+![Run Story dialog — run data and target URLs](../../ko/synceta/image/screens/story-run.png)
+
+| No. | Description |
+| :-: | :--- |
+| 1 | **Run Data** — Dataset, repeat count and serial/parallel, record run interval |
+| 2 | **Target URLs** — **[Add URL]**·**[Import Excel]**. If left empty, it runs from the scenario's start URL; with several URLs, it runs them in order. |
+
+![Run Story dialog — browser and run options](../../ko/synceta/image/screens/story-run-2.png)
+
+| No. | Description |
+| :-: | :--- |
+| 3 | **Browser** — Run browser, browser size |
+| 4 | **Run Options** — Headless Browser, Show live screen, Save Video, Close Browser After Run, HTML Standard/Validation Check, Web Accessibility Check, test review generation |
+| 5 | **[Run]** |
+
+2. Review **Run Data** (①), **Target URLs** (②), **Browser** (③), and **Run Options** (④), then click **[Run]** (⑤). The options mean the same as in [Run scenarios and view results](./scenario-run).
 3. While the story is running, you can stop it with **[Stop Story]**. Results up to that point are saved to run history.
 
 To run it repeatedly at set times, register the story in the [Scheduler](./scheduler).
