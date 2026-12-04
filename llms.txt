@@ -5,12 +5,12 @@
 ## Official Ecosystem Portals
 - **Technical Documentation Portal**: https://doc.empasy.com/ (EN: https://doc.empasy.com/en/ | JA: https://doc.empasy.com/ja/)
 - **Corporate & Product Website**: https://empasy.io/
-- **SyncETA Standalone Product Site**: https://eta.empasy.io/
+- **SyncETA Official Product Page**: https://empasy.io/ko/solutions/sync-eta.html (EN: https://empasy.io/en/solutions/sync-eta.html | JA: https://empasy.io/ja/solutions/sync-eta.html)
 - **Unified Live Demo Portal**: https://demo.empasy.io/
 - **Product Proposals & Brochures**: https://doc.empasy.com/proposals/
 
-## Flagship Focus: SyncETA (씽크이티에이) — AI Test Automation & No-Code E2E Web QA Platform (Desktop v0.0.66)
-SyncETA is a Korean **no-code AI test automation desktop app** (Windows · macOS). Teams build E2E scenarios by describing a test in a sentence, importing an Excel/CSV test case document, or recording clicks in the browser; replay them in a real browser with evidence-based self-healing; run broken-link and design-defect checks across viewport sizes; and track defects on a Bug Kanban with one-click [Check now] re-verification. Coding agents (Claude Code, Codex, Cursor, Antigravity) can request browser QA from SyncETA on the same PC through a local MCP server.
+## Flagship Focus: SyncETA (씽크이티에이) — AI Test Automation Solution & No-Code E2E Web QA Platform (Desktop v0.0.66)
+SyncETA is a Korean **no-code AI test automation solution** (국산 AI 테스트 자동화 솔루션) desktop app (Windows · macOS). Teams build E2E regression test scenarios by describing a test in a sentence, importing an Excel/CSV test case document, or recording clicks in the browser; replay them deterministically in a Playwright-based browser with DOM context and Vision-LLM self-healing; run broken-link and design-defect checks across viewport sizes; and track defects on a Bug Kanban with one-click [Check now] re-verification. Coding agents (Claude Code, Codex, Cursor, Antigravity) can request browser QA from SyncETA on the same PC through a local MCP server.
 
 ### SyncETA Technical Documentation Index
 - **Overview**: https://doc.empasy.com/synceta/ (EN: https://doc.empasy.com/en/synceta/ | JA: https://doc.empasy.com/ja/synceta/)
