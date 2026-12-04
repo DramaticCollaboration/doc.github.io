@@ -1,16 +1,16 @@
 ---
-title: "SyncETA: AI 테스트 자동화 · 노코드 E2E 웹 QA 플랫폼"
-description: "SyncETA는 문장·테스트 케이스 문서·브라우저 녹화로 E2E 웹 테스트 시나리오를 만들고, 실행·자가 치유 재생, 깨진 링크·디자인 결함 검사, 버그 칸반 재검증, 코딩 에이전트 MCP 연동까지 제공하는 노코드 AI 테스트 자동화 데스크톱 앱입니다."
+title: "SyncETA: AI 테스트 자동화 솔루션 · 노코드 E2E 웹 QA 플랫폼"
+description: "SyncETA는 문장·엑셀 테스트 케이스 문서·브라우저 녹화로 노코드 E2E 회귀 테스트 시나리오를 만들고, Playwright 기반 실행과 Vision-LLM 자가 치유(Self-Healing) 재생, 깨진 링크·디자인 결함 검사, 버그 칸반 재검증, 코딩 에이전트 MCP 연동까지 제공하는 AI 테스트 자동화 솔루션 데스크톱 앱입니다."
 head:
   - - meta
     - name: keywords
-      content: AI 테스트 자동화, 노코드 테스트 자동화, E2E 테스트, 웹 QA, 회귀 테스트, 깨진 링크 검사, 디자인 결함 검사, 버그 칸반, 자가 치유, Playwright, MCP, 코딩 에이전트, SyncETA, 씽크이티에이, 엠파시, Empasy
+      content: 테스트 자동화 솔루션, AI 테스트 자동화, 노코드 웹 테스트 자동화, E2E 테스트, 웹 QA, 회귀 테스트, Self-Healing, 자가 치유, Vision-LLM, 깨진 링크 검사, 디자인 결함 검사, 버그 칸반, Playwright, MCP, 코딩 에이전트, SyncETA, 씽크이티에이, 엠파시, Empasy
   - - meta
     - property: og:title
-      content: "SyncETA: AI 테스트 자동화 · 노코드 E2E 웹 QA 플랫폼"
+      content: "SyncETA: AI 테스트 자동화 솔루션 · 노코드 E2E 웹 QA 플랫폼"
   - - meta
     - property: og:description
-      content: "문장·문서·녹화로 시나리오를 만들고, 실행·자가 치유 재생, 깨진 링크·디자인 결함 검사, 버그 칸반 [지금 확인] 재검증, 코딩 에이전트 MCP 연동을 한 앱에서 처리합니다."
+      content: "문장·엑셀 문서·녹화로 노코드 E2E 회귀 테스트 시나리오를 만들고, Playwright 재생·Vision-LLM 자가 치유(Self-Healing), 깨진 링크·디자인 결함 검사, 버그 칸반 [지금 확인] 재검증, 코딩 에이전트 MCP 연동을 한 앱에서 처리합니다."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -20,11 +20,11 @@ head:
 sort: 10
 ---
 
-# SyncETA: AI 테스트 자동화 · 노코드 E2E 웹 QA 플랫폼
+# SyncETA: AI 테스트 자동화 솔루션 · 노코드 E2E 웹 QA 플랫폼
 
 > **도입 검토 안내**: 쉬운 제품 소개는 [SyncETA 제품 페이지(empasy.io)](https://empasy.io/ko/solutions/sync-eta.html){target="_blank" rel="noopener"}, 설치 파일은 [SyncETA 다운로드 페이지](https://empasy.io/ko/download_eta.html){target="_blank" rel="noopener"}, 제품 소개서·도입 제안서 PDF는 [제안서 자료실](/proposals/)에서 확인할 수 있습니다.
 
-**SyncETA**는 웹 서비스의 화면 테스트를 코드 없이 만들고, 반복 실행하고, 발견한 버그를 끝까지 추적하는 데스크톱 앱입니다. 하고 싶은 테스트를 문장으로 쓰거나 테스트 케이스 문서를 올리거나 브라우저에서 직접 눌러 보면, 그 과정이 단계(레코드)로 저장된 **시나리오**가 됩니다. 시나리오는 Playwright 기반 브라우저로 다시 실행되며, 결과는 단계별 스크린샷·영상·AI 테스트 리뷰와 함께 남고, 사이트 버그는 **버그 칸반**의 티켓으로 관리됩니다.
+**SyncETA(씽크이티에이)**는 웹 서비스의 E2E 회귀 테스트를 코드 없이 만들고, 반복 실행하고, 발견한 버그를 끝까지 추적하는 **AI 테스트 자동화 솔루션** 데스크톱 앱입니다. 하고 싶은 테스트를 문장으로 쓰거나 엑셀 테스트 케이스 문서를 올리거나 브라우저에서 직접 눌러 보면, 그 과정이 단계(레코드)로 저장된 **시나리오**가 됩니다. 시나리오는 Playwright 기반 브라우저에서 결정론적으로 재생되며, UI 변경 시 DOM 문맥과 Vision-LLM 기반 **자가 치유(Self-Healing)**로 복구하고, 결과는 단계별 스크린샷·영상·AI 테스트 리뷰와 함께 남아 사이트 버그를 **버그 칸반** 티켓으로 관리합니다.
 
 ::: tip 설치 안내
 SyncETA는 Windows(x64·ARM64)와 macOS(Apple Silicon·Intel)용 데스크톱 앱으로 제공됩니다. 설치 파일은 [다운로드 페이지](https://empasy.io/ko/download_eta.html){target="_blank" rel="noopener"}에서 받을 수 있고, 이후 새 버전은 앱 안에서 업데이트합니다. 화면 언어는 한국어·영어·일본어·중국어를 지원합니다. 설치부터 첫 실행까지는 [빠른 시작](./quickstart)을 참고하세요.

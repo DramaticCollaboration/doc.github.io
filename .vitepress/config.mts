@@ -89,16 +89,19 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
+          "@id": `${SITE_ORIGIN}/#website`,
           name: "Empasy Docs",
           url: `${SITE_ORIGIN}/`,
           inLanguage: ["ko-KR", "en-US", "ja-JP"],
           isPartOf: {
             "@type": "WebSite",
+            "@id": "https://empasy.io/#website",
             name: "Empasy Official Website",
             url: "https://empasy.io/",
           },
           publisher: {
             "@type": "Organization",
+            "@id": "https://empasy.io/#organization",
             name: "Empasy Inc.",
             url: "https://empasy.io/",
           },
@@ -224,6 +227,14 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         const docsHomeName =
           pageLocale === "ko" ? "Empasy Docs" : pageLocale === "ja" ? "Empasy Docs (JA)" : "Empasy Docs (EN)";
         const langTag = pageLocale === "ko" ? "ko-KR" : pageLocale === "ja" ? "ja-JP" : "en-US";
+        const isSyncEtaPage = basePath === "synceta" || basePath.startsWith("synceta/");
+        const empasyEtaSolutionUrl = `https://empasy.io/${pageLocale}/solutions/sync-eta.html`;
+        const empasyEtaDownloadUrl = `https://empasy.io/${pageLocale}/download_eta.html`;
+        const syncEtaKeywordsByLocale: Record<"ko" | "en" | "ja", string[]> = {
+          ko: ["테스트 자동화 솔루션", "AI 테스트 자동화", "노코드 웹 테스트 자동화", "Playwright", "Self-Healing", "자가 치유", "Vision-LLM", "회귀 테스트", "E2E 테스트", "MCP"],
+          en: ["test automation solution", "AI test automation", "no-code web test automation", "Playwright", "Self-Healing", "Vision-LLM", "regression testing", "E2E testing", "MCP"],
+          ja: ["テスト自動化ソリューション", "AIテスト自動化", "ノーコードWebテスト自動化", "Playwright", "Self-Healing", "自己修復", "Vision-LLM", "回帰テスト", "E2Eテスト", "MCP"],
+        };
         const graph: Array<Record<string, unknown>> = [
           {
             "@type": "TechArticle",
@@ -235,13 +246,25 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
               "@type": "WebPage",
               "@id": canonicalUrl,
             },
+            ...(isSyncEtaPage
+              ? {
+                  about: {
+                    "@type": "SoftwareApplication",
+                    "@id": "https://empasy.io/#synceta",
+                    name: "SyncETA",
+                    url: empasyEtaSolutionUrl,
+                  },
+                }
+              : {}),
             author: {
               "@type": "Organization",
+              "@id": "https://empasy.io/#organization",
               name: "Empasy Inc.",
               url: "https://empasy.io/",
             },
             publisher: {
               "@type": "Organization",
+              "@id": "https://empasy.io/#organization",
               name: "Empasy Inc.",
               url: "https://empasy.io/",
               logo: {
@@ -262,27 +285,33 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         ];
 
         if (basePath === "synceta/" || basePath === "synceta") {
-          const etaHomepageUrl =
-            pageLocale === "ko" ? "https://eta.empasy.io/" : `https://eta.empasy.io/${pageLocale}/`;
-          const empasySolutionUrl = `https://empasy.io/${pageLocale}/solutions/sync-eta.html`;
-          const empasyDownloadUrl = `https://empasy.io/${pageLocale}/download_eta.html`;
-          const demoPortalUrl =
-            pageLocale === "ko"
-              ? "https://demo.empasy.io/products/sync-eta/"
-              : `https://demo.empasy.io/${pageLocale}/products/sync-eta/`;
-
           graph.push({
             "@type": "SoftwareApplication",
+            "@id": "https://empasy.io/#synceta",
             name: "SyncETA",
-            alternateName: pageLocale === "ko" ? ["씽크이티에이", "SyncETA Desktop"] : ["SyncETA Desktop"],
+            alternateName:
+              pageLocale === "ko"
+                ? ["씽크이티에이", "SyncETA Desktop", "Empasy SyncETA"]
+                : ["SyncETA Desktop", "Empasy SyncETA"],
             softwareVersion: "0.0.66",
-            applicationCategory: "DeveloperApplication, BusinessApplication",
+            applicationCategory: ["DeveloperApplication", "BusinessApplication"],
+            applicationSubCategory: "Test Automation Software",
             operatingSystem: "Windows 10, Windows 11, macOS 12+, Linux, Web",
-            url: canonicalUrl,
-            downloadUrl: empasyDownloadUrl,
+            url: empasyEtaSolutionUrl,
+            downloadUrl: empasyEtaDownloadUrl,
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": canonicalUrl,
+            },
+            softwareHelp: {
+              "@type": "CreativeWork",
+              name: pageTitle,
+              url: canonicalUrl,
+            },
+            sameAs: ["https://github.com/DramaticCollaboration/"],
+            keywords: syncEtaKeywordsByLocale[pageLocale],
             inLanguage: langTag,
             description: pageDesc,
-            sameAs: [empasySolutionUrl, etaHomepageUrl, demoPortalUrl],
             offers: {
               "@type": "Offer",
               price: "0",
@@ -290,6 +319,13 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             },
             provider: {
               "@type": "Organization",
+              "@id": "https://empasy.io/#organization",
+              name: "Empasy Inc.",
+              url: "https://empasy.io/",
+            },
+            publisher: {
+              "@type": "Organization",
+              "@id": "https://empasy.io/#organization",
               name: "Empasy Inc.",
               url: "https://empasy.io/",
             },

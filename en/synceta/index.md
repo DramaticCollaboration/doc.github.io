@@ -1,16 +1,16 @@
 ---
-title: "SyncETA: AI test automation and no-code E2E web QA platform"
-description: "SyncETA is a no-code AI test automation desktop app that builds E2E web test scenarios from plain sentences, test case documents, or browser recordings, and covers running with self-healing replay, broken link and design defect inspection, Bug Kanban rechecks, and MCP integration with coding agents."
+title: "SyncETA: AI Test Automation Solution · No-Code E2E Web QA Platform"
+description: "SyncETA is a no-code AI test automation solution desktop app that builds E2E regression test scenarios from plain sentences, Excel test case documents, or browser recordings, with Playwright deterministic replay, Vision-LLM self-healing, broken link and design defect inspection, Bug Kanban rechecks, and MCP integration with coding agents."
 head:
   - - meta
     - name: keywords
-      content: AI test automation, no-code test automation, E2E testing, web QA, regression testing, broken link check, design defect check, Bug Kanban, self-healing, Playwright, MCP, coding agent, SyncETA, Empasy
+      content: test automation solution, AI test automation, no-code web test automation, E2E testing, web QA, regression testing, self-healing, Vision-LLM, broken link check, design defect check, Bug Kanban, Playwright, MCP, coding agent, SyncETA, Empasy
   - - meta
     - property: og:title
-      content: "SyncETA: AI test automation and no-code E2E web QA platform"
+      content: "SyncETA: AI Test Automation Solution · No-Code E2E Web QA Platform"
   - - meta
     - property: og:description
-      content: "Build scenarios from sentences, documents, or recordings, then handle runs with self-healing replay, broken link and design defect inspection, Bug Kanban [Check now] rechecks, and coding agent MCP integration in one app."
+      content: "Build no-code E2E regression scenarios from sentences, Excel documents, or recordings, then handle Playwright replay with Vision-LLM self-healing, broken link and design defect inspection, Bug Kanban [Check now] rechecks, and coding agent MCP integration in one app."
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -20,11 +20,11 @@ head:
 sort: 10
 ---
 
-# SyncETA: AI test automation and no-code E2E web QA platform
+# SyncETA: AI Test Automation Solution · No-Code E2E Web QA Platform
 
 > **Evaluating SyncETA?** For a plain-language product overview, see the [SyncETA product page (empasy.io)](https://empasy.io/en/solutions/sync-eta.html){target="_blank" rel="noopener"}. Installers are on the [SyncETA download page](https://empasy.io/en/download_eta.html){target="_blank" rel="noopener"}, and the product brochure and proposal PDFs are in the [Proposals Library](/en/proposals/).
 
-**SyncETA** is a desktop app that lets you build UI tests for web services without code, run them repeatedly, and track the bugs you find through to the end. Write the test you want as a sentence, upload a test case document, or click through the site in a browser yourself, and the process is saved as a **scenario** made up of steps (records). Scenarios are replayed in a Playwright-based browser, results are kept with per-step screenshots, video, and an AI test review, and site bugs are managed as tickets on the **Bug Kanban**.
+**SyncETA** is an **AI test automation solution** desktop app that lets you build no-code E2E regression tests for web services, run them repeatedly, and track bugs through to resolution. Write the test you want as a sentence, upload an Excel test case document, or click through the site in a browser yourself, and the flow is saved as a **scenario** made up of steps (records). Scenarios replay deterministically in a Playwright-based browser, recover from UI changes via DOM context and Vision-LLM **self-healing**, preserve per-step screenshots, video, and AI test reviews, and track site defects as tickets on the **Bug Kanban**.
 
 ::: tip Installation
 SyncETA is a desktop app for Windows (x64, ARM64) and macOS (Apple Silicon, Intel). Download the installer from the [download page](https://empasy.io/en/download_eta.html){target="_blank" rel="noopener"}; later versions are updated from inside the app. The UI is available in Korean, English, Japanese, and Chinese. For everything from installation to your first run, see the [Quickstart](./quickstart).

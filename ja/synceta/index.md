@@ -1,16 +1,16 @@
 ---
-title: "SyncETA: AIテスト自動化 · ノーコードE2E Web QAプラットフォーム"
-description: "SyncETAは、文章・テストケース文書・ブラウザ録画からE2E Webテストシナリオを作成し、実行・自己修復再生、リンク切れ・デザイン欠陥検査、バグかんばんでの再検証、コーディングエージェントとのMCP連携までを提供するノーコードAIテスト自動化デスクトップアプリです。"
+title: "SyncETA: AIテスト自動化ソリューション · ノーコードE2E Web QAプラットフォーム"
+description: "SyncETAは、文章・Excelテストケース文書・ブラウザ録画からノーコードE2E回帰テストシナリオを作成し、Playwrightベースの決定論的再生とVision-LLM自己修復（Self-Healing）、リンク切れ・デザイン欠陥検査、バグかんばん再検証、コーディングエージェントとのMCP連携まで提供するAIテスト自動化ソリューション デスクトップアプリです。"
 head:
   - - meta
     - name: keywords
-      content: AIテスト自動化, ノーコードテスト自動化, E2Eテスト, Web QA, 回帰テスト, リンク切れ検査, デザイン欠陥検査, バグかんばん, 自己修復, Playwright, MCP, コーディングエージェント, SyncETA, エムパシー, Empasy
+      content: テスト自動化ソリューション, AIテスト自動化, ノーコードWebテスト自動化, E2Eテスト, Web QA, 回帰テスト, Self-Healing, 自己修復, Vision-LLM, リンク切れ検査, デザイン欠陥検査, バグかんばん, Playwright, MCP, コーディングエージェント, SyncETA, エムパシー, Empasy
   - - meta
     - property: og:title
-      content: "SyncETA: AIテスト自動化 · ノーコードE2E Web QAプラットフォーム"
+      content: "SyncETA: AIテスト自動化ソリューション · ノーコードE2E Web QAプラットフォーム"
   - - meta
     - property: og:description
-      content: "文章・文書・録画でシナリオを作成し、実行・自己修復再生、リンク切れ・デザイン欠陥検査、バグかんばんの[今すぐ確認]による再検証、コーディングエージェントとのMCP連携を一つのアプリで処理します。"
+      content: "文章・Excel文書・録画でノーコードE2E回帰テストシナリオを作成し、Playwright再生・Vision-LLM自己修復（Self-Healing）、リンク切れ・デザイン欠陥検査、バグかんばんの[今すぐ確認]再検証、コーディングエージェントとのMCP連携を一つのアプリで処理します。"
   - - meta
     - property: og:image
       content: https://doc.empasy.com/images/favicon.png
@@ -20,11 +20,11 @@ head:
 sort: 10
 ---
 
-# SyncETA: AIテスト自動化 · ノーコードE2E Web QAプラットフォーム
+# SyncETA: AIテスト自動化ソリューション · ノーコードE2E Web QAプラットフォーム
 
 > **導入検討のご案内**: わかりやすい製品紹介は[SyncETA製品ページ（empasy.io）](https://empasy.io/ja/solutions/sync-eta.html){target="_blank" rel="noopener"}、インストーラーは[SyncETAダウンロードページ](https://empasy.io/ja/download_eta.html){target="_blank" rel="noopener"}、製品紹介書・導入提案書PDFは[提案書ライブラリ](/ja/proposals/)でご確認いただけます。
 
-**SyncETA**は、Webサービスの画面テストをコードなしで作成し、繰り返し実行し、見つかったバグを最後まで追跡するデスクトップアプリです。やりたいテストを文章で書く、テストケース文書をアップロードする、またはブラウザで実際に操作すると、その過程がステップ（レコード）として保存された**シナリオ**になります。シナリオはPlaywrightベースのブラウザで再実行され、結果はステップごとのスクリーンショット・動画・AIテストレビューとともに残り、サイトのバグは**バグかんばん**のチケットとして管理されます。
+**SyncETA**は、WebサービスのノーコードE2E回帰テストを作成し、繰り返し実行し、見つかったバグを最後まで追跡する**AIテスト自動化ソリューション**のデスクトップアプリです。やりたいテストを文章で書く、Excelテストケース文書をアップロードする、またはブラウザで実際に操作すると、その過程がステップ（レコード）として保存された**シナリオ**になります。シナリオはPlaywrightベースのブラウザで決定論的に再実行され、UI変更時にはDOM文脈とVision-LLMによる**自己修復（Self-Healing）**で補完し、結果はステップごとのスクリーンショット・動画・AIテストレビューとともに残ってサイトのバグを**バグかんばん**のチケットとして管理します。
 
 ::: tip インストールのご案内
 SyncETAはWindows（x64・ARM64）とmacOS（Apple Silicon・Intel）向けのデスクトップアプリとして提供されます。インストーラーは[ダウンロードページ](https://empasy.io/ja/download_eta.html){target="_blank" rel="noopener"}から入手でき、以降の新しいバージョンはアプリ内で更新します。画面の言語は韓国語・英語・日本語・中国語に対応しています。インストールから初回実行までは[クイックスタート](./quickstart)を参照してください。
