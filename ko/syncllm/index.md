@@ -22,6 +22,11 @@ sort: 1
 
 > **비개발자 · 도입 검토 안내**: 쉬운 제품 소개는 [SyncLLM 제품 홈페이지(empasy.io)](https://empasy.io/ko/solutions/sync-llm.html){target="_blank" rel="noopener"}에서, 설치 없는 라이브 체험은 [통합 데모 포털](https://demo.empasy.io/products/sync-llm/#demo){target="_blank" rel="noopener"}에서 이용하실 수 있으며, 소개서·제안서 PDF는 [제안서 자료실](/proposals/)에서 내려받으실 수 있습니다.
 
+::: tip 공식 동영상 소개 · 실무 가이드 · 라이브 시연 (YouTube)
+- [사내 AI·LLM 개인정보 유출 막는 법 — PII 자동 마스킹 & 토큰 비용 관제](https://youtu.be/LjYePE6Y7oc){target="_blank" rel="noopener"}
+- [실무 사용자 가이드](https://youtu.be/OaAz6GJtsZI){target="_blank" rel="noopener"} · [7대 AI 해킹 방어 & 멀티모델 1분 시연](https://youtu.be/4EQoxn9h1no){target="_blank" rel="noopener"}
+:::
+
 **SyncLLM**은 기업 내 분산된 모든 AI 호출을 일원화하여 관리하는 **엔터프라이즈 전용 AI 게이트웨이(Enterprise AI Gateway)**입니다.
 
 기업 내 여러 조직과 에이전트들이 제각각 상용 LLM API(OpenAI, Anthropic, Google, 로컬 온프레미스 모델 등)를 직접 호출할 경우 발생하는 **비용 통제 분산, 중복 호출로 인한 토큰 낭비, 민감 개인정보(PII) 유출 위험**을 방지하고, 단일 진입점에서 체계적인 거버넌스와 비용 최적화를 제공합니다.

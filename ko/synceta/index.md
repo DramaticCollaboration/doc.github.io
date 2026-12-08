@@ -24,6 +24,12 @@ sort: 10
 
 > **도입 검토 안내**: 쉬운 제품 소개는 [SyncETA 제품 페이지(empasy.io)](https://empasy.io/ko/solutions/sync-eta.html){target="_blank" rel="noopener"}, 설치 파일은 [SyncETA 다운로드 페이지](https://empasy.io/ko/download_eta.html){target="_blank" rel="noopener"}, 제품 소개서·도입 제안서 PDF는 [제안서 자료실](/proposals/)에서 확인할 수 있습니다.
 
+::: tip 공식 동영상 소개 · 실무 가이드 · 라이브 시연 (YouTube)
+- [코드 없이 한글 한 줄로 웹·앱 QA 자동화 끝! (2분 공식 소개)](https://youtu.be/hO6iKXdfZQ4){target="_blank" rel="noopener"}
+- [대형 금융 앱 Android 실기기 AI 자동 테스트 100% 통과 시연](https://youtu.be/OUdAWIhN960){target="_blank" rel="noopener"}
+- [5분 만에 끝내는 웹 AI QA 자동화 실무 가이드 (5챕터)](https://youtu.be/sjv2xgH2KqM){target="_blank" rel="noopener"} · [SyncETA 전체 재생목록](https://www.youtube.com/playlist?list=PLf4KkvgeQVsw){target="_blank" rel="noopener"}
+:::
+
 **SyncETA(씽크이티에이)**는 웹 서비스의 E2E 회귀 테스트를 코드 없이 만들고, 반복 실행하고, 발견한 버그를 끝까지 추적하는 **AI 테스트 자동화 솔루션** 데스크톱 앱입니다. 하고 싶은 테스트를 문장으로 쓰거나 엑셀 테스트 케이스 문서를 올리거나 브라우저에서 직접 눌러 보면, 그 과정이 단계(레코드)로 저장된 **시나리오**가 됩니다. 시나리오는 Playwright 기반 브라우저에서 결정론적으로 재생되며, UI 변경 시 DOM 문맥과 Vision-LLM 기반 **자가 치유(Self-Healing)**로 복구하고, 결과는 단계별 스크린샷·영상·AI 테스트 리뷰와 함께 남아 사이트 버그를 **버그 칸반** 티켓으로 관리합니다.
 
 ::: tip 설치 안내

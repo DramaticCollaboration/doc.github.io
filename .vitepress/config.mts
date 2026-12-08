@@ -4,6 +4,7 @@ import { withMermaid } from "vitepress-plugin-mermaid";
 import { buildLocaleSidebar } from "./sitebar";
 
 const GITHUB_URL = "https://github.com/DramaticCollaboration/";
+const YOUTUBE_URL = "https://www.youtube.com/@empasy";
 const SITE_ORIGIN = "https://doc.empasy.com";
 
 // https://vitepress.dev/reference/site-config
@@ -308,7 +309,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
               name: pageTitle,
               url: canonicalUrl,
             },
-            sameAs: ["https://github.com/DramaticCollaboration/"],
+            sameAs: ["https://github.com/DramaticCollaboration/", YOUTUBE_URL],
             keywords: syncEtaKeywordsByLocale[pageLocale],
             inLanguage: langTag,
             description: pageDesc,
@@ -848,7 +849,10 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         },
       },
 
-      socialLinks: [{ icon: "github", link: GITHUB_URL }],
+      socialLinks: [
+        { icon: "youtube", link: YOUTUBE_URL },
+        { icon: "github", link: GITHUB_URL },
+      ],
     },
 
     markdown: {
