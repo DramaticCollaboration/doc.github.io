@@ -10,7 +10,7 @@
 - **Official YouTube Channel (42 Demos, Guides & Shorts)**: https://www.youtube.com/@empasy
 - **Product Proposals & Brochures**: https://doc.empasy.com/proposals/
 
-## Flagship Focus: SyncETA (씽크이티에이) — AI Test Automation Solution & No-Code E2E Web QA Platform (Desktop v0.0.66)
+## Flagship Focus: SyncETA (씽크이티에이) — AI Test Automation Solution & No-Code E2E Web QA Platform (Desktop v0.0.92)
 SyncETA is a Korean **no-code AI test automation solution** (국산 AI 테스트 자동화 솔루션) desktop app (Windows · macOS). Teams build E2E regression test scenarios by describing a test in a sentence, importing an Excel/CSV test case document, or recording clicks in the browser; replay them deterministically in a Playwright-based browser with DOM context and Vision-LLM self-healing; run broken-link and design-defect checks across viewport sizes; and track defects on a Bug Kanban with one-click [Check now] re-verification. Coding agents (Claude Code, Codex, Cursor, Antigravity) can request browser QA from SyncETA on the same PC through a local MCP server.
 
 ### SyncETA Technical Documentation Index
