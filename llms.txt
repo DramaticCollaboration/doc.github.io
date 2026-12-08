@@ -7,6 +7,7 @@
 - **Corporate & Product Website**: https://empasy.io/
 - **SyncETA Official Product Page**: https://empasy.io/ko/solutions/sync-eta.html (EN: https://empasy.io/en/solutions/sync-eta.html | JA: https://empasy.io/ja/solutions/sync-eta.html)
 - **Unified Live Demo Portal**: https://demo.empasy.io/
+- **Official YouTube Channel (42 Demos, Guides & Shorts)**: https://www.youtube.com/@empasy
 - **Product Proposals & Brochures**: https://doc.empasy.com/proposals/
 
 ## Flagship Focus: SyncETA (씽크이티에이) — AI Test Automation Solution & No-Code E2E Web QA Platform (Desktop v0.0.66)
