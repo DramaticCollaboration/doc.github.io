@@ -294,7 +294,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
               pageLocale === "ko"
                 ? ["씽크이티에이", "SyncETA Desktop", "Empasy SyncETA"]
                 : ["SyncETA Desktop", "Empasy SyncETA"],
-            softwareVersion: "0.0.66",
+            softwareVersion: "0.0.92",
             applicationCategory: ["DeveloperApplication", "BusinessApplication"],
             applicationSubCategory: "Test Automation Software",
             operatingSystem: "Windows 10, Windows 11, macOS 12+, Linux, Web",
