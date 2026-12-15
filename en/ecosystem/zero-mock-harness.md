@@ -90,6 +90,6 @@ Before each release, SyncVerse Suite enforces a total of **1,045 test cases (`L1
 
 ![SyncBoot Enterprise Backoffice](/images/screenshots/sync-boot/screen_01.png)
 
-![SyncShop 8 Independent Microservices Commerce Control](/images/screenshots/sync-shop/screen_01.png)
+![SyncShop 9 Independent Microservice Modules Commerce Control](/images/screenshots/sync-shop/screen_01.png)
 
 ![SyncETA Autonomous Vision QA Control](/images/screenshots/sync-eta/screen_01.png)

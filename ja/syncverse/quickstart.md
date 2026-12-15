@@ -24,7 +24,7 @@ sort: 3
 ## 1. 前提条件 (Prerequisites)
 
 - **Docker & Docker Compose**: Docker Desktop 24.0+
-- **Java Runtime** (直接ビルド時): JDK 17 以上
+- **Java Runtime** (直接ビルド時): Java 25 (JDK 25) 以上
 - **Node.js** (フロントエンド開発時): Node.js 18.x 以上および pnpm
 - **LLM API Key**: OpenAI API Key または社内 Ollama/vLLM エンドポイント
 
@@ -82,7 +82,7 @@ docker compose -f docker-compose-local.yml ps
 ```json
 {
   "serverName": "syncboot-local",
-  "endpoint": "http://syncboot-server:8081/mcp",
+  "endpoint": "http://syncboot-server:8080/api/v1/boot/mcp",
   "transport": "HTTP_SSE",
   "capabilities": ["tools", "resources", "prompts"]
 }

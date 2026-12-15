@@ -150,5 +150,15 @@ flowchart LR
 - [セキュリティ・オンプレミス](./enterprise-security) — データ経路、権限、認証情報の保管
 - [用語集](./glossary) — 画面に表示される用語の整理
 
+### 公式デモ動画（YouTube）
+- [SyncETA グローバル解説・ライブ実演（1440p）](https://youtu.be/ce03VsADwQM){target="_blank" rel="noopener"} · [Android実機 金融アプリ15段階自律通過デモ](https://youtu.be/OUdAWIhN960){target="_blank" rel="noopener"} · [公式再生リスト](https://www.youtube.com/@empasy/playlists){target="_blank" rel="noopener"}
+
+### モバイル実機テスト（Android · iOS）
+- [モバイルテストアーキテクチャ](./mobile-testing-architecture) — Android・iOS実機ビジョンAI自動QA構造
+- [モバイルデュアルエンジン](./mobile-dual-engine) — ネイティブビュー解析＋ビジョンAIハイブリッド実行
+- [モバイルライブミラーリング](./mobile-live-mirroring) — 実機画面ストリーミングおよび遠隔ジェスチャー録画
+- [デバイスファームスケジューラー](./device-farm-scheduler) — 複数実機での並列回帰スケジューリング
+
 ### 関連特許
-- [登録特許 第10-2025-0125736号 — Webブラウザ操作レコーディングに基づくAI自然言語テストケース自動化](../patents/registered-web-action-recording)
+- [正式登録特許 第10-2979038号（2026年6月12日登録） — Webブラウザ操作レコーディングに基づくAI自然言語テストケース自動化](../patents/registered-web-action-recording)
+- [特許第21号 — モバイルジェスチャーレコーディングおよびAI自然言語テストケース自動化](../patents/21-mobile-gesture-nlp)

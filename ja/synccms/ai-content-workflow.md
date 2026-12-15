@@ -31,7 +31,7 @@ flowchart LR
 | **Stage 1** | **`Copywriter Agent`**<br>（下書き作成エージェント） | トピックプロンプト、ターゲット読者、`PostgreSQL 18.6 pgvector` 参照ナレッジチャンク | • `H1` -> 要約文（TL;DR） -> `H2/H3` 本文 -> FAQ 構造の Markdown 下書き<br>• 生成 AI（GEO）による引用に最適化された結論先行型段落および表の構造化 |
 | **Stage 2** | **`SEO & Safety Reviewer Agent`**<br>（品質・セキュリティ検収エージェント） | Stage 1 下書き、ターゲット検索キーワード、禁止ワード・PII ルール | • HTML Head メタ（`title`、`description`、`og:*`、`canonical`）自動合成<br>• `Schema.org`（`Article`、`FAQPage`、`Product`）JSON-LD スクリプト生成<br>• 個人情報（PII）および未検証数値の混入有無に対する静的監査（85点未満時は再作成を指示） |
 | **Stage 3** | **`HITL Editor & Approval`**<br>（編集者レビューおよび承認ゲート） | 下書き + メタデータ + AEO/GEO 監査レポート | • Tiptap エディタ内でのインライン校正およびマルチビューポート（Desktop/Tablet/Mobile）確認<br>• 変更前後のスナップショット Diff 確認後の最終公開承認 |
-| **Stage 4** | **`Publisher Agent`**<br>（デプロイおよびキャッシュ同期エージェント） | 承認済みコンテンツエンティティ（`cms_article`） | • Nuxt 3 SSR フロントエンド（`cms.empasy.io`）および Live SDK キャッシュの即時無効化<br>• 以前バージョンのロールバックスナップショット（`cms_content_snapshot`）の永久保管 |
+| **Stage 4** | **`Publisher Agent`**<br>（デプロイおよびキャッシュ同期エージェント） | 承認済みコンテンツエンティティ（`cms_article`） | • Nuxt 3 SSR フロントエンド（`cms-app.empasy.io`）および Live SDK キャッシュの即時無効化<br>• 以前バージョンのロールバックスナップショット（`cms_content_snapshot`）の永久保管 |
 
 ---
 

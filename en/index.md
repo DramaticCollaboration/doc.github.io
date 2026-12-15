@@ -56,22 +56,22 @@ You can start with one module and connect others later while reusing the same pe
 
 | Solution | Role Summary | Documentation |
 | :--- | :--- | :--- |
-| **SyncVerse** | Requirements structuring, task allocation, quality check tracking, multi-stage stakeholder approvals, and history management | [SyncVerse Guide →](/en/syncverse/) |
-| **SyncETA** | Desktop scenario recording (Windows/macOS), UI change compensation, and pre/post-deployment visual regression testing | [SyncETA Guide →](/en/synceta/) |
-| **SyncLLM** | Unified multi-model AI gateway, semantic similarity caching, departmental budget controls, and PII masking | [SyncLLM Guide →](/en/syncllm/) |
-| **SyncAPIM** | Traffic-based shadow API discovery, OpenAPI spec drift detection, threat detection, and sensitive data masking | [SyncAPIM Guide →](/en/syncapim/) |
-| **SyncBoot** | Enterprise management system standard built on Spring Boot 4.0, Java 25, and PostgreSQL 18.6 (RBAC, electronic approvals, audit logs) | [SyncBoot Guide →](/en/syncboot/) |
-| **SyncCMS** | Multi-site content authoring, review and approval, SEO and accessibility pre-checks, and multilingual page management | [SyncCMS Guide →](/en/synccms/) |
+| **SyncVerse** | 5-Stage Spec Studio with auto-synced Word/Excel deliverables, 15+ sandboxed coding AIs, AI DBA checks, segregated approval, and snapshot rollback | [SyncVerse Guide →](/en/syncverse/) |
+| **SyncETA** | Registered Patent No. 10-2979038 · 7,000+ URL proof · Zero extra LLM fee on confirmed regressions · 3-AI majority vote · Web & real Android/iOS Vision AI QA | [SyncETA Guide →](/en/synceta/) |
+| **SyncLLM** | 0% AI broker fee (direct cost), reversible PII tokenization & restoration, department budget hard-caps, CPU security filters (zero GPU), and 2026 AI Basic Act audit ledgers | [SyncLLM Guide →](/en/syncllm/) |
+| **SyncAPIM** | Zero code/cert changes (eBPF/proxy), inter-server traffic topology map, pre-verified zero-downtime virtual patching, CPU AI anomaly detection, and developer portal | [SyncAPIM Guide →](/en/syncapim/) |
+| **SyncBoot** | Spring Boot 4.0 · Java 25 · PostgreSQL 18.6 with 50+ enterprise SI kits, zero-redeploy RBAC & encryption, row-level isolation, and 18+ KPI executive portal | [SyncBoot Guide →](/en/syncboot/) |
+| **SyncCMS** | No-code visual builder & AI widgets, sentence-level AI fact-check, auto A/B tests, SEO & GEO pre-audit, paragraph diff approval, and KO/EN/JA glossary translation | [SyncCMS Guide →](/en/synccms/) |
 
 ### 5 Domain-Specific Extension Modules
 
 | Domain | Solution | Role Summary | Documentation |
 | :--- | :--- | :--- | :--- |
-| **Data · Analytics** | **SyncInsight** | Read-only natural language data querying (NL2SQL), summary reports, and data lineage tracking | [SyncInsight Guide →](/en/syncinsight/) |
-| **Data · Analytics** | **SyncCrawl** | Structure-resilient public web data collection, noise filtering, and structured document/vector storage | [SyncCrawl Guide →](/en/synccrawl/) |
-| **Security** | **SyncWatch** | Domestic and international security advisory collection and normalization, code inspection, and API defense rule management/deployment | [SyncWatch Guide →](/en/syncwatch/) |
-| **Business · Service** | **SyncShop** | E-commerce platform built on 8 independent microservices, minimum-margin price adjustments, and price rollback | [SyncShop Guide →](/en/syncshop/) |
-| **Business · Service** | **SyncOps** | SI project contract rate vs. actual cost P&L, resource allocation Gantt charts, 4 major surety bond & subcontracting deadlines, and R&D log management | [SyncOps Guide →](/en/syncops/) |
+| **Data · Analytics** | **SyncInsight** | Zero-copy HWPX/PDF, large CSV/Parquet & DB cross-analysis (NL2SQL), transparent SQL/source proof, and read-only department ACL isolation | [SyncInsight Guide →](/en/syncinsight/) |
+| **Data · Analytics** | **SyncCrawl** | Learn once with AI → fixed-cost API crawl (zero repeat AI fee), sample-verified self-healing, failure browser recordings, and clean Markdown Web-to-RAG | [SyncCrawl Guide →](/en/synccrawl/) |
+| **Security** | **SyncWatch** | KISA/NVD/CISA & offline threat feeds, precision SBOM matching, 3-way AI/API/code defense generation, 2-person signed deploy & 4-stage isolation | [SyncWatch Guide →](/en/syncwatch/) |
+| **Business · Service** | **SyncShop** | 9-module independent microservice (MSA) direct commerce, minimum-margin guards, price snapshot rollback, Admin MD AI & Customer Shopping AI | [SyncShop Guide →](/en/syncshop/) |
+| **Business · Service** | **SyncOps** | Dual-rate real-time P&L, 90-day cashflow forecasting, AI tax (corp cards, bank/Hometax, VAT), KOSA staffing & bid profiles, 15-day subcontract / 4-bond alerts | [SyncOps Guide →](/en/syncops/) |
 
 ---
 
@@ -89,13 +89,13 @@ You can start with one module and connect others later while reusing the same pe
 
 ---
 
-## Key Field Implementations
+## Verified Field Proof & Architect Heritage
 
-The Empasy engineering team has evolved SyncVerse Suite based on hands-on experience delivering enterprise projects across education, retail and home appliances, mobility and security, and public and energy sectors.
+Empasy Inc. builds SyncVerse Suite backed by **Registered Patent No. 10-2979038 (June 2026)**, **Innovative Growth Venture Enterprise certification (No. 20261111030084)**, our **Corporate R&D Center**, 27-year Chief Architect leadership (since 1999), and 3 in-house engineering teams. In compliance with client NDAs, company names and contract-specific metrics are withheld and grouped transparently into direct corporate proof vs. architect heritage.
 
-| Industry | Applied Modules | Key Implementation Details |
+| Scope · Industry | Applied Modules | Verified Implementation Highlights |
 | :--- | :--- | :--- |
-| **Education Platform Enterprise** | **SyncETA** | Applied automated testing across a digital education platform supporting 2,000 concurrent users, reducing scheduled regression verification time from 4 hours to approximately 45 minutes |
-| **Retail · Home Appliances Enterprise** | **SyncBoot** | Re-architected legacy business management and back-office systems onto a standardized modular foundation and cleaned up unused tables, shortening deployment cycles from monthly to weekly |
-| **Building Materials · Education Portals** | **SyncCMS** | Consolidated regional multilingual websites for overseas subsidiaries and high-volume content portals into a single management platform, simplifying new country site launches and maintenance workflows |
-| **Security · Mobility Enterprise** | **SyncAPIM · SyncBoot** | Built a high-speed search and security monitoring environment for high-volume API logs, establishing a real-time anomaly access detection system |
+| **Direct Proof · Global Commerce & EdTech** | **SyncETA** | Validated automated multilingual audits across **7,000+ URLs** for global electronics commerce and recurring pre-release E2E QA for a leading Korean EdTech service |
+| **Direct Proof · Global K-Beauty & Manufacturing** | **SyncVerse · SyncCrawl** | Deployed production enterprise AI agent workflows for a global K-Beauty enterprise and automated fixed-cost web harvesting (`SyncCrawl`) for a major manufacturing group |
+| **27-Yr Architect · Enterprise Manufacturing & IT** | **SyncBoot · SyncCMS** | Distilled enterprise back-office modernization, standardized RBAC/e-approval, and regional multilingual portal consolidation into reusable core foundations |
+| **27-Yr Architect · InfoSec, Mobility & Public Sector** | **SyncAPIM · SyncWatch** | Applied high-volume real-time security/fleet telemetry monitoring and public education data platform experience directly to air-gapped security controls |

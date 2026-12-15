@@ -194,7 +194,7 @@ CREATE TABLE action_proposals (
 );
 
 -- 3. エージェントメモリおよびナレッジテーブル
-CREATE TABLE SYNCINSIGHT_AGENT_MEMORY (
+CREATE TABLE syncinsight_agent_memory (
     memory_id VARCHAR(100) PRIMARY KEY,
     agent_name VARCHAR(100) NOT NULL,
     memory_type VARCHAR(50) NOT NULL,

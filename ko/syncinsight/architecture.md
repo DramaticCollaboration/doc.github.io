@@ -194,7 +194,7 @@ CREATE TABLE action_proposals (
 );
 
 -- 3. 에이전트 메모리 및 지식 테이블
-CREATE TABLE SYNCINSIGHT_AGENT_MEMORY (
+CREATE TABLE syncinsight_agent_memory (
     memory_id VARCHAR(100) PRIMARY KEY,
     agent_name VARCHAR(100) NOT NULL,
     memory_type VARCHAR(50) NOT NULL,

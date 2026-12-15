@@ -51,7 +51,7 @@ flowchart LR
     <dependency>
         <groupId>io.agentscope</groupId>
         <artifactId>agentscope-harness</artifactId>
-        <version>0.3.1</version>
+        <version>2.0.2</version>
     </dependency>
 </dependencies>
 ```

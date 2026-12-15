@@ -66,7 +66,7 @@ flowchart TD
 
 | JVM 모듈명 | 호스트 포트 (컨테이너) | 핵심 클래스 | 주요 역할 및 성능 격리 목적 |
 | :--- | :---: | :--- | :--- |
-| **`sync-apim-admin`** | `18089` (`8080`) | `WapfApiEndPointController`, `WapfPolicyController`, `ApimTrafficAggregationService`, `SyncApimAgent`, `ApimMcpController` | 11개 관제 화면 REST API(`/api/v1/apim/...`), 5분 주기 트래픽·위협 통계 집계 배치, `SyncVerse` 연동 6대 MCP 도구 서빙 |
+| **`sync-apim-admin`** | `18089` (`8080`) | `WapfApiEndPointController`, `WapfPolicyController`, `ApimTrafficAggregationService`, `SyncApimAgent`, `ApimMcpController` | 11개 관제 화면 REST API(`/api/v1/apim/...`), 5분 주기 트래픽·위협 통계 집계 배치, `SyncVerse` 연동 7대 MCP 도구 서빙 |
 | **`sync-apim-receiver`** | `18090` (`8081`)<br>TCP `5044`/`5055` | `PacketReceiver`, `LumberjackRouter`, `RedisStreamProducerService`, `ApimReceiverController` | Java 25 Virtual Threads 기반 비차단 TCP 소켓 서버 및 HTTP 수집 엔드포인트(`/api/v1/apim/receiver/ingest`) 운영, Redis Stream `job_queue` 적재 |
 | **`sync-apim-detector`** | `18092` (`8090`) | `RedisStreamConsumer`, `DetectionRuleServiceImpl`, `WapfDetectRuleServiceImpl` | Redis Stream 워커 스레드 풀에서 실시간 패킷 파싱, 엔드포인트 자동 등록, OpenAPI 3.0.1 명세 합성, 6대 WAF 정규식/JWT 위협 탐지 및 8대 PII 마스킹 후 PostgreSQL `wapf_detect_event` 저장 |
 | **`sync-apim-gateway`** | `18091` (`8083`) | `BlockedApiFilter`, `BlockedApiRegistryService`, `ApimGatewayController` | DB(`wapf_api_endpoint.block_status='1'`) 및 Redis(`wapf:blocked:endpoints`)와 동기화되어 차단된 섀도우/고위험 API 호출을 `403 Forbidden`으로 즉시 차단하고 정상 트래픽을 `receiver`로 미러링 |

@@ -20,7 +20,11 @@ sort: 1
 
 # SyncLLM: エンタープライズ AI ゲートウェイ & FinOps
 
-> **非開発者・導入ご検討の方へのご案内**: わかりやすい製品紹介は [SyncLLM 製品ホームページ（llm.empasy.io）](https://empasy.io/ja/solutions/sync-llm.html){target="_blank" rel="noopener"}、インストール不要のライブデモは [統合デモポータル](https://demo.empasy.io/ja/products/sync-llm/#demo){target="_blank" rel="noopener"} でご利用いただけます。また、紹介資料・提案書 PDF は [提案書資料室](/ja/proposals/) からダウンロードできます。
+> **非開発者・導入ご検討の方へのご案内**: わかりやすい製品紹介は [SyncLLM 製品紹介ページ（empasy.io）](https://empasy.io/ja/solutions/sync-llm.html){target="_blank" rel="noopener"}、インストール不要のライブデモは [統合デモポータル](https://demo.empasy.io/ja/products/sync-llm/#demo){target="_blank" rel="noopener"} でご利用いただけます。また、紹介資料・提案書 PDF は [提案書資料室](/ja/proposals/) からダウンロードできます。
+
+::: tip 公式紹介動画 ＆ 主な企業導入メリット
+- [SyncLLM 公式紹介動画（YouTube）](https://youtu.be/k5frw2xTyxY){target="_blank" rel="noopener"} · **AI仲介手数料0%（原価直結）**、**可逆個人情報置換・応答時原文復元**、**部署別予算上限遮断**、**CPU軽量フィルタ（追加GPU 0円）**、**AI模擬ハッキング**、**2026 AI基本法対応の完全性監査台帳**を標準搭載します。
+:::
 
 **SyncLLM** は、企業内に分散するすべての AI 呼び出しを一元管理する **エンタープライズ専用 AI ゲートウェイ（Enterprise AI Gateway）** です。
 

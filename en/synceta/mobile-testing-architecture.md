@@ -109,4 +109,4 @@ export interface IMobileRecord {
 
 ## 4. Alignment with Foundational Patent Technology
 
-This mobile scenario architecture extends the design philosophy of the foundational web recording patent officially registered with the Korean Intellectual Property Office (**Patent No. 10-2025-0125736**) into the mobile domain, and is implemented as the core hardware-integrated embodiment of **Patent No. 21 (Mobile Gesture Recording and AI Natural-Language Test Case Automation)**, currently in preparation for additional filing.
+This mobile scenario architecture extends the design philosophy of the foundational web recording patent officially registered with the Korean Intellectual Property Office (**Registered Patent No. 10-2979038 (registered June 12, 2026)**) into the mobile domain, and is implemented as the core hardware-integrated embodiment of **Patent No. 21 (Mobile Gesture Recording and AI Natural-Language Test Case Automation)**, currently in preparation for additional filing.

@@ -17,7 +17,7 @@ sort: 3
 
 ### 1.1 Receiving Endpoints and MCP Tools
 * **SyncVerse Receiving REST API**: `POST /api/v1/verse/quality/security/audit-pack`
-* **SyncWatch Dispatching REST API**: `POST /api/v1/watch/dispatches/broadcast` (`targetSystem: "SYNC_VERSE"`)
+* **SyncWatch Dispatching REST API**: `POST /api/v1/watch/dispatch/broadcast` (`targetSystem: "SYNC_VERSE"`)
 
 ### 1.2 `VerseAuditPack` JSON Payload Example
 ```json
@@ -55,7 +55,7 @@ sort: 3
 ### 2.1 Receiving Endpoints and MCP Tools
 * **SyncAPIM Receiving REST API**: `POST /api/v1/apim/waf/defense-pack/apply`
 * **SyncAPIM Receiving MCP Tool**: `apim_receive_watch_defense_pack`
-* **SyncWatch Dispatching REST API**: `POST /api/v1/watch/dispatches/broadcast` (`targetSystem: "SYNC_APIM"`)
+* **SyncWatch Dispatching REST API**: `POST /api/v1/watch/dispatch/broadcast` (`targetSystem: "SYNC_APIM"`)
 
 ### 2.2 `ApimDefensePack` JSON Payload Example
 ```json

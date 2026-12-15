@@ -45,7 +45,7 @@ flowchart TD
         McpServer --- ExecAgent
     end
 
-    subgraph ControlTower ["전사 중앙 관제 (SyncSeries Orchestrator)"]
+    subgraph ControlTower ["전사 중앙 관제 (SyncVerse Orchestrator)"]
         SyncVerse["SyncVerse 중앙 오케스트레이터<br/>(A2A 메시지 버스 & HITL 승인)"]
     end
 
@@ -66,7 +66,7 @@ SyncShop 에이전트 서버는 단일 LLM 호출 대신 세분화된 3단계 �
    * 산출된 가격이 상품별 원가(Cost Price) 및 최저 마진율 기준을 위반하지 않는지 전수 검증합니다.
    * 역마진 위험 발견 시 즉시 작업을 차단하고 경고 사유를 기록합니다.
 3. **Snapshot & Execution Agent (스냅샷 및 실행 에이전트)**:
-   * DB 반영 직전 원본 가격 상태를 스냅샷(`TB_SHOP_PRICE_SNAPSHOT`)으로 보존합니다.
+   * DB 반영 직전 원본 가격 상태를 스냅샷(`tb_shop_price_snapshot`)으로 보존합니다.
    * `pms_product` 테이블에 트랜잭션을 적용하고 변경 결과를 중앙 오케스트레이터에 보고합니다.
 
 ---

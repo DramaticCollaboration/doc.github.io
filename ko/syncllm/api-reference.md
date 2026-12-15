@@ -21,7 +21,7 @@ Authorization: Bearer <API_KEY>
 ## 2. OpenAI 호환 추론 엔드포인트
 
 - **프로덕션 게이트웨이 URL**: `https://api.example.com/api/v1/llm/chat/completions`
-- **로컬 개발 서버 URL**: `http://localhost:18090/api/v1/llm/chat/completions`
+- **로컬 개발 서버 URL**: `http://localhost:8080/api/v1/llm/chat/completions`
 
 ### 2.1 POST `/api/v1/llm/chat/completions`
 
@@ -41,7 +41,7 @@ Authorization: Bearer <API_KEY>
 #### cURL 예제 (프로덕션 및 로컬)
 
 ```bash
-# 프로덕션 엔드포인트 ( 로컬 개발 시: http://localhost:18090/api/v1/llm/chat/completions )
+# 프로덕션 엔드포인트 ( 로컬 개발 시: http://localhost:8080/api/v1/llm/chat/completions )
 curl -X POST https://api.example.com/api/v1/llm/chat/completions \
   -H "Authorization: Bearer $SYNCLLM_KEY" \
   -H "Content-Type: application/json" \
@@ -67,7 +67,7 @@ curl -X POST https://api.example.com/api/v1/llm/embeddings \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
-    "input": "SyncSeries A2A Autonomous Ecosystem"
+    "input": "SyncVerse Suite A2A Autonomous Ecosystem"
   }'
 ```
 

@@ -67,7 +67,7 @@ The enterprise platform operates dedicated, functionally isolated Node Pools to 
 
 Detailed operational guides are provided so infrastructure and security administrators can immediately reference procedures for environment setup and incident response:
 
-- **Air-Gapped Local LLM Serving and vGPU Resource Partitioning**: Configuring internal GPU servers without external connectivity and optimizing vLLM serving.
-- **AI Security Guardrails and PII Masking**: Prompt injection defense, harmful output blocking, and real-time personal data anonymization.
-- **Kubernetes Deployment and GitOps Operations Pipeline**: Helm chart structure, ArgoCD continuous deployment, and HPA autoscaling.
-- **Disaster Recovery (DR) and High Availability Design**: Active-standby redundancy, Point-In-Time Recovery (PITR), and procedures to achieve an RTO of 15 minutes.
+- [**Air-Gapped Local LLM Serving and vGPU Resource Partitioning**](./onpremise-llm-gpu): Configuring internal GPU servers without external connectivity and optimizing vLLM serving.
+- [**AI Security Guardrails and PII Masking**](./ai-safety-guardrails): Prompt injection defense, harmful output blocking, and real-time personal data anonymization.
+- [**Kubernetes Deployment and GitOps Operations Pipeline**](./k8s-gitops-pipeline): Helm chart structure, ArgoCD continuous deployment, and HPA autoscaling.
+- [**Disaster Recovery (DR) and High Availability Design**](./disaster-recovery): Active-standby redundancy, Point-In-Time Recovery (PITR), and procedures to achieve an RTO of 15 minutes.

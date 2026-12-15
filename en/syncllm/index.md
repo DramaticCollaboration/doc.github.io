@@ -22,6 +22,10 @@ sort: 1
 
 > **Guide for Non-Developers & Decision Makers**: For an accessible product overview, visit the [SyncLLM Product Homepage (empasy.io)](https://empasy.io/en/solutions/sync-llm.html){target="_blank" rel="noopener"}. To explore the UI with zero installation, try the [Unified Demo Portal](https://demo.empasy.io/en/products/sync-llm/#demo){target="_blank" rel="noopener"}, or download brochures and proposal PDFs from the [Proposal Library](/en/proposals/).
 
+::: tip Official Overview Video & Key Enterprise Differentiators
+- [SyncLLM Official Overview (YouTube)](https://youtu.be/k5frw2xTyxY){target="_blank" rel="noopener"} · **0% AI Broker Fee** (direct provider/local LLM cost), **Reversible PII Tokenization & Response Restoration**, **Department Budget Hard-Caps**, **CPU Lightweight Security Filter (Zero Extra GPU)**, **Built-In AI Red-Teaming**, and **2026 AI Basic Act Tamper-Evident Audit Ledger**.
+:::
+
 **SyncLLM** is an **Enterprise AI Gateway** that centralizes and governs all AI calls distributed across your organization.
 
 When multiple teams and agents independently call commercial LLM APIs (such as OpenAI, Anthropic, Google, or local on-premises models), organizations face **fragmented cost control, wasted tokens from redundant requests, and risks of leaking sensitive personally identifiable information (PII)**. SyncLLM prevents these issues by providing systematic governance and cost optimization from a single entry point.

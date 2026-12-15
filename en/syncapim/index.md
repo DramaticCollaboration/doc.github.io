@@ -25,6 +25,10 @@ sort: 1
 
 > **Guide for Non-Developers & Evaluation Teams**: Visit the [SyncAPIM Product Homepage (empasy.io)](https://empasy.io/en/solutions/sync-apim.html){target="_blank" rel="noopener"} for an accessible product overview, explore the zero-install interactive UI at the [Unified Demo Portal](https://demo.empasy.io/en/products/sync-apim/#demo){target="_blank" rel="noopener"}, or download brochures and proposal PDFs from the [Proposals Archive](/en/proposals/).
 
+::: tip Official Overview Video & Key Enterprise Differentiators
+- [SyncAPIM Official Overview (YouTube)](https://youtu.be/bLu5-VGXpc4){target="_blank" rel="noopener"} · **Zero Code or TLS Cert Changes (eBPF/Proxy)**, **Inter-Server Traffic Topology Map by Security Zone**, **Zero-Downtime Virtual Patching Pre-Verified Against Real Traffic**, **CPU AI Anomaly Detection (Zero Extra GPU)**, and **Developer Portal**.
+:::
+
 > [!IMPORTANT]
 > **SyncVerse Suite 4-Tier API Security & Control Agent (`SYNC_APIM`)**: `SyncAPIM` collects all API traffic flowing in front of microservices and legacy WAS servers in real time to autonomously execute **lexical token grammar fingerprinting (`SqlXssLexicalTokenizer`)**, **real-time attack pattern detection & targeted endpoint virtual patching integrated with `SyncWatch` (`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **kernel eBPF blocking**, **automatic cataloging of unregistered shadow APIs**, **OpenAPI 3.0.1 specification drift diagnostics**, and **dynamic masking across 8 personal/financial PII categories**.
 
@@ -87,5 +91,5 @@ Control real-time masking rules for 8 personal and financial PII categories—in
 | :--- | :--- | :--- |
 | **4-JVM Architecture & DB Design** | 4 independent JVM process isolation architecture, Redis Stream pipeline, and detailed specification of 17 PostgreSQL 18.6 domain tables | [View Architecture →](/en/syncapim/architecture) |
 | **WAF Threat Detection & PII Masking** | Shadow API detection, OpenAPI 3.0.1 Contract Drift comparison audits, 6 attack detection rules, and 8 PII masking policies | [View Security Governance →](/en/syncapim/waf-and-pii-governance) |
-| **MCP Tools & REST API** | 6 MCP tools integrated with the `SyncVerse` central orchestrator (e.g., `apim_discover_shadow_apis`) and `/api/v1/apim` REST API reference | [View MCP & API →](/en/syncapim/mcp-tools) |
+| **MCP Tools & REST API** | 7 MCP tools integrated with the `SyncVerse` central orchestrator (e.g., `apim_discover_shadow_apis`) and `/api/v1/apim` REST API reference | [View MCP & API →](/en/syncapim/mcp-tools) |
 | **Adoption FAQ** | Frequently asked questions on air-gapped on-premises deployment, 4-JVM performance isolation, and OpenSearch-replacement architecture | [View FAQ →](/en/syncapim/enterprise-faq) |

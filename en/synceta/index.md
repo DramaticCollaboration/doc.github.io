@@ -150,5 +150,15 @@ Script frameworks offer fine-grained control through code and are easy to put in
 - [Security and on-premises](./enterprise-security) — Data paths, permissions, credential storage
 - [Glossary](./glossary) — Terms that appear in the app
 
+### Official Video Demos (YouTube)
+- [SyncETA Global Explainer & Live Demo (1440p)](https://youtu.be/ce03VsADwQM){target="_blank" rel="noopener"} · [Real Android Device 15-Step Finance App Demo](https://youtu.be/OUdAWIhN960){target="_blank" rel="noopener"} · [Official Playlists](https://www.youtube.com/@empasy/playlists){target="_blank" rel="noopener"}
+
+### Real-Device Mobile Testing (Android · iOS)
+- [Mobile Testing Architecture](./mobile-testing-architecture) — Real Android & iOS Vision AI QA pipeline
+- [Mobile Dual Engine](./mobile-dual-engine) — Native view hierarchy + Vision AI hybrid execution
+- [Mobile Live Mirroring](./mobile-live-mirroring) — Real-device screen streaming & gesture recording
+- [Device Farm Scheduler](./device-farm-scheduler) — Parallel regression scheduling across physical devices
+
 ### Related patents
-- [Registered Patent No. 10-2025-0125736 — AI natural-language test case automation based on web browser action recording](../patents/registered-web-action-recording)
+- [Registered Patent No. 10-2979038 (Registered June 12, 2026) — AI natural-language test case automation based on web browser action recording](../patents/registered-web-action-recording)
+- [Patent No. 21 — Mobile Gesture Recording & AI Natural-Language Test Case Automation](../patents/21-mobile-gesture-nlp)

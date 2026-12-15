@@ -10,7 +10,7 @@ description: com.empasy.sync.sdk 패키지의 핵심 인터페이스, 모델 클
 
 ## 1. 패키지 아키텍처 개요
 
-`com.empasy.sync.sdk`는 SyncSeries 생태계 내 모든 도메인 마이크로서비스와 외부 연동 모듈이 공통으로 사용하는 표준 클라이언트 라이브러리입니다.
+`com.empasy.sync.sdk`는 SyncVerse 제품군 생태계 내 모든 도메인 마이크로서비스와 외부 연동 모듈이 공통으로 사용하는 표준 클라이언트 라이브러리입니다.
 
 ```
 com.empasy.sync.sdk/

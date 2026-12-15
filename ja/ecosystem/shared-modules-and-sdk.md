@@ -19,7 +19,7 @@ SyncVerse 製品群は、ルート `pom.xml` のマルチモジュール体系�
 
 ```mermaid
 graph TD
-    App["SyncSeries 11大エンタープライズAIエージェント製品群<br/>(SyncVerse, SyncInsight, SyncLLM, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncCrawl, SyncAPIM, SyncWatch, SyncETA)"]
+    App["SyncVerse 製品群 11種エンタープライズAIエージェント<br/>(SyncVerse, SyncInsight, SyncLLM, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncCrawl, SyncAPIM, SyncWatch, SyncETA)"]
     
     subgraph CoreFoundation ["基盤、動的設定/プロンプトおよびクラスター同期レイヤー"]
         Core["sync-core<br/>(SystemConfigHolder, SystemPromptHolder, ClusterEventBroadcaster, SagaCoordinator)"]

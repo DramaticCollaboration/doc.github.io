@@ -50,7 +50,7 @@ Enter your AI API key and database configuration in the `.env` file:
 ```dotenv
 # .env
 SERVER_PORT=8084
-SPRING_PROFILES_ACTIVE=local
+SPRING_PROFILES_ACTIVE=dev
 
 # PostgreSQL & PgVector
 DB_HOST=syncinsight-postgres

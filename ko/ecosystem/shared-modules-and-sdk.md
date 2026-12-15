@@ -19,7 +19,7 @@ SyncVerse 제품군은 루트 `pom.xml` 멀티모듈 체계 아래 개별 도메
 
 ```mermaid
 graph TD
-    App["SyncSeries 11대 엔터프라이즈 AI 에이전트 제품군<br/>(SyncVerse, SyncInsight, SyncLLM, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncCrawl, SyncAPIM, SyncWatch, SyncETA)"]
+    App["SyncVerse 제품군 11종 엔터프라이즈 AI 에이전트<br/>(SyncVerse, SyncInsight, SyncLLM, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncCrawl, SyncAPIM, SyncWatch, SyncETA)"]
     
     subgraph CoreFoundation ["기반, 동적 설정/프롬프트 및 클러스터 동기화 레이어"]
         Core["sync-core<br/>(SystemConfigHolder, SystemPromptHolder, ClusterEventBroadcaster, SagaCoordinator)"]

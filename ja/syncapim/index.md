@@ -23,7 +23,11 @@ sort: 1
 
 # SyncAPIM: AI自律APIセキュリティ監視および仕様ガバナンスプラットフォーム
 
-> **非開発者・導入検討ガイド**: わかりやすい製品紹介は[SyncAPIM製品ホームページ（apim.empasy.io）](https://empasy.io/ja/solutions/sync-apim.html){target="_blank" rel="noopener"}にて、インストール不要のライブデモは[統合デモポータル](https://demo.empasy.io/ja/products/sync-apim/#demo){target="_blank" rel="noopener"}にてご利用いただけます。また、紹介資料・提案書PDFは[提案書ライブラリ](/ja/proposals/)からダウンロードできます。
+> **非開発者・導入検討ガイド**: わかりやすい製品紹介は[SyncAPIM 製品紹介ページ（empasy.io）](https://empasy.io/ja/solutions/sync-apim.html){target="_blank" rel="noopener"}にて、インストール不要のライブデモは[統合デモポータル](https://demo.empasy.io/ja/products/sync-apim/#demo){target="_blank" rel="noopener"}にてご利用いただけます。また、紹介資料・提案書PDFは[提案書ライブラリ](/ja/proposals/)からダウンロードできます。
+
+::: tip 公式紹介動画 ＆ 主な企業導入メリット
+- [SyncAPIM 公式紹介動画（YouTube）](https://youtu.be/bLu5-VGXpc4){target="_blank" rel="noopener"} · **コード・証明書修正0行（eBPF/プロキシ選択）**、**セキュリティ区域別サーバ間通信マップ可視化**、**正常トラフィック誤検知検証後の無停止仮想パッチ**、**CPU軽量AI異常検知（追加GPU 0円）**、**開発者ポータル**を統合提供します。
+:::
 
 > [!IMPORTANT]
 > **SyncVerse 製品群 4-Tier APIセキュリティ・監視エージェント（`SYNC_APIM`）**: `SyncAPIM`は、マイクロサービスやレガシーWASの前段で流通するすべてのAPIトラフィックをリアルタイム収集し、**構文トークンフィンガープリント解析器（`SqlXssLexicalTokenizer`）**、**`SyncWatch`連携リアルタイム攻撃パターン検知・エンドポイント単位の精密仮想パッチ（`ApimDefensePack` & `SandboxedDefenseEvaluator`）**、**カーネルeBPF遮断**、**未登録シャドーAPI自動カタログ化**、**OpenAPI 3.0.1仕様ドリフト診断**、および**8大個人・金融機密情報の動的マスキング**を自律的に実行します。
@@ -87,5 +91,5 @@ sort: 1
 | :--- | :--- | :--- |
 | **4-JVMアーキテクチャ・DB設計** | 4つの独立JVMプロセス分離構造、Redis Streamパイプライン、PostgreSQL 18.6の17ドメインテーブル詳細仕様 | [アーキテクチャを見る →](/ja/syncapim/architecture) |
 | **WAF脅威検知・PIIマスキング** | シャドーAPI検知、OpenAPI 3.0.1 Contract Drift比較監査、6大攻撃検知ルールおよび8大機密情報マスキングポリシー | [セキュリティガバナンスを見る →](/ja/syncapim/waf-and-pii-governance) |
-| **MCPツール・REST API** | `SyncVerse`中央オーケストレーター連携用6大MCPツール（`apim_discover_shadow_apis`等）および`/api/v1/apim` REST APIリファレンス | [MCP・APIを見る →](/ja/syncapim/mcp-tools) |
+| **MCPツール・REST API** | `SyncVerse`中央オーケストレーター連携用7大MCPツール（`apim_discover_shadow_apis`等）および`/api/v1/apim` REST APIリファレンス | [MCP・APIを見る →](/ja/syncapim/mcp-tools) |
 | **導入FAQ** | オンプレミス閉域網構築、4-JVMパフォーマンス分離、OpenSearch代替アーキテクチャ等に関するよくある質問 | [FAQを見る →](/ja/syncapim/enterprise-faq) |

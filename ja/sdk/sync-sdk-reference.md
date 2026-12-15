@@ -10,7 +10,7 @@ description: com.empasy.sync.sdk パッケージの主要インターフェー�
 
 ## 1. パッケージアーキテクチャ概要
 
-`com.empasy.sync.sdk` は、SyncSeries エコシステム内のすべてのドメインマイクロサービスと外部連携モジュールが共通で使用する標準クライアントライブラリです。
+`com.empasy.sync.sdk` は、SyncVerse 製品群エコシステム内のすべてのドメインマイクロサービスと外部連携モジュールが共通で使用する標準クライアントライブラリです。
 
 ```
 com.empasy.sync.sdk/

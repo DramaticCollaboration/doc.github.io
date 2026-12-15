@@ -79,8 +79,8 @@ This page transparently documents major updates, security patches, performance i
 
 ### Key Improvements
 * **SyncETA Vision-LLM 4.0 Selector Self-Healing Engine**:
-  * Achieved a 93.0% self-healing recovery rate combining visual bounding boxes and text anchors upon DOM change detection (based on 1,200 internal evaluation runs).
-  * Demonstrated an 81% reduction in global EdTech AIDT E2E regression testing time, from 4 hours down to 45 minutes.
+  * Upgraded the Self-Healing engine combining visual bounding boxes and text anchors upon DOM change detection, significantly improving regression test recovery stability.
+  * Field-validated 7,000+ multilingual URL automated audits for global electronics commerce and recurring E2E QA automation for a leading Korean EdTech service.
 * **Playwright Distributed Cluster Multi-Worker Node Integration**:
   * Orchestrates hundreds of browser containers concurrently in K8s environments for parallel test execution.
 

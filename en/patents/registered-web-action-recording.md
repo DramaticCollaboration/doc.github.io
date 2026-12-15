@@ -8,7 +8,7 @@ description: Registered core patent whitepaper on automatically generating LLM-b
 
 # Web Browser Action Recording-Based AI Natural Language Test Case Automation
 
-> **Patent Registration Number**: Patent #10-2025-0125736  
+> **Patent Registration Number**: Registered Patent No. 10-2979038 (Registered June 12, 2026)  
 > **Title of Invention**: System and Method for AI-Based Natural Language Test Case Generation and Automated Execution Through Web Browser Action Recording  
 > **Filing Date**: September 4, 2025  
 > **Patent Legal Status**: **Officially Registered with the Korean Intellectual Property Office (KIPO)**  
@@ -66,7 +66,7 @@ This registered patent encompasses a full-lifecycle pipeline that captures routi
 
 ## 3. Quantitative Differentiation Over Prior Art
 
-| Comparison Dimension | Conventional Script Tools (Selenium, etc.) | Static Recorder Tools | Registered Patent (#10-2025-0125736) |
+| Comparison Dimension | Conventional Script Tools (Selenium, etc.) | Static Recorder Tools | Registered Patent (No. 10-2979038) |
 | :--- | :--- | :--- | :--- |
 | **Test Representation Format** | Java/Python programming code | Simple coordinates or brittle XPath listings | **Human-readable structured natural language specification** |
 | **Authoring Difficulty** | Requires specialized development skills | Easy to record, impossible to maintain | **Automated generation from ordinary user actions** |

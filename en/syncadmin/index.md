@@ -57,7 +57,7 @@ SyncAdmin integrates and provides all UI assets required to build internal syste
 
 ## 4. Enterprise 11-Product Frontend (`admin/`) Standard Mapping Status
 
-The frontend package and dynamic permission API mapping specifications for the 11 enterprise products in which the `SyncAdmin` architecture is currently internalized are as follows:
+The frontend package and dynamic permission API mapping specifications for the enterprise products in which the `SyncAdmin` architecture is internalized are as follows. *(Note: `SyncETA` uses an Electron · Quasar · NestJS desktop/web hybrid stack, and the `SyncCMS` public storefront uses dedicated purpose-built UI stacks such as Nuxt 3 SSR alongside `admin/`.)*
 
 | Product | Frontend Package Name (`package.json`) | Routing Mode | Dynamic Menu & Permission Authorization Canonical API |
 | :--- | :--- | :---: | :--- |

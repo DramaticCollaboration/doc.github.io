@@ -83,7 +83,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
     "model": "auto-route",
     "messages": [
       { "role": "system", "content": "You are an enterprise AI assistant." },
-      { "role": "user", "content": "SyncSeriesの3層アーキテクチャの要点のみを要約してください。" }
+      { "role": "user", "content": "SyncVerse 製品群の3層アーキテクチャの要点のみを要約してください。" }
     ],
     "temperature": 0.2
   }'
@@ -102,7 +102,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "SyncSeriesは、(1) SyncVerseおよびSyncInsightを中心とした中央コントロールプレーン、(2) SyncBoot/SyncCMS/SyncCrawl/SyncETAを中心としたドメイン実行エージェント、(3) SyncLLMおよび監査台帳を中心としたインフラガバナンスの3層で構成されています。"
+        "content": "SyncVerse 製品群は、(1) SyncVerseおよびSyncInsightを中心とした中央コントロールプレーン、(2) SyncBoot/SyncCMS/SyncCrawl/SyncETAを中心としたドメイン実行エージェント、(3) SyncLLMおよび監査台帳を中心としたインフラガバナンスの3層で構成されています。"
       },
       "finish_reason": "stop"
     }
@@ -136,7 +136,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
   -d '{
     "model": "auto-route",
     "messages": [
-      { "role": "user", "content": "SyncSeriesの3層アーキテクチャ構成を要約して説明してください。" }
+      { "role": "user", "content": "SyncVerse 製品群の3層アーキテクチャ構成を要約して説明してください。" }
     ]
   }'
 ```

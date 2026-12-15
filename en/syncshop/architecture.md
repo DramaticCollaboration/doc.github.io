@@ -45,7 +45,7 @@ flowchart TD
         McpServer --- ExecAgent
     end
 
-    subgraph ControlTower ["Enterprise Central Control (SyncSeries Orchestrator)"]
+    subgraph ControlTower ["Enterprise Central Control (SyncVerse Orchestrator)"]
         SyncVerse["SyncVerse Central Orchestrator<br/>(A2A Message Bus & HITL Approval)"]
     end
 
@@ -66,7 +66,7 @@ Instead of relying on a single LLM call, the SyncShop agent server executes safe
    * Exhaustively validates every calculated price to ensure it does not violate each product's cost price or minimum margin rate thresholds.
    * Immediately blocks execution and logs the rejection reason if a negative-margin risk is detected.
 3. **Snapshot & Execution Agent**:
-   * Preserves the original price state as a snapshot (`TB_SHOP_PRICE_SNAPSHOT`) immediately before database updates.
+   * Preserves the original price state as a snapshot (`tb_shop_price_snapshot`) immediately before database updates.
    * Applies transactions to the `pms_product` table and reports the change results back to the central orchestrator.
 
 ---

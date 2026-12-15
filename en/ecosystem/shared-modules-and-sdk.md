@@ -19,7 +19,7 @@ Under the root `pom.xml` multi-module structure, SyncVerse Suite standardizes an
 
 ```mermaid
 graph TD
-    App["SyncSeries 11 Enterprise AI Agent Products<br/>(SyncVerse, SyncInsight, SyncLLM, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncCrawl, SyncAPIM, SyncWatch, SyncETA)"]
+    App["SyncVerse Suite 11 Enterprise AI Agent Products<br/>(SyncVerse, SyncInsight, SyncLLM, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncCrawl, SyncAPIM, SyncWatch, SyncETA)"]
     
     subgraph CoreFoundation ["Foundation, Dynamic Config/Prompt, and Cluster Synchronization Layer"]
         Core["sync-core<br/>(SystemConfigHolder, SystemPromptHolder, ClusterEventBroadcaster, SagaCoordinator)"]

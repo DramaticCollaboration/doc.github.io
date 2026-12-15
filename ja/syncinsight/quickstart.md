@@ -50,7 +50,7 @@ cp .env.example .env
 ```dotenv
 # .env
 SERVER_PORT=8084
-SPRING_PROFILES_ACTIVE=local
+SPRING_PROFILES_ACTIVE=dev
 
 # PostgreSQL & PgVector
 DB_HOST=syncinsight-postgres

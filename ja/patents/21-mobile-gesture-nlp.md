@@ -83,8 +83,8 @@ flowchart TD
 - **UI変更自己修復率**: ネイティブID変更およびレイアウト変形の状況下において、VLM融合グラウンディングによる自律復旧率 **93.5%** を達成。
 - **テストケース作成時間**: 従来のコードスクリプト作成と比較して、自然言語変換により作成所要時間を **約78%短縮**。
 
-### コードベース実装箇所（Grounding）
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/MobileAgentService.java`: モバイルエージェント制御器
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/MobileTcParserService.java`: 自然言語テストケースパーサーおよび生成器
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/RemoteAdbService.java`: リモートAndroid ADBパイプライン
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/RemoteIosService.java`: リモートiOS WebDriverAgent連携器
+### コードベース実装箇所（NestJS / Electron / TypeScript アーキテクチャ）
+- `sync-eta/apps/backend/src/automation_v2/`: シナリオ実行オーケストレーションおよび制御バックエンド（NestJS）
+- `sync-eta/apps/frontend/src-electron/agent-qa/`: デスクトップ実行エンジンおよび実機/ブラウザ連携ブリッジ（Electron）
+- `sync-eta/packages/agent-qa/`: 自然言語テストケース解析・ビジョンAI判定・自己修復共通パッケージ（TypeScript）
+- `sync-eta/packages/mcp/`: 外部コーディングAI連携向け標準MCP再生アダプター

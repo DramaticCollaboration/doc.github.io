@@ -78,7 +78,7 @@ Nuxt 3 SSR 웹 서버 연동 현황, 아티클 발행 추이, AI 에이전트 �
 ![SyncCMS AI 콘텐츠 안전 검수](/images/screenshots/sync-cms/screen_03.png)
 
 ### 4. 브랜드 용어집 기반 다국어 AI 자동 번역 및 원문·번역 비교
-브랜드 고유명사 용어집을 기반으로 영·일·중·독·스페인어 등 다국어 번역을 수행하고 원문과 번역문을 나란히 비교·검수하여 즉시 반영합니다.
+브랜드 고유명사 용어집을 기반으로 한·영·일 다국어 번역을 수행하고 원문과 번역문을 나란히 비교·검수하여 즉시 반영합니다.
 
 ![SyncCMS 브랜드 용어집 기반 다국어 AI 번역](/images/screenshots/sync-cms/screen_04.png)
 
@@ -91,4 +91,5 @@ Nuxt 3 SSR 웹 서버 연동 현황, 아티클 발행 추이, AI 에이전트 �
 3. [사내 폐쇄망 AI & PII 보안 (AI & Security)](/synccms/onpremise-ai-security) : 온프레미스 LLM 연동 및 개인정보 보호
 4. [기간계 연계 & 롤백 거버넌스 (Governance)](/synccms/integration-governance) : 전자결재/ERP 연계 및 스냅샷 롤백
 5. [헤드리스 REST API 레퍼런스 (API Reference)](/synccms/api-reference) : `/api/v1/cms/...` REST API 규격 및 JSON 스키마
-6. [엔터프라이즈 FAQ & 기술 백서 (FAQ)](/synccms/enterprise-faq) : 자주 묻는 질문 및 엔터프라이즈 도입 기술 검토 항목
+6. [AI 콘텐츠 생성·검수·발행 워크플로우 (AI Content Workflow)](/synccms/ai-content-workflow) : 문장별 팩트체크, 자동 A/B 문구 실험, SEO·GEO 사전 진단 및 다단계 승인
+7. [엔터프라이즈 FAQ & 기술 백서 (FAQ)](/synccms/enterprise-faq) : 자주 묻는 질문 및 엔터프라이즈 도입 기술 검토 항목

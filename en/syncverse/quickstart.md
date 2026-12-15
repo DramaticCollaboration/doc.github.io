@@ -24,7 +24,7 @@ In this tutorial, you will use **Docker Compose** to run the SyncVerse central c
 ## 1. Prerequisites
 
 - **Docker & Docker Compose**: Docker Desktop 24.0+
-- **Java Runtime** (if building from source): JDK 17 or higher
+- **Java Runtime** (if building from source): Java 25 (JDK 25) or higher
 - **Node.js** (for frontend development): Node.js 18.x or higher and pnpm
 - **LLM API Key**: OpenAI API Key or an internal Ollama/vLLM endpoint
 
@@ -82,7 +82,7 @@ Navigate to the **[MCP Tool Registry]** menu in the unified control console to r
 ```json
 {
   "serverName": "syncboot-local",
-  "endpoint": "http://syncboot-server:8081/mcp",
+  "endpoint": "http://syncboot-server:8080/api/v1/boot/mcp",
   "transport": "HTTP_SSE",
   "capabilities": ["tools", "resources", "prompts"]
 }

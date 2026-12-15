@@ -83,7 +83,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
     "model": "auto-route",
     "messages": [
       { "role": "system", "content": "You are an enterprise AI assistant." },
-      { "role": "user", "content": "Summarize the key points of the SyncSeries 3-tier architecture." }
+      { "role": "user", "content": "Summarize the key points of the SyncVerse Suite 3-tier architecture." }
     ],
     "temperature": 0.2
   }'
@@ -102,7 +102,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "SyncSeries consists of three tiers: (1) a central control plane powered by SyncVerse and SyncInsight, (2) domain execution agents including SyncBoot, SyncCMS, SyncCrawl, and SyncETA, and (3) an infrastructure governance tier anchored by SyncLLM and the audit ledger."
+        "content": "SyncVerse Suite consists of three tiers: (1) a central control plane powered by SyncVerse and SyncInsight, (2) domain execution agents including SyncBoot, SyncCMS, SyncCrawl, and SyncETA, and (3) an infrastructure governance tier anchored by SyncLLM and the audit ledger."
       },
       "finish_reason": "stop"
     }
@@ -136,7 +136,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
   -d '{
     "model": "auto-route",
     "messages": [
-      { "role": "user", "content": "Provide a brief summary of the SyncSeries 3-tier architecture." }
+      { "role": "user", "content": "Provide a brief summary of the SyncVerse Suite 3-tier architecture." }
     ]
   }'
 ```

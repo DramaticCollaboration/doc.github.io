@@ -83,7 +83,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
     "model": "auto-route",
     "messages": [
       { "role": "system", "content": "You are an enterprise AI assistant." },
-      { "role": "user", "content": "SyncSeries의 3계층 아키텍처에 대해 핵심만 요약해줘." }
+      { "role": "user", "content": "SyncVerse 제품군의 3계층 아키텍처에 대해 핵심만 요약해줘." }
     ],
     "temperature": 0.2
   }'
@@ -102,7 +102,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "SyncSeries는 (1) SyncVerse/SyncInsight 중심의 중앙 제어 플랫폼, (2) SyncBoot/SyncCMS/SyncCrawl/SyncETA 중심의 도메인 실행 에이전트, (3) SyncLLM과 감사 원장 중심의 인프라 거버넌스 3계층으로 구성됩니다."
+        "content": "SyncVerse 제품군은 (1) SyncVerse/SyncInsight 중심의 중앙 제어 플랫폼, (2) SyncBoot/SyncCMS/SyncCrawl/SyncETA 중심의 도메인 실행 에이전트, (3) SyncLLM과 감사 원장 중심의 인프라 거버넌스 3계층으로 구성됩니다."
       },
       "finish_reason": "stop"
     }
@@ -136,7 +136,7 @@ curl -X POST http://localhost:8080/v1/chat/completions \
   -d '{
     "model": "auto-route",
     "messages": [
-      { "role": "user", "content": "SyncSeries 3계층 아키텍처 구조를 요약 설명해줘." }
+      { "role": "user", "content": "SyncVerse 제품군 3계층 아키텍처 구조를 요약 설명해줘." }
     ]
   }'
 ```

@@ -45,7 +45,7 @@ flowchart TD
         McpServer --- ExecAgent
     end
 
-    subgraph ControlTower ["全社中央管制 (SyncSeries Orchestrator)"]
+    subgraph ControlTower ["全社中央管制 (SyncVerse Orchestrator)"]
         SyncVerse["SyncVerse 中央オーケストレーター<br/>(A2Aメッセージバス & HITL承認)"]
     end
 
@@ -66,7 +66,7 @@ SyncShopエージェントサーバーは、単一のLLM呼び出しではなく
    * 算出された価格が商品別の原価（Cost Price）および最低マージン率基準に違反していないかを全数検証します。
    * 逆ザヤのリスクを検知した場合は即座に処理を遮断し、警告事由を記録します。
 3. **Snapshot & Execution Agent（スナップショットおよび実行エージェント）**:
-   * DB反映の直前に、元の価格状態をスナップショット（`TB_SHOP_PRICE_SNAPSHOT`）として保存します。
+   * DB反映の直前に、元の価格状態をスナップショット（`tb_shop_price_snapshot`）として保存します。
    * `pms_product`テーブルにトランザクションを適用し、変更結果を中央オーケストレーターへ報告します。
 
 ---

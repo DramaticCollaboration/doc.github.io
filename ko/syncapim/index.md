@@ -31,7 +31,7 @@ sort: 1
 :::
 
 > [!IMPORTANT]
-> **SyncVerse 제품군 4-Tier API 보안·관제 에이전트 (`SYNC_APIM`)**: `SyncAPIM`은 마이크로서비스 및 레거시 WAS 앞단에서 유통되는 모든 API 트래픽을 실시간 수집하여 **구문 토큰 지문 분석기(`SqlXssLexicalTokenizer`)**, **`SyncWatch` 연동 실시간 공격 패턴 탐지·엔드포인트 단위 정밀 가상 패치(`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **커널 eBPF 차단**, **미등록 섀도우 API 자동 카탈로그화**, **OpenAPI 3.0.1 명세 드리프트 진단**, **8대 개인·금융 민감정보 동적 마스킹**을 자율 수행합니다.
+> **SyncVerse 제품군 4-Tier API 보안·관제 에이전트 (`SYNC_APIM`)**: `SyncAPIM`은 기존 서비스 코드·TLS 인증서 수정 0줄(eBPF/프록시 선택)로 마이크로서비스 및 레거시 WAS 앞단 트래픽을 실시간 수집하여 **보안 구역별 서버 간 통신 지도(네트워크 그래프) 자동 시각화**, **구문 토큰 지문 분석기(`SqlXssLexicalTokenizer`)**, **정상 트래픽 오탐 사전검증을 통과한 무중단 가상 패치(`ApimDefensePack` & `SandboxedDefenseEvaluator`)**, **CPU 경량 AI 이상 탐지(GPU 0원)**, **미등록 섀도우 API 자동 카탈로그화**, **OpenAPI 3.0.1 명세 드리프트 진단**, **개발자 포털 및 민감정보 동적 마스킹**을 자율 수행합니다.
 
 ## 1. 핵심 아키텍처 및 기술 표준
 
@@ -92,5 +92,5 @@ sort: 1
 | :--- | :--- | :--- |
 | **4-JVM 아키텍처 & DB 설계** | 4개 독립 JVM 프로세스 분리 구조, Redis Stream 파이프라인, PostgreSQL 18.6 17개 도메인 테이블 상세 명세 | [아키텍처 보기 →](/syncapim/architecture) |
 | **WAF 위협 탐지 & PII 마스킹** | 섀도우 API 탐지, OpenAPI 3.0.1 Contract Drift 비교 감사, 6대 공격 탐지 룰 및 8대 민감정보 마스킹 정책 | [보안 거버넌스 보기 →](/syncapim/waf-and-pii-governance) |
-| **MCP 도구 & REST API** | `SyncVerse` 중앙 오케스트레이터 연동 6대 MCP 도구(`apim_discover_shadow_apis` 등) 및 `/api/v1/apim` REST API 레퍼런스 | [MCP & API 보기 →](/syncapim/mcp-tools) |
+| **MCP 도구 & REST API** | `SyncVerse` 중앙 오케스트레이터 연동 7대 MCP 도구(`apim_discover_shadow_apis` 등) 및 `/api/v1/apim` REST API 레퍼런스 | [MCP & API 보기 →](/syncapim/mcp-tools) |
 | **도입 FAQ** | 온프레미스 폐쇄망 구축, 4-JVM 성능 격리, OpenSearch 대체 아키텍처 등 자주 묻는 질문 | [FAQ 보기 →](/syncapim/enterprise-faq) |

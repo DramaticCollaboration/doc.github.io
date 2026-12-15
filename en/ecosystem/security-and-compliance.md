@@ -17,7 +17,7 @@ flowchart TB
     subgraph ClientEnv ["Customer Security Infrastructure (Air-Gapped / VPC)"]
         direction TB
         EnterpriseData[("Customer Data Assets<br/>(Source Code, DB, Domain Knowledge)")]
-        LocalAgent["SyncSeries Local Engine<br/>(SyncBoot, SyncETA, SyncInsight)"]
+        LocalAgent["SyncVerse Suite Local Engine<br/>(SyncBoot, SyncETA, SyncInsight)"]
         LocalLLM["On-Premises vLLM / Ollama<br/>(Air-Gapped Network Isolated from External Internet)"]
     end
 
@@ -80,7 +80,7 @@ SyncVerse Suite inline proxies and the SyncLLM gateway detect sensitive data pat
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────────┐
-│                      SyncSeries Security Governance Framework                     │
+│                      SyncVerse Suite Security Governance Framework                     │
 ├─────────────────────────┬─────────────────────────┬───────────────────────────────┤
 │  ISMS-P (KISA)          │  ISO/IEC 27001          │  Financial Security AI Guide  │
 ├─────────────────────────┼─────────────────────────┼───────────────────────────────┤

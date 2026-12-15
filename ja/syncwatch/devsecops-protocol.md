@@ -17,7 +17,7 @@ sort: 3
 
 ### 1.1 受信エンドポイントおよびMCPツール
 * **SyncVerse受信REST API**: `POST /api/v1/verse/quality/security/audit-pack`
-* **SyncWatch送信REST API**: `POST /api/v1/watch/dispatches/broadcast` (`targetSystem: "SYNC_VERSE"`)
+* **SyncWatch送信REST API**: `POST /api/v1/watch/dispatch/broadcast` (`targetSystem: "SYNC_VERSE"`)
 
 ### 1.2 `VerseAuditPack` JSONペイロード例
 ```json
@@ -55,7 +55,7 @@ sort: 3
 ### 2.1 受信エンドポイントおよびMCPツール
 * **SyncAPIM受信REST API**: `POST /api/v1/apim/waf/defense-pack/apply`
 * **SyncAPIM受信MCPツール**: `apim_receive_watch_defense_pack`
-* **SyncWatch送信REST API**: `POST /api/v1/watch/dispatches/broadcast` (`targetSystem: "SYNC_APIM"`)
+* **SyncWatch送信REST API**: `POST /api/v1/watch/dispatch/broadcast` (`targetSystem: "SYNC_APIM"`)
 
 ### 2.2 `ApimDefensePack` JSONペイロード例
 ```json

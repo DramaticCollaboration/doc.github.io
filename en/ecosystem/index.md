@@ -46,7 +46,7 @@ flowchart TB
     subgraph Tier3 ["Tier 3: Specialized Domain Module Suite"]
         SB["SyncBoot (Backend Foundation)"]
         SCMS["SyncCMS (Content Pipeline & AEO/GEO)"]
-        SSHOP["SyncShop (8-Service Commerce MSA)"]
+        SSHOP["SyncShop (9-Module Commerce MSA)"]
         SOPS["SyncOps (SI PMO & Profit/Compliance)"]
     end
 
@@ -73,7 +73,7 @@ flowchart TB
 ### Tier 3: Specialized Domain Execution Layer
 - **SyncBoot (`sync-boot`)**: The enterprise back-office standard foundation providing DB single-source-of-truth dynamic routing (`sys_permission`, [RBAC](/en/glossary/#rbac)), zero-downtime configuration hot-swap (`sys_config`), and remote socket diagnostics.
 - **SyncCMS (`sync-cms`)**: A hybrid headless CMS featuring Nuxt 3 SSR, a 3-stage Copywriter-SEO-Publisher content workflow, and SEO/AEO/GEO web quality inspection tools.
-- **SyncShop (`sync-shop`)**: An e-commerce platform composed of eight independent microservices ([MSA](/en/glossary/#msa))—Gateway, Auth, Admin, Portal, Search, Monitor, MBG, and MCP Server—along with the storefront (`SYNC SELECT`).
+- **SyncShop (`sync-shop`)**: An e-commerce platform composed of nine independent microservice modules ([MSA](/en/glossary/#msa))—Gateway, Auth, Admin, Portal, Search, Monitor, MBG, MCP Server, and Common—along with the storefront (`SYNC SELECT`).
 - **SyncOps (`sync-ops`)**: Manages SI project profit and loss (contract rate vs. actual input cost), KOSA-grade personnel matrices, four types of performance guarantee bond expirations, subcontractor payment due-date monitoring, and Tax Special Treatment Act SHA-256 electronic research notes.
 
 ### Tier 4: Coding Integration SDK & 6 Shared Foundation Modules

@@ -1,21 +1,21 @@
 ---
 title: "SyncShop: Enterprise Frequently Asked Questions (FAQ)"
 sidebarTitle: "Enterprise FAQ"
-description: "FAQ covering SyncShop's 8 independent microservices architecture, ERP/WMS legacy integration, dynamic pricing margin protection, and high-traffic overselling prevention"
+description: "FAQ covering SyncShop's 9 independent microservice modules architecture, ERP/WMS legacy integration, dynamic pricing margin protection, and high-traffic overselling prevention"
 head:
   - - meta
     - name: keywords
-      content: SyncShop, FAQ, 8 Microservices, ERP Integration, WMS, Negative Margin Prevention, Overselling, Headless Commerce, Enterprise
+      content: SyncShop, FAQ, 9 Microservice Modules, ERP Integration, WMS, Negative Margin Prevention, Overselling, Headless Commerce, Enterprise
 sort: 6
 ---
 
 # SyncShop Enterprise Adoption FAQ
 
-These are the technical questions and answers most frequently raised by e-commerce business units, logistics/ERP operations teams, and IT architects when adopting and operating `SyncShop`, an autonomous commerce platform built on 8 independent microservices.
+These are the technical questions and answers most frequently raised by e-commerce business units, logistics/ERP operations teams, and IT architects when adopting and operating `SyncShop`, an autonomous commerce platform built on 9 independent microservice modules.
 
 ---
 
-## 1. Eight-Microservice (MSA) Architecture and Legacy Integration
+## 1. Nine-Microservice-Module (MSA) Architecture and Legacy Integration
 
 ```mermaid
 flowchart TB
@@ -32,9 +32,9 @@ flowchart TB
     MBG --> DB[("PostgreSQL 18.6 + Redis 7")]
 ```
 
-### Q1. Why is it structured as 8 independent microservices instead of a single monolith?
+### Q1. Why is it structured as 9 independent microservice modules instead of a single monolith?
 - **Answer**: E-commerce workloads have completely different traffic profiles between routine back-office product/settlement management (`sync-shop-admin`) and customer-facing catalog browsing/ordering traffic (`sync-shop-portal`, `sync-shop-search`, `sync-shop-gateway`) that surges during major promotions and flash sales.
-- `SyncShop` physically separates 8 independent modules (`gateway`, `auth`, `admin`, `portal`, `search`, `monitor`, `mbg`, `mcp-server`, `common`) so that when customer traffic spikes, only the `portal` and `search` containers scale out immediately while systematically isolating the stability of the back office and AI agents (`mcp-server`).
+- `SyncShop` physically separates 9 independent modules (`gateway`, `auth`, `admin`, `portal`, `search`, `monitor`, `mbg`, `mcp-server`, `common`) so that when customer traffic spikes, only the `portal` and `search` containers scale out immediately while systematically isolating the stability of the back office and AI agents (`mcp-server`).
 
 ### Q2. How does it integrate with existing enterprise ERP (SAP, Douzone, etc.), WMS (Warehouse Management Systems), and PG payment networks?
 - **Answer**: `SyncShop` is a Headless Commerce architecture in which every commerce domain is exposed via `/api/v1/shop/*` standard Canonical REST APIs and event webhooks.
@@ -84,11 +84,11 @@ flowchart TB
 - **Answer**: Yes. The `sync-shop-search` microservice combines **PostgreSQL 18.6 `pgvector` HNSW vector indexes with `pg_trgm` full-text search indexes**. This delivers ultra-low-latency natural-language intent-based semantic product search (e.g., `"lightweight jacket for autumn office wear"`) alongside exact brand and SKU code matching from a single PostgreSQL 18.6 cluster, eliminating heterogeneous search engine index sync lag and dual-cluster operational overhead.
 
 ### Q6. Can it be deployed independently in an on-premises or private cloud (VPC) environment?
-- **Answer**: Yes. All 8 microservices, the back office (`admin/`), the flagship storefront (`web/`), and the 6-File DB SSOT scripts (`sync-shop/db/00_extensions.sql` ~ `05_sample_dev.sql`) are packaged as standard containers (`docker-compose-dev.yml` and K8s manifests), allowing immediate deployment on enterprise-owned infrastructure with zero external SaaS dependencies.
+- **Answer**: Yes. All 9 microservice modules, the back office (`admin/`), the flagship storefront (`web/`), and the 6-File DB SSOT scripts (`sync-shop/db/00_extensions.sql` ~ `05_sample_dev.sql`) are packaged as standard containers (`docker-compose-dev.yml` and K8s manifests), allowing immediate deployment on enterprise-owned infrastructure with zero external SaaS dependencies.
 
 ---
 
-## 4. Eight Independent Microservice Modules and Port Configuration
+## 4. Nine Independent Microservice Modules and Port Configuration
 
 | No. | Module ArtifactId (`Server/`) | Default Port | Core Responsibilities & Technical Role |
 | :---: | :--- | :---: | :--- |

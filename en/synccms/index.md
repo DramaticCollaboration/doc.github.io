@@ -78,7 +78,7 @@ Automatically inspects and approves or blocks pre- and post-publication content 
 ![SyncCMS AI Content Safety Screening](/images/screenshots/sync-cms/screen_03.png)
 
 ### 4. Brand-Glossary-Driven Multilingual AI Translation & Side-by-Side Comparison
-Performs multilingual translation across English, Japanese, Chinese, German, Spanish, and more based on a brand proper-noun glossary, allowing side-by-side comparison, review, and immediate publication.
+Performs multilingual translation across Korean, English, and Japanese based on a brand proper-noun glossary, allowing side-by-side comparison, review, and immediate publication.
 
 ![SyncCMS Brand-Glossary Multilingual AI Translation](/images/screenshots/sync-cms/screen_04.png)
 
@@ -87,8 +87,9 @@ Performs multilingual translation across English, Japanese, Chinese, German, Spa
 ## Official Technical Documentation Index
 
 1. [System Architecture (Architecture)](/en/synccms/architecture) : 4-layer Clean Architecture and Spring Boot 4.0 / Nuxt 3 / AgentScope Java tech stack
-2. [Sync-Live-SDK Integration Guide (Live SDK)](/en/synccms/live-sdk-guide) : One-line frontend script embedding (`cms.empasy.io`) and inline editing
+2. [Sync-Live-SDK Integration Guide (Live SDK)](/en/synccms/live-sdk-guide) : One-line frontend script embedding (`cms-app.empasy.io`) and inline editing
 3. [On-Premise Closed-Network AI & PII Security (AI & Security)](/en/synccms/onpremise-ai-security) : On-premise LLM integration and personal data protection
 4. [Legacy System Integration & Rollback Governance (Governance)](/en/synccms/integration-governance) : E-approval / ERP integration and snapshot rollback
 5. [Headless REST API Reference (API Reference)](/en/synccms/api-reference) : `/api/v1/cms/...` REST API specifications and JSON schemas
-6. [Enterprise FAQ & Technical Whitepaper (FAQ)](/en/synccms/enterprise-faq) : Frequently asked questions and enterprise technical evaluation guide
+6. [AI Content Generation, Review & Publishing Workflow (AI Content Workflow)](/en/synccms/ai-content-workflow) : Sentence-level AI fact-check, auto A/B tests, SEO & GEO pre-audit, and staged approval
+7. [Enterprise FAQ & Technical Whitepaper (FAQ)](/en/synccms/enterprise-faq) : Frequently asked questions and enterprise technical evaluation guide

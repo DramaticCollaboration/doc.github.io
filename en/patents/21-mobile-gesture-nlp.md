@@ -83,8 +83,8 @@ Measured results across 500 regression test runs on 12 representative domestic a
 - **UI Change Self-Healing Rate**: **93.5% autonomous recovery rate** via VLM fusion grounding under native ID changes and layout variations.
 - **Test Case Authoring Time**: **Approximately 78% reduction** in authoring time via natural language conversion compared to writing code-based scripts.
 
-### Codebase Implementation Locations (Grounding)
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/MobileAgentService.java`: Mobile agent controller
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/MobileTcParserService.java`: Natural language test case parser and generator
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/RemoteAdbService.java`: Remote Android ADB pipeline
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/RemoteIosService.java`: Remote iOS WebDriverAgent integration service
+### Codebase Implementation Locations (NestJS / Electron / TypeScript Architecture)
+- `sync-eta/apps/backend/src/automation_v2/`: Scenario execution orchestration & control backend module (NestJS)
+- `sync-eta/apps/frontend/src-electron/agent-qa/`: Desktop executor and real-device/browser agent bridge (Electron)
+- `sync-eta/packages/agent-qa/`: Natural-language test case parsing, Vision AI assertions & self-healing core (TypeScript)
+- `sync-eta/packages/mcp/`: Standard MCP replay and coding-agent QA integration adapter

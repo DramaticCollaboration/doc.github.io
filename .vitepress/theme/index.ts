@@ -176,8 +176,7 @@ export default {
 
       if (
         window.location.hash === "#solutions" ||
-        window.location.hash.includes("제품군") ||
-        window.location.hash.includes("solutions")
+        window.location.hash.includes("제품군")
       ) {
         setTimeout(scrollToSolutions, 300);
       }
@@ -186,11 +185,7 @@ export default {
         const link = (e.target as HTMLElement).closest("a");
         if (link) {
           const href = link.getAttribute("href");
-          if (
-            href === "#solutions" ||
-            href?.includes("sync-series-제품군") ||
-            href?.includes("solutions")
-          ) {
+          if (href === "#solutions") {
             e.preventDefault();
             scrollToSolutions();
             history.pushState(null, "", "#solutions");

@@ -22,7 +22,7 @@ sort: 1
 
 # SyncCMS: エンタープライズAIハイブリッドヘッドレスCMS
 
-> **非開発者・導入検討向けのご案内**: 分かりやすい製品紹介は [SyncCMS 製品ホームページ（cms.empasy.io）](https://empasy.io/ja/solutions/sync-cms.html){target="_blank" rel="noopener"} にて、インストール不要のライブデモは [統合デモポータル](https://demo.empasy.io/ja/products/sync-cms/#demo){target="_blank" rel="noopener"} にてご利用いただけます。また、紹介書・提案書のPDFは [提案書資料室](/ja/proposals/) からダウンロードいただけます。
+> **非開発者・導入検討向けのご案内**: 分かりやすい製品紹介は [SyncCMS 製品紹介ページ（empasy.io）](https://empasy.io/ja/solutions/sync-cms.html){target="_blank" rel="noopener"} にて、インストール不要のライブデモは [統合デモポータル](https://demo.empasy.io/ja/products/sync-cms/#demo){target="_blank" rel="noopener"} にてご利用いただけます。また、紹介書・提案書のPDFは [提案書資料室](/ja/proposals/) からダウンロードいただけます。
 
 **SyncCMS**（`https://empasy.io/ja/solutions/sync-cms.html`）は、対顧客向けWebポータル、モバイルアプリなど企業のあらゆるデジタル接点において、**Nuxt 3 SSR高速レンダリング、Copywriter-SEO-Publisher 3段階協業パイプライン（`CmsSwarmWorkflowService`）、HTML Headメタ情報の動的中央管理、および次世代AI検索（AEO/GEO）最適化を提供するエンタープライズ・ハイブリッドヘッドレスCMS**です。
 
@@ -44,7 +44,7 @@ graph LR
 ```
 
 ### 1. Nuxt 3 SSR & HTML Head メタ動的ガバナンス
-- **ハードコーディングからの完全脱却**: 開発デプロイを行うことなく、バックオフィスからマーケターが直接各ページのTitle、Description、OpenGraph（OG）タグ、Canonical URLを設定し、Nuxt 3 SSR Webサーバー（`cms.empasy.io`）とリアルタイムに同期します。
+- **ハードコーディングからの完全脱却**: 開発デプロイを行うことなく、バックオフィスからマーケターが直接各ページのTitle、Description、OpenGraph（OG）タグ、Canonical URLを設定し、Nuxt 3 SSR Webサーバー（`cms-app.empasy.io`）とリアルタイムに同期します。
 - **マルチチャネルSNSメタプレビュー**: KakaoTalk、Facebook、X（旧Twitter）などでの共有サムネイルおよびコピーをリアルタイムにシミュレーションします。
 - **Lottie & マルチフォーマットメディアストリーミング**: LottieアニメーションJSON、WebP、マルチメディアアセットをREST API（`/api/v1/cms/...`）経由で安定的に配信します。
 
@@ -78,7 +78,7 @@ Nuxt 3 SSR Webサーバーの連携状況、記事公開の推移、AIエージ�
 ![SyncCMS AIコンテンツ安全検収](/images/screenshots/sync-cms/screen_03.png)
 
 ### 4. ブランド用語集に基づく多言語AI自動翻訳および原文・訳文比較
-ブランド固有名詞の用語集に基づき、英語・日本語・中国語・ドイツ語・スペイン語などの多言語翻訳を実行し、原文と訳文を並べて比較・検収のうえ即時反映します。
+ブランド固有名詞の用語集に基づき、韓国語・英語・日本語の多言語翻訳を実行し、原文と訳文を並べて比較・検収のうえ即時反映します。
 
 ![SyncCMS ブランド用語集ベースの多言語AI翻訳](/images/screenshots/sync-cms/screen_04.png)
 
@@ -87,8 +87,9 @@ Nuxt 3 SSR Webサーバーの連携状況、記事公開の推移、AIエージ�
 ## 公式技術ドキュメントガイド目次
 
 1. [システムアーキテクチャ（Architecture）](/ja/synccms/architecture) : Clean Architecture 4層構成およびSpring Boot 4.0 / Nuxt 3 / AgentScope Java技術スタック
-2. [Sync-Live-SDK 連携ガイド（Live SDK）](/ja/synccms/live-sdk-guide) : フロントエンド1行スクリプト埋め込み（`cms.empasy.io`）およびインライン編集
+2. [Sync-Live-SDK 連携ガイド（Live SDK）](/ja/synccms/live-sdk-guide) : フロントエンド1行スクリプト埋め込み（`cms-app.empasy.io`）およびインライン編集
 3. [社内閉域網AI & PIIセキュリティ（AI & Security）](/ja/synccms/onpremise-ai-security) : オンプレミスLLM連携および個人情報保護
 4. [基幹システム連携 & ロールバックガバナンス（Governance）](/ja/synccms/integration-governance) : 電子決裁/ERP連携およびスナップショット・ロールバック
 5. [ヘッドレスREST APIリファレンス（API Reference）](/ja/synccms/api-reference) : `/api/v1/cms/...` REST API仕様およびJSONスキーマ
-6. [エンタープライズFAQ & 技術ホワイトペーパー（FAQ）](/ja/synccms/enterprise-faq) : よくあるご質問およびエンタープライズ導入技術検討ガイド
+6. [AIコンテンツ生成・検収・公開ワークフロー（AI Content Workflow）](/ja/synccms/ai-content-workflow) : 文単位ファクトチェック、自動A/B実験、SEO・GEO事前診断および多段階承認
+7. [エンタープライズFAQ & 技術ホワイトペーパー（FAQ）](/ja/synccms/enterprise-faq) : よくあるご質問およびエンタープライズ導入技術検討ガイド

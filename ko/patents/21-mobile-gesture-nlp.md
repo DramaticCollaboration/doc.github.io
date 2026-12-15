@@ -83,8 +83,8 @@ flowchart TD
 - **UI 변경 자가치유율**: 네이티브 ID 변경 및 레이아웃 변형 상황에서 VLM 퓨전 그라운딩을 통한 자율 복구율 **93.5%** 달성.
 - **테스트케이스 작성 시간**: 기존 코드 스크립트 작성 대비 자연어 변환을 통해 작성 소요 시간 **약 78% 단축**.
 
-### 코드베이스 구현 위치 (Grounding)
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/MobileAgentService.java`: 모바일 에이전트 제어기
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/MobileTcParserService.java`: 자연어 테스트케이스 파서 및 생성기
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/RemoteAdbService.java`: 원격 Android ADB 파이프라인
-- `SyncETA/Server/src/main/java/com/empasy/sync/eta/service/RemoteIosService.java`: 원격 iOS WebDriverAgent 연동기
+### 코드베이스 구현 위치 (NestJS / Electron / TypeScript 아키텍처)
+- `sync-eta/apps/backend/src/automation_v2/`: 시나리오 실행 오케스트레이션 및 테스트 제어 백엔드 모듈 (NestJS)
+- `sync-eta/apps/frontend/src-electron/agent-qa/`: 로컬 데스크톱 실행기 및 디바이스·브라우저 에이전트 브리지 (Electron)
+- `sync-eta/packages/agent-qa/`: 자연어 테스트케이스 파싱, 비전 AI 판정 및 자가 치유 공통 패키지 (TypeScript)
+- `sync-eta/packages/mcp/`: 외부 코딩 에이전트 연동용 표준 MCP 실행·재생 어댑터

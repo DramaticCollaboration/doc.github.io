@@ -1,74 +1,64 @@
 ---
-title: "SyncVerse 製品群 製品紹介書および導入提案書（PDFダウンロード）"
-description: "SyncVerse 製品群 企業統合提案書（v2.2）およびコア6種・拡張4種（+ SyncSDK）の個別紹介書・導入提案書 PDF ダウンロードセンター"
+title: "SyncVerse 製品群 製品紹介書・導入提案書（PDFダウンロード）"
+description: "SyncVerse 製品群 企業統合提案書（v2.4・21p）、パンフレット・パートナー共同提案ガイド・会社案内（v3.4）、中核6種・拡張5種・開発キットSyncSDK個別紹介書PDFダウンロードセンター"
 ---
 
-# 製品紹介書および導入提案書（PDFダウンロード）
+# 製品紹介書・導入提案書（PDFダウンロード）
 
-社内の導入稟議、経営陣への報告、アーキテクチャ技術審査、次世代 AX/DX 事業の提案に添付してプレゼンテーション資料としても活用できる **SyncVerse 製品群 企業統合提案書（20ページ、v2.2）および製品別紹介書・導入提案書（13〜15ページ、16:9 ワイドプレゼンテーション規格）** の一覧です。
+社内稟議、経営層報告、アーキテクチャ技術審査、パートナー共同提案にそのまま添付できる **SyncVerse 製品群 企業統合提案書（v2.4・21p）、経営層向けパンフレット・カタログ・パートナー案内書、会社案内（v3.4・12p）、および中核6種＋拡張5種＋開発キットSyncSDK個別紹介書（v2.4・14〜18p）** の公式PDFダウンロードセンターです。
 
-すべての資料は、導入検討担当者および技術意思決定者が適用範囲、アーキテクチャ、セキュリティ統制方式、そして **導入直後から確実な機能と PoC で実測すべき項目** を透明に把握できるよう、実際の稼働画面と構成図で構成されています。
-
-* **製品別提案書（13p、v2.2）標準目次**：
-  1. **製品定義および4大コア機能サマリー**（表紙）
-  2. **導入背景と解決課題**（業務・開発・セキュリティ組織における主要ボトルネックと解決アーキテクチャ）
-  3. **動作手順と承認ガバナンス**（4ステップの処理フローおよび AI 自動処理と担当者承認（HITL）の役割分担）
-  4. **運用画面に基づく主要機能 1〜4**（適用業務の文脈、主要統制機能および高解像度稼働画面）
-  5. **3重の安全装置および運用統制**（事前ブロックガードレール・変更前後 Diff 比較承認・スナップショットによる以前の状態への復元）
-  6. **社内既存システム連携およびモジュール間協働構成**（単独導入 vs 統合ワークスペース連携）
-  7. **導入前後の運用プロセス比較（Before vs After）および期待効果**
-  8. **導入効果の誠実な区分**（今すぐ確実な機能 vs 事前検証（PoC）で実測すべき項目）
-  9. **4段階の段階的導入ロードマップおよび推奨サーバー・技術仕様**
+全資料に **正式登録特許 第10-2979038号（2026年6月登録）**、**7,000+ URL多言語実証**、**3段階エディション（Standard 24h / Professional 永続・年間保守15〜22%・4h / Enterprise 閉域網・A2A・ソース寄託Escrow・緊急2h）**、**有償PoC本契約時100%控除**、**2026 AI基本法対応** を反映しています。
 
 ---
 
-## 1. 全社統合 企業提案書（Master Proposal v2.2）
+## 1. 統合企業提案書・パンフレット・会社案内・パートナーガイド
 
-| 資料名 | 対象読者および主な収録内容 | ページ数 | ダウンロード |
+| 資料名 | 対象読者・主な収録内容 | 頁数 | ダウンロード |
 | :--- | :--- | :---: | :---: |
-| **SyncVerse 製品群 企業統合提案書（v2.2）**<br>(`SyncSeries_Master_Proposal.pdf`) | **経営陣・CIO/CTO・業務部門長・AX/DX 企画チーム統合検討用**<br>• 部分適用 AI の構造的限界と全周期 AI 統合（SyncVerse 製品群）アーキテクチャ<br>• コアソリューション6種 + 目的別拡張4種（+ SyncSDK）構成マップおよび6つの複合協働シナリオ<br>• 4重の安全装置、大手企業での実証実績、推奨開始パッケージ4選および事前検証（PoC）ガイド | 20p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncVerse 製品群 企業統合提案書（v2.4）**<br>(`SyncSeries_Master_Proposal.pdf`) | **経営層・CIO/CTO・部門責任者・AX/DX推進室向け**<br>• 部分最適AIの限界と全工程AI統合（SyncVerse 製品群）アーキテクチャ<br>• 中核6種＋拡張5種＋開発キットSyncSDK構成図、コーディングAI補完経路（A/B）<br>• 4重安全装置、2026 AI基本法、3段階エディション/SLA、有償PoC全額控除 | 21p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **全製品一覧カタログ**<br>(`SyncVerse_Catalog.pdf`) | **1分要約・意思決定者向け事前共有用**<br>• 中核6種＋拡張5種＋開発キットSyncSDKの特長と推奨構成を2頁に凝縮 | 2p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncVerse_Catalog.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncVerse 製品群 統合導入パンフレット**<br>(`SyncSeries_Brochure_v1.0.pdf`) | **部門長・プロジェクト責任者向け**<br>• 課題別の開始構成、4重安全装置、3段階導入手順およびエディション要約 | 6p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" rel="noopener noreferrer"} |
+| **Empasy 企業パンフレット**<br>(`SyncVerse_Corporate_Brochure.pdf`) | **社外商談・協業先紹介用**<br>• 27年首席アーキテクト・直営3チーム、登録特許 第10-2979038号、ベンチャー認証・研究所 | 6p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncVerse_Corporate_Brochure.pdf){target="_blank" rel="noopener noreferrer"} |
+| **パートナー共同提案ガイド**<br>(`SyncVerse_Partner_Guide.pdf`) | **SI・セキュリティ・クラウドパートナー営業/プリセールス向け**<br>• 24〜48時間アーキテクト支援、共同提案書・デモ構成、チャネル保護ポリシー | 4p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncVerse_Partner_Guide.pdf){target="_blank" rel="noopener noreferrer"} |
+| **株式会社エムパシー 会社案内（v3.4）**<br>(`Empasy_Company_Profile.pdf`) | **協力会社登録・入札添付用**<br>• 企業概要、27年アーキテクト資産系譜、NDA遵守実績、ソースコード寄託（Escrow）保証 | 12p | [PDFダウンロード](https://empasy.io/downloads/proposals/Empasy_Company_Profile.pdf){target="_blank" rel="noopener noreferrer"} |
 
 ---
 
-## 2. コアソリューション 6種（Core Solutions）
+## 2. 中核ソリューション 6種（Core Solutions · v2.4）
 
-| 製品名（要約定義） | 主な解決課題および収録内容 | ページ数 | ダウンロード |
+| 製品名（概要） | 主な強み・収録内容 | 頁数 | ダウンロード |
 | :--- | :--- | :---: | :---: |
-| **SyncVerse**<br>（中央マルチエージェントオーケストレーター＆開発スタジオ） | • **統合オーケストレーションワークスペース**：単一の業務要求から分析・コンテンツ・コマース・セキュリティモジュールを連鎖調整・配分<br>• **5段階 Spec Studio**：要件を機能・画面・DB・API 設計書および実装コードへ段階的に具体化<br>• **品質監査＆主要成果物**：コード・Web セキュリティ/SEO 統合診断、多者間承認（HITL）、主要設計・試験成果物の最新化 | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncVerse_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncETA**<br>（Web・モバイル画面テスト自動化・サイト欠陥検出および履歴管理） | • **操作録画・Excel/一行文変換・マルチアカウント**：クリック録画、既存Excel/CSV試験表と代表・標本URLによる多ページ点検、仮想キーパッド・Cookieバナー自動通過<br>• **シナリオ不要のリンク・画面全数診断**：サイト知識グラフで404リンク・遷移不一致・文字重なり・空白領域を自動検出し、判定が曖昧な項目を`[確認必要]`へ明示的に分離<br>• **バグカンバン＆`[今すぐ確認]`即時再検証**：不具合スクリーンショット付きチケット自動起票、重複防止、`[バグではありません]`判定履歴の保持、Jira・Jenkins・GitHub Actions・Slack連携 | 15p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncETA_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncLLM**<br>（中央 AI ゲートウェイ＆トークンコスト統制） | • **トークンコスト最適化（ルーティング・セマンティックキャッシュ）**：難易度別の最適モデル配分と類似質問のキャッシュ再利用で反復トークン課金を削減<br>• **障害時の自動フェイルオーバー**：特定プロバイダーの障害検知時に待機モデルまたは社内ローカル LLM（vLLM/Ollama）へ無停止切替<br>• **予算統制＆個人情報マスキング**：部門別予算クォータ（FinOps）および外部 AI 送信直前の個人情報（PII）リアルタイムマスキング | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncLLM_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncAPIM**<br>（リアルタイム API セキュリティ管理＆精密仮想パッチ） | • **未登録 Shadow API の自動検出**：実流入トラフィック分析により、ドキュメントにない Shadow API および機密レスポンスフィールドを特定<br>• **再デプロイ不要のエンドポイント単位仮想パッチ**：正常トラフィックサンプルでの誤検知事前検証を通過したルールのみインラインエンジンへ無停止反映<br>• **文脈認識型の個人情報マスキング＆プロキシ選択**：注文番号の誤検知を抑えた個人情報マスキングおよび金融網向けカーネル/プロキシ選択防御 | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncAPIM_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncBoot**<br>（エンタープライズ標準バックオフィスフレームワーク） | • **標準基盤による初期構築工数の削減**：組織・ユーザー・ロール権限（RBAC）・電子決裁・辞書コード・監査ログを標準搭載したバックオフィス基盤<br>• **再デプロイ不要の DB 動的メニュー**：フロントエンドのコード修正なしに管理画面からメニューツリーとボタン権限をリアルタイム制御<br>• **無停止リアルタイム環境設定**：AES-256 暗号化保管、ソケット接続事前診断およびマルチサーバー設定ホットスワップ | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncBoot_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncCMS**<br>（AI コンテンツ公開＆検索・AI 引用診断） | • **3段階協業コンテンツパイプライン**：コンテンツギャップ分析によるテーマ選定から下書き作成・品質検収・承認公開までを段階的に自動化<br>• **SEO・AEO・GEO 定量診断**：検索エンジン露出および AI 検索での引用に向けた構造化データ・メタデータ・本文構造の点検<br>• **用語集ベースの多言語ローカライズ**：ブランド固有名詞を保持したまま英語・日本語記事と現地検索タグを一貫して生成 | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncCMS_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncVerse**<br>（AI協業・5段階設計・職務分離承認ハブ） | • **5段階設計スタジオ ＆ Word・Excel成果物の自動最新化**<br>• **15種+ コーディングAI隔離・切替** および **AI DBA無停止DB点検**<br>• **作成者本人承認の禁止（職務分離）**・スナップショット復旧・MCP/A2A独立QAゲート | 15p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncVerse_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncETA**<br>（登録特許 Web・実機ノーコードAI QA基盤） | • **正式登録特許 第10-2979038号（2026年6月登録）**・**7,000+ URL多言語実証**<br>• **確定回帰の追加LLM課金0円**・**3モデルAI多数決交差判定**<br>• **Android・iOS実機ビジョンAI**・仮想キーパッド対応・URL品質診断・バグカンバン | 18p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncETA_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncLLM**<br>（仲介手数料0% AIゲートウェイ＆基本法監査） | • **AI仲介手数料0%（原価直結）**・部署別予算上限遮断・セマンティックキャッシュ<br>• **可逆個人情報置換・原文復元**・**CPU軽量フィルタ（GPU 0円）**・AI模擬ハッキング<br>• **2026 AI基本法 完全性監査台帳**・商用/ローカル（vLLM/Ollama）自動フェイルオーバー | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncLLM_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncAPIM**<br>（コード修正0行 APIセキュリティ＆通信マップ） | • **コード・証明書修正0行（eBPF/プロキシ選択）**・未管理Shadow API自動発見<br>• **セキュリティ区域別サーバ間通信マップ（ネットワーク図）可視化**<br>• **正常トラフィック誤検知検証後の無停止仮想パッチ**・**CPU AI異常検知（GPU 0円）**・開発者ポータル | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncAPIM_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncBoot**<br>（50種+ 企業SI標準バックオフィス基盤） | • **50種+ 企業SI実務キット**（組織図・多段階電子決裁・共通コード・帳票・監査ログ）<br>• **再デプロイ0回のメニュー・ボタン権限＆暗号化設定**・**部署別の行（Row）単位データ隔離**<br>• **18種+ 自然言語経営データポータル**・AIシステム運用アシスタント | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncBoot_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncCMS**<br>（ノーコード・AIファクトチェック・SEO/GEO CMS） | • **ノーコードビジュアルビルダー・AIウィジェット**・**自動A/B文言実験**<br>• **文単位AIファクトチェック**・**SEO・GEO（AI回答引用）事前診断**・広告規制/個人情報点検<br>• **段落差分（Diff）承認・即時復元**・社内用語集準拠の**韓・英・日多言語翻訳** | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncCMS_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
 
 ---
 
-## 3. 目的別拡張モジュール 4種および開発キット（Extensions & SyncSDK）
+## 3. 目的別拡張モジュール 5種（Domain Extensions · v2.4）
 
-| 製品名（要約定義） | 主な解決課題および収録内容 | ページ数 | ダウンロード |
+| 製品名（概要） | 主な強み・収録内容 | 頁数 | ダウンロード |
 | :--- | :--- | :---: | :---: |
-| **SyncInsight**<br>（読み取り専用自然言語 DB 分析＆マルチソースリサーチ） | • **SQL 記述不要の対話型 DB 照会**：開発者の抽出待ちなしに自然言語の質問を検証済み SQL・表・チャートへ変換・照会<br>• **事前構文検査ベースの更新・削除遮断**：実行前の構文検証ガードレールにより `SELECT` 以外の更新・削除クエリを根本から遮断<br>• **原因分析と後続アクション連携**：社内 DB・ファイル・文書ナレッジ（`pgvector`）を結合したディープリサーチおよび承認ベースのアクション提案 | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncInsight_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncCrawl**<br>（Web データ自己修復収集＆ RAG ナレッジ化） | • **サイト構造変化への適応型コレクター**：対象 Web ページの構造が変化してもセマンティック推論で収集位置を自動修復して収集を継続<br>• **ノイズ除去 Markdown ＆表構造保持**：ナビゲーションや広告領域を除外し、本文と表構造を保った Markdown・JSON を抽出<br>• **ベクトル DB 格納＆ハッシュ証跡**：RAG 検索用ベクトルチャンクとして格納し、SHA-256 ハッシュチェーンで出典の完全性を証明 | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncCrawl_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncWatch**<br>（セキュリティ脅威収集・デュアルルールコンパイラハブ） | • **8大公認セキュリティチャネルの常時収集**：KISA・米国 CISA・NVD・GitHub などの新規脆弱性情報をリアルタイム収集<br>• **通知テキストの実行ルール変換**：開発チーム向けの脆弱パッケージ・コード点検基準と運用チーム向けの API 遮断ルールを同時生成<br>• **サンドボックス事前検証後の配信**：隔離サンドボックスで攻撃・正常トラフィックサンプルの検知精度および誤検知検証を通過したルールのみを配信 | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncWatch_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncShop**<br>（独立分散型 MSA Eコマース＆マージン保護価格管理） | • **独立分散型マイクロサービス（MSA）**：Gateway・Auth・Admin・Portal・Search などが分離され、トラフィック集中時にも障害を隔離<br>• **原価割れ（逆ザヤ）価格の事前遮断**：原価に対する最小マージン率基準を自動検証し、基準未満の価格登録を防止<br>• **価格スナップショット即時復元**：変更前の価格表を自動バックアップし、キャンペーン終了や入力ミス時に旧価格へ迅速復旧 | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncShop_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncSDK**<br>（マルチコーディング AI ルーター＆レガシー A2A 開発キット） | • **主要コーディング AI をランタイム切替**：Claude Code・Copilot・Cursor・OpenHands など15種以上のコーディング AI を標準インターフェースで切替<br>• **3階層社内ハーネス＆段階的ビルド修復**：社内のコーディング標準を注入し、コンパイル・テストエラーを検証して Git PR を作成<br>• **既存システム MCP・A2A 連携スターター**：既存の Java・Spring システムを標準 MCP ツールとして接続し、主要設計・試験成果物を最新化 | 13p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSDK_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncInsight**<br>（原本非複製 HWPX/PDF・大容量ファイル・DB分析） | • **原本非複製でHWPX・PDF文書、大容量CSV/Parquet、社内DBを横断分析**<br>• **生成SQL・出典の透明公開**・読み取り専用事前検証・**部署ACL隔離**<br>• **1文カスタム分析アシスタント**・異常指標自動監視と要因サマリー | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncInsight_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncCrawl**<br>（AI初回学習→低コスト固定API収集基盤） | • **AI初回学習→低コスト固定API収集（反復AI課金0円）**<br>• **サンプル検証付き自己修復**・**失敗時ブラウザ録画映像**の自動保存<br>• **クリーンMarkdown Web-to-RAG**・**遠隔認証引継ぎ**・robots.txt/速度制限遵守 | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncCrawl_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncWatch**<br>（国内外・閉域網オフライン脅威＆3方向防御） | • **KISA・NVD・CISA＋閉域網オフライン配布**収集・**社内SBOM精密照合**<br>• **AI（`SyncLLM`）・API（`SyncAPIM`）・コード（`SyncVerse`）3方向防御ルール自動変換**<br>• **攻撃/正常サンプル検証→2名承認・電子署名配布→4段階局所隔離** | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncWatch_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncShop**<br>（9モジュール独立分散MSA自社EC＆利益保護） | • **9モジュール独立分散（MSA）自社EC**・顧客/注文データの自社完全所有<br>• **最低利益保護ガード**・**価格スナップショットワンクリック復元**<br>• **管理者MD AI**（滞留在庫・会員ターゲティング）＋**購入者AI**（3行レビュー・リアルタイム在庫照会） | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncShop_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncOps**<br>（二重単価リアルタイム損益・AI税務 SI ERP） | • **契約・原価の二重単価リアルタイム案件損益（P&L）**・**90日キャッシュフロー予測**<br>• **AI税務**（法人カード自動仕訳・銀行/税務照合・付加価値税集計）<br>• **KOSA等級マッチ・M/M稼働率・入札経歴書**・**下請15日・4大保証・電子研究ノート**監視 | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncOps_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
 
 ---
 
-## 4. 導入目的別 推奨資料組み合わせガイド
+## 4. 公式開発キット（Developer Kit · v2.4）
 
-組織の優先課題と導入目的に応じて以下の組み合わせで資料をご確認いただくことで、技術審査と意思決定プロセスを効率化できます。
-
-| 導入目的 / 優先課題 | 推奨ダウンロード PDF の組み合わせ | 主な検討ポイント |
-| :--- | :--- | :--- |
-| **1. 経営陣報告および全社 AI 変革（AX）総合検討** | `SyncSeries_Master_Proposal.pdf` (20p) | 部分適用 AI の限界と全周期 AI 統合構成、コア6種 + 拡張4種（+ SyncSDK）ラインナップ、4重の安全装置、導入実証事例および推奨開始パッケージ4選 |
-| **2. 社内閉域網での AI 導入・トークンコスト統制・API セキュリティ** | `SyncLLM_Proposal.pdf`<br>+ `SyncAPIM_Proposal.pdf`<br>+ `SyncWatch_Proposal.pdf`<br>+ `SyncVerse_Proposal.pdf` | 社内ローカル LLM（vLLM/Ollama）連携、セマンティックキャッシュおよび予算上限によるコスト最適化、個人情報の二重マスキング、Shadow API 検出と事前検証済み仮想パッチ |
-| **3. 新規バックオフィス・多言語 Web・Eコマース構築高度化** | `SyncBoot_Proposal.pdf`<br>+ `SyncCMS_Proposal.pdf`<br>+ `SyncShop_Proposal.pdf` | 標準バックオフィス基盤による初期構築工数の短縮、SEO/AEO/GEO コンテンツパイプライン、原価割れ防止の独立分散型 MSA コマースおよびスナップショット復元 |
-| **4. 現場データのセルフ分析・Web 収集・自動 QA・開発標準化** | `SyncInsight_Proposal.pdf`<br>+ `SyncCrawl_Proposal.pdf`<br>+ `SyncETA_Proposal.pdf`<br>+ `SyncSDK_Proposal.pdf` | 読み取り専用自然言語 DB 照会、UI 変更に対応する自己修復型 Web 収集・自動 QA、マルチコーディング AI ルーティングおよび主要成果物自動化 |
+| キット名 | 役割・主な収録内容 | 頁数 | ダウンロード / 文書 |
+| :--- | :--- | :---: | :---: |
+| **SyncSDK**<br>（マルチコーディングAIルーター・既存MCP/A2A開発キット） | • **15種+ コーディングAI標準SPIランタイム切替**および3層社内ハーネス自動検証<br>• **既存Java/Spring業務システム・CI/CD・外部コーディングAI（Claude Code/Cursor等）向けMCP/A2Aスターター**<br>• Word/Excel公式成果物の自動逆同期およびCo-Dev標準キット | 14p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSDK_Proposal.pdf){target="_blank" rel="noopener noreferrer"} · [技術文書 →](/ja/sdk/) |
 
 ---
 
-## 5. 統合ライブデモおよびデスクトップアプリ体験のご案内
+## 5. 統合ライブデモおよびデスクトップアプリ
 
-* **統合ライブデモポータル**：[https://demo.empasy.io/ja/](https://demo.empasy.io/ja/) にて、SyncVerse 製品群の実際の管理者・ユーザー稼働画面をご確認いただけます。
-* **SyncETA デスクトップアプリダウンロード**：[https://empasy.io/ja/download_eta.html](https://empasy.io/ja/download_eta.html) から Windows / macOS 用のインストーラーを入手し、ローカル環境でブラウザ操作録画と自動テストを実行いただけます。
+* **統合ライブデモポータル**: [https://demo.empasy.io/ja/](https://demo.empasy.io/ja/) で全11製品を会員登録なしで体験いただけます。
+* **SyncETA デスクトップアプリ**: [https://empasy.io/ja/download_eta.html](https://empasy.io/ja/download_eta.html) からダウンロード可能です。
+* **導入・パートナー共同提案のお問い合わせ**: [empasy.io/ja/pages/contact.html](https://empasy.io/ja/pages/contact.html) · `poh@empasy.com` · `+82-507-1360-8169`

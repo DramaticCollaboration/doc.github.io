@@ -46,7 +46,7 @@ flowchart TB
     subgraph Tier3 ["Tier 3: 専門ドメインモジュール製品群"]
         SB["SyncBoot (Backend Foundation)"]
         SCMS["SyncCMS (コンテンツ協業パイプライン & AEO/GEO)"]
-        SSHOP["SyncShop (8-Service Commerce MSA)"]
+        SSHOP["SyncShop (9-Module Commerce MSA)"]
         SOPS["SyncOps (SI PMO & Profit/Compliance)"]
     end
 
@@ -73,7 +73,7 @@ flowchart TB
 ### Tier 3: 専門ドメイン実行層
 - **SyncBoot (`sync-boot`)**: DB単一ソース（SSOT）動的ルーティング（`sys_permission`、[RBAC](/ja/glossary/#rbac)）、無停止環境設定ホットスワップ（`sys_config`）、リモートソケット診断機能を提供する全社バックオフィス標準基盤です。
 - **SyncCMS (`sync-cms`)**: Nuxt 3 SSR、Copywriter-SEO-Publisherの3段階コンテンツワークフロー、およびSEO/AEO/GEO Web品質点検ツールを備えたハイブリッドヘッドレスCMSです。
-- **SyncShop (`sync-shop`)**: Gateway、Auth、Admin、Portal、Search、Monitor、MBG、MCP Serverの8つの独立マイクロサービス（[MSA](/ja/glossary/#msa)）とストアフロント（`SYNC SELECT`）で構成されたEコマースプラットフォームです。
+- **SyncShop (`sync-shop`)**: Gateway、Auth、Admin、Portal、Search、Monitor、MBG、MCP Serverの9つの独立マイクロサービスモジュール（[MSA](/ja/glossary/#msa)）とストアフロント（`SYNC SELECT`）で構成されたEコマースプラットフォームです。
 - **SyncOps (`sync-ops`)**: SIプロジェクトの契約単価に対する実投入原価の損益、KOSA等級人材マトリックス、4大履行保証保険の満期、下請け支払期日の監視、および租税特例制限法準拠のSHA-256電子研究ノートを統合管理します。
 
 ### Tier 4: コーディング連携 SDK および 6種類の共通基盤モジュール

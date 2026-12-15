@@ -27,7 +27,7 @@ sort: 1
 
 ::: tip 공식 동영상 소개 · 실무 가이드 · 라이브 시연 (YouTube)
 - [기획부터 AI 코딩·13종 보안스캔·결재 배포까지 원스톱 플랫폼 (공식 소개)](https://youtu.be/Jq44VHGgFO8){target="_blank" rel="noopener"}
-- [2분 실전 E2E 워크플로우 라이브 시연](https://youtu.be/nrRD84E7WDc){target="_blank" rel="noopener"} · [실무 사용자 가이드](https://youtu.be/2EV2mbH6HN0){target="_blank" rel="noopener"} · [10대 솔루션 11분 풀시연](https://youtu.be/U0YlaDkJZC8){target="_blank" rel="noopener"}
+- [2분 실전 E2E 워크플로우 라이브 시연](https://youtu.be/nrRD84E7WDc){target="_blank" rel="noopener"} · [실무 사용자 가이드](https://youtu.be/2EV2mbH6HN0){target="_blank" rel="noopener"} · [공개 라이브 데모 솔루션 11분 풀시연](https://youtu.be/U0YlaDkJZC8){target="_blank" rel="noopener"}
 :::
 
 **SyncVerse**는 개별적으로 동작하는 분산 도메인 솔루션을 표준 인터페이스로 연결해 요구사항 정리, 작업 배분, 품질 검증 조회, 단계별 결재 승인을 통합 관리하는 **중앙 오케스트레이션 및 통합 제어 플랫폼**입니다.

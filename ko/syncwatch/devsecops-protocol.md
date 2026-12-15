@@ -17,7 +17,7 @@ sort: 3
 
 ### 1.1 수신 엔드포인트 및 MCP 도구
 * **SyncVerse 수신 REST API**: `POST /api/v1/verse/quality/security/audit-pack`
-* **SyncWatch 발신 REST API**: `POST /api/v1/watch/dispatches/broadcast` (`targetSystem: "SYNC_VERSE"`)
+* **SyncWatch 발신 REST API**: `POST /api/v1/watch/dispatch/broadcast` (`targetSystem: "SYNC_VERSE"`)
 
 ### 1.2 `VerseAuditPack` JSON 페이로드 예시
 ```json
@@ -55,7 +55,7 @@ sort: 3
 ### 2.1 수신 엔드포인트 및 MCP 도구
 * **SyncAPIM 수신 REST API**: `POST /api/v1/apim/waf/defense-pack/apply`
 * **SyncAPIM 수신 MCP 도구**: `apim_receive_watch_defense_pack`
-* **SyncWatch 발신 REST API**: `POST /api/v1/watch/dispatches/broadcast` (`targetSystem: "SYNC_APIM"`)
+* **SyncWatch 발신 REST API**: `POST /api/v1/watch/dispatch/broadcast` (`targetSystem: "SYNC_APIM"`)
 
 ### 2.2 `ApimDefensePack` JSON 페이로드 예시
 ```json

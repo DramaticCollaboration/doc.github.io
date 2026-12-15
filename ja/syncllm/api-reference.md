@@ -21,7 +21,7 @@ Authorization: Bearer <API_KEY>
 ## 2. OpenAI 互換推論エンドポイント
 
 - **本番ゲートウェイ URL**: `https://api.example.com/api/v1/llm/chat/completions`
-- **ローカル開発サーバー URL**: `http://localhost:18090/api/v1/llm/chat/completions`
+- **ローカル開発サーバー URL**: `http://localhost:8080/api/v1/llm/chat/completions`
 
 ### 2.1 POST `/api/v1/llm/chat/completions`
 
@@ -41,7 +41,7 @@ Authorization: Bearer <API_KEY>
 #### cURL サンプル (本番およびローカル)
 
 ```bash
-# 本番エンドポイント ( ローカル開発時: http://localhost:18090/api/v1/llm/chat/completions )
+# 本番エンドポイント ( ローカル開発時: http://localhost:8080/api/v1/llm/chat/completions )
 curl -X POST https://api.example.com/api/v1/llm/chat/completions \
   -H "Authorization: Bearer $SYNCLLM_KEY" \
   -H "Content-Type: application/json" \
@@ -67,7 +67,7 @@ curl -X POST https://api.example.com/api/v1/llm/embeddings \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
-    "input": "SyncSeries A2A Autonomous Ecosystem"
+    "input": "SyncVerse Suite A2A Autonomous Ecosystem"
   }'
 ```
 

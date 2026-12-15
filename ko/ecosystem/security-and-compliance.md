@@ -17,7 +17,7 @@ flowchart TB
     subgraph ClientEnv ["고객사 보안 인프라 (Air-Gapped / VPC)"]
         direction TB
         EnterpriseData[("고객 데이터 자산<br/>(소스코드, DB, 도메인 지식)")]
-        LocalAgent["SyncSeries Local Engine<br/>(SyncBoot, SyncETA, SyncInsight)"]
+        LocalAgent["SyncVerse Suite Local Engine<br/>(SyncBoot, SyncETA, SyncInsight)"]
         LocalLLM["온프레미스 vLLM / Ollama<br/>(외부 인터넷 차단 폐쇄망)"]
     end
 
@@ -80,7 +80,7 @@ SyncVerse 제품군 인라인 프록시 및 SyncLLM 게이트웨이는 요청/�
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    SyncSeries 보안 거버넌스 프레임워크                   │
+│                    SyncVerse 제품군 보안 거버넌스 프레임워크                   │
 ├─────────────────┬─────────────────┬─────────────────────────┤
 │  ISMS-P (KISA)  │ ISO/IEC 27001   │ 금융보안원 AI 가이드라인   │
 ├─────────────────┼─────────────────┼─────────────────────────┤

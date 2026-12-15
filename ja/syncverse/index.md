@@ -25,6 +25,10 @@ sort: 1
 
 > **非開発者・導入検討のご案内**: 分かりやすい製品紹介は [SyncVerse 製品ホームページ (empasy.io)](https://empasy.io/ja/solutions/sync-verse.html){target="_blank" rel="noopener"} で、インストール不要のライブデモは [統合デモポータル](https://demo.empasy.io/ja/products/sync-verse/#demo){target="_blank" rel="noopener"} でご利用いただけます。紹介資料・提案書 PDF は [提案書資料室](/ja/proposals/) からダウンロードできます。
 
+::: tip 公式紹介・ライブ実演動画（YouTube）
+- [SyncVerse グローバル解説・ライブ実演（1440p）](https://youtu.be/sqdVneD7XAk){target="_blank" rel="noopener"} · [全製品ライブ実演フル版（11分・11章）](https://youtu.be/U0YlaDkJZC8){target="_blank" rel="noopener"} · [公式チャンネル](https://www.youtube.com/@empasy){target="_blank" rel="noopener"}
+:::
+
 **SyncVerse** は、個別に動作する分散ドメインソリューションを標準インターフェースで接続し、要件整理、タスク配分、品質検証の照会、段階別の決裁承認を統合管理する **中央オーケストレーションおよび統合制御プラットフォーム**です。
 
 SyncVerse 中央オーケストレーターは、下位ドメインモジュール (`SyncWatch`, `SyncAPIM`, `SyncBoot`, `SyncCMS`, `SyncShop`, `SyncOps`, `SyncLLM`, `SyncInsight`, `SyncETA`, `SyncCrawl`) と標準 **[MCP](/ja/glossary/#mcp)** および **[A2A](/ja/glossary/#a2a)** プロトコルで通信します。また、[`SyncWatch`](/ja/syncwatch/) から受信した `VerseAuditPack` (SCA 依存関係・SAST コード・DAST 点検ルールパック) をベースにリポジトリの脆弱性を点検し、パッチ PR のドラフトを生成します。

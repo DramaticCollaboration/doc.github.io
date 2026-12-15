@@ -1,7 +1,7 @@
 ---
 title: "SyncAPIM MCP ツールおよび REST API リファレンス"
 sidebarTitle: "MCP ツール & REST API"
-description: "SyncAPIM が SyncVerse 中央オーケストレーターおよび外部エージェントに提供する6つの標準 MCP ツール（apim_discover_shadow_apis など）と /api/v1/apim REST API 仕様です。"
+description: "SyncAPIM が SyncVerse 中央オーケストレーターおよび外部エージェントに提供する7つの標準 MCP ツール（apim_discover_shadow_apis など）と /api/v1/apim REST API 仕様です。"
 head:
   - - meta
     - name: keywords
@@ -38,7 +38,7 @@ sort: 4
 
 ## 1. 標準 MCP ツール (MCP Tools) 仕様 (`/api/v1/apim/mcp`)
 
-`SyncVerse` 中央オーケストレーター、`SyncETA` QA エージェント、`SyncInsight` 分析エージェントは、JSON-RPC 2.0 ベースの MCP エンドポイント（`POST /api/v1/apim/mcp`、`GET /api/v1/apim/mcp/sse`）を通じて `SyncAPIM` の6つのセキュリティ・ガバナンスツールを自律的に呼び出します。
+`SyncVerse` 中央オーケストレーター、`SyncETA` QA エージェント、`SyncInsight` 分析エージェントは、JSON-RPC 2.0 ベースの MCP エンドポイント（`POST /api/v1/apim/mcp`、`GET /api/v1/apim/mcp/sse`）を通じて `SyncAPIM` の7つの標準セキュリティ・ガバナンスツールを自律的に呼び出します。
 
 ### 1.1 `apim_discover_shadow_apis`
 未登録（Shadow）API エンドポイント、重複パス、および高リスク（`risk_score >= minRiskScore`）API 一覧を検知します。

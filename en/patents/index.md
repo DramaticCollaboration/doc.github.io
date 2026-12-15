@@ -67,7 +67,7 @@ Led by a core patent officially registered with the Korean Intellectual Property
 ### 1) Officially Registered Patent
 | Registration Number | Title of Invention | Primary Linked Solutions | Legal Status |
 | :---: | :--- | :--- | :---: |
-| **#10-2025-0125736** | [System and Method for AI-Based Natural Language Test Case Generation and Automated Execution Through Web Browser Action Recording](./registered-web-action-recording.md) | `SyncETA` (Web Autonomous QA), `SyncVerse` | **Registered** (Filed 2025-09-04) |
+| **No. 10-2979038** | [System and Method for AI-Based Natural Language Test Case Generation and Automated Execution Through Web Browser Action Recording](./registered-web-action-recording.md) | `SyncETA` (Web Autonomous QA), `SyncVerse` | **Officially Registered** (Registered 2026-06-12) |
 
 ### 2) Pending Patents in Preparation (Expedited Examination Targets)
 | Management Number | Title of Invention | Primary Linked Solutions | Filing Management Status |

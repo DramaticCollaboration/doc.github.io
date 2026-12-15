@@ -26,8 +26,8 @@ sort: 10
 
 ::: tip 공식 동영상 소개 · 실무 가이드 · 라이브 시연 (YouTube)
 - [코드 없이 한글 한 줄로 웹·앱 QA 자동화 끝! (2분 공식 소개)](https://youtu.be/hO6iKXdfZQ4){target="_blank" rel="noopener"}
-- [대형 금융 앱 Android 실기기 AI 자동 테스트 100% 통과 시연](https://youtu.be/OUdAWIhN960){target="_blank" rel="noopener"}
-- [5분 만에 끝내는 웹 AI QA 자동화 실무 가이드 (5챕터)](https://youtu.be/sjv2xgH2KqM){target="_blank" rel="noopener"} · [SyncETA 전체 재생목록](https://www.youtube.com/playlist?list=PLf4KkvgeQVsw){target="_blank" rel="noopener"}
+- [대형 금융 앱 Android 실기기 AI 자동 테스트 15단계 자율 통과 시연](https://youtu.be/OUdAWIhN960){target="_blank" rel="noopener"}
+- [5분 만에 끝내는 웹 AI QA 자동화 실무 가이드 (5챕터)](https://youtu.be/sjv2xgH2KqM){target="_blank" rel="noopener"} · [공식 YouTube 재생목록](https://www.youtube.com/@empasy/playlists){target="_blank" rel="noopener"}
 :::
 
 **SyncETA(씽크이티에이)**는 웹 서비스의 E2E 회귀 테스트를 코드 없이 만들고, 반복 실행하고, 발견한 버그를 끝까지 추적하는 **AI 테스트 자동화 솔루션** 데스크톱 앱입니다. 하고 싶은 테스트를 문장으로 쓰거나 엑셀 테스트 케이스 문서를 올리거나 브라우저에서 직접 눌러 보면, 그 과정이 단계(레코드)로 저장된 **시나리오**가 됩니다. 시나리오는 Playwright 기반 브라우저에서 결정론적으로 재생되며, UI 변경 시 DOM 문맥과 Vision-LLM 기반 **자가 치유(Self-Healing)**로 복구하고, 결과는 단계별 스크린샷·영상·AI 테스트 리뷰와 함께 남아 사이트 버그를 **버그 칸반** 티켓으로 관리합니다.
@@ -156,5 +156,12 @@ flowchart LR
 - [보안·온프레미스](./enterprise-security) — 데이터 경로, 권한, 자격증명 보관
 - [용어 사전](./glossary) — 화면에 나오는 용어 정리
 
+### 모바일 실기기 테스트 (Android · iOS)
+- [모바일 테스트 아키텍처](./mobile-testing-architecture) — Android·iOS 실기기 비전 AI 자동 테스트 구조
+- [모바일 듀얼 엔진](./mobile-dual-engine) — 네이티브 뷰 계층 분석 + 비전 AI 하이브리드 실행
+- [모바일 실시간 미러링](./mobile-live-mirroring) — 실기기 화면 스트리밍 및 원격 제스처 녹화
+- [디바이스 팜 스케줄러](./device-farm-scheduler) — 다중 모바일 단말 병렬 회귀 스케줄링
+
 ### 관련 특허
-- [등록 특허 제10-2025-0125736호 — 웹 브라우저 동작 레코딩 기반 AI 자연어 테스트케이스 자동화](../patents/registered-web-action-recording)
+- [정식 등록특허 제10-2979038호 (2026.06.12 등록) — 웹 브라우저 동작 레코딩 기반 AI 자연어 테스트케이스 자동화](../patents/registered-web-action-recording)
+- [특허 제21호 — 모바일 단말 제스처 레코딩 및 AI 자연어 테스트케이스 자동화](../patents/21-mobile-gesture-nlp)

@@ -66,7 +66,7 @@ flowchart TD
 
 | JVMモジュール名 | ホストポート（コンテナ） | コアクラス | 主な役割およびパフォーマンス分離の目的 |
 | :--- | :---: | :--- | :--- |
-| **`sync-apim-admin`** | `18089` (`8080`) | `WapfApiEndPointController`, `WapfPolicyController`, `ApimTrafficAggregationService`, `SyncApimAgent`, `ApimMcpController` | 11の管理画面用REST API（`/api/v1/apim/...`）、5分間隔のトラフィック・脅威統計集計バッチ、`SyncVerse`連携用6大MCPツールの提供 |
+| **`sync-apim-admin`** | `18089` (`8080`) | `WapfApiEndPointController`, `WapfPolicyController`, `ApimTrafficAggregationService`, `SyncApimAgent`, `ApimMcpController` | 11の管理画面用REST API（`/api/v1/apim/...`）、5分間隔のトラフィック・脅威統計集計バッチ、`SyncVerse`連携用7大MCPツールの提供 |
 | **`sync-apim-receiver`** | `18090` (`8081`)<br>TCP `5044`/`5055` | `PacketReceiver`, `LumberjackRouter`, `RedisStreamProducerService`, `ApimReceiverController` | Java 25 Virtual ThreadsベースのノンブロッキングTCPソケットサーバーおよびHTTP収集エンドポイント（`/api/v1/apim/receiver/ingest`）の運用、Redis Stream `job_queue`への格納 |
 | **`sync-apim-detector`** | `18092` (`8090`) | `RedisStreamConsumer`, `DetectionRuleServiceImpl`, `WapfDetectRuleServiceImpl` | Redis Streamワーカースレッドプールでのリアルタイムパケット解析、エンドポイント自動登録、OpenAPI 3.0.1仕様合成、6大WAF正規表現/JWT脅威検知および8大PIIマスキング後のPostgreSQL `wapf_detect_event`への保存 |
 | **`sync-apim-gateway`** | `18091` (`8083`) | `BlockedApiFilter`, `BlockedApiRegistryService`, `ApimGatewayController` | DB（`wapf_api_endpoint.block_status='1'`）およびRedis（`wapf:blocked:endpoints`）と同期し、遮断対象のシャドー/高リスクAPI呼び出しを`403 Forbidden`で即時遮断して正常トラフィックを`receiver`へミラーリング |

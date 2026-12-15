@@ -91,6 +91,6 @@ SyncVerse 製品群はリリース前の全製品群（13パート・209利用�
 
 ![SyncBoot エンタープライズバックオフィス](/images/screenshots/sync-boot/screen_01.png)
 
-![SyncShop 8つの独立マイクロサービスコマース管制](/images/screenshots/sync-shop/screen_01.png)
+![SyncShop 9つの独立マイクロサービスモジュールコマース管制](/images/screenshots/sync-shop/screen_01.png)
 
 ![SyncETA 自律ビジョンQA管制](/images/screenshots/sync-eta/screen_01.png)
