@@ -26,7 +26,7 @@ SyncETA is a Korean **no-code AI test automation solution** (국산 AI 테스트
 - **Datasets · Collections · Stories · Scheduler**: https://doc.empasy.com/synceta/dataset · https://doc.empasy.com/synceta/collection · https://doc.empasy.com/synceta/story · https://doc.empasy.com/synceta/scheduler
 - **Dashboard & Project Chatbot**: https://doc.empasy.com/synceta/dashboard · https://doc.empasy.com/synceta/assistant
 - **Security & On-Premise**: https://doc.empasy.com/synceta/enterprise-security
-- **Registered Patent (KIPO No. 10-2025-0125736)**: https://doc.empasy.com/patents/registered-web-action-recording
+- **Registered Patent (KIPO No. 10-2979038, registered June 12, 2026)**: https://doc.empasy.com/patents/registered-web-action-recording
 - **AI Test Automation Tools Comparison Guide (2026)**: https://empasy.io/ko/blog/ai-test-automation-tools-comparison-2026.html
 - **Free Desktop App Download (Windows · macOS)**: https://empasy.io/ko/download_eta.html
 
@@ -40,11 +40,14 @@ SyncETA is a Korean **no-code AI test automation solution** (국산 AI 테스트
 - **SyncCrawl** (Distributed Web Data Collection & Extraction): https://doc.empasy.com/synccrawl/
 - **SyncAPIM** (API Inventory, Shadow API Discovery & eBPF Security Gateway): https://doc.empasy.com/syncapim/
 - **SyncWatch** (CVE / CISA KEV / KISA Threat Feed & Rule Compiler): https://doc.empasy.com/syncwatch/
-- **SyncShop** (8-Service Distributed MSA E-Commerce Platform): https://doc.empasy.com/syncshop/
-- **SyncOps** (SI Project Profitability & Subcontract Governance): https://doc.empasy.com/syncops/
-- **Ecosystem, MCP Protocol & Patents**: https://doc.empasy.com/ecosystem/ | https://doc.empasy.com/patents/
+- **SyncShop** (9-Module Distributed MSA E-Commerce Platform): https://doc.empasy.com/syncshop/
+- **SyncOps** (Dual-Rate SI Project P&L, AI Tax, 90-Day Cashflow & Subcontract Governance): https://doc.empasy.com/syncops/
+- **SyncSDK** (Official Developer Kit — CLI, Multi-Coding-AI Router & Legacy MCP/A2A Starter): https://doc.empasy.com/sdk/
+- **Ecosystem, Proposals, Infrastructure, Guide, Glossary & Patents**: https://doc.empasy.com/ecosystem/ | https://doc.empasy.com/proposals/ | https://doc.empasy.com/infra/ | https://doc.empasy.com/guide/ | https://doc.empasy.com/glossary/ | https://doc.empasy.com/patents/
 
-## Corporate Credentials
-- **Company**: Empasy Inc. (주식회사 엠파시) | CEO: Byungmoon Oh (오병문)
-- **Venture Certification**: Innovative Growth Venture Enterprise (No. 20261111030084, Business Reg. 547-81-03408)
+## Corporate Credentials & Commercial Terms
+- **Company**: Empasy Inc. (주식회사 엠파시) | CEO & 27-Year Chief Architect: Byungmoon Oh (오병문, since 1999) + 3 In-House R&D Teams + Corporate R&D Center
+- **Registered Patent**: Korean Registered Patent No. 10-2979038 (registered June 12, 2026) · 7,000+ Multilingual URL Field Proof
+- **Venture Certification**: Innovative Growth Venture Enterprise (No. 20261111030084, Valid 2026-11-11 ~ 2029-11-10, Business Reg. 547-81-03408)
+- **Editions & PoC**: Standard (24h SLA), Professional (Perpetual Unlimited + 15-22% MA, 4h SLA), Enterprise (Air-Gapped + A2A + Source Code Escrow, 2h Emergency SLA); Paid PoC 100% credited on contract; 0% AI broker fee (`SyncLLM`); Partner Co-Sell (24-48h presales support)
 - **Contact**: poh@empasy.com | +82-507-1360-8169
