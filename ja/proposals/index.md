@@ -15,9 +15,9 @@ description: "SyncVerse 製品群 企業統合提案書（v2.4・21p）、パン
 
 | 資料名 | 対象読者・主な収録内容 | 頁数 | ダウンロード |
 | :--- | :--- | :---: | :---: |
-| **SyncVerse 製品群 企業統合提案書（v2.4）**<br>(`SyncSeries_Master_Proposal.pdf`) | **経営層・CIO/CTO・部門責任者・AX/DX推進室向け**<br>• 部分最適AIの限界と全工程AI統合（SyncVerse 製品群）アーキテクチャ<br>• 中核6種＋拡張5種＋開発キットSyncSDK構成図、コーディングAI補完経路（A/B）<br>• 4重安全装置、2026 AI基本法、3段階エディション/SLA、有償PoC全額控除 | 21p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncVerse 製品群 企業統合提案書（v2.4）** | **経営層・CIO/CTO・部門責任者・AX/DX推進室向け**<br>• 部分最適AIの限界と全工程AI統合（SyncVerse 製品群）アーキテクチャ<br>• 中核6種＋拡張5種＋開発キットSyncSDK構成図、コーディングAI補完経路（A/B）<br>• 4重安全装置、2026 AI基本法、3段階エディション/SLA、有償PoC全額控除 | 21p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSeries_Master_Proposal.pdf){target="_blank" rel="noopener noreferrer"} |
 | **全製品一覧カタログ**<br>(`SyncVerse_Catalog.pdf`) | **1分要約・意思決定者向け事前共有用**<br>• 中核6種＋拡張5種＋開発キットSyncSDKの特長と推奨構成を2頁に凝縮 | 2p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncVerse_Catalog.pdf){target="_blank" rel="noopener noreferrer"} |
-| **SyncVerse 製品群 統合導入パンフレット**<br>(`SyncSeries_Brochure_v1.0.pdf`) | **部門長・プロジェクト責任者向け**<br>• 課題別の開始構成、4重安全装置、3段階導入手順およびエディション要約 | 6p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" rel="noopener noreferrer"} |
+| **SyncVerse 製品群 統合導入パンフレット** | **部門長・プロジェクト責任者向け**<br>• 課題別の開始構成、4重安全装置、3段階導入手順およびエディション要約 | 6p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncSeries_Brochure_v1.0.pdf){target="_blank" rel="noopener noreferrer"} |
 | **Empasy 企業パンフレット**<br>(`SyncVerse_Corporate_Brochure.pdf`) | **社外商談・協業先紹介用**<br>• 27年首席アーキテクト・直営3チーム、登録特許 第10-2979038号、ベンチャー認証・研究所 | 6p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncVerse_Corporate_Brochure.pdf){target="_blank" rel="noopener noreferrer"} |
 | **パートナー共同提案ガイド**<br>(`SyncVerse_Partner_Guide.pdf`) | **SI・セキュリティ・クラウドパートナー営業/プリセールス向け**<br>• 24〜48時間アーキテクト支援、共同提案書・デモ構成、チャネル保護ポリシー | 4p | [PDFダウンロード](https://empasy.io/downloads/proposals/SyncVerse_Partner_Guide.pdf){target="_blank" rel="noopener noreferrer"} |
 | **株式会社エムパシー 会社案内（v3.4）**<br>(`Empasy_Company_Profile.pdf`) | **協力会社登録・入札添付用**<br>• 企業概要、27年アーキテクト資産系譜、NDA遵守実績、ソースコード寄託（Escrow）保証 | 12p | [PDFダウンロード](https://empasy.io/downloads/proposals/Empasy_Company_Profile.pdf){target="_blank" rel="noopener noreferrer"} |

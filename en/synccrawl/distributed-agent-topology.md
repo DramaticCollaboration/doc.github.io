@@ -71,7 +71,7 @@ spec:
     spec:
       containers:
       - name: crawling-worker
-        image: harbor.empasy.internal/syncseries/smart-crawling-agent:2026.10
+        image: harbor.empasy.internal/syncverse/smart-crawling-agent:2026.10
         resources:
           limits:
             cpu: "4"

@@ -52,7 +52,7 @@ deploy/helm/
 global:
   environment: production
   domain: empasy.internal
-  imageRegistry: harbor.empasy.internal/syncseries
+  imageRegistry: harbor.empasy.internal/syncverse
   imagePullPolicy: IfNotPresent
   storageClass: fast-nvme-sc
 

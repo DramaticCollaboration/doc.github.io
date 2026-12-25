@@ -49,7 +49,6 @@ const SIDEBAR_SECTIONS = [
   'syncllm',
   'synceta',
   'syncboot',
-  'syncadmin',
   'syncapim',
   'syncwatch',
   'proposals',
@@ -568,9 +567,6 @@ const DEFAULT_SIDEBAR_SHORT_TITLES: Record<string, Record<string, LocalizedLabel
     xp_scrum_kanban: { ko: '스크럼 vs 칸반', en: 'XP vs Scrum vs Kanban', ja: 'XP・スクラム・カンバン比較' },
     glossaryOfTerms: { ko: '애자일 용어', en: 'Agile Glossary', ja: 'アジャイル用語集' },
   },
-  syncadmin: {
-    index: { ko: '개요', en: 'Overview', ja: '概要' },
-  },
   syncapim: {
     index: { ko: '개요', en: 'Overview', ja: '概要' },
     architecture: { ko: '4-JVM 아키텍처 & DB 설계', en: '4-JVM Architecture & DB', ja: '4-JVM構成・DB設計' },
@@ -647,7 +643,6 @@ const CUSTOM_SECTION_TITLES: Record<string, LocalizedLabel> = {
   syncinsight: { ko: 'SyncInsight', en: 'SyncInsight', ja: 'SyncInsight' },
   syncops: { ko: 'SyncOps', en: 'SyncOps', ja: 'SyncOps' },
   synceta: { ko: 'SyncETA', en: 'SyncETA', ja: 'SyncETA' },
-  syncadmin: { ko: 'SyncAdmin', en: 'SyncAdmin', ja: 'SyncAdmin' },
   syncapim: { ko: 'SyncAPIM', en: 'SyncAPIM', ja: 'SyncAPIM' },
   syncwatch: { ko: 'SyncWatch', en: 'SyncWatch', ja: 'SyncWatch' },
   syncllm: { ko: 'SyncLLM', en: 'SyncLLM', ja: 'SyncLLM' },

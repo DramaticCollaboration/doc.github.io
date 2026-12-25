@@ -2,7 +2,7 @@
 import mediumZoom from "medium-zoom";
 import { EnhanceAppContext, inBrowser, Theme, useRoute } from "vitepress";
 import DefaultTheme from "vitepress/theme";
-import { h, nextTick, onMounted, watch } from "vue";
+import { h, nextTick, onBeforeUnmount, onMounted, watch } from "vue";
 import { BProgress } from "./bprogress";
 import "./bprogress.css";
 import SyncArchitectureMap from "./components/SyncArchitectureMap.vue";
@@ -59,6 +59,8 @@ export default {
   setup() {
     const route = useRoute();
     let zoom: ReturnType<typeof mediumZoom> | null = null;
+    let mermaidObserver: MutationObserver | null = null;
+    let mermaidRafId: number | null = null;
 
     const getUiLabels = () => MERMAID_UI_LABELS[detectRouteLocale(route.path)];
 
@@ -154,13 +156,49 @@ export default {
       }
     };
 
+    const disconnectMermaidObserver = () => {
+      if (mermaidObserver) {
+        mermaidObserver.disconnect();
+        mermaidObserver = null;
+      }
+      if (mermaidRafId !== null) {
+        window.cancelAnimationFrame(mermaidRafId);
+        mermaidRafId = null;
+      }
+    };
+
+    const observeMermaidContainers = () => {
+      disconnectMermaidObserver();
+      if (typeof MutationObserver === "undefined") return;
+      const root = document.querySelector(".vp-doc") || document.body;
+      if (!root) return;
+      mermaidObserver = new MutationObserver((mutations) => {
+        const hasPendingMermaid = mutations.some((mutation) => {
+          const targetEl = mutation.target instanceof Element ? mutation.target : null;
+          if (targetEl && targetEl.closest(".mermaid")) return true;
+          for (const node of Array.from(mutation.addedNodes)) {
+            if (node instanceof Element && (node.matches(".mermaid, svg") || node.querySelector(".mermaid, svg"))) {
+              return true;
+            }
+          }
+          return false;
+        });
+        if (!hasPendingMermaid) return;
+        if (mermaidRafId !== null) window.cancelAnimationFrame(mermaidRafId);
+        mermaidRafId = window.requestAnimationFrame(() => {
+          mermaidRafId = null;
+          enhanceMermaidBlocks();
+        });
+      });
+      mermaidObserver.observe(root, { childList: true, subtree: true });
+    };
+
     const scheduleEnhance = () => {
       persistPreferredLocale();
       nextTick(() => {
         initZoom();
         enhanceMermaidBlocks();
-        window.setTimeout(enhanceMermaidBlocks, 500);
-        window.setTimeout(enhanceMermaidBlocks, 1400);
+        observeMermaidContainers();
       });
     };
 
@@ -171,6 +209,18 @@ export default {
       }
     };
 
+    const handleDocumentClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest("a");
+      if (link) {
+        const href = link.getAttribute("href");
+        if (href === "#solutions") {
+          e.preventDefault();
+          scrollToSolutions();
+          history.pushState(null, "", "#solutions");
+        }
+      }
+    };
+
     onMounted(() => {
       scheduleEnhance();
 
@@ -178,20 +228,19 @@ export default {
         window.location.hash === "#solutions" ||
         window.location.hash.includes("제품군")
       ) {
-        setTimeout(scrollToSolutions, 300);
+        nextTick(() => window.requestAnimationFrame(scrollToSolutions));
       }
 
-      document.addEventListener("click", (e) => {
-        const link = (e.target as HTMLElement).closest("a");
-        if (link) {
-          const href = link.getAttribute("href");
-          if (href === "#solutions") {
-            e.preventDefault();
-            scrollToSolutions();
-            history.pushState(null, "", "#solutions");
-          }
-        }
-      });
+      document.addEventListener("click", handleDocumentClick);
+    });
+
+    onBeforeUnmount(() => {
+      document.removeEventListener("click", handleDocumentClick);
+      disconnectMermaidObserver();
+      if (zoom) {
+        zoom.detach();
+        zoom = null;
+      }
     });
 
     watch(

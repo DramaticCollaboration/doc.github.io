@@ -108,11 +108,6 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
           },
         }),
       ],
-      [
-        "script",
-        {},
-        `navigator.serviceWorker.getRegistrations().then(registrations => { for (const registration of registrations) { registration.unregister(); } });`,
-      ],
     ],
 
     sitemap: {
@@ -154,7 +149,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 
     ignoreDeadLinks: [
       (url) => {
-        return url.toLowerCase().includes("dataset_form.xlsx") || url.includes("/templates/");
+        return url.includes("/templates/");
       },
     ],
 
@@ -294,7 +289,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
               pageLocale === "ko"
                 ? ["씽크이티에이", "SyncETA Desktop", "Empasy SyncETA"]
                 : ["SyncETA Desktop", "Empasy SyncETA"],
-            softwareVersion: "0.0.92",
+            softwareVersion: "0.1.27",
             applicationCategory: ["DeveloperApplication", "BusinessApplication"],
             applicationSubCategory: "Test Automation Software",
             operatingSystem: "Windows 10, Windows 11, macOS 12+, Linux, Web",
