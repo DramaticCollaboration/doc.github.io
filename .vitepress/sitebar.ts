@@ -51,6 +51,7 @@ const SIDEBAR_SECTIONS = [
   'syncboot',
   'syncapim',
   'syncwatch',
+  'syncax',
   'proposals',
   'logs',
   'study',
@@ -141,6 +142,16 @@ const MODULE_CATEGORY_RULES: Record<string, CategoryRule[]> = {
     {
       group: { ko: '자율 DevSecOps 연동 & API', en: 'Autonomous DevSecOps & API', ja: '自律DevSecOps連携・API' },
       match: (name) => ['devsecops-protocol', 'api-and-schema'].includes(name),
+    },
+  ],
+  syncax: [
+    {
+      group: { ko: '시작하기', en: 'Getting Started', ja: 'はじめに' },
+      match: (name) => ['index', 'architecture'].includes(name),
+    },
+    {
+      group: { ko: '거버넌스 · API · 실무 가이드', en: 'Governance, API & User Guide', ja: 'ガバナンス・API・実務ガイド' },
+      match: (name) => ['roles-and-governance', 'api-and-mcp', 'user-guide'].includes(name),
     },
   ],
   syncops: [
@@ -580,6 +591,13 @@ const DEFAULT_SIDEBAR_SHORT_TITLES: Record<string, Record<string, LocalizedLabel
     'devsecops-protocol': { ko: 'Verse & APIM 연동 프로토콜', en: 'Verse & APIM Protocol', ja: 'Verse・APIM連携規約' },
     'api-and-schema': { ko: 'DB 스키마 & API 명세', en: 'DB Schema & API Spec', ja: 'DBスキーマ・API仕様' },
   },
+  syncax: {
+    index: { ko: '개요', en: 'Overview', ja: '概要' },
+    architecture: { ko: '시스템 아키텍처 & SPOF 엔진', en: 'Architecture & SPOF Engine', ja: 'システム構成・SPOFエンジン' },
+    'roles-and-governance': { ko: '8대 역할 & Trust-by-Design', en: '8 Roles & Trust-by-Design', ja: '8大役割・Trust-by-Design' },
+    'api-and-mcp': { ko: 'REST API · MCP · DB 스키마', en: 'REST API, MCP & DB Schema', ja: 'REST API・MCP・DBスキーマ' },
+    'user-guide': { ko: '역할별 실무 가이드 & 품질 검증', en: 'User Guide & QA Benchmarks', ja: '役割別ガイド・品質検証' },
+  },
   study: {
     index: { ko: '연구 자료 개요', en: 'Research Overview', ja: '研究資料概要' },
     'playwright-cdp-visual-regression': { ko: 'Playwright & CDP 동기화', en: 'Playwright & CDP Sync', ja: 'Playwright・CDP同期' },
@@ -645,6 +663,7 @@ const CUSTOM_SECTION_TITLES: Record<string, LocalizedLabel> = {
   synceta: { ko: 'SyncETA', en: 'SyncETA', ja: 'SyncETA' },
   syncapim: { ko: 'SyncAPIM', en: 'SyncAPIM', ja: 'SyncAPIM' },
   syncwatch: { ko: 'SyncWatch', en: 'SyncWatch', ja: 'SyncWatch' },
+  syncax: { ko: 'SyncAX', en: 'SyncAX', ja: 'SyncAX' },
   syncllm: { ko: 'SyncLLM', en: 'SyncLLM', ja: 'SyncLLM' },
   syncshop: { ko: 'SyncShop', en: 'SyncShop', ja: 'SyncShop' },
   sdk: { ko: 'SyncSDK', en: 'SyncSDK', ja: 'SyncSDK' },

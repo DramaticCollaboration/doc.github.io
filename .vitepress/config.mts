@@ -15,7 +15,7 @@ export default withMermaid(
     title: "Empasy Docs (엠파시 기술 문서)",
     titleTemplate: ":title | Empasy Docs (엠파시 기술 문서)",
     description:
-      "엠파시(Empasy) SyncVerse 제품군 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM 아키텍처 및 개발 가이드",
+      "엠파시(Empasy) SyncVerse 제품군 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM, SyncAX 아키텍처 및 개발 가이드",
 
     rewrites: {
       "ko/:rest*": ":rest*",
@@ -171,9 +171,9 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
           ? "ja"
           : "ko";
       const defaultLocaleDesc: Record<"ko" | "en" | "ja", string> = {
-        ko: "엠파시(Empasy) SyncVerse 제품군 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM 아키텍처 및 개발 가이드",
-        en: "Official Empasy SyncVerse Suite Technical Documentation Portal — Architecture, API specifications, and developer guides for SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, and SyncLLM",
-        ja: "株式会社エムパシー (Empasy Inc.) SyncVerse 製品群 公式技術ドキュメントポータル — SyncVerse、SyncWatch、SyncAPIM、SyncETA、SyncBoot、SyncCMS、SyncShop、SyncOps、SyncInsight、SyncCrawl、SyncLLM のアーキテクチャ・API仕様・開発ガイド",
+        ko: "엠파시(Empasy) SyncVerse 제품군 공식 기술 문서 포털 - SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM, SyncAX 아키텍처 및 개발 가이드",
+        en: "Official Empasy SyncVerse Suite Technical Documentation Portal — Architecture, API specifications, and developer guides for SyncVerse, SyncWatch, SyncAPIM, SyncETA, SyncBoot, SyncCMS, SyncShop, SyncOps, SyncInsight, SyncCrawl, SyncLLM, and SyncAX",
+        ja: "株式会社エムパシー (Empasy Inc.) SyncVerse 製品群 公式技術ドキュメントポータル — SyncVerse、SyncWatch、SyncAPIM、SyncETA、SyncBoot、SyncCMS、SyncShop、SyncOps、SyncInsight、SyncCrawl、SyncLLM、SyncAX のアーキテクチャ・API仕様・開発ガイド",
       };
       const pageTitle = pageData.frontmatter.title || pageData.title || "Empasy Docs";
       const pageDesc =
@@ -376,7 +376,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             {
               text: "제품 가이드",
               activeMatch:
-                "^/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|proposals)/",
+                "^/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|syncax|proposals)/",
               items: [
                 {
                   text: "핵심 솔루션 (6종)",
@@ -397,11 +397,12 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                   ],
                 },
                 {
-                  text: "보안 · 업무 확장 모듈 (3종)",
+                  text: "보안 · 업무 확장 모듈 (4종)",
                   items: [
                     { link: "/syncwatch/", text: "SyncWatch — 보안 취약점 · 규칙 관리" },
                     { link: "/syncshop/", text: "SyncShop — 쇼핑몰 · 가격 관리" },
                     { link: "/syncops/", text: "SyncOps — SI 프로젝트 · 손익 관리" },
+                    { link: "/syncax/", text: "SyncAX — AI 사번 · 업무 스킬 · 암묵지 AX" },
                   ],
                 },
                 {
@@ -522,7 +523,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             {
               text: "Products",
               activeMatch:
-                "^/en/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|proposals)/",
+                "^/en/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|syncax|proposals)/",
               items: [
                 {
                   text: "Core Solutions (6)",
@@ -543,11 +544,12 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                   ],
                 },
                 {
-                  text: "Security & Operations Modules (3)",
+                  text: "Security & Operations Modules (4)",
                   items: [
                     { link: "/en/syncwatch/", text: "SyncWatch — Threat Feeds & Rule Compiler" },
                     { link: "/en/syncshop/", text: "SyncShop — MSA Commerce & Margin Control" },
                     { link: "/en/syncops/", text: "SyncOps — SI Project P&L & Compliance" },
+                    { link: "/en/syncax/", text: "SyncAX — AI Employee IDs & Workforce Skills" },
                   ],
                 },
                 {
@@ -668,7 +670,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             {
               text: "製品ガイド",
               activeMatch:
-                "^/ja/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|proposals)/",
+                "^/ja/(syncverse|syncinsight|synceta|synccrawl|syncboot|synccms|syncshop|syncops|syncllm|syncapim|syncwatch|syncax|proposals)/",
               items: [
                 {
                   text: "中核ソリューション (6種)",
@@ -689,11 +691,12 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                   ],
                 },
                 {
-                  text: "セキュリティ・業務モジュール (3種)",
+                  text: "セキュリティ・業務モジュール (4種)",
                   items: [
                     { link: "/ja/syncwatch/", text: "SyncWatch — 脆弱性収集・ルール生成" },
                     { link: "/ja/syncshop/", text: "SyncShop — MSA型EC・利益率保護" },
                     { link: "/ja/syncops/", text: "SyncOps — SIプロジェクト損益・法令管理" },
+                    { link: "/ja/syncax/", text: "SyncAX — AI社員番号・業務スキル・暗黙知AX" },
                   ],
                 },
                 {

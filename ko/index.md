@@ -63,7 +63,7 @@ SyncVerse 제품군은 서로 무관한 11개의 개별 시스템을 별도로 �
 | **SyncBoot** | Spring Boot 4.0 · Java 25 · PostgreSQL 18.6 기반 50여 종+ 한국형 SI 키트, 재배포 0회 권한·암호화, 행(Row) 격리 및 18종+ 경영 데이터 포털 | [SyncBoot 가이드 →](/syncboot/) |
 | **SyncCMS** | 노코드 비주얼 빌더·AI 위젯, 문장별 AI 팩트체크, 자동 A/B 실험, SEO·GEO 사전 진단, 문단 비교(Diff) 승인 및 한·영·일 용어집 번역 | [SyncCMS 가이드 →](/synccms/) |
 
-### 목적별 확장 모듈 5종
+### 목적별 확장 모듈 6종
 
 | 영역 | 솔루션 | 역할 요약 | 문서 |
 | :--- | :--- | :--- | :--- |
@@ -72,6 +72,7 @@ SyncVerse 제품군은 서로 무관한 11개의 개별 시스템을 별도로 �
 | **보안 관리** | **SyncWatch** | KISA·NVD·CISA 및 오프라인 피드 수집, 사내 SBOM 정밀 대조, AI·API·코드 3방향 자동 변환, 2인 전자서명 배포·4단계 격리 | [SyncWatch 가이드 →](/syncwatch/) |
 | **업무 · 서비스** | **SyncShop** | 9개 독립 마이크로서비스(MSA) 자사몰, 최소 마진 보호·스냅샷 클릭 복원, 관리자 MD AI 및 고객용 쇼핑 AI | [SyncShop 가이드 →](/syncshop/) |
 | **업무 · 서비스** | **SyncOps** | 이중 단가 실시간 손익(P&L), 90일 현금흐름 예측, AI 세무(법인카드·은행/홈택스·부가세), KOSA 인력·입찰, 하도급 15일·4대 보증·연구노트 | [SyncOps 가이드 →](/syncops/) |
+| **업무 · AX 전환** | **SyncAX** | AI 디지털 직원(AI 사번) 인사원장, 노코드 업무 스킬화(2시간→40초), SPOF 정적 게이트, 암묵지 인터뷰·기여 보상, ACL RAG, 사찰 차단·k-anonymity AX ROI | [SyncAX 가이드 →](/syncax/) |
 
 ---
 

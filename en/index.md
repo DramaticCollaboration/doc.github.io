@@ -63,7 +63,7 @@ You can start with one module and connect others later while reusing the same pe
 | **SyncBoot** | Spring Boot 4.0 · Java 25 · PostgreSQL 18.6 with 50+ enterprise SI kits, zero-redeploy RBAC & encryption, row-level isolation, and 18+ KPI executive portal | [SyncBoot Guide →](/en/syncboot/) |
 | **SyncCMS** | No-code visual builder & AI widgets, sentence-level AI fact-check, auto A/B tests, SEO & GEO pre-audit, paragraph diff approval, and KO/EN/JA glossary translation | [SyncCMS Guide →](/en/synccms/) |
 
-### 5 Domain-Specific Extension Modules
+### 6 Domain-Specific Extension Modules
 
 | Domain | Solution | Role Summary | Documentation |
 | :--- | :--- | :--- | :--- |
@@ -72,6 +72,7 @@ You can start with one module and connect others later while reusing the same pe
 | **Security** | **SyncWatch** | KISA/NVD/CISA & offline threat feeds, precision SBOM matching, 3-way AI/API/code defense generation, 2-person signed deploy & 4-stage isolation | [SyncWatch Guide →](/en/syncwatch/) |
 | **Business · Service** | **SyncShop** | 9-module independent microservice (MSA) direct commerce, minimum-margin guards, price snapshot rollback, Admin MD AI & Customer Shopping AI | [SyncShop Guide →](/en/syncshop/) |
 | **Business · Service** | **SyncOps** | Dual-rate real-time P&L, 90-day cashflow forecasting, AI tax (corp cards, bank/Hometax, VAT), KOSA staffing & bid profiles, 15-day subcontract / 4-bond alerts | [SyncOps Guide →](/en/syncops/) |
+| **Workforce · AX** | **SyncAX** | AI Digital Employee ID ledger, no-code skillization (2h→40s), SPOF quality gate, tacit interviews & credits, ACL SaaS RAG, anti-surveillance & k-anonymity AX ROI | [SyncAX Guide →](/en/syncax/) |
 
 ---
 
